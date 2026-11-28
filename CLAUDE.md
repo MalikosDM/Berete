@@ -200,7 +200,12 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Inter** : la photo de l'histoire entière dans ses proportions (recadrage `[0, 0.245, 1, 0.7]` de `scripts/yoni-2711-media.mjs`).
 - [x] `docs/demandes-yoni.md` : chaque demande vérifiée et cochée (OK, CORRIGÉ, ATTEND YONI).
 - Tests : `tests/appel2811.spec.ts` (musée aux 4 tailles + iPhone, bulles, liens ; Atelier ; 43 pièces entières à 1280, 1440, 1920 et
-      iPhone ; étapes ; photo Inter ; images d'attente de toutes les pages). Captures avant / après : `~/Downloads/_verif-appel-28-11/`.
+      iPhone ; étapes ; photo Inter ; images d'attente de toutes les pages). Captures avant / après : `~/Downloads/_verif-appel-28-11/`
+      (`{point}/{avant,apres,apres-en-ligne}/`, `planche-1440.jpg` ; `.local/scripts/shots-appel2811.mjs`).
+- Vérifié le 28/11 : en local, `appel2811` 12/12 (ordinateur, iPhone) et les anciens tests touchés mis à jour (l'ancienne photo d'ouverture,
+      les chapitres en films, le lien « Watch the Making Of » retirés de leurs tests) : réussis ; en ligne (commit 2db4bac) : `appel2811`
+      (ordinateur, iPhone), `accueil2811`, `yoni2411`, `atelier2711` réussis, sauf le test de la sphère de `yoni2411` (la boucle arrive après
+      son délai en ligne : vérifiée à part, elle se charge et tourne) ; mot de passe réel remis à l'identique.
 - [ ] Malik : enregistrer `.local/yoni-2811/inter/histoire-milan.jpeg` (la photo renvoyée par Yoni) puis
       `node scripts/yoni-2711-media.mjs --only=inter` (à agrandir fidèlement) ; `photo-2-v2.jpeg`. Yoni : valider les 6 mannequins, la liste
       des techniques de sertissage, ses rendus 3D par étape.

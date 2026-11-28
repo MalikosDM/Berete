@@ -159,9 +159,10 @@ test("2. the Atelier: four craftsmen, four different pieces, a new four on the n
   expect(new Set(others).size).toBe(4);
 });
 
-test("3. every piece whole in its universe, under the menu, never hanging from the top; the Genki Dama under its whole sphere", async ({ page, request }, info) => {
-  test.setTimeout(8 * 60_000);
-  const cat = await (await request.get("/api/catalogue")).json();
+test("3. every piece whole in its universe, under the menu, never hanging from the top; the Genki Dama under its whole sphere", async ({ page }, info) => {
+  test.setTimeout(14 * 60_000);
+  // (The request of the page: behind the door of the site it carries its access.)
+  const cat = await (await page.request.get("/api/catalogue")).json();
   const slugs: string[] = cat.pieces.filter((p: { published?: boolean }) => p.published !== false).map((p: { slug: string }) => p.slug);
   const sizes = phone(info.project.name) ? [null] : SIZES.slice(0, 3);
   const wrong: string[] = [];
@@ -252,8 +253,10 @@ test("5. the story of the Inter ring: its photo whole, in its own proportions (t
   expect(Math.abs(m.box - m.file), "the frame has the shape of the photo").toBeLessThan(0.01);
 });
 
-test("6. the image of the first film of every page: light, never black, never a trunk instead of the piece", async ({ page, request }) => {
-  test.setTimeout(6 * 60_000);
+test("6. the image of the first film of every page: light, never black, never a trunk instead of the piece", async ({ page }) => {
+  // (43 pages: an iPhone on the live site needs more time.)
+  test.setTimeout(14 * 60_000);
+  const request = page.request;
   const cat = await (await request.get("/api/catalogue")).json();
   const slugs: string[] = cat.pieces.filter((p: { published?: boolean }) => p.published !== false).map((p: { slug: string }) => p.slug);
   const dark: string[] = [];
