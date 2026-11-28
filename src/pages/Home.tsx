@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import MuseumHero from "@/components/MuseumHero";
 import { createPortal } from "react-dom";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import Lightbox from "@/components/Lightbox";
 import { forceMuted, MediaView, posterBehind } from "@/components/Media";
@@ -13,7 +14,7 @@ import { HOUSE_PIECE, MECHANISM_PIECE, type HomeLang } from "@/data/homeTexts";
 import { housePhoto, housePhotoKey } from "@/data/house";
 import { HOUSE_SUMMARY } from "@/data/houseSummary";
 import pages from "@/data/pages.generated.json" with { type: "json" };
-import { cutoutSrc, cutoutSrcSet, isCutTop, resolveShowcase } from "@/data/showcase";
+import { cutoutSrc, cutoutSrcSet, fadeTop, resolveShowcase } from "@/data/showcase";
 import { yoni } from "@/data/sources";
 import { SPECIAL_PROJECT } from "@/data/pieces";
 import { publishedPress } from "@/data/press";
@@ -61,64 +62,6 @@ function scrollToId(id: string) {
   else el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-type Sized = { w: number; src: string };
-const srcset = (list: Sized[]) => list.map((x) => x.src + " " + x.w + "w").join(", ");
-
-/**
- * The opening (Yoni, 24/11/2026: "the answer was in front of us from the start", the last image of the former film): one
- * photo, full screen, still — no film, no animation, no split screen. The signature of the house, small and thin, in the black
- * of the floor (never over the BRT logo of the box nor over the chain); under it, a small "Discover More" that leads on.
- * (28/11/2026: no frame seen) The photo is drawn larger than itself: its ground goes on around it (scripts/hero-extend.py, the
- * trunk untouched), so the original photo keeps the size and the place it always had and the rest of the screen is its black
- * and its floor, melting into the black of the page.
- */
-function HeroPhoto() {
-  const { t } = useI18n();
-  const d = pages["hero-desktop"];
-  // Phones and screens held upright (25/11/2026): the same photo, framed on the two cases, both whole and centred.
-  const m = pages["hero-phone"];
-  // Where the larger image lies around the original photo: shares of the original rectangle (its box).
-  const place = (p: typeof d, k: string) => ({
-    ["--ix" + k]: (-p.original.x / p.original.width) * 100 + "%",
-    ["--iy" + k]: (-p.original.y / p.original.height) * 100 + "%",
-    ["--iw" + k]: (p.width / p.original.width) * 100 + "%",
-    ["--ih" + k]: (p.height / p.original.height) * 100 + "%",
-  });
-  // (Yoni, 24/11/2026, on his 13-inch MacBook: the trunk was cut and room was left under it.) The photo starts under the
-  // header (the header on black, never over the photo), whole (its handle, the SIRIUS plate, the chain), centred in the room
-  // left; the box of the original photo has its shape (a container query), its larger image fills the rest of the room. Its
-  // signature and "Discover More" sit small on its floor, never over the trunk.
-  return (
-    <section aria-label="Berete Jewellers" data-home-photo className="relative flex h-svh min-h-[24rem] flex-col overflow-hidden bg-ink pt-[calc(4rem+1px)] desk:pt-[calc(6.25rem+1px)]">
-      <div
-        data-home-photo-frame
-        className="home-photo-frame relative min-h-0 flex-1"
-        style={{ "--r": d.original.width / d.original.height, "--rm": m.original.width / m.original.height, ...place(d, ""), ...place(m, "m") } as CSSProperties}
-      >
-        <div data-home-photo-box data-home-photo-original className="home-photo-box absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <picture>
-            <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcSet={srcset(m.avif)} sizes="100vw" />
-            <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcSet={srcset(m.webp)} sizes="100vw" />
-            {/* The larger image is about 1.4 times as wide as the screen (the original photo nearly fills it), as wide as the
-                screen on a screen twice as wide as high. */}
-            <source type="image/avif" srcSet={srcset(d.avif)} sizes="(min-aspect-ratio: 2/1) 100vw, 140vw" />
-            <img src={d.src} srcSet={srcset(d.webp)} sizes="(min-aspect-ratio: 2/1) 100vw, 140vw" alt={t.home.heroAlt} width={d.width} height={d.height} fetchPriority="high" decoding="async" data-home-photo-img className="home-photo-img" />
-          </picture>
-        </div>
-        {/* On the floor of the photo, small, at the foot of its box (never over the trunk). */}
-        <div className="home-photo-caption absolute inset-x-0 z-10 flex flex-col items-center px-5 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
-          <p data-home-tagline className="font-display text-base font-light uppercase tracking-[0.16em] text-balance text-bone sm:whitespace-nowrap sm:text-[0.9375rem] sm:tracking-[0.32em]">
-            {t.site.tagline}
-          </p>
-          <button type="button" onClick={() => scrollToId("home-next")} data-home-discover data-cta className="btn-secondary mt-1 text-mist">
-            {t.home.discoverMore}
-            <ArrowDown className="size-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 type Side = "start" | "end";
 
@@ -398,18 +341,12 @@ function Mechanism() {
         // (28/11/2026) On a computer smaller when the screen is low, so that the section with the other mechanisms under it
         // stays one screen high.
         <div data-innovation-visual className="relative mx-auto aspect-[4/5] w-full max-w-[24rem] lg:max-w-[min(21rem,calc((100svh-34rem)*0.8))]">
-          {/* Its chain cut at the top of its photo (27/11/2026: never faded): the frame starts at the top edge of the section (over
-              its padding, py-20 / lg:py-14 of Feature), so that the chain leaves the section there, at its fine line; it still ends
-              where it ended (taller by as much), the piece just above the circle. */}
-          <Link to={"/pieces/" + piece.slug} tabIndex={-1} aria-hidden="true" data-innovation-frame className={"absolute inset-x-0 block " + (view && isCutTop(view) ? "-top-20 lg:-top-14" : "inset-y-0")}>
-            {view && isCutTop(view) ? (
-              <>
-                <span aria-hidden="true" className="block aspect-[4/5]" />
-                <span aria-hidden="true" className="block h-20 lg:h-14" />
-              </>
-            ) : null}
+          {/* The piece whole in its frame (28/11/2026, Yoni: never hanging from the top any more): its chain melts above the bail. */}
+          <Link to={"/pieces/" + piece.slug} tabIndex={-1} aria-hidden="true" data-innovation-frame className="absolute inset-0 block">
             {view ? (
-              <img src={cutoutSrc(piece.slug, view, view.widths[1] ?? view.widths[0]!)} srcSet={cutoutSrcSet(piece.slug, view)} sizes="(max-width: 1023px) 80vw, 24rem" alt={piece.title} width={view.width} height={view.height} loading="lazy" decoding="async" draggable={false} data-innovation-photo data-cut-top={isCutTop(view) ? "" : undefined} className={"h-full w-full object-contain" + (isCutTop(view) ? " absolute inset-0 object-top" : "")} />
+              <span data-fade-top={fadeTop(piece.slug, view) ? "" : undefined} style={fadeTop(piece.slug, view) ? ({ "--fade": fadeTop(piece.slug, view) * 100 + "%", "--r": view.width / view.height } as CSSProperties) : undefined} className="block h-full w-full">
+                <img src={cutoutSrc(piece.slug, view, view.widths[1] ?? view.widths[0]!)} srcSet={cutoutSrcSet(piece.slug, view)} sizes="(max-width: 1023px) 80vw, 24rem" alt={piece.title} width={view.width} height={view.height} loading="lazy" decoding="async" draggable={false} data-innovation-photo className="h-full w-full object-contain" />
+              </span>
             ) : (
               <MediaView item={piece.cover} alt={piece.title} fit="contain" sizes="(max-width: 1023px) 80vw, 24rem" />
             )}
@@ -641,7 +578,7 @@ export function SketchToJewel() {
 export default function Home() {
   return (
     <>
-      <HeroPhoto />
+      <MuseumHero onDiscover={() => scrollToId("home-next")} />
       <House />
       <Mechanism />
       {SPECIAL_PROJECT.map((r, i) => (

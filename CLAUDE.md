@@ -170,6 +170,41 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « appel avec Yoni du 28/11 : accueil musée, nouvel Atelier, pièces entières, toutes ses notes » — état au 28/11/2026
+- [x] **Accueil = salle de musée** (`src/components/MuseumHero.tsx`, `src/data/musee.ts`) : décor IA (`.local/yoni-2811/ia/musee-socles-ia.jpg`,
+      un décor, jamais une pièce), noirs ramenés à #0a0a0a, bords et sol prolongés ; au centre la vraie photo de l'écrin Sirius détourée
+      (macOS), plus petite qu'avant, sur le socle bas avec son ombre et une flaque de lumière ; sur les 6 socles en V, de **vrais bustes**
+      des photos de Yoni (détourés : le bijou par macOS, le velours par sa lumière sur le noir du studio), chacun dans son calque : même
+      lumière du dessus, ombre de contact, voile du spot, ceux du fond plus doux et plus sombres, profondeur légère à la souris
+      (`scripts/scene-media.mjs --only=musee` → `scripts/musee-compose.py`, `src/data/scenes.generated.json`, `public/media/pages/musee/`).
+      Bustes possibles (9, `MUSEE_BUSTS`) : Genki Dama p20, Butterfly p54, Safi Link p07, MT — Nexus Cross p06, Baguette Cuban p05,
+      AS p03, octogone p01, Loïs Openda p03, maillot p02 (Sirius p27 essayé : contour du velours impossible, retiré). Choix par défaut
+      (`MUSEE_DEFAULT`, de gauche à droite) : Genki Dama, MT — Nexus Cross, Baguette Cuban, Loïs Openda, Safi Link, Butterfly ; **admin →
+      Textes de l'accueil → « Les mannequins de l'ouverture »** (ServerSetting `home.musee`, `/api/home-musee`). Survol : bulle (image de
+      l'univers + nom) au-dessus ou à côté du buste ; clic : la pièce ; iPhone : la salle à la hauteur de l'écran, l'écrin au centre avec
+      2 ou 3 bustes, glissement pour les autres, 1er toucher = bulle, 2e = page. Signature et Discover More sur le sol.
+- [x] **Atelier** (`src/components/AtelierHero.tsx`, `src/pages/Atelier.tsx`) : en haut l'atelier aux 4 artisans (décor IA
+      `atelier-4-artisans-ia.jpg`, `scripts/scene-media.mjs --only=atelier`) ; survol = lumière douce + nom de la pièce ; clic = zoom sur
+      l'établi puis la fenêtre de fabrication de cette pièce ; 4 pièces différentes par visite (jamais les mêmes 4 de suite,
+      `localStorage bj-atelier-last`) ; `/atelier?piece=<slug>` : la pièce sur un artisan, en lumière, sa fabrication s'ouvre seule ;
+      iPhone : 2 artisans, glissement. Boucles vidéo des artisans plus tard : `scenes.atelier.video`. Les 4 chapitres en magazine (photos
+      fixes en couleurs tirées des mêmes moments, `scripts/atelier-chapters.mjs`, plus de sépia ni de plein écran). The Art of Setting prête
+      et cachée (`src/data/artOfSetting.ts`). Fenêtre de fabrication sur le décor de l'atelier flouté.
+- [x] **Pièces entières** : plus aucun mode « coupé en haut » (`fadeTop` de `src/data/showcase.ts` remplace `isCutTop`/`CUT`/`LIFT`) :
+      la pièce entière dans son cadre, sa chaîne qui se fond dans l'univers au-dessus de la bélière (vignettes et accueil aussi).
+      **Genki Dama** : fond bleu refait depuis sa version téléphone où la sphère est entière (`scripts/universe-widen.py`,
+      `wideFromMobile`), univers « couronné » (`crown` : la sphère entière sous le menu, qui respire, la pièce juste dessous ;
+      `[data-crown]` de `src/index.css`, `CROWN_OVERLAP`/`CROWN_PHONE` de `Universe.tsx`).
+- [x] **Étapes de création en bas de chaque pièce** (frise `MakingSteps compact`, loupe), puis « Discover the making of in The Atelier »
+      avec l'artisan de l'atelier en vignette (`artisanOf`) ; une photo déjà montrée plus haut n'y revient pas (`photoKey`).
+- [x] **Inter** : la photo de l'histoire entière dans ses proportions (recadrage `[0, 0.245, 1, 0.7]` de `scripts/yoni-2711-media.mjs`).
+- [x] `docs/demandes-yoni.md` : chaque demande vérifiée et cochée (OK, CORRIGÉ, ATTEND YONI).
+- Tests : `tests/appel2811.spec.ts` (musée aux 4 tailles + iPhone, bulles, liens ; Atelier ; 43 pièces entières à 1280, 1440, 1920 et
+      iPhone ; étapes ; photo Inter ; images d'attente de toutes les pages). Captures avant / après : `~/Downloads/_verif-appel-28-11/`.
+- [ ] Malik : enregistrer `.local/yoni-2811/inter/histoire-milan.jpeg` (la photo renvoyée par Yoni) puis
+      `node scripts/yoni-2711-media.mjs --only=inter` (à agrandir fidèlement) ; `photo-2-v2.jpeg`. Yoni : valider les 6 mannequins, la liste
+      des techniques de sertissage, ses rendus 3D par étape.
+
 ## Passe « accueil : photo d'ouverture plein écran, sections plus riches, The House » (Yoni et Malik, 28/11) — état au 28/11/2026
 - [x] **Photo d'ouverture sans bord** : l'écrin Sirius garde sa taille et sa place au pixel près (la règle « contain » calculée sur la
       photo d'origine, `data-home-photo-original`) ; autour, son fond prolongé (`scripts/hero-extend.py`, appelé par

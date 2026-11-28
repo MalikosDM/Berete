@@ -115,7 +115,9 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
   }
 
   return (
-    <form onSubmit={save} className="mx-auto grid max-w-3xl gap-8" data-admin-home-texts>
+    <div className="grid gap-14">
+    <MuseeChoice token={token} onExpired={onExpired} titleOf={titleOf} />
+    <form onSubmit={save} className="mx-auto grid w-full max-w-3xl gap-8" data-admin-home-texts>
       <div>
         <h2 className="title-caps text-2xl tracking-[0.12em]">Textes de l'accueil</h2>
         <p className="mt-3 text-base text-bone">
@@ -163,6 +165,99 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
       <button type="submit" disabled={busy || !changed} className={btnMain + " justify-self-start"} data-home-texts-save>
         {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null} Enregistrer
       </button>
+    </form>
+    </div>
+  );
+}
+
+const PLINTH_NAMES = ["Devant à gauche", "Milieu à gauche", "Au fond à gauche", "Au fond à droite", "Milieu à droite", "Devant à droite"];
+
+/**
+ * The mannequins of the opening (the museum, 28/11/2026): which piece stands on which of the six plinths, among the real busts
+ * prepared from Yoni's photos (src/data/musee.ts, scripts/scene-media.mjs). Each piece once.
+ */
+function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: () => void; titleOf: (slug: string) => string }) {
+  const [busts, setBusts] = useState<string[] | null>(null);
+  const [choice, setChoice] = useState<string[]>([]);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [defaults, setDefaults] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    let alive = true;
+    adminCall(token, "GET", "/api/admin/home-musee").then(
+      (json) => {
+        if (!alive) return;
+        setBusts((json.busts as string[]) ?? []);
+        setChoice((json.musee as string[]) ?? []);
+        setSaved((json.musee as string[]) ?? []);
+        setDefaults((json.defaults as string[]) ?? []);
+      },
+      (x: unknown) => {
+        if (alive && x instanceof Error && x.message === "expired") onExpired();
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, [token, onExpired]);
+  if (!busts) return null;
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setMsg("");
+    try {
+      const json = await adminCall(token, "PUT", "/api/admin/home-musee", { musee: choice });
+      setChoice(json.musee as string[]);
+      setSaved(json.musee as string[]);
+      setMsg("Enregistré : l'accueil montre ces mannequins (rechargez la page du site).");
+    } catch (x) {
+      if (x instanceof Error && x.message === "expired") onExpired();
+      else setMsg(x instanceof Error ? x.message : "Une erreur est survenue, réessayez.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form onSubmit={save} className="mx-auto grid w-full max-w-3xl gap-5" data-admin-musee>
+      <div>
+        <h2 className="title-caps text-2xl tracking-[0.12em]">Les mannequins de l'ouverture</h2>
+        <p className="mt-3 text-base text-bone">
+          L'ouverture de l'accueil est une salle de musée : l'écrin Sirius au centre et six bustes noirs qui portent des pièces, sur des socles en V. Choisissez la pièce de chaque socle parmi les vraies photos sur buste préparées ; chaque pièce une seule fois. Un clic sur un buste mène à sa page.
+        </p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {PLINTH_NAMES.map((name, i) => (
+          <label key={name} className="block text-base text-bone">
+            {i + 1}. {name}
+            <select
+              value={choice[i] ?? ""}
+              onChange={(e) => {
+                const v = e.target.value;
+                setMsg("");
+                setChoice((c) => c.map((s, k) => (k === i ? v : s === v ? (c[i] ?? "") : s)));
+              }}
+              data-musee-plinth={i}
+              className="mt-2 block min-h-12 w-full border border-white/30 bg-ink px-3 text-base text-white focus:border-rose-light focus:outline-none"
+            >
+              {busts.map((slug) => (
+                <option key={slug} value={slug}>
+                  {titleOf(slug)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      {msg ? <p role="status" className="text-base text-white">{msg}</p> : null}
+      <div className="flex flex-wrap gap-3">
+        <button type="submit" disabled={busy || JSON.stringify(choice) === JSON.stringify(saved)} className={btnMain} data-musee-save>
+          {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null} Enregistrer les mannequins
+        </button>
+        <button type="button" className={btn} onClick={() => setChoice(defaults)} disabled={JSON.stringify(choice) === JSON.stringify(defaults)}>
+          Revenir au choix de départ
+        </button>
+      </div>
     </form>
   );
 }

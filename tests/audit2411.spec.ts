@@ -200,16 +200,4 @@ test("11–13. Every Angle without captions, four different views first; the pla
   }
 });
 
-test("8. iPhone: the photo of the home page whole and centred", async ({ page }, info) => {
-  test.skip(!phoneOf(info.project.name), "a phone");
-  await skipIntro(page);
-  await page.goto("/", { waitUntil: "load" });
-  const img = page.locator("[data-home-photo-img]");
-  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.currentSrc)).toContain("hero-phone");
-  const box = (await page.locator("[data-home-photo-box]").boundingBox())!;
-  const vw = page.viewportSize()!.width;
-  expect(box.x).toBeGreaterThanOrEqual(-1);
-  expect(box.x + box.width).toBeLessThanOrEqual(vw + 1);
-  expect(Math.abs(box.x + box.width / 2 - vw / 2)).toBeLessThan(3);
-  await page.screenshot({ path: "verification/" + info.project.name + "/audit2411-accueil.jpg", type: "jpeg", quality: 70 });
-});
+// (8. The photo of the home page on an iPhone: replaced by the museum on 28/11/2026, tests/appel2811.spec.ts n° 1.)

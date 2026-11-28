@@ -148,12 +148,4 @@ test("the Inter ring: Yoni with Marcus Thuram and Marko Arnautović beside its s
   await expect(page.locator("[role=dialog] img").first()).toBeVisible();
 });
 
-test("the home page on a phone: the trunk fills the top of the screen right under the header", async ({ page }) => {
-  test.skip(test.info().project.name === "desktop", "a phone");
-  await page.goto("/");
-  await page.locator("[data-home-photo-img]").waitFor();
-  const header = await page.locator("header").first().evaluate((e) => e.getBoundingClientRect().bottom);
-  const box = (await page.locator("[data-home-photo-box]").boundingBox())!;
-  expect(box.y - header).toBeLessThan(24);
-  expect(box.width).toBeGreaterThan(page.viewportSize()!.width * 0.95);
-});
+// (The trunk at the top of the home page on a phone: replaced by the museum on 28/11/2026, tests/appel2811.spec.ts n° 1.)

@@ -617,8 +617,9 @@ const GROUPS = {
   inter: async () =>
     need(INTER_EXTRA.yoni, INTER_EXTRA.photo2) &&
     group("inter", async (tmp) => {
-      // The three men whole, without the empty wall above them.
-      const yoni = await photo(INTER_EXTRA.yoni, tmp, "yoni-thuram-arnautovic", [0, 0.26, 1, 0.985]);
+      // The three men whole, their heads and their feet (28/11/2026, Yoni: the photo was cut, pieces of heads), without the empty
+      // wall above them; shown in its own proportions (2:3), never cropped by a frame of another shape.
+      const yoni = await photo(INTER_EXTRA.yoni, tmp, "yoni-thuram-arnautovic", [0, 0.245, 1, 0.7]);
       const p2 = await photo(INTER_EXTRA.photo2, tmp, "champion-trophy");
       return ({ photoItem }) => ({
         interPhotos: {

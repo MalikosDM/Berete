@@ -47,10 +47,10 @@ for (const slug of PIECES) {
     // The page ready (its entrance over: the page may come back to its top before).
     await expect(page.locator("article[data-piece]")).not.toHaveAttribute("data-entering", "", { timeout: 20_000 });
     // No making-of on the page of the piece any more (24/11/2026): a way to The Atelier, where it starts at once.
-    await expect(page.locator("[data-atelier-passage], [data-atelier-preview], [data-making], [data-atelier-video]")).toHaveCount(0);
+    await expect(page.locator("[data-atelier-passage], [data-atelier-preview], [data-making]:not([data-making-compact]), [data-atelier-video]")).toHaveCount(0);
     const way = page.locator("[data-enter-atelier]");
     await way.scrollIntoViewIfNeeded();
-    await expect(way.locator("[data-enter-atelier-link]")).toHaveText(/Voir la fabrication/);
+    await expect(way.locator("[data-enter-atelier-link]")).toHaveText(/Découvrir la fabrication dans l’Atelier/);
     const link = way.locator("[data-enter-atelier-link]");
     await expect(link).toHaveAttribute("href", "/fr/atelier?piece=" + slug);
     await page.waitForTimeout(600);

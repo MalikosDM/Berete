@@ -80,7 +80,7 @@ for (const slug of PAGES) {
     const steps = makingSteps(piece, boxOf(slug));
     const atelier = resolveAtelier(slug, piece.atelier);
     const film = atelier?.making ?? completeMakingOf(slug, piece.atelier);
-    await expect(page.locator("[data-making]")).toHaveCount(0);
+    await expect(page.locator("[data-making]:not([data-making-compact])")).toHaveCount(0);
     if (steps.length === 0 && !film) {
       await expect(page.locator("[data-enter-atelier]")).toHaveCount(0);
     } else {

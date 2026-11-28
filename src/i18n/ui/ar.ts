@@ -152,7 +152,7 @@ export const ar: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "صندوق سيريوس مفتوحاً: السلسلة وقلادتها في حاملهما، وشعار BRT على الصندوق الأسود",
+    heroAlt: "قاعة متحف سوداء تحت الأضواء: صندوق سيريوس على قاعدته المنخفضة، وستة تماثيل نصفية سوداء تحمل قطعاً من الدار على قواعدها",
     discoverMore: "اكتشف المزيد",
     discoverHouse: "اكتشفوا الدار",
     sketchLabel: "من الرسم الأول إلى القطعة، مع التمرير",
@@ -277,6 +277,7 @@ export const ar: Messages = {
     viewAllMoments: "عرض كل اللحظات",
     presentation: "فن التقديم",
     behindCreation: "وراء الإبداع",
+    discoverMakingOf: "اكتشفوا الصناعة في الأتيليه",
     watchMakingOf: "شاهد مراحل الصنع",
     accompanyingChains: "السلاسل المرافقة",
     accompanyingTennisChain: "سلسلة التنس المرافقة",
@@ -372,6 +373,9 @@ export const ar: Messages = {
   },
 
   atelier: {
+    artisansAlt: "مشغل مجوهرات راقية في الظل: أربعة حرفيين بقمصان سوداء تحمل BRT أمام طاولات عملهم الخشبية تحت مصابيح نحاسية",
+    artisanLabel: (title) => "ادخلوا إلى صناعة " + title + " على طاولة هذا الحرفي",
+    artisansHint: "اختاروا حرفيًا لتشاهدوا القطعة وهي تولد على طاولة عمله.",
     philosophy: {
       eyebrow: "فلسفتنا",
       title: "لا رؤية أجرأ من أن تُحقَّق، ولا تفصيل بلا غاية.",

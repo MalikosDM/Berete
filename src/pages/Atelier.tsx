@@ -4,30 +4,29 @@ import { createPortal } from "react-dom";
 import { ArrowRight, Play } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
 import AtelierChapters from "@/components/AtelierChapters";
+import AtelierHero from "@/components/AtelierHero";
 import AtelierRoom, { type UpNextFilm } from "@/components/AtelierRoom";
 import { posterWidth } from "@/components/AtelierPassage";
 import BrandIcon from "@/components/BrandIcon";
 import { onTrunksPage } from "@/components/BoxSection";
-import { Img, LoopVideo, MediaView } from "@/components/Media";
+import { Img, MediaView } from "@/components/Media";
 import MakingSteps from "@/components/MakingSteps";
 import Mechanisms from "@/components/Mechanisms";
 import PageIntro from "@/components/PageIntro";
 import Reveal from "@/components/Reveal";
 import TrunkReveal, { type TrunkPiece } from "@/components/TrunkReveal";
-import { filmTime, resolveAtelier, upNextOrder } from "@/data/atelier";
+import { filmTime, resolveAtelier, upNextOrder, type ResolvedAtelier } from "@/data/atelier";
+import { ART_OF_SETTING } from "@/data/artOfSetting";
 import { completeMakingOf, makingSteps } from "@/data/making";
-import { media } from "@/data/catalogue";
 import { BOXES, FEATURED_BOX } from "@/data/pieces";
 import { wholeView } from "@/data/showcase";
 import { trunkOf } from "@/data/trunks";
-import type { Box } from "@/data/types";
+import type { Box, Piece } from "@/data/types";
 import { Link, useI18n, useMadeFor } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { getLenis } from "@/lib/gsap";
 import { coverSizes, srcSetOf } from "@/lib/responsive";
 import { waLink } from "@/lib/site";
-
-const shadow = "[text-shadow:0_2px_30px_rgba(0,0,0,0.75)]";
 
 /** The place of each box of the catalogue on the page of the trunks. */
 const BOX_ORDER = new Map(BOXES.map((b, i) => [b.slug, i]));
@@ -35,26 +34,38 @@ const BOX_ORDER = new Map(BOXES.map((b, i) => [b.slug, i]));
 export default function Atelier() {
   const { t } = useI18n();
   const root = useRef<HTMLDivElement>(null);
-  // The opening film: a horizontal shot of a piece assembled at the bench (Yoni's films, scripts/hd-media.mjs), in the
-  // warm black and white of the atelier; the earlier vertical film when it is missing.
-  const setting = media.hd?.["atelier"]?.["v12"] ?? media.videos["atelier/setting"];
-
-  // The steps arrive as the page scrolls, still (24/11/2026: only slow fades, no wipe nor parallax).
+  const cat = useCatalogue();
+  const madeFor = useMadeFor();
+  const [params] = useSearchParams();
+  const asked = params.get("piece") ?? "";
+  const films = atelierFilms(cat.pieces);
+  // The piece whose making is open (its films taken from the catalogue as it is now: the choices of the admin arrive with it).
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  // Each closing of the window: the view of the atelier goes back to the whole room.
+  const [closed, setClosed] = useState(0);
+  const open = openSlug ? (films.find((f) => f.piece.slug === openSlug) ?? null) : null;
+  // "Up next" beside the film (27/11/2026): the other making-of films, the closest first (same person, same category, same
+  // collection, then the others); one chosen plays in the same room.
+  const upNext: UpNextFilm[] = open
+    ? upNextOrder(
+        open.piece,
+        films.map((f) => f.piece),
+      ).flatMap((piece) => {
+        const f = films.find((x) => x.piece.slug === piece.slug);
+        if (!f) return [];
+        const { making, poster } = f.atelier;
+        return [{ slug: piece.slug, title: piece.title, poster, srcSet: poster ? srcSetOf(poster, posterWidth(making.width, making.height)) : undefined, duration: making.duration }];
+      })
+    : [];
+  const askedOk = asked && films.some((f) => f.piece.slug === asked) ? asked : null;
 
   return (
     <div ref={root}>
-      {/* Opening: the setting film, full screen, silent, playing only while visible */}
-      <section aria-labelledby="atelier-title" className="relative flex h-svh items-end overflow-hidden bg-ink">
-        {setting ? <LoopVideo item={setting} label={t.atelier.filmLabel} className="absolute inset-0 h-full w-full object-cover" /> : null}
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink via-ink/40 to-ink/30" />
-        <div className={"wrap relative pb-28 md:pb-20 " + shadow}>
-          <h1 id="atelier-title" className="title-caps tracking-[0.12em] t-hero text-white">{t.atelier.title}</h1>
-          <p className="mt-4 max-w-lg text-base text-bone">{t.atelier.lead}</p>
-        </div>
-      </section>
+      {/* The atelier with its four craftsmen (28/11/2026): a click on one, his eyes become yours, the making of his piece. */}
+      <AtelierHero pieces={films.map((f) => f.piece)} asked={askedOk} onOpen={setOpenSlug} closed={closed} />
 
       {/* The philosophy of the house (Yoni, 23/11/2026). */}
-      <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 bg-ink">
+      <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 border-t border-white/10 bg-ink">
         <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:gap-14  lg:py-20">
           <Reveal className="lg:col-span-6">
             {/* One style for every title of section (25/11/2026); the sentence of the house is a quote, in italics, not a title. */}
@@ -69,12 +80,15 @@ export default function Atelier() {
         </div>
       </section>
 
-      {/* The chapters, as filmed moments of the making-of films of the house (27/11/2026: no more still photos). */}
+      {/* The four chapters, in the magazine layout of the site (28/11/2026: no more full screen, no more black and white). */}
       <AtelierChapters />
 
       <Mechanisms />
 
-      <AtelierFilms />
+      {/* The Art of Setting: hidden until Yoni sends his list of techniques (src/data/artOfSetting.ts). */}
+      <ArtOfSetting />
+
+      <AtelierFilms films={films} onOpen={setOpenSlug} asked={asked} />
 
       <section className="relative z-20 border-t border-white/10 bg-ink">
         <Reveal className="wrap flex flex-col items-center py-20 text-center lg:py-24">
@@ -90,7 +104,57 @@ export default function Atelier() {
           </div>
         </Reveal>
       </section>
+      {open ? (
+        <AtelierRoom
+          title={open.piece.title}
+          madeFor={madeFor(cat, open.piece)}
+          type={open.piece.type}
+          slug={open.piece.slug}
+          atelier={open.atelier}
+          world
+          upNext={upNext}
+          onPick={setOpenSlug}
+          onClose={() => {
+            setOpenSlug(null);
+            setClosed((n) => n + 1);
+          }}
+        />
+      ) : null}
     </div>
+  );
+}
+
+type AtelierFilm = { piece: Piece; atelier: ResolvedAtelier };
+
+/** Every published piece with its making-of film: its atelier, else its complete making-of (a film of its stories). */
+function atelierFilms(pieces: Piece[]): AtelierFilm[] {
+  return pieces.flatMap((piece) => {
+    if (piece.published === false) return [];
+    const atelier = resolveAtelier(piece.slug, piece.atelier);
+    if (atelier) return [{ piece, atelier }];
+    const complete = completeMakingOf(piece.slug, piece.atelier);
+    return complete ? [{ piece, atelier: { making: complete, reveal: null, poster: complete.posters[complete.poster] || complete.posters[0] || "" } }] : [];
+  });
+}
+
+/** The Art of Setting (Yoni, 28/11/2026): the techniques of setting of the house, shown once his list is here. */
+function ArtOfSetting() {
+  if (ART_OF_SETTING.techniques.length === 0) return null;
+  return (
+    <section aria-labelledby="art-of-setting-title" data-art-of-setting className="relative z-20 border-t border-white/10 bg-ink">
+      <div className="wrap py-16 lg:py-20">
+        <h2 id="art-of-setting-title" className="title-caps t-title tracking-[0.12em]">{ART_OF_SETTING.title}</h2>
+        <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {ART_OF_SETTING.techniques.map((x) => (
+            <li key={x.name} data-setting-technique={x.name}>
+              {x.image ? <MediaView item={x.image} alt={x.name} fit="cover" sizes="(max-width: 1023px) 46vw, 30vw" /> : null}
+              <h3 className="title-caps mt-4 text-xl tracking-[0.1em] text-white">{x.name}</h3>
+              <p className="piece-text mt-2">{x.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -101,55 +165,16 @@ export default function Atelier() {
  * whom. Each opens the same atelier as its page, full screen, with "Enter the World" towards the piece. The drafts
  * (unpublished) are not in the catalogue of the visitors, so not here.
  */
-function AtelierFilms() {
+function AtelierFilms({ films, onOpen, asked }: { films: AtelierFilm[]; onOpen: (slug: string) => void; asked: string }) {
   const { t } = useI18n();
   const cat = useCatalogue();
   const madeFor = useMadeFor();
-  const [params] = useSearchParams();
-  const asked = params.get("piece") ?? "";
-  // The piece whose atelier is open (its films taken from the catalogue as it is now: the choices of the admin arrive with it).
-  const [openSlug, setOpenSlug] = useState<string | null>(null);
-  // Every published piece with its making-of film: its atelier, else its complete making-of (a film of its stories).
-  const films = cat.pieces.flatMap((piece) => {
-    if (piece.published === false) return [];
-    const atelier = resolveAtelier(piece.slug, piece.atelier);
-    if (atelier) return [{ piece, atelier }];
-    const complete = completeMakingOf(piece.slug, piece.atelier);
-    return complete ? [{ piece, atelier: { making: complete, reveal: null, poster: complete.posters[complete.poster] || complete.posters[0] || "" } }] : [];
-  });
-  // Coming from the page of a piece (/atelier?piece=<slug>, Yoni 24/11/2026): its making-of starts at once, and the photos of
-  // its steps wait here, at the top of the section, when the window is closed.
+  // Coming from the page of a piece (/atelier?piece=<slug>): the steps of its making wait here too, at the top of the section, once
+  // its window is closed (they are also at the foot of its page since 28/11/2026).
   const askedPiece = asked ? cat.pieces.find((p) => p.slug === asked && p.published !== false) : undefined;
   const askedFilm = askedPiece ? films.find((f) => f.piece.slug === askedPiece.slug) : undefined;
   const askedBox = askedPiece?.boxSlug ? cat.boxes.find((b) => b.slug === askedPiece.boxSlug) : undefined;
   const askedSteps = askedPiece ? makingSteps(askedPiece, askedBox?.images[0]).length > 0 : false;
-  const [opened, setOpened] = useState("");
-  if (askedFilm && opened !== asked) {
-    setOpened(asked);
-    setOpenSlug(asked);
-  }
-  const open = openSlug ? (films.find((f) => f.piece.slug === openSlug) ?? null) : null;
-  // "Up next" beside the film (27/11/2026): the other making-of films, the closest first (same person, same category, same
-  // collection, then the others); one chosen plays in the same room.
-  const upNext: UpNextFilm[] = open
-    ? upNextOrder(
-        open.piece,
-        films.map((f) => f.piece),
-      ).flatMap((piece) => {
-        const f = films.find((x) => x.piece.slug === piece.slug);
-        if (!f) return [];
-        const { making, poster } = f.atelier;
-        return [{ slug: piece.slug, title: piece.title, poster, srcSet: poster ? srcSetOf(poster, posterWidth(making.width, making.height)) : undefined, duration: making.duration }];
-      })
-    : [];
-  useEffect(() => {
-    if (!askedPiece) return;
-    const el = document.getElementById("atelier-making-of");
-    if (!el) return;
-    const lenis = getLenis();
-    if (lenis) lenis.scrollTo(el, { immediate: true, offset: -80 });
-    else el.scrollIntoView({ block: "start" });
-  }, [askedPiece]);
   if (films.length === 0 && !askedSteps) return null;
   return (
     <section id="atelier-making-of" aria-labelledby="atelier-films-title" data-atelier-films className="atelier-passage relative z-20 scroll-mt-24 border-t border-white/10 bg-ink">
@@ -158,7 +183,7 @@ function AtelierFilms() {
           <MakingSteps piece={askedPiece} boxImage={askedBox?.images[0]} title={askedPiece.title} id="atelier-piece-title" />
           {askedFilm ? (
             <div className="wrap pt-8">
-              <button type="button" onClick={() => setOpenSlug(askedFilm.piece.slug)} className="inline-flex min-h-12 items-center gap-3 border border-rose-light/70 px-6 text-base font-normal uppercase tracking-[0.14em] text-white transition-colors hover:bg-rose-light hover:text-ink lg:min-h-11 lg:text-[0.75rem]">
+              <button type="button" onClick={() => onOpen(askedFilm.piece.slug)} className="inline-flex min-h-12 items-center gap-3 border border-rose-light/70 px-6 text-base font-normal uppercase tracking-[0.14em] text-white transition-colors hover:bg-rose-light hover:text-ink lg:min-h-11 lg:text-[0.75rem]">
                 <Play className="size-4 fill-current" aria-hidden="true" /> {t.films.open(askedPiece.title)}
               </button>
             </div>
@@ -177,7 +202,7 @@ function AtelierFilms() {
           {films.map(({ piece, atelier }) => (
             <li key={piece.slug} data-atelier-film={piece.slug}>
               {/* A button: never hidden by an animation (a keyboard reaches each one). */}
-              <button type="button" onClick={() => setOpenSlug(piece.slug)} aria-label={t.films.open(piece.title)} className="group block w-full text-start">
+              <button type="button" onClick={() => onOpen(piece.slug)} aria-label={t.films.open(piece.title)} className="group block w-full text-start">
                 <span className="relative block aspect-[4/5] overflow-hidden border border-white/10 bg-black">
                   {atelier.poster ? (
                     <Img
@@ -205,7 +230,6 @@ function AtelierFilms() {
           ))}
         </ul>
       </div>
-      {open ? <AtelierRoom title={open.piece.title} madeFor={madeFor(cat, open.piece)} type={open.piece.type} slug={open.piece.slug} atelier={open.atelier} world upNext={upNext} onPick={setOpenSlug} onClose={() => setOpenSlug(null)} /> : null}
     </section>
   );
 }

@@ -6,7 +6,7 @@
  * moment that shows what the chapter says. Chosen by eye on 27/11/2026, from contact sheets of every making-of film (one
  * frame a second, then four a second around the candidates, then frame by frame at the cuts).
  *
- * Each clip, silent (no sound track at all), in the warm black and white of the atelier (WARM_BW of scripts/hd-media.mjs,
+ * (Until 28/11/2026 each clip, silent, in the warm black and white of the atelier (WARM_BW of scripts/hd-media.mjs,
  * the same as its opening film and its former photos: no blue bench in the palette), looping on the page:
  *   public/media/atelier-chapters/<key>.<v>.mp4                 computers: 1080 x 720, a band of the vertical film (H.264)
  *   public/media/atelier-chapters/<key>-mobile.<v>.mp4          phones (and any screen taller than wide): 720 x 1280, whole
@@ -24,7 +24,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { WARM_BW } from "./hd-media.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const FILMS = join(ROOT, "public", "media", "films");
@@ -38,6 +37,8 @@ const ONLY = onlyArg ? new Set(onlyArg.slice(7).split(",")) : null;
 const WIDE = { w: 1080, h: 720 };
 /** The phone version: the whole vertical film. */
 const TALL = { w: 720, h: 1280 };
+/** The still of a chapter (28/11/2026): 4:5, as wide as the film. */
+const STILL = { w: 1080, h: 1350 };
 
 /**
  * One chapter: its film (the making-of of a piece, public/media/films/<film>/making.mp4), the part kept (seconds of that
@@ -127,6 +128,11 @@ function bandY(steps) {
   return expr;
 }
 
+/**
+ * (Call of 28/11/2026, Yoni: « the images are just perfect », but no more full screen scrolled frame by frame, and no more break
+ * into black and white.) Each chapter is now its moment as a still photo in its natural colours, 4:5, for the magazine layout of
+ * The Atelier (src/components/AtelierChapters.tsx): the frame of its image (`poster`), framed around the jewel (the band `y`).
+ */
 async function chapter(c) {
   const src = join(FILMS, c.film, "making.mp4");
   if (!existsSync(src)) throw new Error("Missing film: " + src);
@@ -135,46 +141,22 @@ async function chapter(c) {
   const tmp = join(OUT, "." + c.key + ".tmp");
   await rm(tmp, { recursive: true, force: true });
   await mkdir(tmp, { recursive: true });
-  const cut = "trim=start=" + c.from + ":end=" + c.to + ",setpts=PTS-STARTPTS";
-  const common = ["-an", "-sn", "-dn", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
-  const wide = join(tmp, "wide.mp4");
-  const tall = join(tmp, "tall.mp4");
-  // The trim filter cuts on the exact frames (a seek before the input would start on the nearest key frame).
-  run(["-i", src, "-vf", cut + ",crop=" + WIDE.w + ":" + WIDE.h + ":0:" + bandY(c.y) + "," + WARM_BW + ",format=yuv420p", ...common, "-crf", "23", "-maxrate", "2000k", "-bufsize", "4000k", wide]);
-  run(["-i", src, "-vf", cut + ",scale=" + TALL.w + ":" + TALL.h + ":flags=lanczos," + WARM_BW + ",format=yuv420p", ...common, "-crf", "26", "-maxrate", "1300k", "-bufsize", "2600k", tall]);
-  // Its image: a frame of the clip itself (the same crop, the same light).
-  const poster = join(tmp, "poster.webp");
-  const posterTall = join(tmp, "poster-mobile.webp");
-  run(["-ss", String(c.poster), "-i", wide, "-frames:v", "1", "-c:v", "libwebp", "-quality", "82", poster]);
-  run(["-ss", String(c.poster), "-i", tall, "-frames:v", "1", "-c:v", "libwebp", "-quality", "80", posterTall]);
-  for (const f of [wide, tall]) if (probe(f, ["-show_entries", "stream=codec_type"]).split("\n").some((t) => t !== "video")) throw new Error(f + ": a track other than the picture");
-  const hash = createHash("sha256");
-  for (const file of [wide, tall, poster, posterTall]) hash.update(readFileSync(file));
-  const v = hash.digest("hex").slice(0, 10);
+  const band = [...c.y].reverse().find(([at]) => at <= c.poster)?.[1] ?? c.y[0][1];
+  const h = STILL.h;
+  const top = Math.max(0, Math.min(1920 - h, Math.round(band + WIDE.h / 2 - h / 2)));
+  const still = join(tmp, "still.webp");
+  const small = join(tmp, "still-640.webp");
+  // The exact frame (a seek after the input: never the nearest key frame).
+  run(["-i", src, "-vf", "select=gte(t\\," + (c.from + c.poster).toFixed(3) + "),crop=" + STILL.w + ":" + h + ":0:" + top, "-frames:v", "1", "-c:v", "libwebp", "-quality", "84", still]);
+  run(["-i", still, "-vf", "scale=640:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "80", small]);
+  const v = createHash("sha256").update(readFileSync(still)).digest("hex").slice(0, 10);
   for (const old of await readdir(OUT)) if (old.startsWith(c.key + ".") || old.startsWith(c.key + "-")) await rm(join(OUT, old));
-  const names = { video: c.key + "." + v + ".mp4", mobile: c.key + "-mobile." + v + ".mp4", poster: c.key + "-poster." + v + ".webp", posterMobile: c.key + "-poster-mobile." + v + ".webp" };
-  await rename(wide, join(OUT, names.video));
-  await rename(tall, join(OUT, names.mobile));
-  await rename(poster, join(OUT, names.poster));
-  await rename(posterTall, join(OUT, names.posterMobile));
+  const names = { still: c.key + "." + v + ".webp", small: c.key + "." + v + ".w640.webp" };
+  await rename(still, join(OUT, names.still));
+  await rename(small, join(OUT, names.small));
   await rm(tmp, { recursive: true, force: true });
-  const duration = Number(probe(join(OUT, names.video), ["-show_entries", "format=duration"]));
-  const kb = (n) => Math.round(readFileSync(join(OUT, n)).length / 1024) + " KB";
-  console.log("  + " + c.key + " (" + v + ", " + duration.toFixed(2) + " s; " + kb(names.video) + " / " + kb(names.mobile) + ")");
-  const base = "/media/atelier-chapters/";
-  return {
-    key: c.key,
-    video: base + names.video,
-    mobile: base + names.mobile,
-    poster: base + names.poster,
-    posterMobile: base + names.posterMobile,
-    width: WIDE.w,
-    height: WIDE.h,
-    mobileWidth: TALL.w,
-    mobileHeight: TALL.h,
-    duration: Math.round(duration * 100) / 100,
-    source: c.film + "/making " + c.from + "–" + c.to + " s",
-  };
+  console.log("  + " + c.key + " (" + v + ", " + Math.round(readFileSync(join(OUT, names.still)).length / 1024) + " KB)");
+  return { key: c.key, still: "/media/atelier-chapters/" + names.still, width: STILL.w, height: h, source: c.film + "/making " + (c.from + c.poster).toFixed(2) + " s" };
 }
 
 await mkdir(OUT, { recursive: true });

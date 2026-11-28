@@ -21,15 +21,6 @@ const SIZES = [
   { width: 2560, height: 1440 },
   { width: 2560, height: 1080 },
 ];
-// The box of the original photo of the trunk before 28/11/2026 (measured on the site, .local/scripts/home-shots.mjs).
-const BEFORE: Record<string, { w: number; h: number }> = {
-  "1280x800": { w: 1263.6, h: 705.3 },
-  "1440x900": { w: 1440, h: 803.7 },
-  "1920x1080": { w: 1765.2, h: 985.3 },
-  "2560x1440": { w: 2410.2, h: 1345.3 },
-  "2560x1080": { w: 1765.2, h: 985.3 },
-  iphone: { w: 390, h: 262.3 },
-};
 
 async function home(page: Page, path = "/") {
   await page.addInitScript(() => {
@@ -75,106 +66,7 @@ async function measureOpening(page: Page) {
   return { g, clip, data, W: info.width, H: info.height, k: info.width / g.width };
 }
 
-test("1. the photo of the opening: the trunk the size it was, no edge between the photo and the black of the page", async ({ page }, info) => {
-  test.setTimeout(4 * 60_000);
-  const sizes = phone(info.project.name) ? [null] : SIZES;
-  const wrong: string[] = [];
-  for (const size of sizes) {
-    if (size) await page.setViewportSize(size);
-    await home(page);
-    const key = size ? size.width + "x" + size.height : "iphone";
-    const { g, clip, data, W, H, k } = await measureOpening(page);
-    // The box of the original photo: the same size as before (± 1 %).
-    const before = BEFORE[key]!;
-    if (Math.abs(g.box.w - before.w) > before.w * 0.01 || Math.abs(g.box.h - before.h) > before.h * 0.01) wrong.push(key + " box " + g.box.w.toFixed(1) + "×" + g.box.h.toFixed(1));
-    // A mean luminance over a strip of the screen (points of the page → pixels of the capture).
-    const strip = (x0: number, y0: number, w: number, h: number) => {
-      const X0 = Math.max(0, Math.round(x0 * k));
-      const Y0 = Math.max(0, Math.round((y0 - clip.y) * k));
-      const X1 = Math.min(W, Math.max(X0 + 1, Math.round((x0 + w) * k)));
-      const Y1 = Math.min(H, Math.max(Y0 + 1, Math.round((y0 + h - clip.y) * k)));
-      let s = 0;
-      for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) s += lum(data, (y * W + x) * 3);
-      return s / ((X1 - X0) * (Y1 - Y0));
-    };
-    const inBox = (p: { x: number; y: number }) => p.x > g.box.x && p.x < g.box.x + g.box.w && p.y > g.box.y && p.y < g.box.y + g.box.h;
-    const onWords = (p: { x: number; y: number }) => g.words.some((w) => p.x > w.x - 10 && p.x < w.x + w.w + 10 && p.y > w.y - 10 && p.y < w.y + w.h + 10);
-    // « No step of more than 4 between two neighbouring rows or columns »: each line one point thick, its luminance averaged
-    // over 8 points along it (the grain of the photo cancelled). Over the extended ground and across the edge of the photo,
-    // from the menu into the room and from the room into the next section (after its fine line, its own design). Inside the
-    // photo itself (its trunk, its floor): its own drawing, not checked.
-    let steps = 0;
-    let worst = "";
-    const L = 8;
-    const yEnd = g.bottom + 5;
-    for (let y = clip.y; y + 2 <= yEnd; y++) {
-      for (let x = 0; x + L <= g.width; x += L) {
-        const p = { x: x + L / 2, y: y + 0.5 };
-        const q = { x: x + L / 2, y: y + 1.5 };
-        // Rows: (y, y+1). The fine line on top of the next section is skipped (compared from the row under it).
-        if (!(inBox(p) && inBox(q)) && !onWords(p) && !onWords(q) && !(y + 2 > g.bottom - 0.5 && y < g.bottom + 2)) {
-          const d = Math.abs(strip(x, y, L, 1) - strip(x, y + 1, L, 1));
-          if (d > 4) {
-            steps++;
-            if (!worst) worst = `row ${d.toFixed(1)} at ${x},${y}`;
-          }
-        }
-      }
-    }
-    for (let x = 0; x + 2 <= g.width; x++) {
-      for (let y = g.top; y + L <= g.bottom; y += L) {
-        const p = { x: x + 0.5, y: y + L / 2 };
-        const q = { x: x + 1.5, y: y + L / 2 };
-        if (inBox(p) && inBox(q)) continue;
-        if (onWords(p) || onWords(q)) continue;
-        const d = Math.abs(strip(x, y, 1, L) - strip(x + 1, y, 1, L));
-        if (d > 4) {
-          steps++;
-          if (!worst) worst = `column ${d.toFixed(1)} at ${x},${y}`;
-        }
-      }
-    }
-    if (steps > 0) wrong.push(key + " steps " + steps + " (" + worst + ")");
-    // Blocks of 4 points for the edges.
-    const B = Math.max(1, Math.round(4 * k));
-    const cols = Math.floor(W / B);
-    const rows = Math.floor(H / B);
-    const mean = new Float32Array(cols * rows);
-    for (let by = 0; by < rows; by++)
-      for (let bx = 0; bx < cols; bx++) {
-        let s = 0;
-        for (let y = by * B; y < by * B + B; y++) for (let x = bx * B; x < bx * B + B; x++) s += lum(data, (y * W + x) * 3);
-        mean[by * cols + bx] = s / (B * B);
-      }
-    const at = (bx: number, by: number) => ({ x: (bx * B + B / 2) / k, y: clip.y + (by * B + B / 2) / k });
-    // The four edges of the room: the black of the page (± 3), or the photo going on (no step from the block next to it).
-    const bad: string[] = [];
-    const edge = (bx: number, by: number, ix: number, iy: number) => {
-      const v = mean[by * cols + bx]!;
-      const ok = Math.abs(v - 10) <= 3 || Math.abs(v - mean[iy * cols + ix]!) <= 4;
-      if (!ok && bad.length < 3) bad.push(`${Math.round(at(bx, by).x)},${Math.round(at(bx, by).y)}=${v.toFixed(1)}/${mean[iy * cols + ix]!.toFixed(1)}`);
-      return ok;
-    };
-    const firstRow = Math.ceil(((g.top - clip.y) * k) / B);
-    const lastRow = Math.floor(((g.bottom - clip.y) * k) / B) - 1;
-    let edges = 0;
-    for (let bx = 0; bx < cols; bx++) {
-      if (!onWords(at(bx, firstRow)) && !edge(bx, firstRow, bx, firstRow + 1)) edges++;
-      if (!onWords(at(bx, lastRow)) && !edge(bx, lastRow, bx, lastRow - 1)) edges++;
-    }
-    for (let by = firstRow; by <= lastRow; by++) {
-      if (!onWords(at(0, by)) && !edge(0, by, 1, by)) edges++;
-      if (!onWords(at(cols - 1, by)) && !edge(cols - 1, by, cols - 2, by)) edges++;
-    }
-    if (edges > 0) wrong.push(key + " edges " + edges + " (" + bad.join(" ") + ")");
-    // The larger image fills the room under the menu, from edge to edge (on a phone its width; its floor goes on under it).
-    const img = await page.locator("[data-home-photo-img]").boundingBox();
-    if (!img || img.x > 1 || img.x + img.width < g.width - 1 || (!g.upright && (img.y > g.top + 1 || img.y + img.height < g.bottom - 1))) wrong.push(key + " the image does not fill the room " + JSON.stringify(img));
-    // The signature and « Discover More » on the floor, never over the trunk: under 85 % of the height of the photo.
-    if (g.words[0]!.y < g.box.y + g.box.h * 0.85) wrong.push(key + " signature over the trunk");
-  }
-  expect(wrong).toEqual([]);
-});
+// (1. The photo of the opening and its extended ground: replaced by the museum on the call of 28/11/2026, tests/appel2811.spec.ts.)
 
 test("2. each great section tells more of its piece: real photos, a sentence of Yoni, its way in; one screen high on a computer", async ({ page }, info) => {
   test.setTimeout(3 * 60_000);

@@ -170,7 +170,7 @@ export const fr: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "L’écrin Sirius ouvert : la chaîne et son pendentif dans leur présentoir, le logo BRT sur la malle noire",
+    heroAlt: "Une salle de musée noire sous des projecteurs : l’écrin Sirius sur son socle bas, et six bustes noirs qui portent des pièces de la maison sur leurs socles",
     discoverMore: "Découvrir",
     discoverHouse: "Découvrir la Maison",
     sketchLabel: "Du premier croquis au bijou, au fil du défilement",
@@ -295,6 +295,7 @@ export const fr: Messages = {
     viewAllMoments: "Voir tous les moments",
     presentation: "L’art de la présentation",
     behindCreation: "Au cœur de la création",
+    discoverMakingOf: "Découvrir la fabrication dans l’Atelier",
     watchMakingOf: "Voir la fabrication",
     accompanyingChains: "Les chaînes qui l’accompagnent",
     accompanyingTennisChain: "La chaîne tennis qui l’accompagne",
@@ -390,6 +391,9 @@ export const fr: Messages = {
   },
 
   atelier: {
+    artisansAlt: "Un atelier de haute joaillerie dans la pénombre : quatre artisans en t-shirt noir marqué BRT à leurs établis en bois, sous des lampes en laiton",
+    artisanLabel: (title) => "Entrer dans la fabrication de " + title + ", sur l’établi de cet artisan",
+    artisansHint: "Choisissez un artisan pour voir naître la pièce sur son établi.",
     philosophy: {
       eyebrow: "Notre philosophie",
       title: "Aucune vision trop audacieuse, aucun détail sans raison d’être.",

@@ -168,7 +168,7 @@ export const en = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "The Sirius trunk open: the chain and its nameplate in their display, the BRT logo on the black trunk",
+    heroAlt: "A black museum room under spotlights: the Sirius trunk on its low plinth, and six black busts wearing pieces of the house on their plinths",
     discoverMore: "Discover More",
     /** After Press (28/11/2026): the way from the summary of the story of Yoni to the page The House. */
     discoverHouse: "Discover the House",
@@ -300,6 +300,7 @@ export const en = {
     viewAllMoments: "View All Moments",
     presentation: "The Art of Presentation",
     behindCreation: "Behind the Creation",
+    discoverMakingOf: "Discover the making of in The Atelier",
     watchMakingOf: "Watch the Making Of",
     accompanyingChains: "The Accompanying Chains",
     accompanyingTennisChain: "The Accompanying Tennis Chain",
@@ -400,6 +401,9 @@ export const en = {
   },
 
   atelier: {
+    artisansAlt: "A dark high jewellery atelier: four craftsmen in black T-shirts marked BRT at their wooden benches, under brass lamps",
+    artisanLabel: (title: string) => "Enter the making of " + title + ", on the bench of this craftsman",
+    artisansHint: "Choose a craftsman to see the piece on his bench take shape.",
     philosophy: {
       eyebrow: "Our Philosophy",
       title: "No vision too bold, no detail without purpose.",

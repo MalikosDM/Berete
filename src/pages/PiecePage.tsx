@@ -27,6 +27,8 @@ import { OLD_SEEN_LABEL, partOf, RENAMED_PIECES, SEEN_LABEL, SIGNATURE_PIECES, w
 import { findPiece, initials, peopleOf, personHref, portraitOf, removedPieceTarget, similarPieces } from "@/data/relations";
 import { resolveAtelier, resolveReveal } from "@/data/atelier";
 import { completeMakingOf, makingSteps } from "@/data/making";
+import MakingSteps, { photoKey } from "@/components/MakingSteps";
+import { ATELIER_SCENE, artisanOf } from "@/components/AtelierHero";
 import { adminOrdered, magazineOf } from "@/data/magazine";
 import openingMasks from "@/data/opening-masks.generated.json" with { type: "json" };
 import { pieceMediaOf, sameViewsOf } from "@/data/pageMedia";
@@ -117,6 +119,9 @@ export default function PiecePage() {
   const theme = resolveTheme(piece.theme);
   // Room kept above the piece for what its world holds there (the sphere of the Genkidama v2), as its image asks.
   const below = theme.backdrop ? BACKDROPS[theme.backdrop]?.below : undefined;
+  // A crowned universe (the Genki Dama, 28/11/2026): the piece under its whole sphere ([data-crown] of src/index.css).
+  const crownOf = theme.backdrop ? BACKDROPS[theme.backdrop] : undefined;
+  const crown = crownOf?.free && crownOf.crown && crownOf.core ? crownOf : undefined;
   // The effect of its universe on the piece itself (a reflection, sparkles, a halo...).
   const jewel = jewelOf(theme.effects);
   // The jewel of the opening: cut out, in one view or a showcase of several; else its photo (with its soft outline, if made).
@@ -162,7 +167,13 @@ export default function PiecePage() {
     ...piece.press.filter((p): p is typeof p & { url: string } => Boolean(p.url) && !pressOfPiece(piece.slug).some((a) => a.url === p.url)),
   ];
   // Its making-of lives in The Atelier (Yoni, 24/11/2026): a way there when it has one (its film, or the photos of its steps).
-  const inAtelier = Boolean(atelier || completeMakingOf(piece.slug, piece.atelier) || makingSteps(piece, box?.images[0]).length > 0);
+  // Its making-of film in The Atelier, and the real steps of its making shown at the foot of its page (28/11/2026, Yoni: « in each
+  // piece we had the steps, and we lost that »).
+  const hasFilm = Boolean(atelier || completeMakingOf(piece.slug, piece.atelier));
+  const hasSteps = makingSteps(piece, box?.images[0]).length > 0;
+  const inAtelier = hasFilm || hasSteps;
+  const artisan = ATELIER_SCENE?.artisans[artisanOf(piece.slug)];
+
   // The lines of its composition that are filled (the others never show).
   const specs = piece.specs
     .map((s, i) => ({ ...s, row: sheetRows[i] }))
@@ -212,6 +223,14 @@ export default function PiecePage() {
   // The JL pendant worn on the 14 mm Cuban chain (Yoni, 27/11/2026), first among the photos where it is worn, with his caption.
   const jl = piece.slug === "jamie-leweling-jl-pendant" ? YONI_MEDIA.worn?.jlCuban : undefined;
   const wornShown: MediaItem[] = jl ? [jl, ...worn.filter((m) => m.src !== jl.src)] : worn;
+  // The photos the page shows above its steps (its galleries, the photos where it is worn, its trunk): never the same photo twice
+  // on a page (Yoni); a step showing one of them is left out of the steps at its foot.
+  const shownElsewhere = new Set(
+    [piece.cover, ...piece.gallery, ...angles, ...partPhotos, ...wornShown, ...(box?.images ?? [])]
+      .flatMap((m) => [m.src, m.poster ?? ""])
+      .filter(Boolean)
+      .map(photoKey),
+  );
 
   const sections: Partial<Record<PageSection, ReactNode>> = {
     // 2. Its film and its story side by side, as in a magazine (Yoni, 25/11/2026): the film of the finished piece (or of its
@@ -346,16 +365,37 @@ export default function PiecePage() {
     // the Making Of » (Yoni, 26/11/2026); the Inter ring with its sentence, « Behind the Creation ».
     atelier: inAtelier ? (
       <section aria-labelledby="atelier-title" data-enter-atelier data-piece-section="atelier" className="border-t border-white/10">
-        <div className="wrap flex flex-col items-start gap-3 py-10 sm:flex-row sm:items-center sm:justify-between lg:py-12">
+        {/* The steps of its making (croquis, the raw metal, the setting, the finish…), a sober row, each photo with its magnifying
+            glass full screen; then the way to its making-of in The Atelier, with the craftsman of the atelier at his bench. */}
+        {hasSteps ? <MakingSteps piece={piece} boxImage={box?.images[0]} compact id="piece-making-title" exclude={shownElsewhere} /> : null}
+        <div className={"wrap flex flex-col items-start gap-5 py-10 sm:flex-row sm:items-center sm:justify-between lg:py-12" + (hasSteps ? " border-t border-white/10" : "")}>
           <div className="max-w-xl">
             <h2 id="atelier-title" className={piece.slug === "campione-d-italia-2023-2024" ? "title-caps tracking-[0.12em] t-title" : "eyebrow"}>
               {piece.slug === "campione-d-italia-2023-2024" ? t.piece.behindCreation : t.nav.atelier}
             </h2>
             {piece.slug === "campione-d-italia-2023-2024" ? <p data-atelier-text className="piece-text mt-4">{tc(INTER_BEHIND)}</p> : null}
           </div>
-          <Link to={"/atelier?piece=" + piece.slug} data-cta data-enter-atelier-link className="btn-secondary shrink-0">
-            {t.piece.watchMakingOf} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
-          </Link>
+          {hasFilm ? (
+            <Link to={"/atelier?piece=" + piece.slug} data-cta data-enter-atelier-link className="group flex shrink-0 items-center gap-4">
+              {artisan ? (
+                <img
+                  src={artisan.crop.src}
+                  srcSet={artisan.crop.webp.map((x) => x.src + " " + x.w + "w").join(", ")}
+                  sizes="7rem"
+                  alt=""
+                  width={artisan.crop.width}
+                  height={artisan.crop.height}
+                  loading="lazy"
+                  decoding="async"
+                  data-atelier-artisan
+                  className="aspect-[8/7] w-24 border border-white/15 object-cover transition-colors group-hover:border-rose-light/70 sm:w-28"
+                />
+              ) : null}
+              <span className="btn-secondary">
+                {t.piece.discoverMakingOf} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+              </span>
+            </Link>
+          ) : null}
         </div>
       </section>
     ) : null,
@@ -405,7 +445,7 @@ export default function PiecePage() {
       <section aria-labelledby="piece-title" data-piece-opening data-piece-section="opening" className="relative flex flex-col overflow-hidden lg:grid lg:min-h-[min(100svh,60rem)] lg:grid-cols-12 lg:items-end">
         {/* The jewel: the top of the screen on phones, the right of the screen on computers; behind it a calm dark light
             (.piece-calm): its universe never takes over the piece (Yoni, 23/11/2026). */}
-        <div data-piece-cover data-below={below ? "" : undefined} style={below ? ({ "--u-below": below[0], "--u-below-m": below[1] } as CSSProperties) : undefined} className={"piece-calm relative shrink-0 px-6 pt-20 sm:px-12 lg:order-2 lg:col-span-7 lg:h-[min(100svh,60rem)] lg:px-16 desk:pt-28 lg:pb-12 xl:col-span-8 " + (opening.large && opening.mode !== "photo" ? "h-[62svh] sm:h-[66svh]" : "h-[52svh] sm:h-[58svh]")}>
+        <div data-piece-cover data-below={below ? "" : undefined} data-crown={crown ? "" : undefined} style={below ? ({ "--u-below": below[0], "--u-below-m": below[1] } as CSSProperties) : crown ? ({ "--crown-r": crown.core![2], "--crown-rm": (crown.mobileCore ?? crown.core)![2], "--crown-ratio": crown.ratio } as CSSProperties) : undefined} className={"piece-calm relative shrink-0 px-6 pt-20 sm:px-12 lg:order-2 lg:col-span-7 lg:h-[min(100svh,60rem)] lg:px-16 desk:pt-28 lg:pb-12 xl:col-span-8 " + (opening.large && opening.mode !== "photo" ? "h-[62svh] sm:h-[66svh]" : "h-[52svh] sm:h-[58svh]")}>
           {opening.mode === "photo" ? (
             <>
               {/* A photo on black (no clean cut-out of the jewel): whole, its edges faded into the black (25/11/2026). A photo
@@ -929,8 +969,10 @@ function StoryRing() {
     <section aria-labelledby="story-ring-title" data-story-ring data-piece-section="story-ring" className="wrap border-t border-white/10 py-16 lg:py-20">
       <div className={"grid gap-10 lg:gap-16 " + (photo ? "lg:grid-cols-12 lg:items-center" : "")}>
         {photo ? (
-          <button type="button" onClick={() => setOpen(true)} className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-ink lg:col-span-5" aria-label={t.gallery.open(photo.alt ?? tc(INTER_STORY.title))}>
-            <MediaView item={photo} alt={photo.alt ?? tc(INTER_STORY.title)} fit="cover" sizes="(max-width: 1023px) 92vw, 34rem" frame={4 / 5} />
+          // (28/11/2026, Yoni: « if it were you, you would never have left it like that ») The photo whole, in its own proportions:
+          // the three of them and the case, never a head cut by a frame of another shape.
+          <button type="button" onClick={() => setOpen(true)} data-story-photo className="group relative mx-auto block w-full max-w-[26rem] cursor-zoom-in overflow-hidden bg-ink lg:col-span-5" style={{ aspectRatio: (photo.width ?? 2) + " / " + (photo.height ?? 3) }} aria-label={t.gallery.open(photo.alt ?? tc(INTER_STORY.title))}>
+            <MediaView item={photo} alt={photo.alt ?? tc(INTER_STORY.title)} fit="cover" sizes="(max-width: 1023px) 92vw, 26rem" />
           </button>
         ) : null}
         <div className={photo ? "lg:col-span-6 lg:col-start-7" : "max-w-3xl"}>

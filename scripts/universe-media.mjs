@@ -88,12 +88,16 @@ const BACKDROPS = [
     name: "Genkidama v1, sphère de lumière sur fond noir (Dragon Ball)",
     focus: [0.5, 0.42],
     mobile: [0.5, 0.5],
-    core: [0.5, 0.148, 0.15],
-    mobileCore: [0.5, 0.223, 0.26],
-    // Back on the pendant on 26/11/2026 (the choice of Yoni's wife): placed freely, its sphere above the piece and a little lower
-    // in the frame (src/components/Universe.tsx), its edges fading into the black.
+    // 28/11/2026 (call with Yoni: the sphere seen whole, breathing above the whole piece, « on garde celui-là »): its computer image
+    // is its phone portrait in the middle of a wide black (scripts/universe-widen.py), the sphere of the computer image being cut by
+    // its top; its centre and radius (shares of the height and of the width), measured on the portrait (radius 0.26 of its width).
+    wideFromMobile: true,
+    core: [0.5, 0.221, 0.0817],
+    mobileCore: [0.5, 0.221, 0.26],
+    // Back on the pendant on 26/11/2026 (the choice of Yoni's wife): placed freely, its edges fading into the black; since the
+    // call of 28/11 its sphere whole under the menu, the piece right under it (crown: the page places both, src/components/Universe.tsx).
     free: true,
-    drop: [-0.05, -0.1],
+    crown: true,
   },
 ];
 
@@ -399,8 +403,19 @@ function anchors(b, width, height, crop) {
   return { anchor: anchor.map(round), mobileAnchor: (mobileAnchor ?? [0.5, 0.42]).map(round) };
 }
 
+/** The computer image made from the phone portrait (b.wideFromMobile): a copy made once, kept with the masters. */
+async function widened(b) {
+  const src = process.env.GENKI_PORTRAIT ?? join(SOURCE, b.mobileFile);
+  if (!existsSync(src)) throw new Error("AI background not found: " + src);
+  const file = join(MASTERS, b.id + "-wide.png");
+  await mkdir(MASTERS, { recursive: true });
+  const r = spawnSync("python3", ["-I", join(ROOT, "scripts", "universe-widen.py"), src, file, "1.792"], { stdio: "inherit" });
+  if (r.status !== 0) throw new Error("widening failed: " + b.mobileFile);
+  return file;
+}
+
 async function backdropFiles(b) {
-  const file = b.sails ? await withoutSails(b) : await master(b);
+  const file = b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : await master(b);
   const { width, height } = await sharp(file).metadata();
   for (const w of WIDTHS) await write(sharp(file).resize({ width: w }), join(OUT, b.id + "-" + w));
   if (b.mobileCrop) {
@@ -413,12 +428,12 @@ async function backdropFiles(b) {
   }
   if (b.mobileFile) {
     // Its own portrait for phones: 9:16, from the middle of it.
-    const src = join(SOURCE, b.mobileFile);
+    const src = b.wideFromMobile && process.env.GENKI_PORTRAIT ? process.env.GENKI_PORTRAIT : join(SOURCE, b.mobileFile);
     if (!existsSync(src)) throw new Error("AI background not found: " + src);
     for (const mw of MOBILE_WIDTHS) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
     console.log("  + " + b.id + " (" + width + " x " + height + ", its own portrait)");
     // portrait: made for a whole phone screen, it also surrounds the stories of its piece (src/components/stories/StoryViewer.tsx).
-    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
   }
   // The portrait of the phones: 9:16, the heart of the image a third from the top.
   const [fx, fy] = b.mobile;
@@ -478,7 +493,7 @@ if (meta) {
       crop = { left: Math.min(width - w, Math.max(0, fx * width - w / 2)), top: Math.min(height - h, Math.max(0, fy * height - MOBILE_AT_Y * h)), w, h };
     }
     Object.assign(e, { name: b.name, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, crop) });
-    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop"]) if (b[k] !== undefined) e[k] = b[k];
+    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown"]) if (b[k] !== undefined) e[k] = b[k];
   }
 }
 for (const b of meta ? [] : BACKDROPS) if (!only || only.includes(b.id) || SEQUENCES.some((q) => only.includes(q.id) && q.frames.includes(b.id))) backdrops[b.id] = await backdrop(b);

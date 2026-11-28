@@ -38,78 +38,8 @@ async function toChapter(page: Page, i: number) {
   await page.waitForTimeout(900);
 }
 
-test.describe("the chapters of The Atelier", () => {
-  test("each chapter is a silent looping clip over its image, playing only while seen; no still photo left", async ({ page, isMobile }, info) => {
-    await skipIntro(page);
-    await page.goto("/atelier", { waitUntil: "load" });
-    const cards = page.locator("[data-atelier-chapters] [data-atelier-chapter]");
-    await expect(cards).toHaveCount(chapters.length);
-    expect(chapters.length).toBe(4);
-    // The former photos of the chapters (public/media/atelier/01…04) are gone from the section.
-    expect(await page.locator("[data-atelier-chapters] img[src*='/media/atelier/']").count()).toBe(0);
-
-    for (let i = 0; i < chapters.length; i++) {
-      const c = chapters[i]!;
-      // The files: H.264 picture only (no sound track), small, versioned names.
-      for (const f of [c.video, c.mobile]) {
-        expect(f).toMatch(/^\/media\/atelier-chapters\/[\w-]+\.[0-9a-f]{10}\.mp4$/);
-        const streams = streamsOf(f);
-        if (streams) expect(streams, f).toEqual(["video"]);
-      }
-      expect(c.poster).toMatch(/\.[0-9a-f]{10}\.webp$/);
-      expect(c.duration).toBeGreaterThanOrEqual(4);
-      expect(c.duration).toBeLessThanOrEqual(8);
-
-      await toChapter(page, i);
-      const card = cards.nth(i);
-      // Its image: a real picture (never black while the clip loads).
-      const poster = card.locator("img[data-chapter-poster]");
-      await expect(poster).toHaveCount(1);
-      await expect.poll(() => poster.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-      const posterSrc = await poster.evaluate((img: HTMLImageElement) => img.currentSrc);
-      expect(posterSrc).toContain(isMobile ? c.posterMobile : c.poster);
-
-      // Its clip: muted, looping, the phone clip on a phone, playing now.
-      const video = card.locator("video[data-chapter-video]");
-      await expect(video).toHaveCount(1);
-      await expect
-        .poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0.2), { timeout: 20_000 })
-        .toBe(true);
-      const state = await video.evaluate((v: HTMLVideoElement) => ({ muted: v.muted, loop: v.loop, src: v.currentSrc, controls: v.controls, opacity: getComputedStyle(v).opacity }));
-      expect(state.muted).toBe(true);
-      expect(state.loop).toBe(true);
-      expect(state.controls).toBe(false);
-      expect(state.src).toContain(isMobile ? c.mobile : c.video);
-      await expect.poll(() => video.evaluate((v) => getComputedStyle(v).opacity)).toBe("1");
-      // The card before (covered by this one) and the cards after (not yet on screen) are paused.
-      const others = await page.evaluate((index) => [...document.querySelectorAll<HTMLVideoElement>("[data-atelier-chapter] video")].map((v, j) => (j === index ? null : v.paused)), i);
-      expect(others.filter((p) => p === false), "only the chapter seen plays").toEqual([]);
-      if (i === 0 || i === 3) await shot(page, info.project.name, "chapter-0" + (i + 1));
-    }
-
-    // Past the chapters: every clip paused.
-    await page.locator("[data-atelier-films]").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(900);
-    expect(await page.evaluate(() => [...document.querySelectorAll<HTMLVideoElement>("[data-atelier-chapter] video")].every((v) => v.paused))).toBe(true);
-  });
-
-  test("asked for less motion: the image of each chapter only, no clip", async ({ browser, isMobile }, info) => {
-    const context = await browser.newContext({ ...info.project.use, reducedMotion: "reduce" });
-    const { silence } = await import("./fixtures");
-    await silence(context);
-    // Behind the door of the site under construction (online): enter it as tests/fixtures.ts does for its own context.
-    if (process.env.ACCESS_PASSWORD && info.project.use.baseURL) await context.request.post(new URL("/api/access", info.project.use.baseURL).href, { form: { password: process.env.ACCESS_PASSWORD, next: "/" }, maxRedirects: 0 });
-    const page = await context.newPage();
-    await skipIntro(page);
-    await page.goto("/atelier", { waitUntil: "load" });
-    await toChapter(page, 1);
-    expect(await page.locator("[data-atelier-chapters] video").count()).toBe(0);
-    await expect(page.locator("[data-atelier-chapter] img[data-chapter-poster]")).toHaveCount(4);
-    expect(await page.locator("[data-atelier-chapter]").nth(1).locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-    if (!isMobile) await shot(page, info.project.name, "chapter-reduced");
-    await context.close();
-  });
-});
+// (The chapters as silent looping clips, full screen, in black and white: replaced by still photos in their colours in the magazine
+// layout of the site on the call of 28/11/2026, tests/appel2811.spec.ts n° 2.)
 
 test.describe("Up next in the atelier", () => {
   test("the other making-of films beside the film, the closest first; one plays in the same room; Escape closes", async ({ page, isMobile }, info) => {

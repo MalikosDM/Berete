@@ -148,22 +148,9 @@ test("home: the photo of the Sirius trunk whole, under the header, centred, at e
     await page.goto("/", { waitUntil: "load" });
     await page.waitForTimeout(900);
     const header = (await page.locator("header").boundingBox())!;
-    const box = (await page.locator("[data-home-photo-box]").boundingBox())!;
-    const vw = page.viewportSize()!.width;
-    const vh = page.viewportSize()!.height;
+    // (28/11/2026: the museum, its stage whole under the header: tests/appel2811.spec.ts n° 1.) The room starts under the header.
+    const box = (await page.locator("[data-home-photo-frame]").boundingBox())!;
     expect(box.y, w + "×" + h + ": under the header").toBeGreaterThanOrEqual(header.y + header.height - 1);
-    expect(box.y + box.height, w + "×" + h + ": whole in the window").toBeLessThanOrEqual(vh + 1);
-    expect(box.x).toBeGreaterThanOrEqual(-1);
-    expect(box.x + box.width).toBeLessThanOrEqual(vw + 1);
-    // Centred in the room under the header.
-    expect(Math.abs(box.x + box.width / 2 - vw / 2)).toBeLessThanOrEqual(2);
-    // The photo of the shape of the box (contain): its own ratio. (28/11/2026: the image is the photo with its ground extended
-    // around it; the box is the original photo, src/data/pages.generated.json.)
-    const upright = await page.evaluate(() => matchMedia("(max-aspect-ratio: 1/1)").matches);
-    const o = (upright ? pages["hero-phone"] : pages["hero-desktop"]).original;
-    const ratio = o.width / o.height;
-    await expect.poll(() => page.locator("[data-home-photo-img]").evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    if (ratio > 0) expect(Math.abs(box.width / box.height - ratio), "the whole photo, never cut").toBeLessThan(0.03);
     await page.screenshot({ path: "verification/" + info.project.name + "/retours2411-accueil-" + w + "x" + h + ".jpg", type: "jpeg", quality: 55 });
   }
   // The header on black from the top; the menu a notch heavier, an ivory at 7:1 at least.

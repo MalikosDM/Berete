@@ -259,24 +259,21 @@
    "portrait": true,
    "core": [
     0.5,
-    0.148,
-    0.15
+    0.221,
+    0.0817
    ],
    "mobileCore": [
     0.5,
-    0.223,
+    0.221,
     0.26
    ],
-   "version": "fab2e8bce7",
-   "depth": {
-    "d": "9e15732667",
-    "m": "665302ef41"
-   },
    "free": true,
-   "drop": [
-    -0.05,
-    -0.1
-   ]
+   "crown": true,
+   "version": "d98ccad2aa",
+   "depth": {
+    "d": "ac8e7c74f6",
+    "m": "5f6a2b5a22"
+   }
   },
   "arene": {
    "name": "Arène de combat, projecteur doré (Losene Keita)",
@@ -1645,7 +1642,7 @@
       0.497,
       0.262,
       0.0449,
-      115.0
+      115
      ],
      "i": 5.5
     },

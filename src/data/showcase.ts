@@ -86,8 +86,18 @@ export const cutoutLargest = (slug: string, v: CutoutView) => cutoutSrc(slug, v,
 
 export type ResolvedShowcase = { mode: "photo" | "single" | "multi"; views: CutoutView[]; large: boolean; xl: boolean };
 
-/** A view cut at the top of its image (its chain leaves the photo there): the page puts that border at the top of its frame. */
-export const isCutTop = (v: Pick<CutoutView, "cut">): boolean => !!v.cut?.includes("top");
+/**
+ * A view whose chain leaves its photo at the top (27/11/2026). Since the call of 28/11/2026 (Yoni: « montrer l'entièreté de la
+ * pièce », never a piece hanging from the top of the screen any more), it is drawn whole in its frame like every other view, lower,
+ * and its chain melts into its world above the bail instead of leaving the screen: the share of the image, from its top, over which
+ * it fades in (0: a whole view, nothing faded). The bail and the jewel are never faded (BAIL_TOP); a chain alone fades over its top
+ * third (where it went round the neck of the bust).
+ */
+export function fadeTop(slug: string, v: Pick<CutoutView, "id" | "cut">): number {
+  if (!v.cut?.includes("top")) return 0;
+  const bail = BAIL_TOP[slug + "/" + v.id];
+  return bail === undefined ? 0.3 : Math.max(0.06, Math.min(0.3, bail * 0.92));
+}
 
 /**
  * The view of a piece shown where it cannot leave a frame (rising out of its trunk, alone in a small frame): the first view of

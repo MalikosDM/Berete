@@ -851,17 +851,23 @@ html.lenis body {
 }
 
 /* The watermark: a glyph or a number, very large, in the depth. */
-/* A view cut at the top of its image (src/components/Showcase.tsx, 27/11/2026): its chain leaves the photo, cut clean, never
-   faded; the image is drawn from the top of its frame, which reaches the top of the opening, so the chain leaves the screen
-   there. The effect of its universe on the jewel follows it. */
-[data-cut-top] > img,
-[data-cut-top] > picture > img {
-  /* (28/11/2026: the photo of a computer and of a phone each in its <picture>: the rule follows the image inside.) */
-  object-position: 50% 0;
+/* A view whose chain leaves its photo at the top (src/components/Showcase.tsx): since the call of 28/11/2026 drawn whole in its
+   frame like every other view (Yoni: never a piece hanging from the top of the screen), in a box of its own proportions, its chain
+   melting into its world above the bail (--fade: the share of the image, from its top). The effect of its universe (.u-jewel,
+   centred and contained) still lies on it. */
+[data-fade-top] {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-[data-cut-top] > :is(.u-jewel, .u-jewel-halo) {
-  -webkit-mask-position: 50% 0;
-  mask-position: 50% 0;
+[data-fade-top] > img,
+[data-fade-top] > picture > img {
+  width: min(100cqw, 100cqh * var(--r));
+  height: auto;
+  aspect-ratio: var(--r);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
 }
 .u-mark {
   inset: auto;
@@ -3414,101 +3420,246 @@ html[lang="ar"] [data-piece] [data-u-title] {
 }
 
 /*
- * The photo of the home page, whole in the room left under the header (Yoni, 24/11/2026): its box has the shape of the photo
- * (as large as the room allows, "contain"), centred; its sides and its floor melt into the black of the page. Upright screens
- * take its vertical version (the same media query as its <source>).
+ * The opening of the home page as a museum (src/components/MuseumHero.tsx, call of 28/11/2026): the stage (the part of the room
+ * that matters, --sr its proportions) contained in the room under the menu on a computer, the room around it; on a screen held
+ * upright, the room as high as the screen, scrolled sideways (the trunk in the middle first). Each bust in its layer: its contact
+ * shadow on the plinth, the haze of its spot over it, a very light depth under the mouse (by its depth), the busts behind a little
+ * softer and darker, as photographed in the same room.
  */
-.home-photo-frame {
+.musee-frame {
   container-type: size;
-  /* The room under the menu: the larger image fills it, nothing goes beyond (28/11/2026). */
   overflow: hidden;
 }
-/* The box of the original photo: the size and the place it always had (the whole photo in the room, centred). */
-.home-photo-box {
-  --ratio: var(--r);
-  width: min(100cqw, 100cqh * var(--ratio));
-  height: min(100cqh, 100cqw / var(--ratio));
+.musee-scroll {
+  overflow: hidden;
 }
-/* The larger image around it (its ground extended, scripts/hero-extend.py): the original photo exactly on its box. */
-.home-photo-img {
+.musee-stage {
   position: absolute;
-  left: var(--ix);
-  top: var(--iy);
-  width: var(--iw);
-  height: var(--ih);
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 100cqh * var(--sr));
+  aspect-ratio: var(--sr);
+  translate: -50% -50%;
+}
+.musee-world {
+  position: absolute;
+  translate: calc(var(--mx, 0) * -1.5px) calc(var(--my, 0) * -1px);
+}
+.musee-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
 }
-/* Where the original photo touches the edge of the room: under the menu, a few pixels from the black of the menu to the black
-   of the photo (never down to its handle, at 4 % of its height); at the foot, its floor melts into the black of the page under
-   the signature. Over the extended ground they change nothing (it already ends in that black). */
-.home-photo-frame::before,
-.home-photo-frame::after {
-  content: "";
+.musee-bust {
   position: absolute;
-  z-index: 1;
-  inset-inline: 0;
+  display: block;
+  translate: calc(var(--mx, 0) * var(--d)) calc(var(--my, 0) * var(--d) * 0.4);
+  transition: filter 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.musee-bust-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.musee-bust[data-loaded] .musee-bust-img {
+  opacity: 1;
+}
+.musee-bust[data-depth="1"] {
+  filter: brightness(0.86) blur(0.35px);
+}
+.musee-bust[data-depth="2"] {
+  filter: brightness(0.74) blur(0.6px);
+}
+.musee-bust:is(:hover, :focus-visible) {
+  filter: brightness(1.12);
+  outline: none;
+}
+/* Its contact shadow on the lit top of its plinth. */
+.musee-shadow {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -2.5%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 60%, transparent);
+}
+/* The haze of its spot passing in front of it (the beams of the room go on over the bust). */
+.musee-beam {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: -40%;
+  bottom: 35%;
   pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%, rgb(255 226 205 / 0.09), transparent 72%);
+  mix-blend-mode: screen;
 }
-.home-photo-frame::before {
-  top: 0;
-  height: 3%;
-  background: linear-gradient(to bottom, var(--color-ink), transparent);
+/* The bubble over a bust: the image of its universe and its name. */
+.musee-bubble {
+  position: absolute;
+  z-index: 20;
+  width: 15rem;
+  translate: -50% -100%;
+  border: 1px solid rgb(232 180 160 / 0.45);
+  background: rgb(10 10 10 / 0.92);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(6px);
+  animation: musee-bubble 0.35s ease both;
 }
-.home-photo-frame::after {
-  bottom: 0;
-  height: 9%;
-  background: linear-gradient(to top, var(--color-ink), var(--color-ink) 8%, transparent);
+.musee-bubble[data-side="right"] {
+  translate: 0 0;
+}
+.musee-bubble[data-side="left"] {
+  translate: -100% 0;
+}
+@keyframes musee-bubble {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .musee-bust,
+  .musee-world {
+    translate: none;
+  }
+  .musee-bubble {
+    animation: none;
+  }
 }
 @media (max-aspect-ratio: 1/1) {
-  .home-photo-box {
-    --ratio: var(--rm);
+  /* Upright: the room as high as the screen, a light swipe to the busts at the sides. */
+  .musee-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
-  .home-photo-img {
-    left: var(--ixm);
-    top: var(--iym);
-    width: var(--iwm);
-    height: var(--ihm);
-  }
-}
-/* Its signature and "Discover More": at the foot of the box of the photo, on its floor. */
-.home-photo-caption {
-  bottom: calc(50cqh - min(100cqh, 100cqw / var(--r)) / 2);
-}
-@media (max-aspect-ratio: 1/1) {
-  /* A screen held upright: the photo of the two cases (wider than high) fills the top of the screen right under the header,
-     whole and centred, as on a computer (27/11/2026: no more black void above it); its words under it, on its floor that goes
-     on and melts into the black of the page (28/11/2026), then the page goes on (the section as high as what it holds). */
-  [data-home-photo] {
-    height: auto;
-    min-height: 0;
-    padding-bottom: 6.5rem;
-  }
-  .home-photo-frame {
-    flex: none;
-    width: 100%;
-    aspect-ratio: var(--rm);
-    /* Its floor goes on under it, into the room of its words (the section keeps it within the page); nothing above it (the
-       fine edge of the menu would show its ground). */
-    overflow: visible;
-    clip-path: inset(0 -50vw -50vh -50vw);
-  }
-  .home-photo-frame::after {
+  .musee-scroll::-webkit-scrollbar {
     display: none;
   }
-  /* On a phone the photo is smaller: its fade from the black of the menu a little longer, down to its handle (at 4.2 %). */
-  .home-photo-frame::before {
-    height: 4.2%;
-  }
-  .home-photo-box {
-    top: 0;
-    left: 0;
+  .musee-stage {
+    position: relative;
+    left: auto;
+    top: auto;
     translate: none;
-    width: 100%;
+    width: auto;
     height: 100%;
+    overflow: clip;
   }
-  .home-photo-caption {
-    top: calc(100% + 0.75rem);
-    bottom: auto;
+  .musee-bubble {
+    width: 13rem;
+  }
+}
+
+/* The top of The Atelier (src/components/AtelierHero.tsx, 28/11/2026): the atelier as wide as the screen, its four craftsmen ways
+   in; under the pointer a soft warm light on one and its label; a click, the view comes close to his bench. Upright: the image as
+   wide as two screens, a swipe to the four. */
+.atelier-hero-scroll {
+  overflow: hidden;
+}
+.atelier-hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  max-height: calc(100svh - 7rem);
+  overflow: hidden;
+}
+.atelier-hero-view {
+  position: absolute;
+  inset: 0;
+  transition: scale 0.95s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.atelier-artisan {
+  position: absolute;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.atelier-artisan:focus-visible {
+  outline: 1px solid var(--color-rose-light);
+  outline-offset: -4px;
+}
+.atelier-artisan-light {
+  position: absolute;
+  inset: -6% -10% 0;
+  background: radial-gradient(52% 46% at 50% 40%, rgb(255 214 170 / 0.3), rgb(255 200 150 / 0.09) 60%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.atelier-artisan-label {
+  position: absolute;
+  left: 50%;
+  top: -0.5rem;
+  translate: -50% -100%;
+  width: max-content;
+  max-width: min(18rem, 150%);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(232 180 160 / 0.5);
+  background: rgb(10 10 10 / 0.86);
+  color: #fff;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.atelier-artisan:is(:hover, :focus-visible, [data-lit]) .atelier-artisan-light,
+.atelier-artisan:is(:hover, :focus-visible, [data-lit]) .atelier-artisan-label {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-hero-view {
+    transition: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .atelier-hero-scroll {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .atelier-hero-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .atelier-hero-stage {
+    width: 200vw;
+    max-height: none;
+    background: linear-gradient(to right, transparent 49.9%, transparent 50%);
+  }
+  .atelier-hero-stage::before,
+  .atelier-hero-stage::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
+  }
+  .atelier-hero-stage::before {
+    left: 0;
+  }
+  .atelier-hero-stage::after {
+    left: 50%;
+  }
+  /* On a phone the label of each craftsman shows at once (no pointer to bring it). */
+  .atelier-artisan-label {
+    opacity: 1;
+    top: 0.5rem;
+    translate: -50% 0;
+    max-width: 92%;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -3962,6 +4113,33 @@ html[lang="ar"] [data-piece] [data-u-title] {
   [data-piece-cover][data-below] {
     padding-top: max(7rem, calc(var(--u-below, 0.3) * min(100svh, 60rem)));
   }
+}
+/* A crowned universe (the Genki Dama, 28/11/2026, Yoni: the sphere seen whole and breathing, the piece whole under it): the room of
+   the piece starts under the menu plus three quarters of the sphere (its diameter: 2 x its radius, a share of the width of the image,
+   drawn as wide as the screen or as 1.792 times its height; on a phone its portrait at 0.72 of the screen, 9:16):
+   src/components/Universe.tsx (CROWN_OVERLAP, CROWN_PHONE). */
+[data-piece-cover][data-crown] {
+  padding-top: calc(8.25rem + 1.5 * var(--crown-r) * max(100vw, 100svh * var(--crown-ratio)));
+}
+@media (max-aspect-ratio: 4/5) {
+  [data-piece-cover][data-crown] {
+    height: 70svh;
+    padding-top: calc(4.75rem + 1.5 * 0.72 * var(--crown-rm) * max(100vw, 56.25svh));
+  }
+}
+/* The sphere of light and its particles follow an image placed freely (its own place and size, never the cover of the screen). */
+.universe[data-free] .u-genki-box,
+.universe[data-free] .u-spots-box {
+  left: var(--u-img-l);
+  top: var(--u-img-t);
+  width: var(--u-img-w);
+  aspect-ratio: var(--u-img-ratio);
+  transform: none;
+}
+.universe[data-free][data-crown] .u-backdrop img,
+.universe[data-free][data-crown] .u-depth {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
 }
 /* The depth is drawn only once the image is placed under the piece (never a small frame of its own before). */
 .universe:not([data-anchored]) .u-depth {

@@ -167,7 +167,7 @@ export const de: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Der geöffnete Sirius-Koffer: die Kette und ihr Anhänger in ihrer Präsentation, das BRT-Logo auf dem schwarzen Koffer",
+    heroAlt: "Ein schwarzer Museumsraum im Licht der Spots: die Sirius-Schatulle auf ihrem niedrigen Sockel und sechs schwarze Büsten mit Stücken des Hauses auf ihren Sockeln",
     discoverMore: "Mehr entdecken",
     discoverHouse: "Das Haus entdecken",
     sketchLabel: "Von der ersten Skizze zum Schmuckstück, beim Scrollen",
@@ -294,6 +294,7 @@ export const de: Messages = {
     viewAllMoments: "Alle Momente ansehen",
     presentation: "Die Kunst der Präsentation",
     behindCreation: "Hinter der Kreation",
+    discoverMakingOf: "Die Entstehung im Atelier entdecken",
     watchMakingOf: "Die Entstehung ansehen",
     accompanyingChains: "Die begleitenden Ketten",
     accompanyingTennisChain: "Die begleitende Tenniskette",
@@ -390,6 +391,9 @@ export const de: Messages = {
   },
 
   atelier: {
+    artisansAlt: "Ein Haute-Joaillerie-Atelier im Halbdunkel: vier Goldschmiede in schwarzen T-Shirts mit BRT an ihren Holzwerkbänken, unter Messinglampen",
+    artisanLabel: (title) => "Die Entstehung von " + title + " an der Werkbank dieses Goldschmieds ansehen",
+    artisansHint: "Wählen Sie einen Goldschmied und sehen Sie, wie das Stück an seiner Werkbank entsteht.",
     philosophy: {
       eyebrow: "Unsere Philosophie",
       title: "Keine Vision zu kühn, kein Detail ohne Sinn.",

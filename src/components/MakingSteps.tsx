@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ZoomIn } from "lucide-react";
 import { Lightbox } from "@/components/HorizontalGallery";
@@ -14,10 +14,43 @@ import { useI18n } from "@/i18n";
  * pieces) it lives in The Atelier, with the making-of film of the piece (src/pages/Atelier.tsx, /atelier?piece=<slug>). The
  * photos of the steps open full screen.
  */
-export default function MakingSteps({ piece, boxImage, title, id = "making-title" }: { piece: Piece; boxImage?: MediaItem; title?: string; id?: string }) {
+/** The file of a photo whatever its copy (its size, its version): the same photo is never shown twice on a page. */
+export const photoKey = (src: string) =>
+  src
+    .replace(/[?#].*$/, "")
+    .replace(/\.(webp|avif|jpe?g|png|mp4)$/i, "")
+    .replace(/\.(w\d+|loupe)$/, "")
+    .replace(/\.[0-9a-f]{10}$/, "")
+    .replace(/-(\d{3,4})$/, "");
+
+/** exclude: the photos the page already shows elsewhere (its galleries, its trunk): a step showing one of them is left out. */
+export default function MakingSteps({ piece, boxImage, title, id = "making-title", compact = false, exclude }: { piece: Piece; boxImage?: MediaItem; title?: string; id?: string; compact?: boolean; exclude?: Set<string> }) {
   const { t } = useI18n();
   const STEPS: Record<MakingStep, { title: string; text: string }> = t.piece.steps;
-  const steps = makingSteps(piece, boxImage);
+  // At the foot of a page, a photo already shown above it (a worn photo of the Circle, a photo of its trunk…) is left out once the
+  // page is drawn: never the same photo twice on a page (Yoni).
+  const [shown, setShown] = useState<Set<string> | null>(null);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!compact || !ref.current) return undefined;
+    const own = ref.current;
+    const look = () =>
+      setShown(
+        new Set(
+          [...document.querySelectorAll("main img, main video")]
+            .filter((e) => !own.contains(e) && !e.closest("[data-similar], [data-piece-nav]"))
+            .flatMap((e) => [e.getAttribute("src") ?? "", e.getAttribute("poster") ?? ""])
+            .filter((x) => x && !x.startsWith("data:"))
+            .map((x) => photoKey(x.replace(/^https?:\/\/[^/]+/, ""))),
+        ),
+      );
+    look();
+    // Once more as it comes near (the sections above may draw their photos later: the catalogue of the server, the galleries).
+    const io = new IntersectionObserver(([e]) => e?.isIntersecting && look(), { rootMargin: "800px 0px" });
+    io.observe(own);
+    return () => io.disconnect();
+  }, [compact, piece.slug]);
+  const steps = makingSteps(piece, boxImage).filter((s) => !exclude?.has(photoKey(s.item.src)) && !shown?.has(photoKey(s.item.src)) && !(s.item.poster && shown?.has(photoKey(s.item.poster))));
   // Every photo of the steps in the full screen viewer, the second photo of a step right after its first.
   const viewable = steps.flatMap((s) => (s.more ? [s.item, s.more] : [s.item]));
   const indexOf = (item: MediaItem) => viewable.indexOf(item);
@@ -27,16 +60,17 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
   // One row up to six cards; more (since 21/11/2026, up to ten steps): two rows.
   const columns = ["lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-6", "lg:grid-cols-4", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-5", "lg:grid-cols-6"][Math.min(count, 11)]!;
   return (
-    <section aria-labelledby={id} data-making className="border-y border-white/10 py-16 lg:py-20">
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+    // compact: at the foot of the page of its piece (28/11/2026), a sober row inside the section of The Atelier.
+    <section ref={ref} aria-labelledby={id} data-making data-making-compact={compact ? "" : undefined} className={compact ? "py-12 lg:py-14" : "border-y border-white/10 py-16 lg:py-20"}>
+      <div className={compact ? "wrap" : "mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12"}>
         <p className="eyebrow">{t.piece.makingEyebrow}</p>
-        <h2 id={id} className="title-caps tracking-[0.12em] mt-4 t-title ">
+        <h2 id={id} className={"title-caps tracking-[0.12em] mt-4 " + (compact ? "t-sub" : "t-title")}>
           {title ?? t.piece.makingTitle}
         </h2>
       </div>
-      <ol className={"no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:max-w-[1600px] lg:gap-6 lg:overflow-visible lg:px-12 " + columns}>
+      <ol className={"no-scrollbar " + (compact ? "mt-8" : "mt-10") + " flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:gap-6 lg:overflow-visible " + (compact ? "lg:max-w-[1280px] lg:px-12 " : "lg:max-w-[1600px] lg:px-12 ") + columns}>
         {steps.map(({ step, item, more }, i) => (
-          <li key={step} data-making-step={step} className="w-[72vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
+          <li key={step} data-making-step={step} className={(compact ? "w-[58vw] sm:w-[36vw]" : "w-[72vw] sm:w-[44vw]") + " shrink-0 snap-start lg:w-auto"}>
             <Reveal delay={i * 0.08} className="relative">
               <button
                 type="button"
@@ -44,7 +78,7 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
                 // The name read aloud starts with the words shown on the photo ("The first sketch").
                 aria-label={(item.caption ? item.caption + " · " : "") + t.gallery.open(item.alt ?? STEPS[step].title)}
                 data-making-open={step}
-                className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden border border-white/10 bg-ink-soft text-start"
+                className={"group relative block w-full cursor-zoom-in overflow-hidden border border-white/10 bg-ink-soft text-start " + (compact ? "aspect-[4/5]" : "aspect-[3/4]")}
               >
                 {/* Inside its button, the photo is named by the button. */}
                 <MediaView item={item} alt="" fit="cover" sizes="(max-width: 639px) 72vw, (max-width: 1023px) 44vw, 20vw" />

@@ -149,6 +149,11 @@ export type Backdrop = {
   free?: boolean;
   /** With `free`: how far the image comes down from the top, as a share of the height of the screen (computer, phone). */
   drop?: [number, number];
+  /**
+   * With `free` (28/11/2026, the Genki Dama): its sphere (`core`, `mobileCore`) whole right under the menu, the piece right under the
+   * sphere, its chain melting into the bottom of its light (the opening keeps the room for it, [data-crown] of src/index.css).
+   */
+  crown?: boolean;
   /** The share of the height of the opening kept free above the piece, for what the image holds there (the sphere): computer, phone. */
   below?: [number, number];
   /** Its depth maps (scripts/universe-depth.py): their versions, computer (d) and phone (m), "<id>-depth.<v>.webp". */

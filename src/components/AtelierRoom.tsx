@@ -1,3 +1,4 @@
+import { ATELIER_SCENE } from "@/components/AtelierHero";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, LoaderCircle, Maximize, Minimize, Pause, Play, RotateCcw, SkipForward, Volume2, VolumeX, X } from "lucide-react";
@@ -247,7 +248,13 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {/* A real photo of the atelier of the house, blurred and darkened (25/11/2026: the film is watched in his atelier, never in
             a black window). */}
-        {bench ? <img src={bench.src} alt="" data-atelier-scene className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.5] blur-[10px]" /> : null}
+        {/* (28/11/2026, Yoni: « I had asked for a background of the atelier ») The atelier of the house with its craftsmen, the same as
+            at the top of The Atelier, blurred and darkened (scripts/scene-media.mjs); the photo of the bench when it is missing. */}
+        {ATELIER_SCENE ? (
+          <img src={ATELIER_SCENE.room} alt="" data-atelier-scene="atelier" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.85] blur-[6px]" />
+        ) : bench ? (
+          <img src={bench.src} alt="" data-atelier-scene className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.5] blur-[10px]" />
+        ) : null}
         <span className="ar-dim absolute inset-0" />
         <span className="ar-lamp absolute inset-0" />
         <span className="ar-bench absolute inset-x-0 bottom-0 h-[22svh]" />

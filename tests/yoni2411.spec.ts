@@ -58,17 +58,17 @@ test("home: one photo of the Sirius trunk full screen, its signature in the blac
     await open(page, lang + "/");
     const photo = page.locator("[data-home-photo-img]");
     await expect(photo).toBeVisible();
-    await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).currentSrc)).toMatch(/\/media\/pages\/hero-(desktop|phone)-\d+\.[0-9a-f]{10}\.(avif|webp)$/);
+    await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).currentSrc)).toMatch(/\/media\/pages\/musee\/decor-\d+\.[0-9a-f]{10}\.(avif|webp)$/);
     const box = (await page.locator("[data-home-photo]").boundingBox())!;
     const view = page.viewportSize()!;
     // Full screen on a computer; on a screen held upright (27/11/2026) the photo fills the top under the header, the page goes on.
-    if (view.width >= view.height) expect(box.height).toBeGreaterThanOrEqual(view.height - 1);
-    else expect((await page.locator("[data-home-photo-box]").boundingBox())!.width).toBeGreaterThan(view.width * 0.95);
+    // (28/11/2026: the museum, as high as the screen on a computer and on a phone.)
+    expect(box.height).toBeGreaterThanOrEqual(view.height - 1);
     // The signature on one line, small, on the floor of the photo, at its foot (24/11/2026: the photo whole under the header).
     const line = (await page.locator("[data-home-tagline]").boundingBox())!;
     expect(line.height).toBeLessThan(40);
-    const img = (await page.locator("[data-home-photo-box]").boundingBox())!;
-    if (view.width >= view.height) {
+    const img = (await page.locator("[data-home-photo-frame]").boundingBox())!;
+    if (view.width >= view.height || img.height > view.height * 0.6) {
       expect(line.y).toBeGreaterThan(img.y + img.height * 0.75);
       expect(line.y + line.height).toBeLessThanOrEqual(img.y + img.height + 1);
     } else {
@@ -210,7 +210,7 @@ test("every piece: the same order; its film plays by itself, whole in the screen
         expect(new Set(ys).size).toBe(1);
       }
       // No making-of on the page, no cinema window: the way to The Atelier.
-      await expect(page.locator("[data-making], [data-making-film], [data-atelier-passage], [data-piece-film-section]")).toHaveCount(0);
+      await expect(page.locator("[data-making]:not([data-making-compact]), [data-making-film], [data-atelier-passage], [data-piece-film-section]")).toHaveCount(0);
       // Never the same photo or film twice on the page.
       const srcs = await page.locator("article[data-piece] img, article[data-piece] video").evaluateAll((els) =>
         els

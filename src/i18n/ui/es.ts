@@ -159,7 +159,7 @@ export const es: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "El estuche Sirius abierto: la cadena y su colgante en su expositor, el logotipo BRT en el baúl negro",
+    heroAlt: "Una sala de museo negra bajo focos: el estuche Sirius sobre su peana baja y seis bustos negros que lucen piezas de la casa sobre sus peanas",
     discoverMore: "Descubrir más",
     discoverHouse: "Descubrir la Casa",
     sketchLabel: "Del primer boceto a la joya, al desplazarse",
@@ -284,6 +284,7 @@ export const es: Messages = {
     viewAllMoments: "Ver todos los momentos",
     presentation: "El arte de la presentación",
     behindCreation: "Detrás de la creación",
+    discoverMakingOf: "Descubrir la fabricación en el Atelier",
     watchMakingOf: "Ver la fabricación",
     accompanyingChains: "Las cadenas que la acompañan",
     accompanyingTennisChain: "La cadena tenis que la acompaña",
@@ -379,6 +380,9 @@ export const es: Messages = {
   },
 
   atelier: {
+    artisansAlt: "Un taller de alta joyería en penumbra: cuatro artesanos con camiseta negra marcada BRT en sus bancos de madera, bajo lámparas de latón",
+    artisanLabel: (title) => "Entrar en la fabricación de " + title + ", en el banco de este artesano",
+    artisansHint: "Elija un artesano para ver nacer la pieza en su banco.",
     philosophy: {
       eyebrow: "Nuestra filosofía",
       title: "Ninguna visión demasiado audaz, ningún detalle sin propósito.",

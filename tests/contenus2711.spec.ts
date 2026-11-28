@@ -121,7 +121,7 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
     await expect(page.locator("[data-box-section] h2")).toHaveText(/^The Art of Presentation$/i);
     await expect(page.locator("[data-box-section] [data-box-section-link]")).toHaveAttribute("href", /\/boxes/);
     await expect(page.locator("[data-atelier-text]")).toHaveText("Discover the craftsmanship behind Inter Milan's historic championship rings.");
-    await expect(page.locator("[data-enter-atelier-link]")).toHaveText(/Watch the Making Of/i);
+    await expect(page.locator("[data-enter-atelier-link]")).toHaveText(/Discover the making of in The Atelier/i);
     expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "story-ring", "champions", "trunk", "atelier", "press", "end"]);
   });
 

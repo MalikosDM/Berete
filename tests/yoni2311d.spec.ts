@@ -148,7 +148,7 @@ test("the Dragon Ball pendant: its sphere turning in a circle on the home page; 
   await expect.poll(() => video.evaluate((v) => (v as HTMLVideoElement).muted)).toBe(false);
   await top.locator("[data-feature-sound]").click();
   // The making-of lives in The Atelier since 24/11/2026: a way there.
-  await expect(page.locator("[data-making]")).toHaveCount(0);
+  await expect(page.locator("[data-making]:not([data-making-compact])")).toHaveCount(0);
   await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier?piece=kevin-schade-dragon-ball-pendant");
   expect(problems.errors).toEqual([]);
 });

@@ -380,19 +380,7 @@ test("the opening: every jewel whole on screen (cut out, one view or a showcase)
   expect(problems.errors).toEqual([]);
 });
 
-test("the atelier opens on a horizontal film, sharp, in the warm black and white of the atelier", async ({ page }, info) => {
-  const problems = watch(page);
-  await page.goto("/atelier", { waitUntil: "load" });
-  const video = page.locator("section[aria-labelledby='atelier-title'] video");
-  await expect(video).toHaveAttribute("src", /\/media\/hd\/atelier\/v12\.mp4$/);
-  await video.evaluate((v: HTMLVideoElement) => new Promise((r) => (v.readyState >= 1 ? r(null) : v.addEventListener("loadedmetadata", () => r(null), { once: true }))));
-  const size = await video.evaluate((v: HTMLVideoElement) => [v.videoWidth, v.videoHeight]);
-  expect(size[0]!).toBeGreaterThan(size[1]!);
-  expect(size[0]!).toBeGreaterThanOrEqual(1280);
-  await page.waitForTimeout(1500);
-  await page.screenshot({ path: shotPath(info, "identity-atelier-film"), type: "jpeg", quality: 70 });
-  expect(problems.errors).toEqual([]);
-});
+// (The atelier opening on a film in black and white: replaced by the atelier of the four craftsmen on 28/11/2026, tests/appel2811.spec.ts n° 2.)
 
 test("admin: the removed pieces and the drafts unpublished, the universe of a piece, the photos of The House", async ({ page }, info) => {
   desktopOnly();

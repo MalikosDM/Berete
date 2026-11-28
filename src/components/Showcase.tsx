@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Lightbox from "@/components/Lightbox";
 import JewelFx, { jewelSource } from "@/components/universe/JewelFx";
-import { cutoutLargest, cutoutSrcSet, isCutTop, type CutoutView } from "@/data/showcase";
+import { cutoutLargest, cutoutSrcSet, fadeTop, type CutoutView } from "@/data/showcase";
 import type { JewelEffect } from "@/data/themes";
 import { useI18n } from "@/i18n";
 
@@ -31,14 +31,9 @@ const SINGLE_LARGE = { ...SINGLE, s: 0.94 };
 // "xl" (Dragon Ball with its chain, Yoni 23/11/2026): a fifth larger again, a little higher, the jewel itself whole above the
 // bottom of the screen. Smaller since 24/11/2026 (the whole piece in the first screen of a laptop).
 const SINGLE_XL = { x: 0, y: -0.02, s: 1.04, d: 12 };
-// A view cut at the top of its image (its chain leaves the photo, 27/11/2026: never faded any more): its frame reaches the top of
-// the opening (over the room left for the menu: pt-20 / desk:pt-28 of [data-piece-cover], src/pages/PiecePage.tsx) and the
-// image is drawn from there ([data-cut-top], src/index.css), so that its chain leaves the screen at the top, cut clean. Scaled
-// from the top: the cut stays on the edge.
-const CUT = { s: 0.94, sLarge: 0.98, sXl: 1 };
-// (28/11/2026: a little lower than the very top of the screen, its cut still hidden under the menu, so that the bail of a pendant
-// on its chain sits under the menu, whole: BAIL_TOP of src/data/showcase.ts, tests/corrections2811.spec.ts.)
-const LIFT = "-top-11 desk:-top-24";
+// (A view cut at the top of its image, whose chain leaves the photo, was drawn from the top of the screen from 27/11/2026: since the
+// call of 28/11/2026 every piece is whole in its frame, its chain melting into its world above the bail: fadeTop of
+// src/data/showcase.ts, [data-fade-top] of src/index.css.)
 // Each one stays inside the box: |x| and |y| at most (1 - s) / 2.
 const AROUND = [
   { x: -0.37, y: 0.33, s: 0.26, d: 7 },
@@ -63,8 +58,6 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
   const [order, setOrder] = useState(() => views.map((_, i) => i));
   const [slide, setSlide] = useState(0);
   const multi = views.length > 1;
-  // One view alone, cut at the top of its image (its chain leaves the photo): drawn from the top of the opening.
-  const cutTop = !multi && views[0] ? isCutTop(views[0]) : false;
   const kindName = (v: CutoutView) => t.piece.views[v.kind];
 
   // A new piece (or other views from the admin): the main view in the middle again.
@@ -167,12 +160,20 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
     );
   };
   // The jewel and the effect of its world on it, in one frame (isolated: the halo stays behind it).
-  const framed = (v: CutoutView, main: boolean, sizes: string, only?: "computer" | "phone") => (
-    <span data-cut-top={!multi && isCutTop(v) ? "" : undefined} className={"sv-float block h-full w-full" + (jewel ? " relative isolate" : "")}>
-      {img(v, main, sizes, only)}
-      {jewel ? <JewelFx kind={jewel} /> : null}
-    </span>
-  );
+  // A view whose chain leaves its photo: the image in a box of its own proportions (its fade follows the image, never the frame).
+  const framed = (v: CutoutView, main: boolean, sizes: string, only?: "computer" | "phone") => {
+    const fade = fadeTop(slug, v);
+    return (
+      <span
+        data-fade-top={fade ? "" : undefined}
+        style={fade ? ({ "--fade": fade * 100 + "%", "--r": v.width / v.height } as CSSProperties) : undefined}
+        className={"sv-float block h-full w-full" + (jewel ? " relative isolate" : "")}
+      >
+        {img(v, main, sizes, only)}
+        {jewel ? <JewelFx kind={jewel} /> : null}
+      </span>
+    );
+  };
 
   return (
     <div
@@ -180,7 +181,6 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
       data-showcase={multi ? "multi" : "single"}
       data-showcase-large={large ? "" : undefined}
       data-showcase-xl={xl && !multi ? "" : undefined}
-      data-showcase-cut={cutTop ? "top" : undefined}
       className="relative h-full w-full"
     >
       {/* Computer: the views in depth */}
@@ -190,8 +190,7 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
           const spot = !multi ? (xl ? SINGLE_XL : large ? SINGLE_LARGE : SINGLE) : place === 0 ? (large ? MAIN_LARGE : MAIN) : AROUND[(place - 1) % AROUND.length]!;
           const main = place === 0;
           const style = {
-            transform: cutTop ? "scale(" + (xl ? CUT.sXl : large ? CUT.sLarge : CUT.s) + ")" : "translate(" + spot.x * 100 + "%, " + spot.y * 100 + "%) scale(" + spot.s + ")",
-            transformOrigin: cutTop ? "50% 0" : undefined,
+            transform: "translate(" + spot.x * 100 + "%, " + spot.y * 100 + "%) scale(" + spot.s + ")",
             zIndex: main ? 3 : 2 - Math.min(place, 2) / 10,
             "--d": spot.d + "px",
             "--i": place,
@@ -206,7 +205,7 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
               onClick={() => (main ? setOpened(viewIndex) : bring(place))}
               style={style}
               // Among several views, only the middle of the main one opens it (the small views around it stay within reach).
-              className={"sv-view absolute " + (cutTop ? "inset-x-0 bottom-0 " + LIFT + " " : "inset-0 ") + (main ? (multi ? "pointer-events-none" : "cursor-zoom-in") : "cursor-pointer")}
+              className={"sv-view absolute inset-0 " + (main ? (multi ? "pointer-events-none" : "cursor-zoom-in") : "cursor-pointer")}
             >
               {main && multi ? <span aria-hidden="true" className="pointer-events-auto absolute inset-[16%] z-10 cursor-zoom-in" /> : null}
               <span className="sv-par block h-full w-full">
@@ -218,7 +217,7 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
       </div>
 
       {/* Phone: a swipe from one view to the next */}
-      <div className={"absolute lg:hidden " + (cutTop ? "inset-x-0 bottom-0 " + LIFT : "inset-0")}>
+      <div className="absolute inset-0 lg:hidden">
         <div
           ref={trackRef}
           onScroll={multi ? onScroll : undefined}

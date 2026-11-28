@@ -157,7 +157,7 @@ export const nl: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "De geopende Sirius-koffer: de ketting en zijn hanger in hun presentatie, het BRT-logo op de zwarte koffer",
+    heroAlt: "Een zwarte museumzaal onder spots: de Sirius-koffer op zijn lage sokkel en zes zwarte bustes met stukken van het huis op hun sokkels",
     discoverMore: "Ontdek meer",
     discoverHouse: "Ontdek het Huis",
     sketchLabel: "Van de eerste schets tot het juweel, al scrollend",
@@ -282,6 +282,7 @@ export const nl: Messages = {
     viewAllMoments: "Bekijk alle momenten",
     presentation: "De kunst van de presentatie",
     behindCreation: "Achter de creatie",
+    discoverMakingOf: "Ontdek hoe het ontstaat in het Atelier",
     watchMakingOf: "Bekijk het maakproces",
     accompanyingChains: "De bijbehorende kettingen",
     accompanyingTennisChain: "De bijbehorende tennisketting",
@@ -377,6 +378,9 @@ export const nl: Messages = {
   },
 
   atelier: {
+    artisansAlt: "Een haute-joaillerieatelier in het halfduister: vier ambachtslieden in zwarte T-shirts met BRT aan hun houten werkbanken, onder messing lampen",
+    artisanLabel: (title) => "Bekijk hoe " + title + " ontstaat, op de werkbank van deze ambachtsman",
+    artisansHint: "Kies een ambachtsman en zie het stuk op zijn werkbank ontstaan.",
     philosophy: {
       eyebrow: "Onze filosofie",
       title: "Geen visie te gedurfd, geen detail zonder betekenis.",

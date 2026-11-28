@@ -87,6 +87,14 @@ function Sails() {
 /** The inner pieces of a spot (its flame, its puffs of smoke, its shafts, its folds). */
 const SPOT_PARTS: Record<string, number> = { flame: 1, wisp: 2, rays: 3, heat: 2, folds: 3 };
 
+/**
+ * A crowned universe (the Genki Dama, 28/11/2026): how far the bottom of its sphere comes into the room of the piece (a share of its
+ * size: the chain melts into its light), and how large its portrait is drawn on a phone (a share of the screen: the sphere smaller,
+ * the piece larger). The same numbers as [data-crown] of src/index.css.
+ */
+export const CROWN_OVERLAP = 0.25;
+const CROWN_PHONE = 0.72;
+
 function spotStyle(spot: BackdropSpot, index: number): CSSProperties {
   const style: Record<string, string | number> = { "--i": spot.i ?? index };
   for (const [side, values] of [["d", spot.d], ["m", spot.m]] as const) {
@@ -282,13 +290,21 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
         // An image on black (the blue Genkidama, 26/11/2026): its sphere right above the piece, the image moved to the right with
         // it and a little down so that the whole sphere shows under the menu; its edges fade into the black of the page.
         const drop = (tall ? backdrop.drop?.[1] : backdrop.drop?.[0]) ?? 0;
-        w = base;
+        w = base * (backdrop.crown && tall ? CROWN_PHONE : 1);
+        let imgTop = drop * sh;
+        if (backdrop.crown && sphere) {
+          // (28/11/2026) The sphere whole under the menu, the piece right under it: the bottom of the sphere a quarter of its size
+          // into the room of the piece (the opening keeps it free, [data-crown] of src/index.css).
+          const d = 2 * sphere[2] * w;
+          imgTop = c.top - u.top + pt + CROWN_OVERLAP * d - d / 2 - sphere[1] * (w / ratio);
+        }
         el.style.setProperty("--u-img-w", w.toFixed(1) + "px");
         el.style.setProperty("--u-img-l", (px - a * w).toFixed(1) + "px");
-        el.style.setProperty("--u-img-t", (drop * sh).toFixed(1) + "px");
+        el.style.setProperty("--u-img-t", imgTop.toFixed(1) + "px");
         el.style.setProperty("--u-img-ratio", String(ratio));
         el.setAttribute("data-anchored", tall ? "tall" : "wide");
         el.setAttribute("data-free", "");
+        el.toggleAttribute("data-crown", Boolean(backdrop.crown));
         return;
       }
       if (backdrop.below && sphere) {
@@ -322,6 +338,7 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
       portrait.removeEventListener("change", place);
       el.removeAttribute("data-anchored");
       el.removeAttribute("data-free");
+      el.removeAttribute("data-crown");
     };
   }, [preview, fixed, backdrop]);
 

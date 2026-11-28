@@ -178,32 +178,7 @@ test("The Mechanism: the piece and its circle where they were, the sphere turnin
   }
 });
 
-test("the trunk at the top of the page: whole in the room under the header, never cut", async ({ page }, info) => {
-  await skipIntro(page);
-  const sizes = isPhone(info.project.name) ? [null] : [{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }];
-  for (const size of sizes) {
-    if (size) await page.setViewportSize(size);
-    await page.goto("/");
-    const img = page.locator("[data-home-photo-img]");
-    await expect.poll(() => img.evaluate((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0), { timeout: 15_000 }).toBe(true);
-    const m = await page.evaluate(() => {
-      const i = document.querySelector<HTMLImageElement>("[data-home-photo-img]")!;
-      const r = document.querySelector("[data-home-photo-box]")!.getBoundingClientRect();
-      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, ratio: r.width / r.height, upright: matchMedia("(max-aspect-ratio: 1/1)").matches, loaded: i.naturalWidth > 0, header: document.querySelector("header")!.getBoundingClientRect().bottom, vw: window.innerWidth, vh: window.innerHeight };
-    });
-    // (28/11/2026) The image is the photo with its ground extended around it: the box is the original photo.
-    const o = (m.upright ? pages["hero-phone"] : pages["hero-desktop"]).original;
-    const natural = o.width / o.height;
-    expect(m.top).toBeGreaterThanOrEqual(m.header - 1);
-    expect(m.bottom).toBeLessThanOrEqual(m.vh + 1);
-    expect(m.left).toBeGreaterThanOrEqual(-1);
-    expect(m.right).toBeLessThanOrEqual(m.vw + 1);
-    // Its frame has the shape of the photo: nothing of it is cut.
-    expect(m.loaded).toBe(true);
-    expect(Math.abs(m.ratio / natural - 1)).toBeLessThan(0.02);
-    await page.screenshot({ path: shotPath(info, "home2711-trunk" + (size ? "-" + size.width : "")), type: "jpeg", quality: 70 });
-  }
-});
+// (The trunk at the top of the page, alone: replaced by the museum on the call of 28/11/2026, tests/appel2811.spec.ts n° 1.)
 
 test("the admin: « Textes de l'accueil » writes the text beside a piece, language by language; empty, the line of the piece again", async ({ page }, info) => {
   test.skip(isPhone(info.project.name), "the admin on a computer (one test changes the setting at a time)");
