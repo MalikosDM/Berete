@@ -4,9 +4,11 @@
  *   set      the new password, read from the standard input (never on a command line); the site stays under construction
  *   off      opens the site to everyone          on   puts it back under construction
  *   status   one line: the state of the site
+ *   testpass [minutes]   a short pass for the checks of the site (the cookie bj_test, 90 minutes by default, 4 hours at most),
+ *            printed on the standard output only; the password is never touched (server/access-state.ts, mintTestPass)
  * The site in service sees the change within a few seconds (server/access-state.ts reads the base again).
  */
-import { accessState, loadAccess, MIN_PASSWORD, setConstruction, setPassword } from "./access-state.js";
+import { accessState, loadAccess, MIN_PASSWORD, mintTestPass, setConstruction, setPassword } from "./access-state.js";
 import { prisma } from "./db.js";
 
 const command = process.argv[2] ?? "status";
@@ -18,6 +20,11 @@ async function input(): Promise<string> {
 }
 
 let code = 0;
+if (command === "testpass") {
+  // Nothing read from the base, nothing written: the pass alone, for the one who runs the command in the container.
+  process.stdout.write(mintTestPass(Number(process.argv[3] ?? 90) || 90) + "\n");
+  process.exit(0);
+}
 try {
   await loadAccess();
   if (command === "set") {
@@ -35,7 +42,7 @@ try {
   } else if (command === "on") {
     await setConstruction(true);
   } else if (command !== "status") {
-    console.log("access [set | on | off | status]");
+    console.log("access [set | on | off | status | testpass [minutes]]");
     code = 1;
   }
   const s = accessState();

@@ -46,7 +46,10 @@ export const test = base.extend({
     await silence(context);
     // The site under construction (server/access.ts): ACCESS_PASSWORD (given in the Terminal, never written anywhere)
     // enters it as a visitor who typed the private password (the cookie is shared with the pages of this context).
-    if (process.env.ACCESS_PASSWORD && baseURL) {
+    // ACCESS_TEST_TOKEN (1/12/2026): a short pass minted on the server (.local/scripts/testpass.sh), the real password never touched.
+    if (process.env.ACCESS_TEST_TOKEN && baseURL) {
+      await context.addCookies([{ name: "bj_test", value: process.env.ACCESS_TEST_TOKEN, url: new URL("/", baseURL).href, httpOnly: true, secure: baseURL.startsWith("https"), sameSite: "Lax" }]);
+    } else if (process.env.ACCESS_PASSWORD && baseURL) {
       await context.request.post(new URL("/api/access", baseURL).href, { form: { password: process.env.ACCESS_PASSWORD, next: "/" }, maxRedirects: 0 });
     }
     await use(context);

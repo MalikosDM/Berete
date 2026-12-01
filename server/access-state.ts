@@ -116,6 +116,27 @@ export function grantAccess(req: Request, res: Response): void {
   res.append("Set-Cookie", "bj_in=1; Path=/; Max-Age=" + DAYS * 86400 + "; SameSite=Lax" + (secure ? "; Secure" : ""));
 }
 
+/*
+ * A short pass for the checks of the site in service (1/12/2026, Malik: the tests must never change the real password, Yoni could be
+ * shut out meanwhile): minted in the container by `access-cli.js testpass <minutes>` (4 hours at most), signed with the secret of the
+ * server only, given as the cookie bj_test. It opens the site as the private access does, until it expires; it never touches the
+ * password, nor any device already in.
+ */
+export const TEST_COOKIE = "bj_test";
+export const TEST_MAX_MINUTES = 240;
+const testSig = (exp: number) => createHmac("sha256", serverSecret()).update("test-access:" + exp).digest("base64url");
+
+export function mintTestPass(minutes: number): string {
+  const exp = Math.floor(Date.now() / 1000) + Math.round(Math.min(TEST_MAX_MINUTES, Math.max(1, minutes)) * 60);
+  return exp + "." + testSig(exp);
+}
+
+function hasTestPass(req: Request): boolean {
+  const value = cookie(req, TEST_COOKIE);
+  const exp = Number(value.split(".")[0]);
+  return valid(value, testSig) && exp <= Date.now() / 1000 + TEST_MAX_MINUTES * 60 + 60;
+}
+
 export function hasAccess(req: Request): boolean {
-  return valid(cookie(req, COOKIE), accessSig);
+  return valid(cookie(req, COOKIE), accessSig) || hasTestPass(req);
 }
