@@ -10,6 +10,7 @@
  */
 import { accessState, loadAccess, MIN_PASSWORD, mintTestPass, setConstruction, setPassword } from "./access-state.js";
 import { prisma } from "./db.js";
+import { loadSecret } from "./secret.js";
 
 const command = process.argv[2] ?? "status";
 
@@ -21,8 +22,10 @@ async function input(): Promise<string> {
 
 let code = 0;
 if (command === "testpass") {
-  // Nothing read from the base, nothing written: the pass alone, for the one who runs the command in the container.
+  // Nothing written: the pass alone (signed with the secret of the server), for the one who runs the command in the container.
+  await loadSecret();
   process.stdout.write(mintTestPass(Number(process.argv[3] ?? 90) || 90) + "\n");
+  await prisma.$disconnect();
   process.exit(0);
 }
 try {
