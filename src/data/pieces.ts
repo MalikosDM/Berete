@@ -257,7 +257,9 @@ const vfb = {
   squad: V("p22", at("Rings of the squad, side by side", "A ring for each player")),
   presentation: V("p7", { ...at("VfB Stuttgart players with their rings at the handover", "The Moment of Victory"), onBlack: false }),
   showcase: V("p8", { ...at("The DFB-Pokal in the club showcase"), onBlack: false }),
-  shown: V("p4", { ...at("A VfB Stuttgart player shows his ring"), onBlack: false }),
+  shown: V("p4", { ...at("A VfB Stuttgart player shows his ring", "The ring on his finger"), onBlack: false }),
+  // (1/12/2026) A real photo of the hand-over, whole, in the place of the story of the squad (two images put together, heads cut).
+  held: V("p5", { ...at("A VfB Stuttgart player holds up his ring", "The ring held up"), onBlack: false }),
 };
 
 /** The Inter Milan ring: the high-resolution photos of Yoni, each detail with the photo that shows it. */
@@ -383,7 +385,7 @@ const SITE_PIECES: Piece[] = [
     showcase: { views: ["p13", "p12", "p18"] },
     // Its photos, the most striking first (23/11/2026): the ring whole, then its crest.
     ...sorted(VFB, [vfb.front, vfb.open, vfb.cup, vfb.engraving, vfb.profile, vfb.crest, vfb.undav, vfb.stiller, vfb.mittelstaedt, vfb.karazor, vfb.squad], firsts(VFB, ["p13", "p17", "p20", "p18", "p06", "p11", "p12", "p22", "p01", "p14", "p15", "p16", "p21", "p19", "p08", "p04", "p05"])),
-    handover: [vfb.presentation, vfb.showcase, vfb.shown, st("collectors", 41, at("VfB Stuttgart players with the ring", "The squad and its ring"))],
+    handover: [vfb.presentation, vfb.showcase, vfb.shown, vfb.held],
     press: [{ outlet: "Bild", title: "The VfB champions receive their rings", url: null, image: vfbPhotos[10]?.src ?? null }],
     featured: true,
     boxSlug: "dfb-pokal-2025-display",
@@ -755,7 +757,7 @@ const SITE_PIECES: Piece[] = [
     making: {
       raw: raw("angelo-stiller-as-pendant", "p12"),
       // The seats cut, no stone yet (18/v04): the preparation of the setting (confirmed by Yoni, 21/11/2026).
-      preparation: yoni("angelo-stiller-as-pendant", "v04-2s", { ...at("The seats of the stones cut into the AS, before the setting", "This piece, before the setting"), onBlack: false }),
+      preparation: yoni("angelo-stiller-as-pendant", "v04-2s", { ...at("The seats of the stones cut into the AS, before the setting", "The seats of the stones, ready for the setting"), onBlack: false }),
       delivery: yoni("angelo-stiller-as-pendant", "v03-3s", CHECKED()),
     },
   }),

@@ -54,11 +54,41 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   const touch = useRef(false);
 
   // Phones: the trunk in the middle of the screen at first (the room scrolls sideways, left to right whatever the language).
+  // (1/12/2026, Malik: on an iPhone the trunk was cut on the right) The trunk exactly in the middle, every time the room changes size
+  // (the page drawn, the fonts, the screen turned), until the visitor moves it himself.
   useLayoutEffect(() => {
     const s = scrollRef.current;
-    if (!s) return;
-    // (A computer: never scrolled, the room around the stage is only seen, never reached.)
-    s.scrollLeft = window.matchMedia("(max-aspect-ratio: 1/1)").matches ? (s.scrollWidth - s.clientWidth) / 2 : 0;
+    if (!s) return undefined;
+    let moved = false;
+    const centre = () => {
+      // (A computer: never scrolled, the room around the stage is only seen, never reached.)
+      if (!window.matchMedia("(max-aspect-ratio: 1/1)").matches) {
+        s.scrollLeft = 0;
+        return;
+      }
+      if (moved) return;
+      const trunkX = MUSEE ? (MUSEE.trunk.x - STAGE.x) / STAGE.w : 0.5;
+      s.scrollLeft = Math.max(0, trunkX * s.scrollWidth - s.clientWidth / 2);
+    };
+    centre();
+    const ro = new ResizeObserver(centre);
+    ro.observe(s);
+    const stage = stageRef.current;
+    if (stage) ro.observe(stage);
+    const touched = () => {
+      moved = true;
+    };
+    s.addEventListener("pointerdown", touched, { passive: true });
+    s.addEventListener("touchstart", touched, { passive: true });
+    s.addEventListener("wheel", touched, { passive: true });
+    window.addEventListener("load", centre);
+    return () => {
+      ro.disconnect();
+      s.removeEventListener("pointerdown", touched);
+      s.removeEventListener("touchstart", touched);
+      s.removeEventListener("wheel", touched);
+      window.removeEventListener("load", centre);
+    };
   }, []);
 
   // The light depth under the mouse (computers, never with reduced motion), stopped when the opening leaves the screen.

@@ -92,7 +92,9 @@ const SPOT_PARTS: Record<string, number> = { flame: 1, wisp: 2, rays: 3, heat: 2
  * size: the chain melts into its light), and how large its portrait is drawn on a phone (a share of the screen: the sphere smaller,
  * the piece larger). The same numbers as [data-crown] of src/index.css.
  */
-export const CROWN_OVERLAP = 0.25;
+// (1/12/2026, Malik and Yoni: the top of the chain must be seen, never lost in the sphere) The sphere ends a little above the room of
+// the piece: a small gap of dark sky between its light and the top of the chain.
+export const CROWN_OVERLAP = -0.08;
 const CROWN_PHONE = 0.72;
 
 function spotStyle(spot: BackdropSpot, index: number): CSSProperties {

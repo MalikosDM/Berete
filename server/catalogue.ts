@@ -424,3 +424,66 @@ async function mark(key: string, seeded: Set<string>): Promise<void> {
   await prisma.seededEntry.create({ data: { key } });
   seeded.add(key);
 }
+
+/*
+ * What the admin changed on a piece, against the version of the site (1/12/2026, Malik: a piece once edited in the admin no longer
+ * follows the code, so a correction made in the code may never show on the site): for each piece, the fields that differ from the
+ * catalogue — its texts, its universe, its steps (the parts the code no longer writes once edited), its photos (their list or their
+ * order). An empty list: the piece follows the site.
+ */
+const srcs = (l: MediaItem[]) => l.map((m) => m.src);
+export async function pieceDrift(): Promise<Record<string, string[]>> {
+  const rows = await prisma.piece.findMany();
+  const out: Record<string, string[]> = {};
+  for (const row of rows) {
+    const p = defaultCatalogue.pieces.find((x) => x.slug === row.slug);
+    if (!p) continue;
+    const mine = pieceTexts(storedPiece(row)) as Record<string, unknown>;
+    const site = pieceTexts(p) as Record<string, unknown>;
+    const fields = [...new Set([...Object.keys(mine), ...Object.keys(site)])].filter((k) => fingerprint(mine[k] ?? null) !== fingerprint(site[k] ?? null));
+    if (fingerprint(srcs(mediaList(row.gallery))) !== fingerprint(srcs(p.gallery))) fields.push("gallery");
+    if (fingerprint(srcs(mediaList(row.handover))) !== fingerprint(srcs(p.handover))) fields.push("handover");
+    out[row.slug] = fields;
+  }
+  return out;
+}
+
+/** « Revenir à la version du site »: the piece takes back every text, its universe, its steps and its photos from the catalogue. */
+export async function followSite(slug: string): Promise<boolean> {
+  const row = await prisma.piece.findUnique({ where: { slug } });
+  const p = defaultCatalogue.pieces.find((x) => x.slug === slug);
+  if (!row || !p) return false;
+  const texts = pieceTexts(p);
+  await prisma.piece.update({
+    where: { id: row.id },
+    data: {
+      title: p.title,
+      type: p.type,
+      line: p.line,
+      story: p.story,
+      client: p.client,
+      clientPublic: p.clientPublic,
+      specs: p.specs,
+      details: p.details,
+      press: p.press,
+      people: p.people,
+      boxSlug: p.boxSlug,
+      featured: p.featured,
+      draft: p.draft,
+      published: p.published !== false,
+      theme: p.theme ?? Prisma.DbNull,
+      showcase: p.showcase ?? Prisma.DbNull,
+      atelier: p.atelier ?? Prisma.DbNull,
+      detailPoints: p.detailPoints ?? Prisma.DbNull,
+      angles: p.angles,
+      making: p.making,
+      gallery: p.gallery,
+      handover: p.handover,
+      cover: p.cover,
+      seedHash: fingerprint(texts),
+    },
+  });
+  await remember("gallery-seed:" + slug + ":gallery", p.gallery);
+  await remember("gallery-seed:" + slug + ":handover", p.handover);
+  return true;
+}

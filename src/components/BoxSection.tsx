@@ -5,7 +5,7 @@ import Lightbox from "@/components/Lightbox";
 import { MediaView } from "@/components/Media";
 import Reveal from "@/components/Reveal";
 import { fileBase } from "@/data/pageMedia";
-import { onTrunksPage as onPage } from "@/data/trunks";
+import { onTrunksPage as onPage, trunkImage, trunkOf } from "@/data/trunks";
 import type { Box } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
 
@@ -26,7 +26,15 @@ export default function BoxSection({ boxes, title, id, first }: { boxes: Box[]; 
   const [expanded, setExpanded] = useState(false);
   // « The Art of Presentation » (Yoni, 26/11/2026): a few photos chosen first (`first`, by file), the others behind See More.
   const ordered = (b: Box) => {
-    if (!first) return b.images;
+    if (!first) {
+      // (1/12/2026, Yoni: the Okafor Trunk in two narrow photos, badly framed) A trunk of Signature Trunks first in the staging of the
+      // others (closed, then open: the same plinth, the same light, the same size), then its photos that are not narrow strips. (No
+      // size given: the trunks have no smaller copies of the pages.)
+      const trunk = trunkOf(b.slug);
+      if (!trunk) return b.images;
+      const staged = (["closed", "open"] as const).map((which) => ({ type: "image" as const, src: trunkImage(trunk, which, 1440, "webp"), alt: b.name, onBlack: true }));
+      return [...staged, ...b.images.filter((m) => !m.width || !m.height || m.width / m.height >= 0.75)];
+    }
     const chosen = first.map((f) => b.images.find((m) => fileBase(m.src) === f)).filter((m): m is Box["images"][number] => Boolean(m));
     return [...chosen, ...b.images.filter((m) => !chosen.includes(m))];
   };

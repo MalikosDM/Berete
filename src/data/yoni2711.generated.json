@@ -167,7 +167,15 @@
     "alt": "A man in a beige suit holds out his hand to the camera, the Campione d'Italia ring on his finger",
     "onBlack": false
    }
-  ]
+  ],
+  "tikus": {
+   "type": "image",
+   "src": "/media/yoni-2711/inter-tikus/tikus-nine.66c094c791.webp",
+   "width": 1088,
+   "height": 1600,
+   "alt": "The side of Marcus Thuram's Inter Milan ring: TIKUS and the number 9 in rose gold over the baguette diamonds, under INTERNATIONALE MILANO",
+   "onBlack": false
+  }
  },
  "okaforReveal": {
   "film": {

@@ -10,7 +10,7 @@ import { cleanShowcase } from "../../src/data/showcase.js";
 import { cleanTheme } from "../../src/data/themes.js";
 import { PIECE_TYPES } from "../../src/data/types.js";
 import { defaultCatalogue } from "../../src/data/catalogue.js";
-import { DetailSchema, MakingSchema, MediaItemSchema, MediaListSchema, PressSchema, readCatalogue, readHouse, SpecSchema, toBox, toPerson, toPiece, toStory, TranslationsSchema } from "../catalogue.js";
+import { DetailSchema, followSite, MakingSchema, MediaItemSchema, MediaListSchema, pieceDrift, PressSchema, readCatalogue, readHouse, SpecSchema, toBox, toPerson, toPiece, toStory, TranslationsSchema } from "../catalogue.js";
 import { prisma } from "../db.js";
 import { Prisma } from "../generated/prisma/client.js";
 import { grantAccess } from "../access-state.js";
@@ -483,6 +483,22 @@ site.put("/admin/cutouts/:slug", requireAdmin, async (req, res) => {
   const next = cleanShowcase({ ...(cleanShowcase(piece.showcase) ?? {}), excluded: p.data.excluded });
   await prisma.piece.update({ where: { id: piece.id }, data: { showcase: next ?? Prisma.DbNull } });
   res.json({ ok: true, showcase: next });
+});
+
+// (1/12/2026) The pieces changed in the admin that no longer follow the site, and the way back to the version of the site.
+site.get("/admin/pieces-drift", requireAdmin, async (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ drift: await pieceDrift() });
+});
+
+site.post("/admin/pieces/:slug/follow-site", requireAdmin, async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const slug = String(req.params.slug ?? "");
+  if (!(await followSite(slug))) {
+    res.status(404).json({ error: "Pièce inconnue." });
+    return;
+  }
+  res.json({ ok: true, drift: (await pieceDrift())[slug] ?? [] });
 });
 
 site.get("/admin/:kind", requireAdmin, async (req, res) => {

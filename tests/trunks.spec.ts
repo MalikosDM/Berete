@@ -473,7 +473,7 @@ for (const [piece, box] of PIECE_BOXES) {
     test.skip(phoneOf(info) && box !== "dragon-ball-trunk", "on a phone: one of them");
     await skipIntro(page);
     await page.goto("/fr/pieces/" + piece, { waitUntil: "load" });
-    // Its trunk section (23/11/2026): all its photos, the first its professional photo; the way to it on the page of the trunks.
+    // Its trunk section (23/11/2026): all its photos; the way to it on the page of the trunks.
     const block = page.locator("[data-custom-box]");
     await expect(block).toHaveAttribute("data-custom-box", box);
     const link = block.locator("[data-box-section-link]");
@@ -482,7 +482,8 @@ for (const [piece, box] of PIECE_BOXES) {
     const img = block.locator("[data-box-section-photo='0'] img");
     await expect
       .poll(() => img.evaluate((e) => new URL((e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src).pathname), { timeout: 15_000 })
-      .toMatch(new RegExp("^/media/trunks/" + box + "/photo-01\\." + trunkOf(box)!.version + "\\."));
+      // (1/12/2026) First the trunk in the staging of Signature Trunks (closed, then open), then its photos.
+      .toMatch(new RegExp("^/media/trunks/" + box + "/closed-1440\\." + trunkOf(box)!.version + "\\."));
     await link.click();
     await expect(page).toHaveURL(new RegExp("/fr/boxes#box-" + box + "$"));
     await expect(page.locator("#box-" + box + " .aspect-square")).toBeInViewport({ timeout: 10_000 });

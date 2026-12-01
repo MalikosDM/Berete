@@ -47,7 +47,7 @@ const AROUND = [
  * main view much larger (the whole box).
  */
 
-export default function Showcase({ slug, title, views, jewel = null, large = false, xl = false }: { slug: string; title: string; views: CutoutView[]; jewel?: JewelEffect | null; large?: boolean; xl?: boolean }) {
+export default function Showcase({ slug, title, views, jewel = null, large = false, xl = false, kind }: { slug: string; title: string; views: CutoutView[]; jewel?: JewelEffect | null; large?: boolean; xl?: boolean; kind?: string }) {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   // A click on the main view (a touch on a phone) opens the views full screen, where the magnifying glass lives (Yoni,
@@ -228,7 +228,9 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
           {views.map((v, i) => (
             <div key={v.id} data-showcase-slide={i} className={"h-full w-full shrink-0 snap-center " + (multi ? "pb-12" : "")} style={{ "--i": i } as CSSProperties}>
               {/* A touch: full screen, two fingers to zoom. */}
-              <button type="button" onClick={() => setOpened(i)} data-showcase-open={i} aria-label={t.gallery.open(t.piece.viewAlt(title, kindName(v)))} className="block h-full w-full cursor-zoom-in">
+              {/* (1/12/2026, Yoni: on an iPhone the VfB, Inter and Bosnia rings touched the edges of the screen) A ring, as wide as
+                  high, keeps air on its sides. */}
+              <button type="button" onClick={() => setOpened(i)} data-showcase-open={i} aria-label={t.gallery.open(t.piece.viewAlt(title, kindName(v)))} className={"block h-full w-full cursor-zoom-in" + (kind === "ring" ? " px-[9%] py-[3%]" : "")}>
                 {framed(v, i === 0, "92vw", "phone")}
               </button>
             </div>

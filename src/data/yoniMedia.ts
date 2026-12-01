@@ -14,7 +14,7 @@ export type YoniMedia = {
   interFilm?: YoniFilm;
   interHandoverFull?: YoniFilm;
   interHandoverEdit?: YoniFilm;
-  interPhotos?: { yoniWithPlayers?: MediaItem | null; photo2?: MediaItem | null; firstFour?: MediaItem[]; rest?: MediaItem[] };
+  interPhotos?: { yoniWithPlayers?: MediaItem | null; photo2?: MediaItem | null; tikus?: MediaItem | null; firstFour?: MediaItem[]; rest?: MediaItem[] };
   okaforReveal?: { film?: YoniFilm; portrait?: MediaItem; group?: MediaItem; fitting?: MediaItem };
   /** The film of the AngeL Pendant (Deniz Undav), whole, with its music. */
   angelFilm?: YoniFilm;

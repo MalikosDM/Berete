@@ -170,6 +170,30 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « retours de Yoni à 100 % » (registre complet, écrins uniformes, détails) — état au 01/12/2026
+- [x] **Registre** `docs/demandes-yoni.md` : chaque demande de Yoni depuis le 23/11 (vocaux transcrits `.local/yoni-vocaux-videos-26-28-11.txt`,
+      prompts, appels), avec ses mots, la page, l'état (FAIT / EN COURS / ATTEND YONI) et sa capture **en ligne** (1440 et iPhone,
+      `~/Downloads/_verif-yoni-100/captures/`, planches `planche-<page>.jpg`). Sources relevées : `.local/registre-sources.md` ; captures :
+      `.local/scripts/yoni100-shots.mjs` ; registre et planches : `.local/scripts/build-registre.py`.
+- [x] **Écrins** : le Dragon Ball Trunk et The Hand Cube posés sur la mise en scène du Butterfly comme les autres (même socle, même spot,
+      films compris ; `scripts/trunk-restage.py` / `.mjs`, à partir de leurs fichiers d'avant gardés dans `.local/trunks-prestaged/`).
+      Sur les pages des pièces, la section de l'écrin montre d'abord l'écrin fermé puis ouvert dans cette mise en scène (`BoxSection`).
+- [x] **Genki Dama** : la chaîne visible sous la sphère (`CROWN_OVERLAP` = -0,08). **N14** : traits des constellations nets et plus tôt.
+      **VfB sur iPhone** : stade calmé, le rouge en touches (`vfb-calme`, `scripts/universe-calm.py`) ; bagues avec de l'air sur iPhone.
+      **Accueil iPhone** : la salle recentrée sur l'écrin à chaque changement de taille, plus petite (l'écrin et deux bustes entiers).
+      **VfB « Created exclusively for »** : la photo de groupe entière (deux places), le montage de la story retiré (vraie photo p05),
+      une légende pour toutes. **Inter 04** : gros plan TIKUS + 9 tiré du film 4K (`--only=inter-tikus`). **AS** : légendes d'étapes
+      distinctes. **Étapes** : 1 ou 2 étapes à côté de leur texte ; plus de bloc « The Atelier » sans lien.
+- [x] **Admin** : « Modifiée dans l'admin — ne suit plus le site » sur une pièce dont les textes, l'univers, les étapes ou les photos
+      diffèrent du code, et « Revenir à la version du site » (`/api/admin/pieces-drift`, `/api/admin/pieces/:slug/follow-site`,
+      `pieceDrift` / `followSite` de `server/catalogue.ts`). Le 01/12, en ligne, aucune pièce ne divergeait (seul l'écrin retiré du FAM).
+- [x] **Tests en ligne sans toucher au vrai mot de passe** : un pass de test court (`node dist-server/server/access-cli.js testpass 180`
+      dans le conteneur, `.local/scripts/testpass.sh` → `.local/scripts/.testpass`, cookie `bj_test`, 4 h au plus ; `ACCESS_TEST_TOKEN`
+      pour les tests). Ne plus utiliser `access-test-on.sh` / `access-test-off.sh`.
+- [ ] Yoni : liste des techniques de sertissage ; photo 2 sans filigrane (et accord du photographe) ; étapes 1 à 4 du T ; bio et photos
+      de The House ; lien BILD ; conditions commerciales et calcul de l'acompte ; valider les 6 mannequins, The Trophy Room, The Octagon
+      Gallery, The Signature, le résumé de The House. Malik : `histoire-milan.jpeg`, clés Stripe, boîte e-mail, clé OpenAI.
+
 ## Passe « appel avec Yoni du 28/11 : accueil musée, nouvel Atelier, pièces entières, toutes ses notes » — état au 28/11/2026
 - [x] **Accueil = salle de musée** (`src/components/MuseumHero.tsx`, `src/data/musee.ts`) : décor IA (`.local/yoni-2811/ia/musee-socles-ia.jpg`,
       un décor, jamais une pièce), noirs ramenés à #0a0a0a, bords et sol prolongés ; au centre la vraie photo de l'écrin Sirius détourée

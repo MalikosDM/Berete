@@ -545,7 +545,7 @@ function ModelPicker({ label, models, value, slug, titles, onChange }: { label: 
   );
 }
 
-function Editor({ kind, token, initial, models, titles, onDone, onExpired }: { kind: Kind; token: string; initial: Rec; models: ModelSummary[] | null; titles: Record<string, string>; onDone: (saved: boolean) => void; onExpired: () => void }) {
+function Editor({ kind, token, initial, models, titles, drift = [], onDone, onExpired }: { kind: Kind; token: string; initial: Rec; models: ModelSummary[] | null; titles: Record<string, string>; drift?: string[]; onDone: (saved: boolean) => void; onExpired: () => void }) {
   const [f, setF] = useState<Rec>(() => toForm(kind, initial));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -636,8 +636,32 @@ function Editor({ kind, token, initial, models, titles, onDone, onExpired }: { k
     );
   };
 
+  // « Revenir à la version du site » (1/12/2026): every text, the universe, the steps and the photos of the code, again.
+  const followSite = async () => {
+    if (!window.confirm("Remettre cette pièce exactement comme le site la prévoit ? Ce qui a été changé ici pour elle (textes, univers, photos, étapes) sera remplacé.")) return;
+    setBusy(true);
+    setErr("");
+    try {
+      await api(token, "POST", "/api/admin/pieces/" + encodeURIComponent(asText(initial.slug)) + "/follow-site");
+      onDone(true);
+    } catch (x) {
+      if (x instanceof Error && x.message === "expired") onExpired();
+      else setErr(x instanceof Error ? x.message : "Une erreur est survenue, réessayez.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <form onSubmit={submit} className="mt-8 grid gap-6 border border-rose-light/40 p-5 sm:p-8">
+      {kind === "pieces" && drift.length > 0 ? (
+        <div data-editor-drift className="flex flex-wrap items-center gap-3 border border-white/20 p-4 text-base text-bone">
+          <span>Modifiée dans l'admin — ne suit plus le site (différent : {drift.join(", ")}).</span>
+          <button type="button" onClick={() => void followSite()} disabled={busy} className={btn} data-follow-site>
+            Revenir à la version du site
+          </button>
+        </div>
+      ) : null}
       <h2 className="title-caps text-2xl tracking-[0.12em]">{initial.id ? KINDS[kind].edit : KINDS[kind].add}</h2>
       {KINDS[kind].fields.map(field)}
       {err ? <p role="alert" className="text-base text-rose-light">{err}</p> : null}
@@ -655,6 +679,8 @@ function Section({ kind, token, onExpired }: { kind: Kind; token: string; onExpi
   const [editing, setEditing] = useState<Rec | null>(null);
   // The pieces show which of them has a 3D model, and choose it.
   const [models, setModels] = useState<ModelSummary[] | null>(null);
+  // (1/12/2026) The pieces changed here that no longer follow the site (their texts, universe, steps or photos stay as written here).
+  const [drift, setDrift] = useState<Record<string, string[]>>({});
   const name = KINDS[kind].name;
 
   const load = useCallback(async () => {
@@ -678,10 +704,14 @@ function Section({ kind, token, onExpired }: { kind: Kind; token: string; onExpi
   // One Section per tab (key): it loads its list once.
   useEffect(() => {
     let alive = true;
-    if (kind === "pieces")
+    if (kind === "pieces") {
       readyModels(token)
         .then((m) => alive && setModels(m))
         .catch(() => alive && setModels([]));
+      api(token, "GET", "/api/admin/pieces-drift")
+        .then((res) => alive && setDrift((res.drift as Record<string, string[]>) ?? {}))
+        .catch(() => undefined);
+    }
     api(token, "GET", "/api/admin/" + kind)
       .then((res) => {
         if (alive) setItems(Array.isArray(res.items) ? (res.items as Rec[]) : []);
@@ -729,6 +759,7 @@ function Section({ kind, token, onExpired }: { kind: Kind; token: string; onExpi
       <Editor
         kind={kind}
         token={token}
+        drift={kind === "pieces" ? (drift[asText(editing.slug)] ?? []) : []}
         initial={editing}
         models={models}
         titles={titles}
@@ -772,6 +803,11 @@ function Section({ kind, token, onExpired }: { kind: Kind; token: string; onExpi
                   {has3d.has(asText(item.slug)) ? <span className="border border-rose-light/60 px-2 text-rose-light" data-row-3d>3D</span> : null}
                   {item.published === false ? <span className="border border-rose-light/60 px-2 text-rose-light" data-row-unpublished>{kind === "boxes" ? "Non publié" : "Non publiée"}</span> : null}
                   {item.draft === true ? <span className="border border-white/25 px-2 text-bone">Brouillon</span> : null}
+                  {kind === "pieces" && (drift[asText(item.slug)]?.length ?? 0) > 0 ? (
+                    <span className="border border-white/25 px-2 text-bone" data-row-drift title={"Différent du site : " + drift[asText(item.slug)]!.join(", ")}>
+                      Modifiée dans l'admin — ne suit plus le site
+                    </span>
+                  ) : null}
                   <span className="break-all">/{asText(item.slug)}{Array.isArray(item.media) ? " · " + item.media.length + " fichiers" : ""}</span>
                 </span>
               </span>

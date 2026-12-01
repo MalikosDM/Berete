@@ -59,6 +59,9 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
   const count = steps.length;
   // One row up to six cards; more (since 21/11/2026, up to ten steps): two rows.
   const columns = ["lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-6", "lg:grid-cols-4", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-5", "lg:grid-cols-6"][Math.min(count, 11)]!;
+  // At the foot of a page, one or two steps (1/12/2026, Yoni: an image alone on the left, nothing on the right): centred, each
+  // photo beside its words.
+  const few = compact && count <= 2;
   return (
     // compact: at the foot of the page of its piece (28/11/2026), a sober row inside the section of The Atelier.
     <section ref={ref} aria-labelledby={id} data-making data-making-compact={compact ? "" : undefined} className={compact ? "py-12 lg:py-14" : "border-y border-white/10 py-16 lg:py-20"}>
@@ -68,10 +71,11 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
           {title ?? t.piece.makingTitle}
         </h2>
       </div>
-      <ol className={"no-scrollbar " + (compact ? "mt-8" : "mt-10") + " flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:gap-6 lg:overflow-visible " + (compact ? "lg:max-w-[1280px] lg:px-12 " : "lg:max-w-[1600px] lg:px-12 ") + columns}>
+      <ol data-making-few={few ? "" : undefined} className={few ? "mt-8 grid gap-8 px-5 sm:px-8 lg:mx-auto lg:max-w-[1280px] lg:px-12 " + (count === 2 ? "lg:grid-cols-2" : "lg:mx-auto lg:max-w-[52rem]") : "no-scrollbar " + (compact ? "mt-8" : "mt-10") + " flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:gap-6 lg:overflow-visible " + (compact ? "lg:max-w-[1280px] lg:px-12 " : "lg:max-w-[1600px] lg:px-12 ") + columns}>
         {steps.map(({ step, item, more }, i) => (
-          <li key={step} data-making-step={step} className={(compact ? "w-[58vw] sm:w-[36vw]" : "w-[72vw] sm:w-[44vw]") + " shrink-0 snap-start lg:w-auto"}>
-            <Reveal delay={i * 0.08} className="relative">
+          <li key={step} data-making-step={step} className={few ? "" : (compact ? "w-[58vw] sm:w-[36vw]" : "w-[72vw] sm:w-[44vw]") + " shrink-0 snap-start lg:w-auto"}>
+            <Reveal delay={i * 0.08} className={few ? "grid items-center gap-6 sm:grid-cols-[minmax(0,15rem)_1fr]" : "relative"}>
+              <div className="relative">
               <button
                 type="button"
                 onClick={() => setOpen(indexOf(item))}
@@ -99,15 +103,18 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
                   <MediaView item={more} alt="" fit="cover" sizes="(max-width: 639px) 28vw, (max-width: 1023px) 17vw, 8vw" />
                 </button>
               ) : null}
-              <p className="mt-5 flex items-baseline gap-3">
-                <span className="text-rose-gold font-display text-xl">{String(i + 1).padStart(2, "0")}</span>
-                <span className="title-caps text-2xl tracking-[0.12em] text-white">{STEPS[step].title}</span>
-              </p>
-              <p className="mt-3 text-base text-bone">{STEPS[step].text}</p>
+              </div>
+              <div>
+                <p className={(few ? "" : "mt-5 ") + "flex items-baseline gap-3"}>
+                  <span className="text-rose-gold font-display text-xl">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="title-caps text-2xl tracking-[0.12em] text-white">{STEPS[step].title}</span>
+                </p>
+                <p className="mt-3 text-base text-bone">{STEPS[step].text}</p>
+              </div>
             </Reveal>
           </li>
         ))}
-        <li aria-hidden="true" className="w-1 shrink-0 lg:hidden" />
+        {few ? null : <li aria-hidden="true" className="w-1 shrink-0 lg:hidden" />}
       </ol>
       {open !== null ? createPortal(<Lightbox items={viewable} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />, document.body) : null}
     </section>

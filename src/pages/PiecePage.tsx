@@ -203,7 +203,9 @@ export default function PiecePage() {
       return undefined;
     })
     .filter((m): m is MediaItem => Boolean(m));
-  const extra = [piece.cover, ...piece.gallery, ...foreign].filter((m) => m.src && !isChain(m));
+  // The close-up of TIKUS and the 9 of the Inter ring, from the 4K original of its film (1/12/2026).
+  const ownExtra = piece.slug === "campione-d-italia-2023-2024" && YONI_MEDIA.interPhotos?.tikus ? [YONI_MEDIA.interPhotos.tikus] : [];
+  const extra = [piece.cover, ...piece.gallery, ...foreign, ...ownExtra].filter((m) => m.src && !isChain(m));
   // The story at the top, beside its film: without the sentences told beside the photos of its details (src/data/magazine.ts).
   const mag = magazineOf(piece, own, galleryItems, { lang: locale, ordered, sameViews: sameViewsOf(piece.slug), extra });
   const topStory = mag.story;
@@ -310,18 +312,23 @@ export default function PiecePage() {
               of reveal, never twice). */}
           {wornShown.length > 0 && !order.includes("reveal") ? (
             <ul data-worn-by data-small={SMALL_WORN.has(piece.slug) ? "" : undefined} className={"mt-10 grid gap-3 sm:gap-5 " + (wornShown.length > 1 ? "grid-cols-2 lg:grid-cols-4" : SMALL_WORN.has(piece.slug) ? "max-w-[13rem]" : "max-w-sm")}>
-              {wornShown.map((m, i) => (
-                <li key={m.src}>
+              {wornShown.map((m, i) => {
+                // (1/12/2026, Yoni: a player cut in two) A photo wider than high takes two places, nearly in its own shape: nobody cut.
+                const wide = wornShown.length > 1 && (m.width ?? 0) > (m.height ?? 0) * 1.2;
+                return (
+                <li key={m.src} data-worn-wide={wide ? "" : undefined} className={wide ? "col-span-2" : undefined}>
                   <Reveal>
                     <button type="button" onClick={() => setWornOpen(i)} className="block w-full cursor-zoom-in text-start" aria-label={t.gallery.open(m.alt ?? piece.title)}>
-                      <span className="block aspect-[4/5] overflow-hidden bg-ink-soft">
-                        <MediaView item={m} alt={m.alt ?? t.piece.wornAlt(piece.title)} fit="cover" sizes={wornShown.length > 1 ? "(max-width: 1023px) 46vw, 18rem" : "(max-width: 639px) 92vw, 24rem"} frame={4 / 5} />
+                      <span className={"block overflow-hidden bg-ink-soft " + (wide ? "aspect-[8/5]" : "aspect-[4/5]")}>
+                        <MediaView item={m} alt={m.alt ?? t.piece.wornAlt(piece.title)} fit="cover" sizes={wide ? "(max-width: 1023px) 92vw, 36rem" : wornShown.length > 1 ? "(max-width: 1023px) 46vw, 18rem" : "(max-width: 639px) 92vw, 24rem"} frame={wide ? 8 / 5 : 4 / 5} />
                       </span>
                     </button>
-                    {m.caption ? <p data-worn-caption className="mt-3 text-base text-bone">{tc(m.caption)}</p> : null}
+                    {/* (1/12/2026, Yoni) Every photo with its caption, or none: a caption only when they all have one. */}
+                    {m.caption && wornShown.every((x) => x.caption) ? <p data-worn-caption className="mt-3 text-base text-bone">{tc(m.caption)}</p> : null}
                   </Reveal>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           ) : null}
           {wornOpen !== null ? createPortal(<Lightbox items={wornShown.map((m) => ({ ...m, caption: undefined }))} index={wornOpen} onIndex={setWornOpen} onClose={() => setWornOpen(null)} />, document.body) : null}
@@ -368,6 +375,9 @@ export default function PiecePage() {
         {/* The steps of its making (croquis, the raw metal, the setting, the finish…), a sober row, each photo with its magnifying
             glass full screen; then the way to its making-of in The Atelier, with the craftsman of the atelier at his bench. */}
         {hasSteps ? <MakingSteps piece={piece} boxImage={box?.images[0]} compact id="piece-making-title" exclude={shownElsewhere} /> : null}
+        {/* (1/12/2026, Yoni: a title « The Atelier » with nothing to follow it) The way to The Atelier only with a film of its making
+            there; the Inter ring keeps its « Behind the Creation » and its sentence. */}
+        {hasFilm || piece.slug === "campione-d-italia-2023-2024" ? (
         <div className={"wrap flex flex-col items-start gap-5 py-10 sm:flex-row sm:items-center sm:justify-between lg:py-12" + (hasSteps ? " border-t border-white/10" : "")}>
           <div className="max-w-xl">
             <h2 id="atelier-title" className={piece.slug === "campione-d-italia-2023-2024" ? "title-caps tracking-[0.12em] t-title" : "eyebrow"}>
@@ -397,6 +407,7 @@ export default function PiecePage() {
             </Link>
           ) : null}
         </div>
+        ) : null}
       </section>
     ) : null,
     press:
@@ -482,7 +493,7 @@ export default function PiecePage() {
               ) : null}
             </>
           ) : (
-            <Showcase slug={piece.slug} title={piece.title} views={opening.views} jewel={jewel} large={opening.large} xl={opening.xl} />
+            <Showcase slug={piece.slug} title={piece.title} views={opening.views} jewel={jewel} large={opening.large} xl={opening.xl} kind={piece.type} />
           )}
         </div>
         {/* The piece before and the piece after, straight from one universe to the next (src/components/PieceNav.tsx). */}

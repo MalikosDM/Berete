@@ -120,6 +120,31 @@
     "m": "5ee3e8f3aa"
    }
   },
+  "vfb-calme": {
+   "name": "Stade de nuit, le rouge en touches (VfB Stuttgart, téléphone)",
+   "ratio": 1.792,
+   "focusX": 0.6,
+   "focusY": 0.48,
+   "widths": [
+    960,
+    1600,
+    2560
+   ],
+   "mobileWidths": [
+    720,
+    1080
+   ],
+   "portrait": true,
+   "anchor": [
+    0.6,
+    0.48
+   ],
+   "mobileAnchor": [
+    0.5,
+    0.5
+   ],
+   "version": "13f85cfdd1"
+  },
   "tunnel": {
    "name": "Tunnel du vestiaire (Noah Okafor)",
    "ratio": 1.75,
@@ -2016,7 +2041,7 @@
    ],
    "portrait": true,
    "version": "91ac804abc",
-   "mobileFrom": "vfb",
+   "mobileFrom": "vfb-calme",
    "mobileFromAnchor": [
     0.5,
     0.3

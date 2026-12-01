@@ -15,7 +15,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { copyFile, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -55,6 +55,9 @@ const BACKDROPS = [
   { id: "inter", file: "Inter Milan - stade de nuit.png", name: "Stade de nuit (Inter Milan)", focus: [0.5, 0.5], mobile: [0.5, 0.42] },
   // 21/11/2026: the stadium at night, red flares and golden confetti (its own portrait for phones).
   { id: "vfb", file: "vfb-stade-desktop.jpg", mobileFile: "vfb-stade-mobile.jpg", name: "Stade de nuit, fumigènes rouges et confettis dorés (VfB Stuttgart)", focus: [0.6, 0.48], mobile: [0.5, 0.5] },
+  // 1/12/2026 (Yoni: on a phone « the stadium must be seen », the red only in touches): the same stadium, its reds calmed
+  // (scripts/universe-calm.py), made from the files of "vfb" on the site; the phone image of the VfB ring (vfb-victoire-v2).
+  { id: "vfb-calme", calmOf: "vfb", keep: 0.4, name: "Stade de nuit, le rouge en touches (VfB Stuttgart, téléphone)", focus: [0.6, 0.48], mobile: [0.5, 0.5] },
   { id: "tunnel", file: "Noah Okafor - tunnel vestiaire.png", name: "Tunnel du vestiaire (Noah Okafor)", focus: [0.5, 0.55], mobile: [0.5, 0.5] },
   // 25/11/2026 (Yoni): the Genkidama v2, the burning canyon and the blue lightning of his reference, the sphere of energy kept at
   // the top (cut by the top of the image). core: the centre and the radius of the sphere (share of the width), for its glow and
@@ -220,7 +223,7 @@ const SCENES = [
   scene("inter-victoire-v2", "Victoire, la nuit : toute l'équipe de l'Inter écharpes levées, confettis, feux d'artifice (Inter Milan, v2)", [0.66, 0.5]),
   // On a phone, the vertical image of the first victory (fireworks over the stadium, the team with the cup): Yoni, 28/11/2026, the
   // red smoke of the v2 not right on a phone.
-  scene("vfb-victoire-v2", "Victoire au coucher du soleil : toute l'équipe du VfB soulève la coupe, fumigènes, confettis or et rouges (VfB Stuttgart, v2)", [0.66, 0.5], { mobileFrom: "vfb", mobileFromAnchor: [0.5, 0.3] }),
+  scene("vfb-victoire-v2", "Victoire au coucher du soleil : toute l'équipe du VfB soulève la coupe, fumigènes, confettis or et rouges (VfB Stuttgart, v2)", [0.66, 0.5], { mobileFrom: "vfb-calme", mobileFromAnchor: [0.5, 0.3] }),
   scene("gothique", "Gothique très sombre : arches noires, fer forgé, bougies rouges (Marcus Thuram, collier T)", [0.6, 0.5]),
 ];
 BACKDROPS.push(...SCENES);
@@ -414,7 +417,25 @@ async function widened(b) {
   return file;
 }
 
+/** A calmer copy of another background (b.calmOf), made from its largest files on the site (scripts/universe-calm.py). */
+async function calmFiles(b) {
+  const of = (name) => join(OUT, readdirSync(OUT).find((f) => new RegExp("^" + b.calmOf + "-" + name + "(\\.[0-9a-f]{10})?\\.webp$").test(f)));
+  await mkdir(MASTERS, { recursive: true });
+  const wide = join(MASTERS, b.id + "-wide.png");
+  const tall = join(MASTERS, b.id + "-tall.png");
+  for (const [src, out] of [[of("2560"), wide], [of("m-1080"), tall]]) {
+    const r = spawnSync("python3", ["-I", join(ROOT, "scripts", "universe-calm.py"), src, out, String(b.keep ?? 0.3)], { stdio: "inherit" });
+    if (r.status !== 0) throw new Error("calming failed: " + src);
+  }
+  for (const w of WIDTHS) await write(sharp(wide).resize({ width: w }), join(OUT, b.id + "-" + w));
+  for (const mw of MOBILE_WIDTHS) await write(sharp(tall).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover" }), join(OUT, b.id + "-m-" + mw));
+  const base = JSON.parse(await readFile(DATA, "utf8")).backdrops?.[b.calmOf] ?? {};
+  console.log("  + " + b.id + " (from " + b.calmOf + ")");
+  return { ...base, name: b.name, widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, version: undefined, depth: undefined };
+}
+
 async function backdropFiles(b) {
+  if (b.calmOf) return calmFiles(b);
   const file = b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : await master(b);
   const { width, height } = await sharp(file).metadata();
   for (const w of WIDTHS) await write(sharp(file).resize({ width: w }), join(OUT, b.id + "-" + w));

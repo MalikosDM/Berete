@@ -248,6 +248,7 @@ const ALT = {
   okaforPortrait: "Noah Okafor holds the jersey pendant he wears, set with diamonds, on its chain",
   okaforGroup: "Four men in a hotel suite in Dubai, three seated on a sofa with their arms crossed and one standing behind them; the man in the middle wears the jersey pendant",
   okaforFitting: "A man fastens a diamond chain around Noah Okafor's neck in a hotel suite",
+  interTikus: "The side of Marcus Thuram's Inter Milan ring: TIKUS and the number 9 in rose gold over the baguette diamonds, under INTERNATIONALE MILANO",
   interYoni: "Yoni Berete with Marko Arnautović and Marcus Thuram in front of the Inter backdrop in Milan, the case of the ring in his hands",
   interPhoto2: "An Inter player in a black-and-blue jacket and a Campione cap, his hand on his face, the Serie A trophy before him",
   angelFilm:
@@ -628,6 +629,16 @@ const GROUPS = {
           photo2: photoItem(p2, ALT.interPhoto2),
         },
       });
+    }),
+  // Detail 04 of the Inter ring, A Personal Legacy (1/12/2026, Yoni: « TIKUS » and the 9 must both be read): a close-up taken from
+  // the 4K original of its film at 19 s (the frame of its poster, the ring lit from its side), framed on the name and the number.
+  "inter-tikus": async () =>
+    need(INTER_FILM) &&
+    group("inter-tikus", async (tmp) => {
+      const png = frame(INTER_FILM, 19, join(tmp, ".tikus.png"));
+      const close = await photo(png, tmp, "tikus-nine", [0, 0.5, 0.52, 0.43]);
+      await rm(png, { force: true });
+      return ({ photoItem }) => ({ interPhotos: { ...(data.interPhotos ?? {}), tikus: photoItem(close, ALT.interTikus) } });
     }),
   "okafor-dubai": async () =>
     need(...Object.values(OKAFOR)) &&

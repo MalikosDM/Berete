@@ -50,7 +50,8 @@ export const EXPLAIN: Record<string, Explain[]> = {
     { photo: "p52", texts: [{ detail: 0 }] },
     { photo: "p53", texts: [{ detail: 1 }] },
     { photo: "p12", texts: [{ detail: 2 }] },
-    { photo: "p50", texts: [{ detail: 3 }] },
+    // 04 A Personal Legacy (1/12/2026, Yoni: « TIKUS » and the 9 read clearly, both): the close-up of the 4K film at 19 s.
+    { photo: "inter-tikus/tikus-nine", texts: [{ detail: 3 }] },
     { photo: "p15", texts: [{ detail: 4 }] },
     { photo: "p45", texts: [{ detail: 5 }], big: true },
   ],

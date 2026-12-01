@@ -1552,24 +1552,26 @@ html.lenis body {
   rotate: 90deg;
 }
 /* A fine line of a constellation between two of its stars (the N14, 28/11/2026): drawn after its stars light up. */
+/* (1/12/2026, Malik: « stars, but no constellations ») Its lines as clear as those of the constellation of the image: brighter, a
+   little thicker, lit within the first two seconds. */
 .u-spot[data-kind="link"] {
   width: calc(var(--w) * 100%);
-  height: 1px;
+  height: 1.5px;
   transform-origin: 0 50%;
   rotate: calc(var(--a) * 1deg);
-  background: linear-gradient(90deg, rgb(var(--tone) / 0.12), rgb(var(--tone) / 0.5) 18%, rgb(var(--tone) / 0.5) 82%, rgb(var(--tone) / 0.12));
-  box-shadow: 0 0 6px rgb(var(--tone) / 0.35);
+  background: linear-gradient(90deg, rgb(var(--tone) / 0.35), rgb(var(--tone) / 0.9) 15%, rgb(var(--tone) / 0.9) 85%, rgb(var(--tone) / 0.35));
+  box-shadow: 0 0 8px rgb(var(--tone) / 0.55);
   mix-blend-mode: screen;
 }
 .u-spot[data-kind="link"][data-seq] {
   opacity: 0;
-  animation: u-star-on 1.4s ease-out calc(0.8s + var(--i) * 0.38s) both;
+  animation: u-star-on 1.1s ease-out calc(0.3s + var(--i) * 0.2s) both;
 }
 .u-spot[data-kind="star"][data-seq] {
   opacity: 0;
   animation:
-    u-star-on 1.1s ease-out calc(0.8s + var(--i) * 0.38s) both,
-    u-twinkle 3.4s ease-in-out calc(2.2s + var(--i) * 0.38s) infinite;
+    u-star-on 0.9s ease-out calc(0.3s + var(--i) * 0.2s) both,
+    u-twinkle 3.4s ease-in-out calc(1.4s + var(--i) * 0.2s) infinite;
 }
 @keyframes u-twinkle {
   0%,
@@ -3550,7 +3552,10 @@ html[lang="ar"] [data-piece] [data-u-title] {
     top: auto;
     translate: none;
     width: auto;
-    height: 100%;
+    /* (1/12/2026) Never so high that the trunk and the two busts behind it leave a narrow screen: the room as high as 1.6 times the
+       width of the screen at most, centred in the height left. */
+    height: min(100%, 160cqw);
+    top: calc((100cqh - min(100cqh, 160cqw)) / 2);
     overflow: clip;
   }
   .musee-bubble {
@@ -4115,16 +4120,16 @@ html[lang="ar"] [data-piece] [data-u-title] {
   }
 }
 /* A crowned universe (the Genki Dama, 28/11/2026, Yoni: the sphere seen whole and breathing, the piece whole under it): the room of
-   the piece starts under the menu plus three quarters of the sphere (its diameter: 2 x its radius, a share of the width of the image,
+   the piece starts under the menu plus the whole sphere and a little more (1/12/2026: 1.08 times its size) (its diameter: 2 x its radius, a share of the width of the image,
    drawn as wide as the screen or as 1.792 times its height; on a phone its portrait at 0.72 of the screen, 9:16):
    src/components/Universe.tsx (CROWN_OVERLAP, CROWN_PHONE). */
 [data-piece-cover][data-crown] {
-  padding-top: calc(8.25rem + 1.5 * var(--crown-r) * max(100vw, 100svh * var(--crown-ratio)));
+  padding-top: calc(8.25rem + 2.16 * var(--crown-r) * max(100vw, 100svh * var(--crown-ratio)));
 }
 @media (max-aspect-ratio: 4/5) {
   [data-piece-cover][data-crown] {
     height: 70svh;
-    padding-top: calc(4.75rem + 1.5 * 0.72 * var(--crown-rm) * max(100vw, 56.25svh));
+    padding-top: calc(4.75rem + 2.16 * 0.72 * var(--crown-rm) * max(100vw, 56.25svh));
   }
 }
 /* The sphere of light and its particles follow an image placed freely (its own place and size, never the cover of the screen). */

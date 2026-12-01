@@ -101,7 +101,7 @@ test("1. MT — NEXUS CROSS: the cross alone, its diamond-shaped bail whole unde
 test("2. VfB on a phone: the stadium at night (its roof, its lights), the computer unchanged", async ({ page }, info) => {
   await open(page, "vfb-stuttgart-dfb-pokal-2025");
   const img = page.locator("[data-universe] picture img").first();
-  await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.currentSrc), { timeout: 15_000 }).toMatch(phone(info.project.name) ? /\/media\/universes\/vfb-m-/ : /\/media\/universes\/vfb-victoire-v2-\d/);
+  await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.currentSrc), { timeout: 15_000 }).toMatch(phone(info.project.name) ? /\/media\/universes\/vfb(-calme)?-m-/ : /\/media\/universes\/vfb-victoire-v2-\d/);
 });
 
 test("3. the first film of every page: its poster and the image it starts on are bright, the piece seen", async ({ page }, info) => {
