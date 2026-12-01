@@ -190,6 +190,10 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Tests en ligne sans toucher au vrai mot de passe** : un pass de test court (`node dist-server/server/access-cli.js testpass 180`
       dans le conteneur, `.local/scripts/testpass.sh` → `.local/scripts/.testpass`, cookie `bj_test`, 4 h au plus ; `ACCESS_TEST_TOKEN`
       pour les tests). Ne plus utiliser `access-test-on.sh` / `access-test-off.sh`.
+- Vérifié le 01/12 en ligne (commit b2e79868) avec le pass de test (vrai mot de passe jamais touché) : `trunks`, `corrections2811` 69 réussis
+      (ordinateur, iPhone) ; 112 captures × 2 tailles regardées une par une. Registre : 179 demandes, 164 FAIT, 7 EN COURS (clés Stripe,
+      boîte e-mail, clé OpenAI de Malik ; pierres limitées sur la 3D), 8 ATTEND YONI ; en fin de registre, les demandes que Yoni a changées
+      lui-même et les points relevés par Malik (hors compte).
 - [ ] Yoni : liste des techniques de sertissage ; photo 2 sans filigrane (et accord du photographe) ; étapes 1 à 4 du T ; bio et photos
       de The House ; lien BILD ; conditions commerciales et calcul de l'acompte ; valider les 6 mannequins, The Trophy Room, The Octagon
       Gallery, The Signature, le résumé de The House. Malik : `histoire-milan.jpeg`, clés Stripe, boîte e-mail, clé OpenAI.

@@ -1,85 +1,726 @@
-# Toutes les demandes de Yoni, à vérifier une par une sur le site
+# Toutes les demandes de Yoni, une par une
 
-Cette liste regroupe toutes les demandes écrites et orales de Yoni depuis le 23/11 : ses notes WhatsApp, ses vidéos, ses vocaux et les appels Fathom du 23, du 25 et du 28/11.
+Registre refait le 01/12/2026. Il reprend les vocaux et vidéos WhatsApp transcrits (`.local/yoni-vocaux-videos-26-28-11.txt`), les
+prompts déjà envoyés (leurs parties « Yoni »), les appels résumés dans `CLAUDE.md` et l'appel du 28/11. Chaque demande donne sa date
+et sa source, **les mots de Yoni** (ses mots exacts quand la source les cite ; sinon le résumé du prompt, recopié tel quel), la page,
+et son état :
+- **FAIT** : la capture prise **en ligne** (ordinateur 1440 et iPhone), au chemin indiqué, montre exactement ce que disent ses mots ;
+- **EN COURS** : prêt mais pas encore en service (une clé ou un réglage de Malik), ou une partie reste à faire ;
+- **ATTEND YONI** : il manque un fichier, un texte ou une réponse de Yoni (précisé).
 
-Yoni (appel du 28/11) : « il y a beaucoup de notes qui ne sont pas reprises ». Chaque ligne doit donc être vérifiée à l'écran, sur ordinateur (1440) et sur iPhone, et marquée :
-- **OK** : c'est fait ;
-- **CORRIGÉ** : c'était manquant, c'est maintenant fait ;
-- **ATTEND YONI** : un fichier ou un texte manque, en précisant lequel.
+Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-yoni-100/planche-<page>.jpg`.
 
-Les textes en anglais de Yoni sont dans les prompts déjà envoyés. Ils sont recopiés mot pour mot dans `src/data/yoni2711.ts` et dans les fichiers de données des pièces. On compare au mot près.
+**Compte** : 179 demandes — 164 FAIT, 7 EN COURS, 8 ATTEND YONI.
 
-## Règles générales
-- [x] « Le luxe ne crie pas » : minimaliste, 2 polices, la pièce parle d'elle-même. → **OK** — 2 polices (Cormorant Garamond, Manrope), une seule échelle de tailles, boutons fins ; contrôle `npm run audit:coherence`.
-- [x] Écriture un cran plus épaisse partout. Le texte à côté des pièces est lisible, pas petit. → **OK** — corps 500, texte à côté des pièces en 17 px (`.piece-text`).
-- [x] Chaque univers garde sa typographie propre pour le titre de la pièce. → **OK** — vu sur les 43 pages (Genki Dama pinceau, VfB gothique, Inter en lettres or…).
-- [x] Le nom du client n'est dans le titre que si la pièce est très personnelle. Sinon, « Created Exclusively for … » en bas de page. → **OK** — « Created exclusively for … » en bas de page ; nom du client dans le titre seulement pour les pièces très personnelles.
-- [x] Le premier film de chaque page est la pièce finie, sous le titre « THE VISION BEHIND THE CREATION » (jamais « Behind the Creation » seul). L'image d'attente est claire et montre la pièce. → **OK** — titre « The Vision Behind the Creation » partout ; images d'attente vérifiées sur toutes les pages (aucune sous 15 % de luminosité, test `appel2811` n° 6).
-- [x] Ordre de chaque page de pièce : Hero Universe → The Vision Behind the Creation → Every Angle → la suite. → **OK** — `PAGE_ORDER` / `DEFAULT_ORDER`, test sur toutes les pages publiées.
-- [x] Every Angle : 4 photos égales, la 1re est la pièce entière de face, puis SEE MORE. Jamais deux fois la même photo sur une page. → **OK** — test `retours2811` (4 photos de même taille) et aucune photo deux fois sur une page.
-- [x] **Univers : la pièce est ENTIÈRE, bélière et chaîne comprises, jamais coupée par le haut de l'écran ni par le menu, jamais « suspendue » depuis le haut.** On la descend d'abord, puis on la réduit un peu si nécessaire. Yoni l'a redit le 28/11 : « montrer l'entièreté de la pièce ». Ça vaut aussi pour les chaînes et pour Dragon Ball. → **CORRIGÉ** (28/11) — plus aucune pièce tirée du haut de l'écran, chaînes comprises : chaque pièce entière dans son cadre, plus bas, sa chaîne qui se fond dans l'univers au-dessus de la bélière ; vérifié sur les 43 pages à 1280, 1440, 1920 et sur iPhone (test `appel2811` n° 3). Les chaînes n'ont pas de photo posée entière : le haut de la chaîne (autour du cou du buste) se fond dans le décor — **ATTEND YONI** pour une photo de chaque chaîne posée entière.
-- [x] Les décors tombent pareil sur téléphone, petit ordinateur et grand écran. → **OK** — chaque fond calé sous la pièce (`anchor`), planches 390 → 2560 px.
-- [x] Loupe HD dans le cadre de la photo seulement, avec plus et moins. → **OK** — loupe ronde dans la photo seulement, + et −, molette ; iPhone appui long.
-- [x] Aucune image IA présentée comme une vraie pièce. Les photos de clients qui portent leur pièce vont dans les pages. → **OK** — les nouveaux décors IA (salle du musée, atelier aux 4 artisans) sont des décors ; tous les bijoux sont de vraies photos (bustes : photos de Yoni).
-- [x] Vidéos : jamais de son automatique, une image d'attente nette, un bouton lecture. → **OK** — muettes, image d'attente nette, bouton lecture ; boucles de l'accueil muettes.
-- [x] Boutons gauche / droite pour passer d'un univers de pièce au suivant sans en sortir. → **OK** — flèches fines sur les côtés, deux boutons en bas sur iPhone.
-- [x] **Étapes de création dans chaque page de pièce** (croquis, 3D, fabrication, sertissage, finition), tout en bas, avant le lien « Watch the making of » vers l'Atelier. Yoni, le 28/11 : « dans chaque pièce, on avait les étapes, et ça, on l'a perdu ». → **CORRIGÉ** (28/11) — en bas de chaque page qui en a : la frise (croquis de la main de Yoni, métal brut, sertissage, finition, remise…), chaque photo s'ouvre avec la loupe, puis « Discover the making of in The Atelier » avec l'artisan de l'atelier en vignette (test `appel2811` n° 4). L'étape « 3D » n'existe pour aucune pièce : **ATTEND YONI** (ses rendus 3D étape par étape).
+## Ce qui attend (Yoni ou Malik)
 
-## Accueil
-- [x] Écran de chargement : le monogramme BRT. → **OK** — le monogramme qui se dessine, retiré dès que la page est prête.
-- [x] Ouverture : la mise en scène musée (voir le prompt du 28/11, partie 1). → **CORRIGÉ** (28/11) — l'écrin Sirius (vraie photo) sur le socle bas au centre, 6 bustes réels en V (Genki Dama, MT — Nexus Cross, Baguette Cuban, Loïs Openda, Safi Link, Butterfly), spots du dessus, ombres sur les socles ; bulle au survol, page au clic ; iPhone : écrin au centre, glissement pour les autres. Choix des pièces dans l'admin (« Textes de l'accueil »). **ATTEND YONI** : valider les 6 pièces.
-- [x] Les blocs avec une pièce : la pièce d'un côté et son texte de l'autre, en alternant. Chaque texte se modifie dans l'admin. → **OK** — pièce d'un côté, texte de l'autre, en alternance ; textes modifiables dans l'admin.
-- [x] Ordre : la Maison → Dragon Ball (le mécanisme, la boule qui tourne) → les grandes commandes (Inter, Stuttgart) → une sélection équilibrée (pas que du foot) → Press → The House → Beyond the Creation. → **OK** — The House (Butterfly) → Dragon Ball et les mécanismes → Inter, Stuttgart → sélection → Press → The House → Beyond the Creation.
-- [x] Le petit rond du mécanisme : le film recadré dans le rond, la sphère au milieu. → **OK** — le film recadré dans le rond, la sphère au milieu.
-- [x] Phrase d'accroche : « We don't begin with what has been done. We begin with what could be. » → **OK** — mot pour mot.
+- **ATE-09** (ATTEND YONI) : la section est prête et cachée : il manque la liste des techniques de sertissage (noms, une phrase, une photo)
+- **INT-15** (ATTEND YONI) : la « photo 2 » sans filigrane (photo-2-v2.jpeg) n'est jamais arrivée, et il faut l'accord du photographe : la photo actuelle est gardée
+- **JER-06** (ATTEND YONI) : aucun film de fabrication du maillot : pas de lien vers l'Atelier tant qu'il n'y en a pas
+- **T9-05** (ATTEND YONI) : la frise est en ligne ; il manque les photos des étapes 1 à 4 du T
+- **HOU-01** (ATTEND YONI) : sa bio raccourcie et ses photos par chapitre (un chapitre sans photo n'en affiche pas)
+- **PRE-01** (ATTEND YONI) : ATTEND LE LIEN BILD : l'article du 24/09/2025 garde la 1re place mais reste caché tant que son lien manque
+- **PAT-09** (ATTEND YONI) : ses conditions commerciales et son échéancier, à écrire dans l'admin (Private Atelier → Réglages)
+- **PAT-11** (ATTEND YONI) : confirmer le calcul de l'acompte (50 % du total, les 1 000 € de design comptés dedans)
+- **PAT-12** (EN COURS) : prêt et testé avec un faux Stripe ; attend le compte Stripe de la société de Yoni et ses clés (Malik)
+- **PAT-13** (EN COURS) : reçus et e-mails prêts ; en service avec les clés Stripe et la boîte e-mail (Malik)
+- **PAT-18** (EN COURS) : prêtes ; sans boîte e-mail réglée, les e-mails restent lisibles dans l'admin (Malik : SMTP)
+- **PAT-23** (EN COURS) : prêt et testé ; interrupteur éteint tant que la clé OpenAI n'est pas réglée sur le serveur (Malik)
+- **PAT-24** (EN COURS) : message affiché dans le studio ; même interrupteur
+- **PAT-25** (EN COURS) : limites réglables dans l'admin ; même interrupteur
+- **PAT-26** (EN COURS) : les métaux autorisés sont faits ; limiter les pierres sur la 3D n'est pas encore possible
 
-## Atelier
-- [x] Plus de défilement plein écran image par image (« des fois tu es entre deux images »). Plus de rupture noir et blanc avec le reste du site. → **CORRIGÉ** (28/11) — les 4 chapitres en mise en page magazine (photo d'un côté, texte de l'autre, en alternance), photos fixes en couleurs, défilement normal ; plus de sépia.
-- [x] L'atelier avec 4 artisans (fond IA), le clic sur un artisan ouvre la fabrication « à travers ses yeux », et 4 pièces différentes à chaque visite (prompt du 28/11, partie 2). → **CORRIGÉ** (28/11) — survol : lumière et nom de la pièce ; clic : on s'approche de l'établi puis la fabrication s'ouvre ; 4 pièces différentes à chaque visite, jamais deux fois les mêmes de suite ; arrivée depuis une pièce : sa fabrication s'ouvre seule. iPhone : 2 artisans à l'écran, glissement. Emplacement prêt pour de futures boucles vidéo des artisans.
-- [x] Le fond de la fenêtre de fabrication est l'atelier (demandé avant le 28/11 et pas fait). → **CORRIGÉ** (28/11) — le décor de l'atelier, flouté et assombri.
-- [x] À suivre façon YouTube. En fin de film : « Enter the World » ou le film suivant. → **OK** — « Up next » à droite ; en fin de film « Enter the World » ou le film suivant.
-- [x] Engineering the Extraordinary : la boule Dragon Ball, la croix MT qui tourne, les bagues qui s'ouvrent. → **OK** — inchangé.
-- [x] The Art of Setting : les techniques de sertissage. **ATTEND YONI** (il envoie la liste des techniques). → **ATTEND YONI** — section prête (`src/data/artOfSetting.ts`), cachée tant que la liste des techniques n'est pas là.
-- [x] Tout reste dans l'Atelier, pas de nouvelle entrée de menu. → **OK** — aucune entrée de menu ajoutée.
+## 1. Règles pour toutes les pages (GEN)
 
-## Signature Trunks
-- [x] Même socle de marbre noir, même lumière dorée du dessus, même taille et même place pour tous les écrins. → **OK** — 9 écrins sur le même socle et la même lumière ; Dragon Ball et The Hand gardent leur caméra basse : **ATTEND YONI** (les passer sur la même mise en scène ?).
-- [x] Stuttgart : détourage net, la bonne face, la bonne ouverture. The Hand Cube ne commence pas sur une boîte noire. Tulips stable. → **OK** — DFB-Pokal Display remis en scène le 27/11 ; The Hand Cube et Tulips vérifiés à l'écran.
-- [x] La boîte reste ouverte pendant la galerie. « Enter the world » discret, seulement si la page de la pièce existe. → **OK**.
+- **GEN-01** — *date / source* : appels du 23 au 25/11 (liste, « Règles générales ») — *page* : tout le site
+  - *mots de Yoni* : (résumé de la liste) « « Le luxe ne crie pas » : minimaliste, 2 polices, la pièce parle d'elle-même. »
+  - *redit* : 28/11 (accueil 28-11 § 2 : « Garde l'alternance gauche / droite et le calme « luxury does not shout » »).
+  - **État** : **FAIT** — deux polices, la pièce d'abord ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GEN-02** — *date / source* : 27/11 01 h 18, vocal WhatsApp (Audio 2026-11-27 at 01.18.57) ; repris GENERAL / vague 1 § A1 — *page* : tout le site (titres et textes)
+  - *mots de Yoni* : « Petite parenthèse, je trouve que tous les titres et toutes les écritures, que ce soit explicatif ou vraiment partout en fait, je trouve qu'elles sont très très très fines donc minimalistues mais je pense qu'il faut que elles soient juste à rien [= un rien] plus épais, or que ce soit bien lisible parce que là, je pense que c'est très très fin. »
+  - **État** : **FAIT** — corps 500, texte à côté des pièces en 17 px ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-vision-iphone.jpg`
+- **GEN-03** — *date / source* : 26/11 22 h 24, vocal WhatsApp (Audio 2026-11-26 at 22.24.25) ; repris GENERAL § A2 — *page* : toutes les pages de pièces (texte à côté du film, légendes des détails)
+  - *mots de Yoni* : « Et aussi, à côté de chaque description de la bague, il faut mettre une autre typographie pour que ce soit l'isible [= lisible] d'un clin d'œil et pas aussi petit. Même si on est dans du minimalisme, peut-être une autre typographie ou un peu plus bold, je sais pas, à voir quelque chose qui va bien dans l'ensemble. »
+  - *relayé* : 27/11 (corr. 27-11 § 3 : « Yoni demande exactement l'inverse : des textes plus lisibles » ; accroches, phrases de fin, sous-titres des sections et lignes Motif / Structure du Jersey « au moins à la taille du texte de la Vision »).
+  - **État** : **FAIT** — texte à côté des pièces plus grand et plus épais ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-iphone.jpg`
+- **GEN-04** — *date / source* : 26/11 21 h 09, vidéo WhatsApp (Video 2026-11-26 at 21.09.04) ; repris GENERAL § A3, § E (Dragon Ball), § F (« garde la typographie gothique ») — *page* : titre de la pièce dans chaque univers
+  - *mots de Yoni* : « Et je pense aussi sur chaque thème, tu as mis une typographie propre à Dragon Ball Z, ici, le Gotic, T, la Chantée, tu as aussi mis quelque chose de spécial. Je pense qu'on peut quand même garder la typographie, ça fait quelque chose de plus dans l'univers. »
+  - *relayé* : R 28-11 § C12 (« chaque univers garde sa police »).
+  - **État** : **FAIT** — chaque univers garde la police de son titre ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-top-iphone.jpg`
+- **GEN-05** — *date / source* : 26/11 21 h 26, vocal WhatsApp (Audio 2026-11-26 at 21.26.04) ; repris GENERAL § A4 — *page* : titre du haut de chaque page de pièce
+  - *mots de Yoni* : « Alors, dans le titre de la présentation du bijou, je crois pas que c'est nécessaire de montrer que c'est pour Kevin Shad [= Schade]. Je pense qu'il faut montrer pour qui il fait les bijoux, en tout temps, sous de la page [= en bas de la page], parce que ça n'a pas d'importance pour qui il s'est fait. À part, c'est quelque chose de très personnel, comme un nom, comme Oka par exemple, ou comme le truc en t-shirt. mais je pense que c'est mieux de mettre en bas et pas de mettre dans le titre. »
+  - *application (résumé du prompt)* : « Retire le nom : Dragon Ball : le titre devient « DRAGON BALL PENDANT » ; Kevin Schade — Twisted Link Chain ; Marcus Thuram — Snowflake Pendant ; Marcus Thuram — Iced Signet Ring. Garde le nom : Noah Okafor (OKA Nameplate, Jersey, Octagon) ; Marcus Thuram — T9 Pendant ; Kenan Yildiz — Celebration Pendant ; les autres pièces de Marcus Thuram qui sont un T (Thorned T, T-Monster, Ruby T) ; les bagues de club (Inter, Stuttgart) … Pour qui est la pièce se dit en bas de la page : « Created Exclusively for … ». » (Dragon Ball : remplacé par GKD-04.)
+  - **État** : **FAIT** — le client en bas de page, dans le titre seulement pour les pièces très personnelles ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-iphone.jpg`
+- **GEN-06** — *date / source* : 26/11 21 h 44, vidéo WhatsApp (Video 2026-11-26 at 21.44.47) ; repris GENERAL § A5 — *page* : toutes les pages de pièces (premier film)
+  - *mots de Yoni* : « Et chaque, donc quand tu rentres dans un univers, donc tu as la pièce, et puis tu as la première vidéo, et la vidéo en fait c'est le produit fini. Donc c'est pas behind the creation, on n'est pas encore dans behind the creation, on est toujours dans la présentation de la pièce, que ce soit dans n'importe quel univers, première vidéo égale à présentation de la pièce. Donc... peut-être définir la vision ou de ce quoi le projet derrière la pièce comme avant on a fait Dragon Ball Z. »
+  - *repris (résumé du prompt)* : « Le bloc film + texte s'appelle partout « THE VISION BEHIND THE CREATION », jamais « Behind the Creation ». La fabrication, c'est le lien vers l'Atelier en fin de page. »
+  - **État** : **FAIT** — « The Vision Behind the Creation » partout ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-vision-iphone.jpg`
+- **GEN-07** — *date / source* : 26-27/11, textes et retours de Yoni (GENERAL / vague 1 § A6) — *page* : Every Angle, toutes les pages de pièces
+  - *mots de Yoni* : (résumé du prompt) « « Every Angle » sur chaque page : 4 photos choisies d'abord, puis un bouton « SEE MORE » qui montre les autres. La 1re photo est toujours la pièce entière, de face. Les photos sont de taille égale et équilibrée. »
+  - *redit* : 27/11 (PA 27-11, chaque page : « 4 photos de taille égale, jamais trop grandes ») ; 28/11 (R 28-11, règle commune : « Every Angle = 4 photos de taille égale, jamais trop grandes, puis SEE MORE ») ; liste : « Jamais deux fois la même photo sur une page. »
+  - **État** : **FAIT** — 4 photos égales, la pièce entière de face d'abord, puis See More ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-angles-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-angles-iphone.jpg`
+- **GEN-08** — *date / source* : 26-27/11 (GENERAL § A7) — *page* : toutes les pages de pièces
+  - *mots de Yoni* : (résumé du prompt) « Les sections ne répètent pas la même information. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-vision-iphone.jpg`
+- **GEN-09** — *date / source* : 27/11 13 h 08, vidéo WhatsApp (citée dans PA 27-11 § A1) — *page* : ordre de toutes les pages de pièces
+  - *mots de Yoni* : (résumé du prompt) « sur certaines pages (T9, OKA…), on a l'univers puis directement Every Angle, puis le film. » → « La règle, pour chaque page de pièce sans exception : Hero Universe → The Vision Behind the Creation → Every Angle → le reste. Elle remplace les ordres donnés avant pour T9, OKA Nameplate, Octagon et toutes les autres pages. »
+  - *redit* : R 28-11 (« Règle commune à toutes les pages de pièces »).
+  - **État** : **FAIT** — la Vision toujours juste après l'ouverture (test sur toutes les pages) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-vision-iphone.jpg`
+- **GEN-10** — *date / source* : 28/11, appel (appel 28-11 § 3.2) ; même demande que BGC-01 (27/11 22 h 47), déjà étendue à tous les univers dans R 28-11 § B3 — *page* : univers du haut de toutes les pages de pièces, chaînes comprises
+  - *mots de Yoni* : (en montrant Genki Dama et le Butterfly) « ce qui est très important, c'est de montrer l'entièreté de la pièce » ; « les pièces qui sortent d'en haut comme ça, je ne pense pas que ce soit une bonne idée ».
+  - *repris (résumé du prompt)* : « Supprime le mode « coupé en haut » … sur tous les univers, chaînes comprises. Chaque pièce est entière, chaîne et bélière comprises, plus bas, comme avant. »
+  - *relayé* : R 28-11 § C8 (D&E « Même règle que B3 ») et § C9 (chaînes coupées net en haut) ; corr. 28-11 § 1 (MT — Nexus Cross : « Applique la règle de Yoni (Baguette Cross) ») ; audit 28-11 soir § 9 (« White Cuban, Butterfly et FAM sont encore suspendus depuis le haut de l'écran »).
+  - **État** : **FAIT** — plus aucune pièce tirée du haut de l'écran : entières, sous le menu, à 1280, 1440, 1920 et sur iPhone (test sur les 43 pages) ; planche « pieces-entieres ». Les chaînes n'ont pas de photo posée entière : le haut (autour du cou du buste) se fond dans l'univers — une photo de chaque chaîne posée entière reste à demander ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/butterfly-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/butterfly-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/baguette-cuban-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/baguette-cuban-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/safi-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/safi-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bgc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bgc-top-iphone.jpg`
+- **GEN-11** — *date / source* : 26-27/11 (GENERAL § E, pour Dragon Ball : « Pareil sur téléphone, petit ordinateur et grand écran. ») ; règle générale dans la liste — *page* : tous les univers
+  - *mots de Yoni* : (résumé de la liste) « Les décors tombent pareil sur téléphone, petit ordinateur et grand écran. »
+  - **État** : **FAIT** — planche « pieces-entieres » (1440, 1920, iPhone) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/n14-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/n14-top-iphone.jpg`
+- **GEN-12** — *date / source* : appels du 23 au 25/11 (liste, « Règles générales ») — *page* : toutes les photos
+  - *mots de Yoni* : (résumé de la liste) « Loupe HD dans le cadre de la photo seulement, avec plus et moins. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gen-loupe-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gen-loupe-iphone.jpg`
+- **GEN-13** — *date / source* : appels du 23 au 25/11 (liste) ; repris en règle dans chaque prompt — *page* : tout le site
+  - *mots de Yoni* : (résumé de la liste) « Aucune image IA présentée comme une vraie pièce. Les photos de clients qui portent leur pièce vont dans les pages. »
+  - **État** : **FAIT** — les décors IA (salle du musée, atelier, univers) sont des décors ; tous les bijoux sont de vraies photos ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`
+- **GEN-14** — *date / source* : liste ; GENERAL (règles : « Une vidéo n'a jamais de son automatique : image d'attente élégante, bouton lecture. ») — *page* : toutes les vidéos
+  - *mots de Yoni* : (résumé de la liste) « Vidéos : jamais de son automatique, une image d'attente nette, un bouton lecture. »
+  - *redit* : 28/11, appel (images d'attente noires de Genki Dama et de VfB : voir GKD-08, VFB-05).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-reveal-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-reveal-iphone.jpg`
+- **GEN-15** — *date / source* : 27/11 01 h 50, vidéo WhatsApp (Video 2026-11-27 at 01.50.31, sur la page Michy Batshuayi — Butterfly Pendant) ; repris corr. 27-11 § 12 — *page* : univers du haut de chaque page de pièce
+  - *mots de Yoni* : « Ce qui serait pas mal aussi c'est de pouvoir cliquer ici dans l'univers prochain sans devoir sortir pour aller dans un autre univers. Donc ça veut dire que là t'as toujours un bouton ici et là pour aller dans les univers qui sont juste avant parce que moi par exemple quand je vais aller dans l'univers précédent je dois cliquer ici tac pour aller par exemple ici. Tu vois ? Alors que ce serait bien si je puisse aller de là dans un autre univers. »
+  - *repris (résumé du prompt)* : « un bouton discret à gauche (pièce précédente) et à droite (pièce suivante) … L'ordre est celui de la liste des créations, en boucle. Le passage d'un univers à l'autre est un fondu élégant, sans recharger brutalement la page. »
+  - **État** : **FAIT** — flèches sur les côtés (ordinateur), deux boutons en bas (iPhone) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GEN-16** — *date / source* : 28/11, appel (appel 28-11 § 3.1) — *page* : bas de chaque page de pièce
+  - *mots de Yoni* : « dans chaque pièce, on avait les étapes, et ça, on l'a perdu »
+  - *repris (résumé du prompt)* : « Remets-les tout en bas de chaque page de pièce qui en a, juste avant le lien vers l'Atelier : une frise sobre (croquis → 3D → fabrication → sertissage → finition), avec la loupe. Puis le lien : « Discover the making of in The Atelier ». À côté du lien, l'artisan de l'atelier … en vignette, pour donner envie d'entrer. »
+  - **État** : **FAIT** — frise des étapes en bas de chaque pièce qui en a, avec la loupe, puis le lien vers l'Atelier et son artisan ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-etapes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-etapes-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/as-etapes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-etapes-iphone.jpg`
+- **GEN-17** — *date / source* : 27/11 (corr. 27-11 § 11) — *page* : toutes les pièces détourées (univers, accueil, listes, « Your vision. Your universe »)
+  - *mots de Yoni* : (résumé du prompt) « Malik et Yoni voient des pièces pas détourées et d'autres mal détourées. » → « chaque pièce montrée sur un univers, sur l'accueil, dans les listes ou dans « Your vision. Your universe » est un détourage propre de sa vraie photo ».
+  - **État** : **FAIT** — planche « pieces-entieres » ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/butterfly-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/butterfly-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-top-iphone.jpg`
+- **GEN-18** — *date / source* : 28/11 (R 28-11, partie A) — *page* : tout le site (vitesse)
+  - *mots de Yoni* : (résumé du prompt) « Malik et Yoni : « le site est lent, on a du mal à naviguer dessus », sur des connexions différentes. »
+  - **État** : **FAIT** — mesuré en ligne le 28/11 : arrivée 1,7 s (fibre), 2,0 s (4G) ; docs/vitesse-28-11.md
+- **GEN-19** — *date / source* : 28/11, appel (introduction de appel 28-11) — *page* : toutes les pages (vérification de chaque note)
+  - *mots de Yoni* : « beaucoup de notes ne sont pas reprises »
+  - *repris (résumé du prompt)* : « Il passe des heures à les écrire. Des détails sont oubliés qu'un humain aurait vus tout de suite, par exemple la photo coupée dans « The Story Behind the Ring ». » → chaque demande vérifiée à l'écran et cochée.
+  - **État** : **FAIT** — ce registre : chaque demande avec les mots de Yoni, son état et sa capture en ligne
 
-## Pages de pièces (textes déjà envoyés, mot pour mot)
-- [x] **Genki Dama (Dragon Ball)** : → **CORRIGÉ** (28/11) — titre sur 3 lignes, univers bleu gardé ; la pièce entière et plus basse, la sphère entière sous le menu qui respire au-dessus d'elle (son fond refait depuis la version téléphone où la sphère est entière) ; Vision, Composition, The Art of Detail ; image d'attente = le pendentif net (plus de noir).
-  - titre sur 3 lignes (PENDANTS / GENKI DAMA / The Energy of All / « A one-of-one creation for Kevin Schade ») ;
-  - univers bleu ;
-  - **la pièce entière et plus basse, la sphère visible qui « respire » (28/11)** ;
-  - Vision, Composition, Matériaux ;
-  - image d'attente du film non noire.
-- [x] **VfB Stuttgart** : → **OK** — Vision, Art of Detail, Composition ; Every Angle commence par la bague entière de face ; iPhone : le stade de nuit ; image d'attente = la bague (le film démarre à 6,55 s, après l'écrin et le joueur).
-  - Vision, Art of Detail (3), Composition ;
-  - la 1re photo d'Every Angle est la bague entière de face ;
-  - fond iPhone : le stade ;
-  - **image d'attente du film = la bague, pas l'écrin avec le joueur**.
-- [x] **Inter Milan** : → **CORRIGÉ** (28/11) — la photo de Yoni avec Marcus Thuram et Marko Arnautović montrée entière dans ses propres proportions (têtes, pieds, écrin), plus aucun visage coupé ; le reste OK (premier or, ordre des sections, Art of Detail 01 à 06). **ATTEND YONI / MALIK** : la version envoyée sur WhatsApp le 28/11 (`.local/yoni-2811/inter/histoire-milan.jpeg`, pas encore enregistrée : la photo actuelle est recadrée) et la « photo 2 » sans filigrane (`.local/yoni-2711/inter/photo-2-v2.jpeg` absente, accord du photographe).
-  - le premier or ;
-  - Vision, Composition, Art of Detail (01 à 06, sans « Six Months ») ;
-  - Story Behind the Ring → In the Hands of the Champions (film + 4 photos + View All) → Art of Presentation (3 ou 4 photos + lien Signature Trunks) → Behind the Creation → Press ;
-  - **photo de l'histoire recadrée correctement (aujourd'hui coupée) ou remplacée par la photo envoyée par Yoni le 28/11** ;
-  - « photo 2 » sans filigrane.
-- [x] **Kenan Yildiz** : texte Vision ; la pièce au moins 30 % plus grande dans l'univers ; le fond moins exposé. → **OK** — texte Vision mot pour mot ; pièce en grand (« large », +30 % demandé le 23/11), stade assombri.
-- [x] **OKA Nameplate** : Vision, Composition, Art of Detail 01 à 05, Discover the Cuban Chain. → **OK** — Vision, Composition, Art of Detail 01 à 05, Discover the Cuban Chain.
-- [x] **Jersey (OKA 4)** : Trophy Room, Vision, Composition, Art of Detail (8), The Moment of Reveal (film de Dubaï + 2 photos), film de la pièce finie avec une image d'attente claire. → **OK** — Trophy Room, Vision, Composition, Art of Detail, The Moment of Reveal (film de Dubaï + 2 photos), image d'attente claire (le film démarre à 5 s). **ATTEND YONI** : l'original HD du film de Dubaï (copie WhatsApp 720p).
-- [x] **Octagon** : Octagon Gallery, Vision, Composition, Art of Detail 01 à 04, chaînes, Berete Circle. → **OK** — Octagon Gallery, Vision, Composition, Art of Detail 01 à 04, chaînes, Berete Circle.
-- [x] **T9 Pendant** : nom partout, Vision, Composition, Art of Detail 01 à 05, The Evolution of a Signature. → **OK** — nom partout, Vision, Composition, Art of Detail, The Evolution of a Signature. **ATTEND YONI** : les photos des étapes 1 à 4 du T.
-- [x] **AngeL Pendant** : nom exact, sans contour noir, film iCloud, Vision, Composition, Art of Detail 01 à 05, photo portée. → **OK** — « AngeL » exact, sans halo noir, film iCloud, textes mot pour mot, photo portée.
-- [x] **AS Pendant** : univers « The Signature », Vision, Composition, Art of Detail, tennis chain, lien vers la bague de Stuttgart. → **OK** — univers « The Signature », textes, tennis chain, lien vers la bague de Stuttgart.
-- [x] **JL Pendant** : photo portée « JL + 14 mm Cuban ». → **OK** — « JL + 14 mm Cuban » en tête des photos portées.
-- [x] **Samuel Ballet — Jesus Piece** et **MT — NEXUS CROSS** : textes du 28/11, la bélière entière. → **OK** — textes du 28/11 mot pour mot, la bélière entière (MT : ouverture sur la croix seule). **ATTEND YONI** : les originaux HD des photos de Ballet (tirées de son film 4K).
-- [x] **Baguette Cross** : entière. **N14** : constellations à gauche. **FAM** : les 12 photos HD, sans texte de story. → **OK** — Baguette Cross entière, N14 avec ses deux constellations à gauche, FAM avec les 12 photos de Yoni et sans la story « You won bro ».
-- [x] **Montres** : **ATTEND YONI** (garder les photos de poignet ou des photos studio ; la Skeleton Watch est-elle une image IA ?). → **ATTEND YONI** — photos des montres de Tajon et de Radja seules (aujourd'hui une vraie photo au poignet dans un cadre fin) ; la Skeleton Watch de Thuram vient d'une vraie story (pas une image IA).
+## 2. Accueil (ACC)
 
-## Autres pages
-- [x] Bespoke Journey : compris en 5 secondes, en images ; comment commander et combien de temps (environ 10 semaines) ; The Private Atelier. → **OK** — six étapes en images, « How is the price set? », environ dix semaines, The Private Atelier.
-- [x] The House : photo par chapitre. **ATTEND YONI** (bio raccourcie et photos ; il la fait en dernier). → **ATTEND YONI** — bio raccourcie et photos par chapitre (un chapitre sans photo n'affiche rien).
-- [x] Press : BILD en premier, puis goal.com et les autres. → **ATTEND YONI** — BILD garde la 1re place mais reste caché tant que son lien manque ; goal.com, Stuttgarter Nachrichten et Daily Mail en ligne.
-- [x] Créations : grille 3 par 3, menu déroulant (Pendentifs > Jesus Pieces…). → **OK** — menu déroulant (Pendentifs > Celebration, Cross, Name, Letter, Jesus Pieces…) ; 4 pièces par ligne sur ordinateur depuis l'appel du 23-24/11 (demande de Yoni, après la grille 3 par 3), 2 sur iPhone.
-- [x] Menu complet à la taille du MacBook de Yoni (pas les 3 traits). → **OK** — menu complet dès 1 024 px (vu à 1280 et 1440).
+- **ACC-01** — *date / source* : 26/11 21 h 05, vidéo WhatsApp (Video 2026-11-26 at 21.05.54) ; repris GENERAL § B1 — *page* : accueil, écran de chargement
+  - *mots de Yoni* : « Alors, un page d'accueil, oublie pas de faire en sorte que c'est mon logo qui charge. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-loader-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-loader-iphone.jpg`
+- **ACC-02** — *date / source* : 26/11 21 h 05, même vidéo ; repris GENERAL § B2 — *page* : accueil, blocs avec une pièce
+  - *mots de Yoni* : « Ça c'est une chose, ici la première page, ce serait bien que peut-être ce bijou là, on le met par exemple à droite ou à gauche et qu'on met l'écriture d'escriptif [= descriptive] à côté. Donc si le bijou il est ici, on le mettra ici. au lieu d'avoir du vide ici et là. Ça c'est la première chose à faire. » … « Et alors ça a la même chose ici, on peut mettre par exemple ici et donner quelque chose d'explicatif ici. Je vais commencer à travailler tous les textes et je vais tout envoyer, même chose pour la bag [= bague], etc. »
+  - *repris (résumé du prompt)* : « place la pièce à gauche ou à droite (en alternant) et mets à côté un court texte descriptif … Yoni enverra ses propres textes plus tard. Prévois que chaque texte se change dans l'admin. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-maison-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-maison-iphone.jpg`
+- **ACC-03** — *date / source* : 26/11 21 h 05, même vidéo ; repris GENERAL § B3 ; précisé 27/11 (PA 27-11 § A7) ; revérifié 28/11 (R 28-11 § B9) — *page* : accueil, bloc du mécanisme (le petit rond)
+  - *mots de Yoni* : « Ensuite ici aussi, essaie de faire en sorte que ça remonte un peu plus vers le haut. Donc la loupe reste exactement la volet [= là où elle est], mais l'image que tu as pris, tu la mets... En fait, tu vois la boule, elle s'arrête ici, il faut qu'elle soit ici la boule. Comme ça on voit bien tout tout... le tout. »
+  - *précisé (résumé du prompt, PA 27-11 § A7)* : « Le 26/11, Yoni voulait qu'on recadre ce qu'on voit DANS le petit rond … Il ne voulait pas qu'on déplace le visuel entier, ni le rond. » → « plus de bande noire inutile en haut du rond, et la boule qui tourne bien centrée et visible en entier ».
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-mecanisme-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-mecanisme-iphone.jpg`
+- **ACC-04** — *date / source* : 28/11 (accueil 28-11 § 1, « Retour de Yoni et Malik ») ; remplacé le même jour par ACC-07 (musée) — *page* : accueil, photo d'ouverture (écrin Sirius)
+  - *mots de Yoni* : (résumé du prompt) « la photo d'ouverture remplit l'écran d'un bord à l'autre, sans cadre visible » ; « Ce qui va : la position et la taille de l'écrin à l'écran sont parfaites. Ne les change pas. »
+  - **État** : **FAIT** — remplacée le 28/11 par la salle de musée (ACC-07) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+- **ACC-05** — *date / source* : 28/11 (accueil 28-11 § 2) — *page* : accueil, grandes sections (Butterfly, The Mechanism, Inter, VfB)
+  - *mots de Yoni* : (résumé du prompt) « Yoni veut qu'on comprenne davantage chaque pièce, avec plus de photos et de contexte. Garde l'alternance gauche / droite et le calme « luxury does not shout » : sur ordinateur, une section reste un écran au maximum. » ; par section : « une image principale ; 2 à 4 vraies images secondaires … une ou deux phrases de plus, prises mot pour mot dans les textes de Yoni … son lien « Enter the World ». Jamais deux fois la même image sur la page. » (§ 2e : « The Creations : Ne change rien. »)
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-maison-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-maison-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-inter-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-inter-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-vfb-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-vfb-iphone.jpg`
+- **ACC-06** — *date / source* : 28/11 (accueil 28-11 § 3) — *page* : accueil, après Press
+  - *mots de Yoni* : (résumé du prompt) « Ajoute une section entre Press et la suite : titre « The House » ; le portrait de Yoni … 4 à 6 lignes ; un lien « Discover the House » vers /about. Le contenu vient uniquement des chapitres validés de la page The House … Même résumé dans les 6 langues ».
+  - **État** : **FAIT** — résumé fait de phrases de la page The House : à valider par Yoni ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-house-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-house-iphone.jpg`
+- **ACC-07** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, ouverture « musée »
+  - *mots de Yoni* : « Garder l'écrin Sirius au centre : c'est « le travail final, avec le packaging ». »
+  - *repris (résumé du prompt)* : « Autour et derrière, des mannequins noirs (les bustes des photos de Yoni) qui portent ses pièces phares, posés sur des socles de musée et disposés en triangle (en V) qui s'enfonce en profondeur. Éclairage de musée : un spot du dessus par socle, tout le reste dans le noir. » ; « Garde la signature « Made by us. Inspired by you. » et « Discover More » sur le sol. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+- **ACC-08** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, ouverture « musée »
+  - *mots de Yoni* : « je ne veux pas que ça donne l'impression que je vends des coffrets »
+  - *repris (résumé du prompt)* : « L'accent est sur les bijoux. … L'écrin peut donc être un peu plus petit qu'aujourd'hui, pour que les mannequins se voient. »
+  - **État** : **FAIT** — l'écrin plus petit, les bustes devant ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+- **ACC-09** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, ouverture « musée »
+  - *mots de Yoni* : « il ne faut pas que ça ait l'air juste collé »
+  - *repris (résumé du prompt)* : « Tout doit avoir l'air photographié ensemble, dans la même pièce … Même lumière du dessus, mêmes noirs, ombres de contact sur les socles, flou léger pour les socles du fond, échelles cohérentes, même grain. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+- **ACC-10** — *date / source* : 28/11, appel (appel 28-11 § 1, décidé par Yoni et Malik) — *page* : accueil, mannequins
+  - *mots de Yoni* : (résumé du prompt) « Chaque mannequin est un lien : au survol, une petite bulle s'ouvre au-dessus, avec un aperçu de l'univers de la pièce (son image d'univers, son nom) ; au clic, on va sur la page de la pièce ; sur iPhone, un toucher ouvre la bulle, un deuxième ouvre la page. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-bubble-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-bubble-iphone.jpg`
+- **ACC-11** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, choix des pièces des mannequins
+  - *mots de Yoni* : (résumé du prompt) « uniquement de vraies photos de pièces portées sur les bustes noirs » ; « Choisis 5 ou 6 pièces phares de Yoni, avec de vraies photos sur buste, en équilibrant pendentifs et chaînes (pas que du foot) … Liste ton choix dans le compte rendu pour que Yoni valide. Le choix des pièces se change dans l'admin. »
+  - **État** : **FAIT** — Genki Dama, MT — Nexus Cross, Baguette Cuban, Loïs Openda, Safi Link, Butterfly (modifiable dans l'admin) : à valider par Yoni ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+- **ACC-12** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil sur iPhone
+  - *mots de Yoni* : (résumé du prompt) « Sur iPhone, une version verticale : l'écrin au centre, 2 ou 3 mannequins visibles ; les autres accessibles par un léger glissement horizontal. »
+  - *relayé* : audit 28-11 soir § 9 (« sur l'accueil iPhone, l'écrin est coupé à droite »).
+  - **État** : **FAIT** — sur iPhone : l'écrin au centre et les deux bustes du fond entiers, glissement pour les autres ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+- **ACC-13** — *date / source* : 27/11, cahier des charges de Yoni (PA 27-11 § B9.2) — *page* : accueil
+  - *mots de Yoni* : (texte à afficher, mot pour mot) « BEYOND THE CREATION / An exclusive journey into the making of your jewellery. » ; (résumé du prompt) « Lien vers la section de The Bespoke Journey. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-beyond-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-beyond-iphone.jpg`
+- **ACC-14** — *date / source* : appels du 23 au 28/11 (liste, « Accueil ») — *page* : accueil, ordre des sections
+  - *mots de Yoni* : (résumé de la liste) « Ordre : la Maison → Dragon Ball (le mécanisme, la boule qui tourne) → les grandes commandes (Inter, Stuttgart) → une sélection équilibrée (pas que du foot) → Press → The House → Beyond the Creation. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-maison-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-maison-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-mecanisme-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-mecanisme-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-inter-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-inter-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-selection-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-selection-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-press-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-press-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-house-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-house-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-beyond-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-beyond-iphone.jpg`
+- **ACC-15** — *date / source* : appels du 23 au 25/11 (liste, « Accueil ») — *page* : accueil, phrase d'accroche
+  - *mots de Yoni* : (résumé de la liste) « Phrase d'accroche : « We don't begin with what has been done. We begin with what could be. » »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-maison-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-maison-iphone.jpg`
+
+## 3. Menu et navigation (NAV)
+
+- **NAV-01** — *date / source* : appels du 23 au 25/11 (liste, « Autres pages ») — *page* : menu
+  - *mots de Yoni* : (résumé de la liste) « Menu complet à la taille du MacBook de Yoni (pas les 3 traits). »
+  - **État** : **FAIT** — menu complet dès 1 024 px ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/cre-menu-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/cre-menu-iphone.jpg`
+- **NAV-02** — *date / source* : 27/11, cahier des charges de Yoni (PA 27-11 § B1 et § B9.3) — *page* : menu et pied de page
+  - *mots de Yoni* : (résumé du prompt) « Une entrée discrète « CLIENT ACCESS » dans la navigation, et dans le pied de page sur iPhone. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+
+## 4. The Creations (CRE)
+
+- **CRE-01** — *date / source* : appels du 23 au 25/11 (liste, « Autres pages ») — *page* : Créations
+  - *mots de Yoni* : (résumé de la liste) « Créations : grille 3 par 3, menu déroulant (Pendentifs > Jesus Pieces…). »
+  - **État** : **FAIT** — remplacé par CRE-02 (4 par ligne) ; menu déroulant gardé ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/cre-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/cre-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/cre-menu-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/cre-menu-iphone.jpg`
+- **CRE-02** — *date / source* : appel du 23-24/11 (liste, colonne état) — *page* : Créations ; remplace la grille 3 par 3 de CRE-01
+  - *mots de Yoni* : (résumé de la liste) « 4 pièces par ligne sur ordinateur depuis l'appel du 23-24/11 (demande de Yoni, après la grille 3 par 3), 2 sur iPhone. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/cre-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/cre-top-iphone.jpg`
+
+## 5. The Atelier (ATE)
+
+- **ATE-01** — *date / source* : 25/11 (version immersive, vidéo de référence WhatsApp Video 2026-11-25 at 17.34.12) ; rappelé 26-27/11 (GENERAL § D1) ; remplacé par ATE-03 le 28/11 — *page* : Atelier, les 4 chapitres
+  - *mots de Yoni* : « les images sont toujours là, on devait encore arranger cette partie »
+  - *repris (résumé du prompt)* : « Remplace ces images fixes par de vrais moments filmés tirés des films de fabrication du site, en boucle, sans son, plein écran, comme une visite dans l'atelier. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-chapitres-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-chapitres-iphone.jpg`
+- **ATE-02** — *date / source* : 26/11 21 h 18, vidéo WhatsApp (Video 2026-11-26 at 21.18.26) ; repris GENERAL § D2 — *page* : Atelier, fenêtre de fabrication
+  - *mots de Yoni* : « Alors ce qui serait intéressant c'est quand tu rentres dans l'atelier d'une pièce par exemple ici tu découvres la pièce mais que comme sur YouTube tu vois quand tu regardes une vidéo on te donne une suggestion d'une autre vidéo similaire que la personne pourrait aimer. Ce serait bien comme ça ça permet la personne qui visite l'atelier pour voir cette pièce de continuer à aller dans l'atelier pour voir une création d'une autre pièce. Et ensuite, quand il aura vu la création de cette pièce-là, systématiquement, il voudra voir le produit fini de cette pièce-là. Et ça fait un peu une loupe [= boucle] pour garder le client occupé dans le site. »
+  - *repris (résumé du prompt)* : « À la fin du film, deux choix : voir la pièce finie (« ENTER THE WORLD », lien vers sa page) ou passer au film suivant. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-fenetre-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-iphone.jpg`
+- **ATE-03** — *date / source* : 28/11, appel (appel 28-11 § 2a et § 2b.3) — *page* : Atelier, les 4 chapitres
+  - *mots de Yoni* : « les images que tu as utilisées sont juste parfaites, sauf que depuis le début je n'aime pas le système où tu scrolles : elles ne s'arrêtent pas exactement à l'image, des fois tu es entre deux images »
+  - *repris (résumé du prompt)* : « mêmes 4 images que Yoni trouve parfaites, en couleurs naturelles (plus de sépia), en photos fixes de bonne taille ; image d'un côté, numéro, titre et phrase de l'autre, en alternant gauche / droite ; défilement normal de la page, sans aucun accrochage ni plein écran. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-chapitres-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-chapitres-iphone.jpg`
+- **ATE-04** — *date / source* : 28/11, appel (appel 28-11 § 2a) — *page* : Atelier
+  - *mots de Yoni* : « visuellement c'est complètement différent » (à propos de « La rupture de couleur : on passe du noir et blanc sépia au noir du site »).
+  - **État** : **FAIT** — plus de noir et blanc ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-chapitres-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-chapitres-iphone.jpg`
+- **ATE-05** — *date / source* : 28/11, appel (appel 28-11 § 2b.1) — *page* : Atelier, haut de la page (atelier aux 4 artisans)
+  - *mots de Yoni* : « quand tu rentres dans l'atelier, tu ressens vraiment que tu es dans l'espace où tout se crée » ; au clic, « tes yeux deviennent ses yeux ».
+  - *repris (résumé du prompt)* : « Chaque artisan est cliquable. Au survol, une lumière douce et une petite étiquette : le nom de la pièce qu'il travaille. Au clic … on s'approche de son établi (zoom doux sur lui), puis la fenêtre de fabrication s'ouvre avec le film de cette pièce … Sur iPhone : l'image recadrée sur 2 artisans, glissement horizontal pour les 4, toucher = ouvrir. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-survol-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-survol-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-iphone.jpg`
+- **ATE-06** — *date / source* : 28/11, appel (appel 28-11 § 2b.1) — *page* : Atelier, artisans
+  - *mots de Yoni* : (résumé du prompt) « Chaque visite montre 4 pièces différentes sur les 4 artisans, tirées parmi les pièces qui ont un film de fabrication. Pas toujours les mêmes, et jamais deux fois la même combinaison de suite ».
+  - **État** : **FAIT** — 4 pièces tirées à chaque visite, jamais les mêmes 4 de suite (test) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`
+- **ATE-07** — *date / source* : 28/11, appel (appel 28-11 § 2b.1) — *page* : Atelier, arrivée depuis une page de pièce
+  - *mots de Yoni* : (résumé du prompt) « Arrivée depuis la page d'une pièce (« Watch the making of », /atelier?piece=<slug>) : on arrive sur cet atelier, et la pièce demandée est sur l'un des 4 artisans, mise en lumière avec son étiquette, puis sa fabrication s'ouvre directement. Les 3 autres artisans ont d'autres pièces. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-depuis-piece-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-depuis-piece-iphone.jpg`
+- **ATE-08** — *date / source* : 28/11, appel (appel 28-11 § 2b.2, 2b.4, 2b.6) ; liste (« Engineering the Extraordinary ») — *page* : Atelier, sections gardées
+  - *mots de Yoni* : (résumé du prompt) « Our Philosophy : ne change pas. » ; « Engineering the Extraordinary : ne change pas (la boule qui tourne, les bagues qui s'ouvrent, la croix qui tourne). » ; « Every piece, its making-of : la grille actuelle reste. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-mecanismes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-mecanismes-iphone.jpg`
+- **ATE-09** — *date / source* : 28/11, appel (appel 28-11 § 2b.5) ; liste — *page* : Atelier, The Art of Setting
+  - *mots de Yoni* : (résumé du prompt) « The Art of Setting : prépare la section (titre et emplacements). Yoni envoie la liste des techniques. Tant qu'elle n'est pas là, la section est cachée. »
+  - **État** : **ATTEND YONI** — la section est prête et cachée : il manque la liste des techniques de sertissage (noms, une phrase, une photo)
+- **ATE-10** — *date / source* : 28/11, appel (appel 28-11 § 2c) ; demande plus ancienne de Yoni (« j'avais demandé ») — *page* : Atelier, fenêtre de fabrication
+  - *mots de Yoni* : « j'avais demandé un background d'atelier »
+  - *repris (résumé du prompt)* : « Son fond est l'atelier (le même décor, flouté et assombri), à la place du brun flou actuel. … Le reste ne change pas : le film vertical au centre, « à suivre » à droite, « Enter the World ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-fenetre-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-iphone.jpg`
+- **ATE-11** — *date / source* : appels du 23 au 28/11 (liste, « Atelier ») — *page* : Atelier / menu
+  - *mots de Yoni* : (résumé de la liste) « Tout reste dans l'Atelier, pas de nouvelle entrée de menu. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`
+
+## 6. Signature Trunks (TRK)
+
+- **TRK-01** — *date / source* : 27/11 01 h 19, vocal WhatsApp (Audio 2026-11-27 at 01.19.44) ; repris GENERAL § C — *page* : Signature Trunks, tous les écrins (grille, galeries, films)
+  - *mots de Yoni* : « oublie pas les détails de signature chunks [= trunks] de faire en sorte que chaque boîte a le même fond et la même plaque tournante. Par exemple, là, celle de Stuttgart et celle de la Bosnie, elles n'ont pas la même que celle à côté de le pendantif. le doigt croisé. Donc il faut qu'il soit tous dans le même fond et que tout soit uniforme en fait. »
+  - *note* : GENERAL l'a repris en « l'écrin de Stuttgart et celui du pendentif aux bras croisés » ; la liste d'avant gardait « Dragon Ball et The Hand gardent leur caméra basse : ATTEND YONI » : repris le 01/12 (voir l'état).
+  - **État** : **FAIT** — les 9 écrins sur le même socle de marbre et sous le même spot (le Dragon Ball Trunk et The Hand Cube depuis le 01/12, films compris). Les galeries « Discover the photos » sont les vraies photos de chaque écrin (non uniformisables) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/trk-grille-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-grille-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-dragon-ball-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-dragon-ball-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-hand-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-hand-iphone.jpg`
+- **TRK-02** — *date / source* : 26/11 21 h 43, vocal WhatsApp (Audio 2026-11-26 at 21.43.11) ; repris GENERAL § C et § F — *page* : Signature Trunks, écrin de Stuttgart (DFB-Pokal 2025 Display) ; aussi page VfB
+  - *mots de Yoni* : « au Stout Guard [= Stuttgart], essayez de bien gérer les cuts, des clean cuts de la box, s'il te plaît. »
+  - *relayé* : corr. 27-11 § 10 (« Fais maintenant le détourage net de l'écrin de Stuttgart et son socle uniforme, à partir des originaux »).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/trk-stuttgart-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-stuttgart-iphone.jpg`
+- **TRK-03** — *date / source* : appels du 23 au 25/11 (liste, « Signature Trunks ») — *page* : Signature Trunks (Stuttgart, The Hand Cube, Tulips)
+  - *mots de Yoni* : (résumé de la liste) « Stuttgart : détourage net, la bonne face, la bonne ouverture. The Hand Cube ne commence pas sur une boîte noire. Tulips stable. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/trk-stuttgart-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-stuttgart-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-hand-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-hand-iphone.jpg`
+- **TRK-04** — *date / source* : appels du 23 au 25/11 (liste, « Signature Trunks ») — *page* : Signature Trunks, galerie d'un écrin
+  - *mots de Yoni* : (résumé de la liste) « La boîte reste ouverte pendant la galerie. « Enter the world » discret, seulement si la page de la pièce existe. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/trk-galerie-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/trk-galerie-iphone.jpg`
+
+## 7.1 Genki Dama (ex-Dragon Ball, Kevin Schade) (GKD)
+
+- **GKD-01** — *date / source* : 26/11 21 h 11, vidéo WhatsApp (Video 2026-11-26 at 21.11.39) ; repris GENERAL § E (« C'est le choix de l'épouse de Yoni ») — *page* : Genki Dama, univers
+  - *mots de Yoni* : « Et madame elle dit de remettre l'autre, le bleu, comme il y avait avant. Donc on peut reprendre juste le modèle qu'on avait avant. »
+  - *redit* : 28/11, appel (§ 3.2 : « garde le fond bleu actuel (« on garde celui-là ») »).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GKD-02** — *date / source* : 26/11 21 h 08 et 21 h 11, vidéos WhatsApp (Video 2026-11-26 at 21.08.23 et 21.11.39) ; repris GENERAL § E — *page* : Genki Dama, univers (taille et place de la pièce)
+  - *mots de Yoni* : « Alors ici, ce serait bien que la pièce soit plus grande qu'elle fasse environ ça. Et comme j'ai dit, essayer de faire en sorte que l'image va un peu plus vers la droite, que la pièce soit centrée entre ici et ici. » ; « faire en sorte que la pièce soit beaucoup plus grande. »
+  - *repris (résumé du prompt)* : « la pièce est beaucoup plus grande ; l'image est décalée vers la droite, la pièce centrée dans sa zone … Pareil sur téléphone, petit ordinateur et grand écran. »
+  - **État** : **FAIT** — la pièce entière, centrée sous la sphère ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GKD-03** — *date / source* : 26/11 21 h 11, vidéo WhatsApp (Video 2026-11-26 at 21.11.39) ; repris GENERAL § E — *page* : Genki Dama, univers (la sphère)
+  - *mots de Yoni* : « Alors la boule ici, il faut qu'on voit plus de la boule. Donc, fais la descendre un peu plus, »
+  - *repris (résumé du prompt)* : « on voit davantage la sphère d'énergie (fais-la descendre un peu dans le cadre). »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GKD-04** — *date / source* : 27/11, maquette de Yoni (PA 27-11 § A2) ; remplace « DRAGON BALL PENDANT » (GENERAL § E, 26-27/11) — *page* : Genki Dama, titre de l'univers et nom de la pièce partout
+  - *mots de Yoni* : (résumé du prompt) « le titre s'écrit exactement comme la maquette de Yoni, sur trois lignes : petit sur-titre « PENDANTS » ; grand titre « GENKI DAMA » ; en italique dessous « The Energy of All » ; un trait fin ; puis « A one-of-one creation for Kevin Schade ». C'est un choix explicite de Yoni pour cette pièce. Il remplace « DRAGON BALL PENDANT » dans l'univers, et le nom de la pièce partout sur le site (listes, menus, liens, données Google, 6 langues). »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GKD-05** — *date / source* : 27/11 (PA 27-11 § A2) — *page* : Genki Dama, univers (la sphère)
+  - *mots de Yoni* : (résumé du prompt) « La sphère d'énergie remonte de 15 % de la hauteur de l'univers, sur toutes les tailles d'écran. »
+  - **État** : **FAIT** — remplacé le 28/11 par GKD-07 (la sphère entière sous le menu) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GKD-06** — *date / source* : 26-27/11, textes définitifs (GENERAL / vague 1 § E) ; maquette WhatsApp Image 2026-11-26 at 21.40.46 — *page* : Genki Dama, The Vision Behind the Creation et Composition & Craftsmanship
+  - *mots de Yoni* : textes Vision / Composition (dont « MATERIALS & GEMSTONES » et « Created Exclusively for Kevin Schade. ») mot pour mot, dans GENERAL § E ; (résumé du prompt) « COMPOSITION & CRAFTSMANSHIP : présentation minimale en deux colonnes, comme la maquette de Yoni … Les poids et carats sont en dessous. »
+  - **État** : **FAIT** — textes mot pour mot (test caractère par caractère) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-composition-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-composition-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-details-iphone.jpg`
+- **GKD-07** — *date / source* : 28/11, appel (appel 28-11 § 3.2) — *page* : Genki Dama, univers (pièce et sphère)
+  - *mots de Yoni* : « avant la boule respirait, elle avait un rôle impactant dans l'univers »
+  - *repris (résumé du prompt)* : « la pièce descend ; la sphère d'énergie au-dessus est bien visible et « respire » : elle n'est plus cachée sous le menu ».
+  - *relayé* : audit 28-11 soir § 9 (« Genki Dama : la chaîne disparaît dans la sphère d'énergie, son haut ne se voit pas »).
+  - **État** : **FAIT** — la sphère entière qui respire, la chaîne visible sous elle, la pièce entière (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-top-iphone.jpg`
+- **GKD-08** — *date / source* : 28/11, appel (appel 28-11 § 3.3) ; liste — *page* : Genki Dama, image d'attente du film « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « Genki Dama : l'image d'attente est noire aujourd'hui … Prends une image du film où la pièce finie est nette et bien éclairée. »
+  - **État** : **FAIT** — image d'attente : le pendentif net (test de luminosité sur toutes les pages) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/gkd-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/gkd-vision-iphone.jpg`
+
+## 7.2 VfB Stuttgart — DFB-Pokal 2025 Ring (VFB)
+
+- **VFB-01** — *date / source* : 26/11 21 h 43, vidéo WhatsApp (Video 2026-11-26 at 21.43.30) ; repris GENERAL § F — *page* : VfB, Every Angle
+  - *mots de Yoni* : « Et ici tu as mis ça comme première photo mais ça c'est pas la bague, ça c'est juste le dessus de la bague donc ça ça peut pas être la première photo. Et il faut enlever ça. »
+  - *repris (résumé du prompt)* : « retire-la de la 1re place et de la sélection. La 1re photo est la bague entière de face, avec l'écusson, les pierres rouges et « Furchtlos und treu ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-angles-iphone.jpg`
+- **VFB-02** — *date / source* : 26-27/11, textes définitifs (GENERAL / vague 1 § F) — *page* : VfB, Vision, Art of Detail, Composition
+  - *mots de Yoni* : textes Vision / Art of Detail (3) / Composition mot pour mot, dans GENERAL § F ; (résumé du prompt) « THE ART OF DETAIL : 3 détails, chacun avec la photo en gros plan qui montre exactement ce qui est dit, en alternant image et texte. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-details-iphone.jpg`
+- **VFB-03** — *date / source* : 26-27/11 (GENERAL § F, « Direction de Yoni pour ce bloc ») — *page* : VfB, Composition & Craftsmanship
+  - *mots de Yoni* : (résumé du prompt) « les trois chiffres principaux mis en avant ; puis les tailles et la fabrication, en deux colonnes minimales ; ambiance Stuttgart sombre, touches de rouge discrètes, typographie élégante, beaucoup d'air ; pas de grand tableau, pas d'animation inutile. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-composition-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-composition-iphone.jpg`
+- **VFB-04** — *date / source* : 28/11 (R 28-11 § B2) — *page* : VfB, univers sur iPhone
+  - *mots de Yoni* : « Adapte la photo pour le fond d'écran mobile. Si tu ne trouves rien d'intéressant, remets le stade comme avant, parce que la fumée rouge n'est pas top sur téléphone. » (« L'ordinateur ne change pas. »)
+  - *relayé* : corr. 28-11 § 2 (« Yoni a dit : « la fumée rouge n'est pas top sur téléphone », remets le stade sinon ») ; audit 28-11 soir § 9 (« VfB sur iPhone : encore surtout rouge, on voit à peine le stade »).
+  - **État** : **FAIT** — iPhone : le stade bien visible (tribunes, projecteurs), le rouge en touches ; la bague ne touche plus les bords (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-top-iphone.jpg`
+- **VFB-05** — *date / source* : 28/11, appel (appel 28-11 § 3.3) ; liste (« image d'attente du film = la bague, pas l'écrin avec le joueur ») ; relevé aussi par Malik (corr. 27-11 § 2, R 28-11 § C11) — *page* : VfB, image d'attente du film « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « VfB : elle montre encore l'écrin avec le joueur, pas la bague. Prends une image du film où la pièce finie est nette et bien éclairée. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-vision-iphone.jpg`
+
+## 7.3 Inter Milan — Campione d'Italia Ring (INT)
+
+- **INT-01** — *date / source* : 26-27/11 (GENERAL / vague 1 § G, « Direction ») — *page* : Inter, titre de l'univers
+  - *mots de Yoni* : (résumé du prompt) « le titre de la pièce est écrit en lettres or « édition champion », dans l'esprit de l'inscription de la bague. Le titre seulement, pour entrer un peu plus dans l'univers. Garde l'ambiance noir et bleu, le fond de stade et l'identité Berete. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-top-iphone.jpg`
+- **INT-02** — *date / source* : 26-27/11 (GENERAL § G) — *page* : Inter, film de « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « Le film de présentation (à côté de THE VISION) : le film final de Yoni, dans l'album iCloud partagé » (lien dans GENERAL § G).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-vision-iphone.jpg`
+- **INT-03** — *date / source* : 26-27/11, textes définitifs (GENERAL § G) — *page* : Inter, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 06 mot pour mot, dans GENERAL § G.
+  - **État** : **FAIT** — textes mot pour mot (test caractère par caractère) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-composition-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-composition-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-iphone.jpg`
+- **INT-04** — *date / source* : 26-27/11 (GENERAL § G, The Art of Detail) — *page* : Inter, The Art of Detail (mise en page)
+  - *mots de Yoni* : (résumé du prompt) « retire complètement « Six Months of Craftsmanship » ; les gros plans un peu plus grands ; le texte des légendes un peu plus grand ; le fond noir et bleu de célébration reste, mais plus discret derrière le texte ; le grand lettrage BERETE et le dessin de diamant décoratif moins visibles ; l'alternance image / texte avec de l'air entre les deux ; pas de répétition sur la couronne détachable et le trophée caché. » ; « Le 06, le mécanisme, est le moment visuel le plus fort de la section. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-iphone.jpg`
+- **INT-05** — *date / source* : 26-27/11 (GENERAL § G) — *page* : Inter, The Art of Detail 04 (A Personal Legacy)
+  - *mots de Yoni* : (résumé du prompt) « Photo du 04 : le gros plan existant de la bague de Marcus Thuram, avec « TIKUS » et le numéro 9 bien lisibles tous les deux. »
+  - *relayé* : audit 28-11 soir § 3 (« « TIKUS » et le 9 ne se lisent pas, alors que Yoni les voulait bien visibles tous les deux »).
+  - **État** : **FAIT** — un gros plan net tiré du film 4K : « TIKUS » et le 9 se lisent tous les deux (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-detail-04-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-detail-04-iphone.jpg`
+- **INT-06** — *date / source* : 26-27/11 (GENERAL § G) — *page* : Inter, ordre des dernières sections
+  - *mots de Yoni* : (résumé du prompt) « The Story Behind the Ring → In the Hands of the Champions (film + photos) → The Art of Presentation → Behind the Creation → Press. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-histoire-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-histoire-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-champions-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-champions-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-presentation-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-presentation-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-press-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-press-iphone.jpg`
+- **INT-07** — *date / source* : 26-27/11 (GENERAL § G.1) — *page* : Inter, The Story Behind the Ring
+  - *mots de Yoni* : texte mot pour mot dans GENERAL § G.1 ; (résumé du prompt) « juste sous la Vision. Le texte est à côté de la photo de Yoni avec Marcus Thuram et Marko Arnautović à Milan, devant le mur Inter, avec l'écrin. »
+  - *relayé* : corr. 27-11 § 8 (« la moitié droite est vide » ; photo à mettre à côté de l'histoire).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-histoire-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-histoire-iphone.jpg`
+- **INT-08** — *date / source* : 26-27/11 (GENERAL § G.2) — *page* : Inter, In the Hands of the Champions
+  - *mots de Yoni* : (résumé du prompt) « C'est le nouveau nom de « Created Exclusively for Inter Milan ». Le film de la remise aux joueurs vient de l'album iCloud partagé « livraison main propre » … fichier vidéo en haute qualité, pas d'intégration Instagram ; image d'attente élégante et bouton lecture … Monte une version de 60 à 90 secondes avec les meilleurs moments de la remise. Garde le fichier complet à côté … Le film est juste après l'histoire. En dessous, 4 photos de remise choisies, puis « View All Moments » … Parmi ces 4 photos : la « photo 2 » que Yoni a envoyée (un joueur en veste Inter noir et bleu, la main sur le visage). »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-champions-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-champions-iphone.jpg`
+- **INT-09** — *date / source* : 26-27/11 (GENERAL § G.3) — *page* : Inter, The Art of Presentation
+  - *mots de Yoni* : (résumé du prompt) « Garde l'écrin Inter sur mesure, mais seulement 3 ou 4 photos choisies d'abord : écrin fermé, écrin ouvert, la bague, un détail de présentation. Ajoute un lien discret vers Signature Trunks. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-presentation-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-presentation-iphone.jpg`
+- **INT-10** — *date / source* : 26-27/11 (GENERAL § G.4) — *page* : Inter, Behind the Creation
+  - *mots de Yoni* : (texte à afficher, mot pour mot) « Discover the craftsmanship behind Inter Milan's historic championship rings. » ; lien « WATCH THE MAKING OF ».
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-presentation-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-presentation-iphone.jpg`
+- **INT-11** — *date / source* : 26-27/11 (GENERAL § G.5) — *page* : Inter, Press
+  - *mots de Yoni* : (résumé du prompt) « L'article du Daily Mail reste en fin de page. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-press-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-press-iphone.jpg`
+- **INT-12** — *date / source* : 26/11 23 h 28, vidéo WhatsApp (Video 2026-11-26 at 23.28.46) — *page* : Inter, galerie (bouton pour voir toutes les photos)
+  - *mots de Yoni* : « Alors ici il manque le bouton "mol" [= more] pour qu'on voit toutes les photos de intermêlant [= Inter Milan]. Je sais pas où il est parti. »
+  - **État** : **FAIT** — le bouton See More sous Every Angle ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-angles-iphone.jpg`
+- **INT-13** — *date / source* : 27/11 10 h 44, vidéo WhatsApp (Video 2026-11-27 at 10.44.50) ; repris PA 27-11 § A3.1 ; remplacé par INT-14 le 28/11 — *page* : Inter, « Campione » et tous les titres de sections
+  - *mots de Yoni* : « Je vais bien mettre le Chami ça [= Campione] en or jaune. Maintenant tous les titres mellent en or jaune aussi. Donc ici, le titre en or jaune. Ici aussi, "Every angle or jaune", etc. Donc ici aussi, "Composition of the machine of the art of detail or jaune". Comme ça on reste dans le thème de la victoire. Et voilà, donc ici aussi, behind the ring, en orjeune, pardon. »
+  - **État** : **FAIT** — remplacé le 28/11 par INT-14 (le premier or) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-iphone.jpg`
+- **INT-14** — *date / source* : 28/11 (R 28-11 § B1) — *page* : Inter, titre de l'univers, « Campione » et titres des sections
+  - *mots de Yoni* : « Dans l'univers de l'Inter, utilise le premier gold, pas le deuxième, ça fait très jaune. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-details-iphone.jpg`
+- **INT-15** — *date / source* : 27/11 (PA 27-11 § A3.2) — *page* : Inter, In the Hands of the Champions (« photo 2 »)
+  - *mots de Yoni* : (résumé du prompt) « Yoni demande d'utiliser la photo du joueur assis avec les trophées (veste Inter, version entière) à la place de celle que tu as mise dans « In the Hands of the Champions », et d'effacer le filigrane (watermark) qui est dessus. »
+  - *relayé* : corr. 28-11 § 7 et appel 28-11 § 4 (fichier `photo-2-v2.jpeg` toujours attendu).
+  - **État** : **ATTEND YONI** — la « photo 2 » sans filigrane (photo-2-v2.jpeg) n'est jamais arrivée, et il faut l'accord du photographe : la photo actuelle est gardée ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-champions-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-champions-iphone.jpg`
+- **INT-16** — *date / source* : 28/11, appel (appel 28-11 § 4) — *page* : Inter, photo de The Story Behind the Ring
+  - *mots de Yoni* : « si c'était toi, tu ne l'aurais jamais laissée comme ça »
+  - *repris (résumé du prompt)* : « la photo de Yoni avec Marcus Thuram et Marko Arnautović est coupée : on voit des morceaux de têtes. … Yoni l'a renvoyée sur WhatsApp pendant l'appel. … utilise-le, entier, sans couper de visage. »
+  - **État** : **FAIT** — la photo entière, dans ses proportions, les trois têtes et l'écrin entiers (28/11). La version renvoyée sur WhatsApp n'est pas encore enregistrée : quand Malik l'enregistre, elle remplace celle-ci ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-histoire-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-histoire-iphone.jpg`
+
+## 7.4 Kenan Yildiz — Celebration Pendant (KEN)
+
+- **KEN-01** — *date / source* : 26-27/11, textes définitifs (GENERAL § H) — *page* : Kenan, The Vision Behind the Creation
+  - *mots de Yoni* : texte Vision mot pour mot, dans GENERAL § H (« Remplace le texte à côté du film »).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ken-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ken-vision-iphone.jpg`
+- **KEN-02** — *date / source* : 23/11 (liste : « +30 % demandé le 23/11 ») — *page* : Kenan, univers
+  - *mots de Yoni* : (résumé de la liste) « la pièce au moins 30 % plus grande dans l'univers ; le fond moins exposé. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ken-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ken-top-iphone.jpg`
+
+## 7.5 Noah Okafor — OKA Nameplate Pendant (OKA)
+
+- **OKA-01** — *date / source* : 26-27/11 (GENERAL § I) ; l'ordre est remplacé par GEN-09 (Vision en 2e) — *page* : OKA, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → Every Angle → The Vision Behind the Creation → Composition & Craftsmanship → The Art of Detail → Discover the Cuban Chain → The Atelier. »
+  - **État** : **FAIT** — ordre remplacé par GEN-09 (la Vision en 2e) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-vision-iphone.jpg`
+- **OKA-02** — *date / source* : 26-27/11 (GENERAL § I.1) — *page* : OKA, univers
+  - *mots de Yoni* : (résumé du prompt) « Hero : l'univers camouflage et ses animations ne bougent pas. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-top-iphone.jpg`
+- **OKA-03** — *date / source* : 26-27/11 (GENERAL § I.2) — *page* : OKA, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « Every Angle : 4 photos d'abord (pièce entière, motif camouflage, détails marquants), puis SEE MORE. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-angles-iphone.jpg`
+- **OKA-04** — *date / source* : 26-27/11, textes définitifs (GENERAL § I.3 à I.5) — *page* : OKA, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 05 mot pour mot, dans GENERAL § I ; (résumé du prompt) « Retire les anciens blocs « A Friend's Military Service » et « Gold Over Diamonds ». » ; « Le pendentif et la chaîne sont bien séparés : les baguettes sont dans la chaîne, pas dans le pendentif. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-details-iphone.jpg`
+- **OKA-05** — *date / source* : 26-27/11 (GENERAL § I.5) — *page* : OKA, The Art of Detail (photos)
+  - *mots de Yoni* : (résumé du prompt) « Chaque photo montre clairement ce qui est décrit. Les cartes cachées et le ballon qui tourne sont les découvertes les plus fortes. » ; « Pour le 03 : si un film de fabrication montre le ballon qui tourne, utilise un court extrait en gros plan, en boucle, sans son. »
+  - **État** : **FAIT** — le ballon qui tourne : il n'existe qu'une photo du ballon (pas de film du mécanisme en mouvement) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-details-iphone.jpg`
+- **OKA-06** — *date / source* : 26-27/11 (GENERAL § I.6) — *page* : OKA, Discover the Cuban Chain
+  - *mots de Yoni* : (résumé du prompt) « « WORN ON / THE TWO-TONE BAGUETTE CUBAN / ENTER THE WORLD », lien direct vers la page de la chaîne. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-chaine-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-chaine-iphone.jpg`
+- **OKA-07** — *date / source* : 26-27/11 (GENERAL § I.7) — *page* : OKA, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « lien discret « WATCH THE MAKING OF ». Pas de nouveaux films, sauf s'ils montrent quelque chose de nouveau. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oka-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oka-fin-iphone.jpg`
+
+## 7.6 Noah Okafor — Jersey Pendant « OKA 4 » (JER)
+
+- **JER-01** — *date / source* : 26-27/11 (GENERAL § J) ; ordre ensuite soumis à GEN-09 — *page* : Jersey, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → The Vision Behind the Creation → Composition & Craftsmanship → The Art of Detail / Safi Link → The Moment of Reveal (film + deux photos) → The Atelier. Garde l'identité visuelle, la typographie et le luxe de Berete partout. »
+  - **État** : **FAIT** — ordre remplacé par GEN-09 (la Vision en 2e) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-vision-iphone.jpg`
+- **JER-02** — *date / source* : 26-27/11 (GENERAL § J.1) — *page* : Jersey, univers
+  - *mots de Yoni* : « Faut trouver un autre thème » ; (résumé du prompt) « Les projecteurs vert, blanc et rouge actuels ne vont pas. » (Le concept « The Trophy Room » est la proposition du prompt, « qui reprend le fait que la pièce peut être exposée comme un trophée personnel ».)
+  - **État** : **FAIT** — « The Trophy Room » (concept proposé) : à valider par Yoni ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-top-iphone.jpg`
+- **JER-03** — *date / source* : 26-27/11, textes définitifs (GENERAL § J.2 à J.4) — *page* : Jersey, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail (8 détails) mot pour mot, dans GENERAL § J ; (résumé du prompt) « Garde aussi, en petit sous ce bloc, les lignes descriptives de Yoni. Pas de doublon avec les chiffres. » ; « gros plans et légendes courtes, sans répéter toute l'histoire. Les titres et les phrases sont ceux de Yoni. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-details-iphone.jpg`
+- **JER-04** — *date / source* : 27/11 (GENERAL § J.5 ; film WhatsApp Video 2026-11-27 at 00.30.56) — *page* : Jersey, The Moment of Reveal (film)
+  - *mots de Yoni* : texte « THE MOMENT OF REVEAL » mot pour mot, dans GENERAL § J.5 ; (résumé du prompt) « Le film de la remise à Dubaï … Le film complet, sans le raccourcir. Format vertical d'origine, bouton lecture élégant, pas de lecture automatique avec le son. »
+  - *relayé* : corr. 27-11 § 1 (section incomplète, film absent).
+  - **État** : **FAIT** — le film de Dubaï n'existe qu'en copie WhatsApp 720p : l'original HD reste à envoyer ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-reveal-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-reveal-iphone.jpg`
+- **JER-05** — *date / source* : 27/11 (GENERAL § J.6 ; photos WhatsApp Image 2026-11-27 at 00.34.33, 00.49.17, 00.34.33 (1)) — *page* : Jersey, The Moment of Reveal (photos)
+  - *mots de Yoni* : (résumé du prompt) « le portrait en gros plan : Noah porte et tient le pendentif XXL … la photo de groupe : les quatre bras croisés … Recadre un peu plus serré, en gardant les quatre personnes entières. Côte à côte sur ordinateur, proportions équilibrées ; galerie à faire glisser sur iPhone. L'ancienne photo d'essayage … passe dans la galerie dépliable. Pas de grande galerie de remise : le film et ces deux photos suffisent. »
+  - *relayé* : corr. 27-11 § 1.
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-reveal-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-reveal-iphone.jpg`
+- **JER-06** — *date / source* : 26-27/11 (GENERAL § J.7) — *page* : Jersey, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « lien discret « WATCH THE MAKING OF ». »
+  - **État** : **ATTEND YONI** — aucun film de fabrication du maillot : pas de lien vers l'Atelier tant qu'il n'y en a pas
+- **JER-07** — *date / source* : 28/11 (R 28-11 § B7 ; album iCloud « Finish piece video T shirt ») — *page* : Jersey, film de « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « C'est le nouveau film de « The Vision Behind the Creation » sur la page du maillot d'Okafor … Original en meilleure qualité, avec une image d'attente claire qui montre la pièce. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-vision-iphone.jpg`
+
+## 7.7 Noah Okafor — Octagon Pendant (OCT)
+
+- **OCT-01** — *date / source* : 26-27/11 (GENERAL § K) ; ordre ensuite soumis à GEN-09 — *page* : Octagon, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → Every Angle → The Vision Behind the Creation → Composition & Craftsmanship → The Art of Detail → The Accompanying Chains → Noah Okafor / The Berete Circle → The Atelier. Seul l'univers du haut est refait. Le reste suit la même logique que les autres pages. »
+  - **État** : **FAIT** — ordre remplacé par GEN-09 (la Vision en 2e) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-vision-iphone.jpg`
+- **OCT-02** — *date / source* : 26-27/11 (GENERAL § K.1) — *page* : Octagon, univers
+  - *mots de Yoni* : (résumé du prompt) « Nouvel univers du haut. Yoni donne carte blanche. » (Le concept « The Octagon Gallery » est la proposition du prompt.)
+  - **État** : **FAIT** — « The Octagon Gallery » : à valider par Yoni ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-top-iphone.jpg`
+- **OCT-03** — *date / source* : 26-27/11 (GENERAL § K.2) — *page* : Octagon, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « Every Angle : 4 photos d'abord (vues entières du pendentif et gros plans des différents sertis), puis SEE MORE. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-angles-iphone.jpg`
+- **OCT-04** — *date / source* : 26-27/11, textes définitifs (GENERAL § K.3 à K.5) — *page* : Octagon, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 04 mot pour mot, dans GENERAL § K ; (résumé du prompt) « Les poids du pendentif restent séparés des chaînes tennis. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-details-iphone.jpg`
+- **OCT-05** — *date / source* : 26-27/11 (GENERAL § K.6) — *page* : Octagon, The Accompanying Chains
+  - *mots de Yoni* : (résumé du prompt) « garde la galerie des chaînes tennis (colliers entiers, macros des diamants et des sertis, or blanc et or rose), séparée de la composition du pendentif. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-chaines-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-chaines-iphone.jpg`
+- **OCT-06** — *date / source* : 26-27/11 (GENERAL § K.7) — *page* : Octagon, Noah Okafor / The Berete Circle
+  - *mots de Yoni* : (résumé du prompt) « la photo existante de Noah avec l'écrin, vers la fin de la page. Lien « DISCOVER HIS WORLD ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-cercle-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-cercle-iphone.jpg`
+- **OCT-07** — *date / source* : 26-27/11 (GENERAL § K.8) — *page* : Octagon, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « « WATCH THE MAKING OF », si un film de fabrication existe. »
+  - **État** : **FAIT** — les étapes de création puis « Discover the making of in The Atelier » ; l'écrin d'Okafor dans la même mise en scène que les autres (01/12, oct-ecrin) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-etapes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-etapes-iphone.jpg`
+
+## 7.8 Marcus Thuram — T9 Pendant (T9)
+
+- **T9-01** — *date / source* : 26-27/11 (GENERAL § L) ; ordre ensuite soumis à GEN-09 — *page* : T9, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → Every Angle → The Vision Behind the Creation → Composition & Craftsmanship → The Art of Detail → The Evolution of the T → The Berete Circle → The Atelier. »
+  - **État** : **FAIT** — ordre remplacé par GEN-09 (la Vision en 2e) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-vision-iphone.jpg`
+- **T9-02** — *date / source* : 26-27/11 (GENERAL § L.1) — *page* : T9, univers et nom partout
+  - *mots de Yoni* : (résumé du prompt) « Hero : l'univers serpent, son fond et ses animations ne bougent pas. Le nom devient « MARCUS THURAM — T9 PENDANT », partout (menus, listes, liens, données Google, 6 langues). L'ancienne adresse redirige vers la nouvelle si l'adresse change. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-top-iphone.jpg`
+- **T9-03** — *date / source* : 26-27/11 (GENERAL § L.2) — *page* : T9, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « Les deux premières photos sont trop grandes : galerie réduite, équilibrée et régulière. 4 photos d'abord, dans cet ordre : de face, le T9 entier (jamais de profil en premier) ; trois-quarts, pour le relief ; profil ou dos, pour la construction ; macro des sertis ou du rubis. Puis SEE MORE. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-angles-iphone.jpg`
+- **T9-04** — *date / source* : 26-27/11, textes définitifs (GENERAL § L.3 à L.5) — *page* : T9, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 05 mot pour mot, dans GENERAL § L ; (résumé du prompt) « « Serpent Bezel Setting » et « Float Setting » s'écrivent exactement ainsi partout sur la page. » ; « macros et légendes courtes, avec le gros plan correspondant pour chaque détail. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-vision-iphone.jpg`
+- **T9-05** — *date / source* : 26-27/11 (GENERAL § L.6) — *page* : T9, The Evolution of a Signature
+  - *mots de Yoni* : texte et 5 étapes mot pour mot, dans GENERAL § L.6 ; (résumé du prompt) « Galerie horizontale sobre, chaque photo liée à la page de la pièce si elle existe sur le site. Associe une photo à une étape seulement si c'est sûr … Pour chaque étape sans photo certaine, laisse le nom seul … pour que Yoni confirme. »
+  - **État** : **ATTEND YONI** — la frise est en ligne ; il manque les photos des étapes 1 à 4 du T ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-evolution-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-evolution-iphone.jpg`
+- **T9-06** — *date / source* : 26-27/11 (GENERAL § L.7) — *page* : T9, The Berete Circle
+  - *mots de Yoni* : (résumé du prompt) « lien vers le profil de Marcus Thuram, « DISCOVER HIS WORLD ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-cercle-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-cercle-iphone.jpg`
+- **T9-07** — *date / source* : 26-27/11 (GENERAL § L.8) — *page* : T9, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « « WATCH THE MAKING OF ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/t9-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/t9-fin-iphone.jpg`
+
+## 7.9 Deniz Undav — AngeL Pendant (ANG)
+
+- **ANG-01** — *date / source* : 27/11 (PA 27-11 § A4) — *page* : AngeL, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → The Vision Behind the Creation → Every Angle → Composition & Craftsmanship → The Art of Detail → Deniz Undav / The Berete Circle → The Atelier. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-vision-iphone.jpg`
+- **ANG-02** — *date / source* : 27/11 (PA 27-11 § A4.1) — *page* : AngeL, nom partout
+  - *mots de Yoni* : (résumé du prompt) « Nom officiel : « AngeL Pendant », avec le A et le L en majuscule, voulus ainsi, partout (titre, listes, menus, liens, données Google, 6 langues). Titre du haut : « DENIZ UNDAV — AngeL Pendant ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-top-iphone.jpg`
+- **ANG-03** — *date / source* : 27/11 (PA 27-11 § A4.2) — *page* : AngeL, univers (contour du L)
+  - *mots de Yoni* : « J'aime pas le contour noir. »
+  - *repris (résumé du prompt)* : « l'univers céleste, le fond, la lumière et les animations ne bougent pas. Seule correction : enlever le contour sombre autour du L. … Le pendentif se fond naturellement dans le ciel. »
+  - *relayé* : R 28-11 § C1 (« le dessous et le bord gauche du L sont encore noirs … C'est le « contour noir » dont Yoni s'est plaint »).
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-top-iphone.jpg`
+- **ANG-04** — *date / source* : 27/11 (PA 27-11 § A4.3 ; album iCloud « Video AngeL pendant ») — *page* : AngeL, film de « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « Le film : celui de l'album iCloud partagé … (« Video AngeL pendant »). Récupère l'original en meilleure qualité ».
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-vision-iphone.jpg`
+- **ANG-05** — *date / source* : 27/11, textes de Yoni (PA 27-11 § A4.3, A4.5, A4.6) — *page* : AngeL, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 05 mot pour mot, dans PA 27-11 § A4 ; (résumé du prompt) « Le sens reste discret : n'ajoute aucune explication sur l'histoire de la famille, nulle part. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-details-iphone.jpg`
+- **ANG-06** — *date / source* : 27/11 (PA 27-11 § A4.4) — *page* : AngeL, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « 4 photos d'abord, de taille égale, dans cet ordre : de face, le pendentif entier avec l'ange bien visible ; trois-quarts, pour le relief du L ; gros plan de la mosaïque de diamants de tailles différentes ; gros plan de l'ange en or rose. Puis SEE MORE, avec le reste, dont le dos et son emblème BERETE. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-angles-iphone.jpg`
+- **ANG-07** — *date / source* : 27/11 (PA 27-11 § A4.6) — *page* : AngeL, The Art of Detail (photos)
+  - *mots de Yoni* : (résumé du prompt) « 01 : une photo qui montre l'épaisseur et le volume du L ; 02 : le macro de la mosaïque ; 03 : le gros plan de l'ange ; 04 : le dos ; 05 : une photo où l'on voit bien les deux éléments. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-details-iphone.jpg`
+- **ANG-08** — *date / source* : 27/11 (PA 27-11 § A4.7) — *page* : AngeL, Deniz Undav / The Berete Circle
+  - *mots de Yoni* : (résumé du prompt) « « CREATED EXCLUSIVELY FOR DENIZ UNDAV », lien « DISCOVER HIS WORLD ». La photo où il porte le pendentif … va dans cette section. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-cercle-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-cercle-iphone.jpg`
+- **ANG-09** — *date / source* : 27/11 (PA 27-11 § A4.8) — *page* : AngeL, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « « WATCH THE MAKING OF », si un film de fabrication existe. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ang-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ang-fin-iphone.jpg`
+
+## 7.10 Angelo Stiller — AS Pendant (AS)
+
+- **AS-01** — *date / source* : 27/11 (PA 27-11 § A5) — *page* : AS, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → The Vision Behind the Creation → Every Angle → Composition & Craftsmanship → The Art of Detail → The Accompanying Tennis Chain → From the Championship Ring to a Personal Creation → The Berete Circle → The Atelier. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-vision-iphone.jpg`
+- **AS-02** — *date / source* : 27/11 (PA 27-11 § A5.1) — *page* : AS, univers et nom
+  - *mots de Yoni* : (résumé du prompt) « Nouvel univers, « THE SIGNATURE — An Architectural Study in Diamonds » : une atmosphère sombre et sophistiquée, une lumière discrète ; des détails géométriques tirés du pendentif lui-même : la silhouette en pointe, le motif croisé des baguettes ; pas de stade, pas de fête de Stuttgart : c'est sa création personnelle … la pièce reste au centre. Nom de la création : « ANGELO STILLER — AS PENDANT ». »
+  - **État** : **FAIT** — « The Signature » : à valider par Yoni ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-top-iphone.jpg`
+- **AS-03** — *date / source* : 27/11, textes de Yoni (PA 27-11 § A5.2, A5.4, A5.5) — *page* : AS, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition (pendentif et chaîne) / Art of Detail 01 à 03 mot pour mot, dans PA 27-11 § A5 ; (résumé du prompt) « le pendentif et la chaîne sont bien séparés. Les baguettes du pendentif sont en serti invisible : écris-le correctement partout sur la page. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-vision-iphone.jpg`
+- **AS-04** — *date / source* : 27/11 (PA 27-11 § A5.3) — *page* : AS, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « 4 photos de taille égale, jamais trop grandes : de face, le pendentif entier ; trois-quarts, construction et relief ; macro des baguettes serties invisibles ; macro des diamants ronds qui dessinent les initiales et le contour. Puis SEE MORE. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-angles-iphone.jpg`
+- **AS-05** — *date / source* : 27/11 (PA 27-11 § A5.6) — *page* : AS, The Accompanying Tennis Chain
+  - *mots de Yoni* : (résumé du prompt) « la chaîne de 53 cm, à part du pendentif, en photos (entière et gros plans du serti des ronds), sans répéter les chiffres. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-chaine-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-chaine-iphone.jpg`
+- **AS-06** — *date / source* : 27/11 (PA 27-11 § A5.7) — *page* : AS, From a Shared Victory to a Personal Creation
+  - *mots de Yoni* : texte mot pour mot dans PA 27-11 § A5.7 ; (résumé du prompt) « Lien : « DISCOVER THE STUTTGART CHAMPIONSHIP RING », vers la page de la bague de Stuttgart. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-victoire-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-victoire-iphone.jpg`
+- **AS-07** — *date / source* : 27/11 (PA 27-11 § A5.8) — *page* : AS, The Berete Circle
+  - *mots de Yoni* : (résumé du prompt) « « DISCOVER HIS WORLD », si son profil existe. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-victoire-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-victoire-iphone.jpg`
+- **AS-08** — *date / source* : 27/11 (PA 27-11 § A5.9) — *page* : AS, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « « WATCH THE MAKING OF », si un film existe. »
+  - **État** : **FAIT** — chaque étape avec sa propre légende (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-etapes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-etapes-iphone.jpg`
+
+## 7.11 Jamie Leweling — JL Pendant (JL)
+
+- **JL-01** — *date / source* : 27/11 (PA 27-11 § A6) — *page* : JL, section où la pièce est portée
+  - *mots de Yoni* : légende de Yoni : « JL + 14 mm Cuban » ; (résumé du prompt) « La photo où il porte le JL avec la cubaine de 14 mm … va sur sa page, dans la section où la pièce est portée. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jl-porte-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jl-porte-iphone.jpg`
+
+## 7.12 Samuel Ballet — Jesus Piece (BAL)
+
+- **BAL-01** — *date / source* : 28/11 (R 28-11 § B5) — *page* : Samuel Ballet, ordre de la page et univers
+  - *mots de Yoni* : (résumé du prompt) « Existing Hero Universe → The Vision Behind the Creation → Every Angle → Composition & Craftsmanship → The Art of Detail → Samuel Ballet / The Berete Circle → The Atelier. Hero : l'univers existant ne change pas. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-vision-iphone.jpg`
+- **BAL-02** — *date / source* : 28/11 (R 28-11 § B5.2 ; album iCloud « Finish piece video Jesus piece Samuel Ballet ») — *page* : Samuel Ballet, film de « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « Le film : l'album iCloud … (« Finish piece video Jesus piece Samuel Ballet »). Récupère l'original en meilleure qualité ».
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-vision-iphone.jpg`
+- **BAL-03** — *date / source* : 28/11, textes de Yoni (R 28-11 § B5.2, B5.4, B5.5) — *page* : Samuel Ballet, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 04 mot pour mot, dans R 28-11 § B5.
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-details-iphone.jpg`
+- **BAL-04** — *date / source* : 28/11 (R 28-11 § B5.3) — *page* : Samuel Ballet, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « 4 photos égales, jamais trop grandes : de face, la Jesus Piece entière avec le visage et la couronne ; trois-quarts, pour le relief sculpté ; gros plan de la couronne et de ses poires ; gros plan du visage et de sa mosaïque. Puis SEE MORE, avec la loupe HD. »
+  - **État** : **FAIT** — les photos sont tirées du film 4K : les originaux HD restent à envoyer ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-angles-iphone.jpg`
+- **BAL-05** — *date / source* : 28/11 (R 28-11 § B5.5) — *page* : Samuel Ballet, The Art of Detail (photos)
+  - *mots de Yoni* : (résumé du prompt) « 01 : macro de la couronne ; 02 : macro où l'on voit les griffes qui tiennent les poires ; 03 : gros plan du visage ; 04 : une photo avec la couronne et le visage ensemble. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-details-iphone.jpg`
+- **BAL-06** — *date / source* : 28/11 (R 28-11 § B5.6) — *page* : Samuel Ballet, The Berete Circle
+  - *mots de Yoni* : (résumé du prompt) « « CREATED EXCLUSIVELY FOR SAMUEL BALLET », lien « DISCOVER HIS WORLD ». »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-cercle-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-cercle-iphone.jpg`
+- **BAL-07** — *date / source* : 28/11 (R 28-11 § B5.7) — *page* : Samuel Ballet, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « « WATCH THE MAKING OF », si un film existe. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bal-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bal-fin-iphone.jpg`
+
+## 7.13 Malik Tillman — MT — NEXUS CROSS (MT)
+
+- **MT-01** — *date / source* : 28/11 (R 28-11 § B6) — *page* : MT — Nexus Cross, ordre de la page
+  - *mots de Yoni* : (résumé du prompt) « Hero Universe → The Vision Behind the Creation → Every Angle → Composition & Craftsmanship → The Art of Detail → Malik Tillman / The Berete Circle → The Atelier. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-vision-iphone.jpg`
+- **MT-02** — *date / source* : 28/11 (R 28-11 § B6.1) — *page* : MT — Nexus Cross, nom partout
+  - *mots de Yoni* : (résumé du prompt) « Nom officiel « MT — NEXUS CROSS » partout : portfolio, page, liens, menus, données Google, 6 langues. L'ancienne adresse redirige si l'adresse change. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-top-iphone.jpg`
+- **MT-03** — *date / source* : 28/11 (R 28-11 § B6.2) — *page* : MT — Nexus Cross, titre de l'univers
+  - *mots de Yoni* : (hiérarchie du hero, mot pour mot) « MT — NEXUS CROSS / A Symbol of Connection / Created exclusively for Malik Tillman » ; (résumé du prompt) « « Cross Pendant & Infinity Chain » est la description technique. Elle va seulement dans la composition, jamais comme deuxième titre dans le hero. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-top-iphone.jpg`
+- **MT-04** — *date / source* : 28/11 (R 28-11 § B6.3 ; album iCloud « Final video Malik Tillman ») — *page* : MT — Nexus Cross, film de « The Vision »
+  - *mots de Yoni* : (résumé du prompt) « Le film : l'album iCloud … (« Final video Malik Tillman »). Original en meilleure qualité. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-vision-iphone.jpg`
+- **MT-05** — *date / source* : 28/11, textes de Yoni (R 28-11 § B6.3, B6.5, B6.6) — *page* : MT — Nexus Cross, Vision, Composition, Art of Detail
+  - *mots de Yoni* : textes Vision / Composition / Art of Detail 01 à 06 mot pour mot, dans R 28-11 § B6 ; (résumé du prompt) « COMPOSITION & CRAFTSMANSHIP : ni carats de l'or, ni origine des diamants. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-vision-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-details-iphone.jpg`
+- **MT-06** — *date / source* : 28/11 (R 28-11 § B6.4) — *page* : MT — Nexus Cross, Every Angle
+  - *mots de Yoni* : (résumé du prompt) « 4 photos égales : de face, le Nexus Cross entier ; la création entière, pendentif et chaîne infinity ; le centre : mosaïque en serti clos et signature MT qui tourne ; la chaîne : maillons infinity et croix de liaison. Puis SEE MORE. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-angles-iphone.jpg`
+- **MT-07** — *date / source* : 28/11 (R 28-11 § B6.6) — *page* : MT — Nexus Cross, The Art of Detail (photos)
+  - *mots de Yoni* : (résumé du prompt) « 01 : le gros plan des serti clos de tailles différentes ; 02 : le gros plan du centre, plus un court extrait en boucle, muet, qui montre la rotation, si le film le montre ; 03 : macro du cadre en tailles émeraude ; 04 : gros plan du halo ; 05 : macro de la chaîne ; 06 : la photo de face entière et un gros plan de la bélière. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-details-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-details-iphone.jpg`
+- **MT-08** — *date / source* : 28/11 (R 28-11 § B6.7) — *page* : MT — Nexus Cross, Malik Tillman / The Berete Circle
+  - *mots de Yoni* : (résumé du prompt) « « CREATED EXCLUSIVELY FOR MALIK TILLMAN », lien « DISCOVER HIS WORLD ». Ajoute un lien discret vers son premier pendentif, le TM, pour montrer l'évolution. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-cercle-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-cercle-iphone.jpg`
+- **MT-09** — *date / source* : 28/11 (R 28-11 § B6.8) — *page* : MT — Nexus Cross, The Atelier
+  - *mots de Yoni* : (résumé du prompt) « « WATCH THE MAKING OF », si un film existe. »
+
+(Bélière coupée en haut de l'univers : GEN-10, relayé corr. 28-11 § 1.)
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/mt-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/mt-fin-iphone.jpg`
+
+## 7.14 N14 Medallion (N14)
+
+- **N14-01** — *date / source* : 28/11 00 h 25, vidéo WhatsApp (Video 2026-11-28 at 00.25.08, page `celestial-initial-medallion`) ; repris R 28-11 § B4 — *page* : N14, univers (côté gauche)
+  - *mots de Yoni* : « Ce serait bien que ça, les étoiles ici, les constellations, que tu en crées encore un peu plus de ce côté là, ici comme ça. »
+  - *repris (résumé du prompt)* : « Ajoute des constellations du côté gauche de la pièce, dans le même style que celles de droite, pour équilibrer. Discret, élégant, sur toutes les tailles d'écran. »
+  - *relayé* : audit 28-11 soir § 7 (« à gauche, il y a des étoiles mais pas de constellations … comme Yoni l'a demandé »).
+  - **État** : **FAIT** — deux constellations à gauche, leurs traits aussi nets que ceux de droite (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/n14-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/n14-top-iphone.jpg`
+
+## 7.15 Tanguy Nianzou — FAM Medallion (FAM)
+
+- **FAM-01** — *date / source* : 28/11 (R 28-11 § B8 ; 12 photos professionnelles envoyées par Yoni) — *page* : FAM, univers, Every Angle, Art of Detail, section portée
+  - *mots de Yoni* : (résumé du prompt) « Univers : un détourage propre de la meilleure vue de face … Every Angle : 4 photos égales (face entière, trois-quarts, gros plan du centre, dos), puis SEE MORE. The Art of Detail : les gros plans qui correspondent aux phrases déjà validées. Section portée / Berete Circle : les deux photos portées. Retire la photo de story avec le texte « You won bro » et les anciennes photos moins nettes. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/fam-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-angles-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-angles-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-fin-iphone.jpg`
+
+## 7.16 Baguette Cross (BGC)
+
+- **BGC-01** — *date / source* : 27/11 22 h 47, vidéo WhatsApp (Video 2026-11-27 at 22.47.54, page Baguette Cross, univers de la cathédrale) ; repris R 28-11 § B3 (étendu à tous les univers : GEN-10) — *page* : Baguette Cross, univers
+  - *mots de Yoni* : « La taille de la pièce est parfaite et c'est de la faire descendre un peu parce que si tu as coupé, fais la descendre et si tu vois que quand tu dépasses, alors fais en sorte qu'elle soit un peu plus petite pour que l'entierté du pendentif puisse être en image. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bgc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bgc-top-iphone.jpg`
+
+## 8. The Bespoke Journey (BES)
+
+- **BES-01** — *date / source* : appels du 23 au 25/11 (liste, « Autres pages ») — *page* : The Bespoke Journey
+  - *mots de Yoni* : (résumé de la liste) « Bespoke Journey : compris en 5 secondes, en images ; comment commander et combien de temps (environ 10 semaines) ».
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bes-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-top-iphone.jpg`
+- **BES-02** — *date / source* : 27/11, cahier des charges de Yoni (PA 27-11 § B9.1) — *page* : The Bespoke Journey, section « THE PRIVATE ATELIER »
+  - *mots de Yoni* : texte « THE PRIVATE ATELIER » mot pour mot, dans PA 27-11 § B9.1 ; (résumé du prompt) « Une explication courte du parcours complet sous ce texte : inspiration avec l'IA, design 3D professionnel, validation, paiement, suivi. Chaque étape apparaît seulement quand elle marche vraiment. »
+  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+
+## 9. The House (HOU)
+
+- **HOU-01** — *date / source* : appels du 23 au 25/11 (liste, « Autres pages ») — *page* : The House
+  - *mots de Yoni* : (résumé de la liste) « The House : photo par chapitre. … (bio raccourcie et photos ; il la fait en dernier) ».
+
+(Résumé de The House sur l'accueil : ACC-06.)
+  - **État** : **ATTEND YONI** — sa bio raccourcie et ses photos par chapitre (un chapitre sans photo n'en affiche pas) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/hou-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/hou-top-iphone.jpg`
+
+## 10. Press (PRE)
+
+- **PRE-01** — *date / source* : appels du 23 au 25/11 (liste, « Autres pages ») — *page* : Press
+  - *mots de Yoni* : (résumé de la liste) « Press : BILD en premier, puis goal.com et les autres. »
+  - *relayé* : audit 28-11 soir § 8 (« l'article de BILD du 24/09/2025 n'est pas sur la page, alors que Yoni le voulait en premier » ; lien jamais reçu).
+
+(Daily Mail en fin de la page Inter : INT-11.)
+  - **État** : **ATTEND YONI** — ATTEND LE LIEN BILD : l'article du 24/09/2025 garde la 1re place mais reste caché tant que son lien manque ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pre-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pre-top-iphone.jpg`
+
+## 11. The Private Atelier — espace client et admin (PAT)
+
+- **PAT-01** — *date / source* : 27/11, PA 27-11 § B (point d'arrivée) et § B0 — *page* : Private Atelier, priorités
+  - *mots de Yoni* : « la première priorité est une expérience client fiable, capable de gérer de vraies commandes » ; (résumé du prompt) « Phase 1, à finir entièrement, testée, en ligne : accès client sécurisé, 3D professionnelle avec versions, validation du design et du devis, paiement en ligne (acompte 50 % ou 100 %), suivi de fabrication, journal de l'atelier, messages, notifications, admin. Phase 2 : l'AI Creation Studio public … Phase 3 : l'aperçu des métaux et des pierres dans la 3D du client, et les variantes. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-02** — *date / source* : 27/11, PA 27-11 § B1 — *page* : Private Atelier, invitation et création de l'accès
+  - *mots de Yoni* : (résumé du prompt) « Chaque client reçoit une invitation personnelle sécurisée, envoyée par Berete depuis l'admin : un lien à usage unique qui expire (7 jours par défaut, réglable) ; le client crée son accès (mot de passe solide, ou lien de connexion par e-mail) ; un deuxième facteur est proposé (code par e-mail ou application d'authentification). »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-03** — *date / source* : 27/11, PA 27-11 § B1 — *page* : Private Atelier, sécurité
+  - *mots de Yoni* : (résumé du prompt) « le client ne voit QUE ses propres projets, designs, devis, documents, messages et mises à jour, et seulement ce que Berete a publié pour lui ; fichiers servis par liens signés qui expirent ; limitation des tentatives de connexion ; sessions révocables ; journal des connexions. Berete peut couper ou rendre l'accès à tout moment, depuis l'admin. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-04** — *date / source* : 27/11, PA 27-11 § B2 — *page* : Private Atelier, design 3D du client
+  - *mots de Yoni* : (résumé du prompt) « voir et tourner son design en 3D interactive … zoomer sur les détails ; prévisualiser les couleurs de métal et de pierre que Berete a autorisées pour ce projet ; comparer les variantes validées côte à côte ; demander des modifications, avec un commentaire et, si possible, un point posé sur la 3D ; voir les nouvelles versions ; valider son design final. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-05** — *date / source* : 27/11, PA 27-11 § B2 (Versions) — *page* : Private Atelier, versions du design
+  - *mots de Yoni* : (résumé du prompt) « chaque version est clairement identifiée : « Design v3 — 12 Dec 2026 », avec ce qui a changé ; quand le client valide, le système enregistre la version validée : date, heure, compte, adresse IP, appareil ; ensuite, plus aucune modification ne touche la fabrication sans une confirmation de Berete dans l'admin. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-06** — *date / source* : 27/11, PA 27-11 § B3 — *page* : Private Atelier, devis
+  - *mots de Yoni* : (résumé du prompt) « Berete dépose le devis final dans l'espace du projet. Le client y voit : le design 3D final et sa version ; les matières et caractéristiques convenues ; le prix final et les frais applicables ; le délai estimé de fabrication et de livraison ; l'échéancier de paiement et les conditions commerciales. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-07** — *date / source* : 27/11, PA 27-11 § B3 — *page* : Private Atelier, validation
+  - *mots de Yoni* : (résumé du prompt) « Deux boutons séparés : « APPROVE FINAL DESIGN » et « ACCEPT QUOTATION ». Les deux sont obligatoires avant le paiement. On garde dans l'historique du projet : la date de confirmation, la version validée et le devis accepté. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-08** — *date / source* : 27/11, PA 27-11 § B3 — *page* : Private Atelier, devis figé et remplacé
+  - *mots de Yoni* : (résumé du prompt) « Le devis accepté est figé en PDF, avec une empreinte qui prouve qu'il n'a pas changé. Tout changement ultérieur de prix, de matières ou de délai demande un nouveau devis et une nouvelle validation. L'ancien reste dans l'historique, marqué « remplacé ». »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-09** — *date / source* : 27/11, PA 27-11 § B3 — *page* : Private Atelier (admin), conditions commerciales
+  - *mots de Yoni* : (résumé du prompt) « Les conditions commerciales sont le texte de Yoni, qu'il écrit dans l'admin. N'invente aucune clause. Tant qu'il n'est pas écrit, le bouton d'acceptation reste bloqué, avec un message clair côté admin. »
+  - **État** : **ATTEND YONI** — ses conditions commerciales et son échéancier, à écrire dans l'admin (Private Atelier → Réglages) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`
+- **PAT-10** — *date / source* : 27/11, PA 27-11 § B4 — *page* : Private Atelier, paiement (choix)
+  - *mots de Yoni* : (résumé du prompt) « Une fois le design validé et le devis accepté, le client confirme sa commande tout de suite dans son espace. Deux choix : OPTION 1 — PAY 50% DEPOSIT : l'acompte de fabrication. Le solde est réglé avant la livraison, selon les conditions de Berete. Le solde se paie plus tard au même endroit, avec la même mise en page. OPTION 2 — PAY 100% : le montant total restant, tout de suite. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-11** — *date / source* : 27/11, PA 27-11 § B4 (Le calcul) — *page* : Private Atelier, paiement (montants)
+  - *mots de Yoni* : (résumé du prompt) « Les 1 000 € de frais de design professionnel, déjà payés au début, sont déduits du prix final confirmé. Montant réglable par projet dans l'admin, avec la date et le moyen de ce premier paiement. La page de paiement affiche clairement : les paiements déjà faits, le reste à payer, et le montant exact dû maintenant. »
+  - **État** : **ATTEND YONI** — confirmer le calcul de l'acompte (50 % du total, les 1 000 € de design comptés dedans) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`
+- **PAT-12** — *date / source* : 27/11, PA 27-11 § B4 (Prestataire) — *page* : Private Atelier, paiement (Stripe)
+  - *mots de Yoni* : (résumé du prompt) « Stripe, adapté aux gros montants internationaux. … la carte ne passe jamais par notre serveur, rien n'est stocké chez nous. 3-D Secure. Les autres moyens que Stripe permet pour ces montants (virement bancaire international, Apple Pay…), activés dans l'admin. … Devise : l'euro, comme les devis de Yoni. Prévois le champ devise par projet pour plus tard. »
+  - **État** : **EN COURS** — prêt et testé avec un faux Stripe ; attend le compte Stripe de la société de Yoni et ses clés (Malik) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`
+- **PAT-13** — *date / source* : 27/11, PA 27-11 § B4 (Après un paiement réussi) — *page* : Private Atelier, après le paiement
+  - *mots de Yoni* : (résumé du prompt) « reçu et confirmation de paiement en PDF, dans l'espace du client et par e-mail ; statut de paiement du client mis à jour ; l'équipe Berete prévenue ; le projet passe à l'étape « confirmation de commande ». »
+  - **État** : **EN COURS** — reçus et e-mails prêts ; en service avec les clés Stripe et la boîte e-mail (Malik) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`
+- **PAT-14** — *date / source* : 27/11, PA 27-11 § B4 — *page* : Private Atelier, départ de la fabrication
+  - *mots de Yoni* : (résumé du prompt) « La fabrication ne démarre que quand Berete a accepté la commande dans l'admin ET que les fonds sont confirmés. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-15** — *date / source* : 27/11, PA 27-11 § B5 — *page* : Private Atelier, parcours de fabrication
+  - *mots de Yoni* : (résumé du prompt) « une frise visuelle (comme un suivi de colis, élégante) avec ces étapes : 1. Design Approved 2. Payment Confirmed 3. Production Started 4. Goldwork & Construction 5. Stone Setting 6. Polishing & Finishing 7. Quality Control 8. Photography Studio 9. Ready for Delivery 10. Delivered. Chaque étape affiche son état et sa dernière mise à jour. La date ou la fenêtre de livraison estimée s'affiche quand elle existe, sans jamais promettre un délai non confirmé. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-16** — *date / source* : 27/11, PA 27-11 § B6 — *page* : Private Atelier, journal de l'atelier
+  - *mots de Yoni* : (résumé du prompt) « Berete publie de vraies photos et de courts films tout au long de la fabrication : construction, sertissage, polissage, séance photo finale. Côté client, c'est un journal personnel du projet : date, courte description, photos ou films, avec la loupe HD. Le client est prévenu quand une mise à jour importante arrive. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-17** — *date / source* : 27/11, PA 27-11 § B7 — *page* : Private Atelier, messages
+  - *mots de Yoni* : (résumé du prompt) « Une messagerie privée par projet : le client écrit à Berete, revoit les retours sur le design, pose ses questions, retrouve les décisions passées au même endroit. Pièces jointes : photos, PDF. Les décisions (validation, devis, paiement) apparaissent dans le fil, à leur date. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-18** — *date / source* : 27/11, PA 27-11 § B7 — *page* : Private Atelier, notifications
+  - *mots de Yoni* : (résumé du prompt) « Notifications pour les nouveaux messages, les validations à faire et les étapes de fabrication, qui renvoient toujours vers l'espace sécurisé (jamais de contenu sensible dans la notification) : par e-mail tout de suite … WhatsApp : un lien de contact vers le WhatsApp de Berete. Les messages WhatsApp automatiques demandent un compte WhatsApp Business et sa clé : prépare l'emplacement, désactivé, et liste ce qu'il faut. »
+  - **État** : **EN COURS** — prêtes ; sans boîte e-mail réglée, les e-mails restent lisibles dans l'admin (Malik : SMTP) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`
+- **PAT-19** — *date / source* : 27/11, PA 27-11 § B7 — *page* : tout le site (bouton WhatsApp)
+  - *mots de Yoni* : (résumé du prompt) « L'espace complète le service personnel de Berete, il ne le remplace pas : le bouton WhatsApp de Yoni reste partout. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-20** — *date / source* : 27/11, PA 27-11 § B8 — *page* : admin, Private Atelier
+  - *mots de Yoni* : (résumé du prompt) « L'équipe peut : créer les fiches clients et les projets ; donner ou couper l'accès ; déposer les designs 3D professionnels et leurs révisions … gérer les devis et les traces de validation ; voir les paiements et les soldes restants ; confirmer les commandes et l'autorisation de fabrication ; mettre à jour les étapes de fabrication ; déposer photos et films ; envoyer messages et notifications ; gérer les dates de livraison estimées. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-21** — *date / source* : 27/11, PA 27-11 § B8 (En plus) — *page* : admin, Private Atelier
+  - *mots de Yoni* : (résumé du prompt) « un tableau de bord : projets en attente de validation, devis envoyés, paiements reçus ou en retard, étapes en cours ; tout ce que voit le client est publié volontairement : brouillon puis publier, avec un aperçu « vu par le client » ; un journal de qui a fait quoi, et quand. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-22** — *date / source* : 27/11, PA 27-11 § B9 (« Règle de Yoni ») — *page* : tout le site et admin (interrupteurs)
+  - *mots de Yoni* : (résumé du prompt) « Règle de Yoni : ne présenter une fonction comme disponible qu'une fois développée et testée. Mets chaque fonction derrière un interrupteur dans l'admin : AI Studio, paiement, notifications WhatsApp. Les textes du site suivent ces interrupteurs. »
+  - **État** : **FAIT** — parcours complet vérifié le 27/11 (local avec un faux Stripe, en ligne sans clés) ; l'espace client est derrière la connexion du client ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/pat-connexion-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/pat-connexion-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bes-private-iphone.jpg`
+- **PAT-23** — *date / source* : 27/11, PA 27-11 § B10 — *page* : AI Creation Studio (sous « CREATE YOUR OWN PIECE »)
+  - *mots de Yoni* : (résumé du prompt) « Le visiteur peut : décrire son idée par écrit ; déposer des photos d'inspiration et des références ; générer de premiers visuels ; demander d'autres interprétations ; explorer des couleurs, formes et variantes simples ; garder ses concepts préférés (sans compte, par lien privé ou par e-mail) ; les envoyer directement à Berete avec sa demande de consultation. La demande arrive dans l'admin avec les concepts et les références, et peut devenir un projet client en un clic. »
+  - **État** : **EN COURS** — prêt et testé ; interrupteur éteint tant que la clé OpenAI n'est pas réglée sur le serveur (Malik)
+- **PAT-24** — *date / source* : 27/11, PA 27-11 § B10 — *page* : AI Creation Studio, message affiché
+  - *mots de Yoni* : (résumé du prompt) « Message de Yoni à afficher clairement, en substance : l'IA sert à l'inspiration et au développement d'idées ; elle ne remplace pas le design professionnel de Berete et ne garantit pas qu'un concept puisse être fabriqué. … Le service de design professionnel reste séparé de cette première expérience IA. »
+  - **État** : **EN COURS** — message affiché dans le studio ; même interrupteur
+- **PAT-25** — *date / source* : 27/11, PA 27-11 § B10 (Garde-fous) — *page* : AI Creation Studio et admin
+  - *mots de Yoni* : (résumé du prompt) « limite de générations par visiteur et par jour, réglable dans l'admin ; refus des images interdites ; aucune image générée présentée comme une pièce Berete ; coût suivi dans l'admin. »
+  - **État** : **EN COURS** — limites réglables dans l'admin ; même interrupteur
+- **PAT-26** — *date / source* : 27/11, PA 27-11 § B11 — *page* : Private Atelier, 3D du client (phase 3)
+  - *mots de Yoni* : (résumé du prompt) « Dans l'espace du client : aperçu des métaux et des pierres autorisés par Berete sur son design, et variantes supplémentaires. Pars du configurateur existant. »
+
+---
+  - **État** : **EN COURS** — les métaux autorisés sont faits ; limiter les pierres sur la 3D n'est pas encore possible
+
+## Demandes que Yoni a changées lui-même (à vérifier dans le bon sens)
+
+- Titre Dragon Ball : « DRAGON BALL PENDANT » (GEN-05, 26/11) → « GENKI DAMA » sur trois lignes (GKD-04, 27/11).
+- Sphère du Genki Dama : la faire descendre (GKD-03, 26/11) → remonter de 15 % (GKD-05, 27/11) → bien visible, qui respire, plus cachée sous le menu, la pièce plus bas (GKD-07, 28/11).
+- Inter : or jaune sur « Campione » et les titres (INT-13, 27/11) → « le premier gold, pas le deuxième » (INT-14, 28/11).
+- Atelier : chapitres en films plein écran (ATE-01, 25-27/11) → mise en page magazine, sans plein écran (ATE-03, 28/11).
+- Ouverture de l'accueil : photo de l'écrin plein écran (ACC-04, 28/11) → salle de musée avec bustes (ACC-07 à ACC-12, 28/11).
+- Créations : grille 3 par 3 (CRE-01) → 4 par ligne (CRE-02, 23-24/11).
+- Ordre des pages OKA, Octagon, T9 (Every Angle avant la Vision, 26-27/11) → Vision toujours en 2e (GEN-09, 27/11 13 h 08).
+
+
+## Points relevés par Malik (hors compte), revus le 01/12
+
+- VfB, « Created exclusively for » : le joueur de gauche coupé (photo 1), un montage de deux images aux têtes coupées (photo 3), des légendes sur certaines photos seulement
+  - **État** : **FAIT** — la photo de groupe entière (sur deux places), le montage remplacé par une vraie photo entière, une légende pour chaque photo (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-iphone.jpg`
+- Octagon, « The Trunk » : l'écrin d'Okafor montré autrement que les autres écrins
+  - **État** : **FAIT** — l'écrin fermé puis ouvert, dans la même mise en scène que les autres (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-ecrin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-ecrin-iphone.jpg`
+- Inter, détail 04 : « TIKUS » et le 9 pas lisibles ensemble
+  - **État** : **FAIT** — gros plan tiré du film 4K, les deux se lisent (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/int-detail-04-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/int-detail-04-iphone.jpg`
+- AS, étapes : la même légende sous plusieurs étapes
+  - **État** : **FAIT** — chaque étape avec sa propre légende (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/as-etapes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/as-etapes-iphone.jpg`
+- Frise d'une ou deux étapes perdue à gauche
+  - **État** : **FAIT** — l'image à côté de son texte (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/oct-etapes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/oct-etapes-iphone.jpg`
+- « THE ATELIER » sans lien (Kenan, FAM, JL)
+  - **État** : **FAIT** — le bloc retiré quand la pièce n'a pas de film dans l'Atelier (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ken-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ken-fin-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-fin-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/jl-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jl-fin-iphone.jpg`
+- Les films de l'Atelier qui s'enchaînaient en plein écran (Malik, appel du 28/11)
+  - **État** : **FAIT** — plus de plein écran enchaîné : chaque film s'ouvre seul, à la demande ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-films-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-films-iphone.jpg`
