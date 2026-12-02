@@ -293,10 +293,11 @@ async function inspect(page: Page, phone: boolean): Promise<Found> {
     }
     for (const [k, n] of counts) if (n > 1) media.push(k + " (" + n + " times)");
 
-    // Sentences once each on the page (the cards' short lines excepted).
+    // Sentences once each on the page (the cards' short lines excepted; the lines under the name of a piece in its opening too:
+    // Yoni's brief of The Safe Link, 2/12/2026, gives the same subtitle under its title and at the head of its vision).
     const said = new Map<string, number>();
     for (const el of document.querySelectorAll("main p, main h1, main h2, main h3, main figcaption")) {
-      if (!visible(el) || el.closest("[data-piece-card], [data-creations-grid], nav") || el.querySelector("[data-cta]")) continue;
+      if (!visible(el) || el.closest("[data-piece-card], [data-creations-grid], nav, [data-hero-lines]") || el.querySelector("[data-cta]")) continue;
       const tx = textOf(el);
       if (tx.length < 20) continue;
       said.set(tx, (said.get(tx) ?? 0) + 1);

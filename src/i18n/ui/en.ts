@@ -168,7 +168,8 @@ export const en = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "A black museum room under spotlights: the Sirius trunk on its low plinth, and six black busts wearing pieces of the house on their plinths",
+    heroAlt: "A black museum room under spotlights: The Safi Link on its black bust on the central plinth, and six black busts wearing pieces of the house on their thin plinths",
+    heroAltB: "A black museum room under spotlights: the Sirius trunk on the floor in the middle, under a spot, and six black busts wearing pieces of the house on their thin plinths",
     discoverMore: "Discover More",
     /** After Press (28/11/2026): the way from the summary of the story of Yoni to the page The House. */
     discoverHouse: "Discover the House",
@@ -401,9 +402,7 @@ export const en = {
   },
 
   atelier: {
-    artisansAlt: "A dark high jewellery atelier: four craftsmen in black T-shirts marked BRT at their wooden benches, under brass lamps",
-    artisanLabel: (title: string) => "Enter the making of " + title + ", on the bench of this craftsman",
-    artisansHint: "Choose a craftsman to see the piece on his bench take shape.",
+    heroAlt: "A dark high jewellery atelier: a wooden bench lit by a brass lamp, its tools and a tray of stones; two craftsmen at work in the back",
     philosophy: {
       eyebrow: "Our Philosophy",
       title: "No vision too bold, no detail without purpose.",

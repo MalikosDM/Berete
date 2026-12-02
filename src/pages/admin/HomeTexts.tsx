@@ -117,6 +117,7 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
   return (
     <div className="grid gap-14">
     <MuseeChoice token={token} onExpired={onExpired} titleOf={titleOf} />
+    <SafeLinkChoice token={token} onExpired={onExpired} titleOf={titleOf} pieces={catalogue.pieces.filter((p) => p.type === "chain" && p.slug !== "the-safi-link").map((p) => p.slug)} />
     <form onSubmit={save} className="mx-auto grid w-full max-w-3xl gap-8" data-admin-home-texts>
       <div>
         <h2 className="title-caps text-2xl tracking-[0.12em]">Textes de l'accueil</h2>
@@ -180,6 +181,8 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
   const [busts, setBusts] = useState<string[] | null>(null);
   const [choice, setChoice] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]);
+  const [version, setVersion] = useState<"a" | "b">("a");
+  const [savedVersion, setSavedVersion] = useState<"a" | "b">("a");
   const [defaults, setDefaults] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -191,6 +194,8 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
         setBusts((json.busts as string[]) ?? []);
         setChoice((json.musee as string[]) ?? []);
         setSaved((json.musee as string[]) ?? []);
+        setVersion(json.version === "b" ? "b" : "a");
+        setSavedVersion(json.version === "b" ? "b" : "a");
         setDefaults((json.defaults as string[]) ?? []);
       },
       (x: unknown) => {
@@ -207,10 +212,11 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
     setBusy(true);
     setMsg("");
     try {
-      const json = await adminCall(token, "PUT", "/api/admin/home-musee", { musee: choice });
+      const json = await adminCall(token, "PUT", "/api/admin/home-musee", { musee: choice, version });
       setChoice(json.musee as string[]);
       setSaved(json.musee as string[]);
-      setMsg("Enregistré : l'accueil montre ces mannequins (rechargez la page du site).");
+      setSavedVersion(json.version === "b" ? "b" : "a");
+      setMsg("Enregistré : l'accueil montre cette version et ces mannequins (rechargez la page du site).");
     } catch (x) {
       if (x instanceof Error && x.message === "expired") onExpired();
       else setMsg(x instanceof Error ? x.message : "Une erreur est survenue, réessayez.");
@@ -221,11 +227,26 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
   return (
     <form onSubmit={save} className="mx-auto grid w-full max-w-3xl gap-5" data-admin-musee>
       <div>
-        <h2 className="title-caps text-2xl tracking-[0.12em]">Les mannequins de l'ouverture</h2>
+        <h2 className="title-caps text-2xl tracking-[0.12em]">Le musée de l'ouverture</h2>
         <p className="mt-3 text-base text-bone">
-          L'ouverture de l'accueil est une salle de musée : l'écrin Sirius au centre et six bustes noirs qui portent des pièces, sur des socles en V. Choisissez la pièce de chaque socle parmi les vraies photos sur buste préparées ; chaque pièce une seule fois. Un clic sur un buste mène à sa page.
+          L'ouverture de l'accueil est une salle de musée : six bustes noirs qui portent des pièces, sur des socles fins en V. Deux versions : A, sans écrin, The Safi Link sur son buste au centre, mis en valeur ; B, la salle toute noire, le vrai écrin Sirius posé au sol au centre sous un projecteur. Choisissez la version, puis la pièce de chaque socle parmi les vraies photos sur buste préparées ; chaque pièce une seule fois. Un clic sur un buste mène à sa page.
+        </p>
+        <p className="mt-2 text-base text-bone">
+          Pour comparer sans rien changer :{" "}
+          <a href="/?musee=a" target="_blank" rel="noreferrer" className="text-rose-light underline underline-offset-4">voir la version A</a>
+          {" · "}
+          <a href="/?musee=b" target="_blank" rel="noreferrer" className="text-rose-light underline underline-offset-4">voir la version B</a>
         </p>
       </div>
+      <fieldset className="grid gap-3 border border-white/15 p-5" data-musee-version-choice>
+        <legend className="px-2 text-base text-white">Musée : la version montrée à tous</legend>
+        {(["a", "b"] as const).map((v) => (
+          <label key={v} className="flex min-h-12 items-center gap-3 text-base text-bone">
+            <input type="radio" name="musee-version" value={v} checked={version === v} onChange={() => { setMsg(""); setVersion(v); }} data-musee-version={v} className="size-5 accent-[#e8b4a0]" />
+            {v === "a" ? "Version A — The Safi Link au centre, sans écrin" : "Version B — l'écrin Sirius au sol, la salle toute noire"}
+          </label>
+        ))}
+      </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
         {PLINTH_NAMES.map((name, i) => (
           <label key={name} className="block text-base text-bone">
@@ -251,13 +272,112 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
       </div>
       {msg ? <p role="status" className="text-base text-white">{msg}</p> : null}
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={busy || JSON.stringify(choice) === JSON.stringify(saved)} className={btnMain} data-musee-save>
-          {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null} Enregistrer les mannequins
+        <button type="submit" disabled={busy || (JSON.stringify(choice) === JSON.stringify(saved) && version === savedVersion)} className={btnMain} data-musee-save>
+          {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null} Enregistrer le musée
         </button>
         <button type="button" className={btn} onClick={() => setChoice(defaults)} disabled={JSON.stringify(choice) === JSON.stringify(defaults)}>
           Revenir au choix de départ
         </button>
       </div>
+    </form>
+  );
+}
+
+const HOME_PHOTO_NAMES: Record<string, string> = {
+  flower: "Une fleur de près, entière (pierres poire et marquise dans leurs halos)",
+  clasp: "Le fermoir de près, entier (la connexion amovible, la marque BRT)",
+};
+
+/**
+ * The signature chain (brief « The Safe Link » of Yoni, 2/12/2026; src/data/safeLink.ts): its name everywhere on the site (« The
+ * Safi Link » or « “The Safe Link„ »: its address stays), the pieces of the cards of The Language of Links, the photo of its block on
+ * the home page.
+ */
+function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; onExpired: () => void; titleOf: (slug: string) => string; pieces: string[] }) {
+  type S = { name: "safi" | "safe"; flower: string; butterfly: string; homePhoto: string };
+  const [form, setForm] = useState<S | null>(null);
+  const [saved, setSaved] = useState<S | null>(null);
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    let alive = true;
+    adminCall(token, "GET", "/api/admin/safe-link").then(
+      (json) => {
+        if (!alive) return;
+        const v: S = { name: json.name === "safe" ? "safe" : "safi", flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
+        setForm(v);
+        setSaved(v);
+        setPhotos((json.homePhotos as string[]) ?? []);
+      },
+      (x: unknown) => {
+        if (alive && x instanceof Error && x.message === "expired") onExpired();
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, [token, onExpired]);
+  if (!form || !saved) return null;
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setMsg("");
+    try {
+      const json = await adminCall(token, "PUT", "/api/admin/safe-link", form);
+      const v: S = { name: json.name === "safe" ? "safe" : "safi", flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
+      setForm(v);
+      setSaved(v);
+      setMsg("Enregistré : le site utilise ces choix (rechargez la page du site).");
+    } catch (x) {
+      if (x instanceof Error && x.message === "expired") onExpired();
+      else setMsg(x instanceof Error ? x.message : "Une erreur est survenue, réessayez.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const select = "mt-2 block min-h-12 w-full border border-white/30 bg-ink px-3 text-base text-white focus:border-rose-light focus:outline-none";
+  return (
+    <form onSubmit={save} className="mx-auto grid w-full max-w-3xl gap-5" data-admin-safe-link>
+      <div>
+        <h2 className="title-caps text-2xl tracking-[0.12em]">The Safe Link</h2>
+        <p className="mt-3 text-base text-bone">
+          La chaîne signature de la maison. Son nom s'affiche partout (titre, textes de sa page, menu, Créations, accueil, formulaire de demande) ; son adresse ne change pas. Les deux cartes « The Flower Link » et « The Butterfly Link » de sa section « The Language of Links » mènent aux pièces choisies ici. La photo de son bloc sur l'accueil est l'une de ses vraies photos.
+        </p>
+      </div>
+      <fieldset className="grid gap-3 border border-white/15 p-5" data-safe-link-name>
+        <legend className="px-2 text-base text-white">Nom de la création</legend>
+        {(["safi", "safe"] as const).map((v) => (
+          <label key={v} className="flex min-h-12 items-center gap-3 text-base text-bone">
+            <input type="radio" name="safe-link-name" value={v} checked={form.name === v} onChange={() => { setMsg(""); setForm({ ...form, name: v }); }} data-safe-link-name-choice={v} className="size-5 accent-[#e8b4a0]" />
+            {v === "safi" ? "The Safi Link (nom actuel)" : "“The Safe Link„ (nom du texte de Yoni du 2/12)"}
+          </label>
+        ))}
+      </fieldset>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-base text-bone">
+          Carte « The Flower Link »
+          <select value={form.flower} onChange={(e) => { setMsg(""); setForm({ ...form, flower: e.target.value }); }} className={select} data-safe-link-flower>
+            {pieces.map((slug) => <option key={slug} value={slug}>{titleOf(slug)}</option>)}
+          </select>
+        </label>
+        <label className="block text-base text-bone">
+          Carte « The Butterfly Link »
+          <select value={form.butterfly} onChange={(e) => { setMsg(""); setForm({ ...form, butterfly: e.target.value }); }} className={select} data-safe-link-butterfly>
+            {pieces.map((slug) => <option key={slug} value={slug}>{titleOf(slug)}</option>)}
+          </select>
+        </label>
+        <label className="block text-base text-bone sm:col-span-2">
+          Photo du bloc sur l'accueil
+          <select value={form.homePhoto} onChange={(e) => { setMsg(""); setForm({ ...form, homePhoto: e.target.value }); }} className={select} data-safe-link-home-photo>
+            {photos.map((name) => <option key={name} value={name}>{HOME_PHOTO_NAMES[name] ?? name}</option>)}
+          </select>
+        </label>
+      </div>
+      {msg ? <p role="status" className="text-base text-white">{msg}</p> : null}
+      <button type="submit" disabled={busy || JSON.stringify(form) === JSON.stringify(saved)} className={btnMain + " justify-self-start"} data-safe-link-save>
+        {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null} Enregistrer
+      </button>
     </form>
   );
 }

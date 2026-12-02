@@ -159,7 +159,8 @@ export const es: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Una sala de museo negra bajo focos: el estuche Sirius sobre su peana baja y seis bustos negros que lucen piezas de la casa sobre sus peanas",
+    heroAlt: "Una sala de museo negra bajo focos: The Safi Link sobre su busto negro en el centro, y seis bustos negros que lucen piezas de la casa sobre sus peanas finas",
+    heroAltB: "Una sala de museo negra bajo focos: el estuche Sirius en el suelo, en el centro, bajo un foco, y seis bustos negros que lucen piezas de la casa sobre sus peanas finas",
     discoverMore: "Descubrir más",
     discoverHouse: "Descubrir la Casa",
     sketchLabel: "Del primer boceto a la joya, al desplazarse",
@@ -380,9 +381,7 @@ export const es: Messages = {
   },
 
   atelier: {
-    artisansAlt: "Un taller de alta joyería en penumbra: cuatro artesanos con camiseta negra marcada BRT en sus bancos de madera, bajo lámparas de latón",
-    artisanLabel: (title) => "Entrar en la fabricación de " + title + ", en el banco de este artesano",
-    artisansHint: "Elija un artesano para ver nacer la pieza en su banco.",
+    heroAlt: "Un taller de alta joyería en penumbra: un banco de madera iluminado por una lámpara de latón, sus herramientas y una bandeja de piedras; dos artesanos trabajando al fondo",
     philosophy: {
       eyebrow: "Nuestra filosofía",
       title: "Ninguna visión demasiado audaz, ningún detalle sin propósito.",

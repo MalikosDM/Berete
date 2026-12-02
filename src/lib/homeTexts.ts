@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { cleanHomeTexts, type HomeLang, type HomeTexts } from "@/data/homeTexts";
-import { cleanMusee, MUSEE_DEFAULT } from "@/data/musee";
+import { cleanMusee, isMuseeVersion, MUSEE_DEFAULT, type MuseeVersion } from "@/data/musee";
 import { afterLoad } from "@/lib/idle";
 import { HAS_SERVER } from "@/lib/site";
 
@@ -48,22 +48,28 @@ export function homeText(texts: HomeTexts, block: string, lang: string, line: st
 }
 
 /*
- * The pieces on the plinths of the museum (src/data/musee.ts): the default choice at once (the pre-render too), the choice of the
- * admin once the page has loaded (/api/home-musee), once per visit.
+ * The museum of the opening (src/data/musee.ts): the pieces on its plinths and its version (A or B), the default at once (the
+ * pre-render too), the choice of the admin once the page has loaded (/api/home-musee), once per visit. The version the server wrote
+ * in the page (data-musee-version, server/pages.ts: the choice of the admin, or /?musee=a|b) is known before: the page never
+ * changes room under the eyes.
  */
-let knownMusee: string[] | null = null;
-let askingMusee: Promise<string[]> | null = null;
+export type MuseeSetting = { musee: string[]; version: MuseeVersion | null };
+let knownMusee: MuseeSetting | null = null;
+let askingMusee: Promise<MuseeSetting> | null = null;
 
-export function useMusee(): string[] {
-  const [musee, setMusee] = useState<string[]>(() => knownMusee ?? cleanMusee(MUSEE_DEFAULT));
+export function useMusee(): MuseeSetting {
+  const [musee, setMusee] = useState<MuseeSetting>(() => knownMusee ?? { musee: cleanMusee(MUSEE_DEFAULT), version: null });
   useEffect(() => {
     if (!HAS_SERVER || knownMusee) return undefined;
     let alive = true;
     const cancel = afterLoad(() => {
       askingMusee ??= fetch("/api/home-musee", { headers: { Accept: "application/json" } })
         .then((res) => (res.ok ? res.json() : null))
-        .then((json: unknown) => cleanMusee(json && typeof json === "object" ? (json as { musee?: unknown }).musee : null))
-        .catch(() => cleanMusee(null))
+        .then((json: unknown) => {
+          const o = json && typeof json === "object" ? (json as { musee?: unknown; version?: unknown }) : {};
+          return { musee: cleanMusee(o.musee ?? null), version: isMuseeVersion(o.version) ? o.version : null };
+        })
+        .catch(() => ({ musee: cleanMusee(null), version: null }))
         .then((m) => (knownMusee = m));
       void askingMusee.then((m) => {
         if (alive) setMusee(m);

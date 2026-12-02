@@ -47,6 +47,7 @@ export default function Layout() {
 
       {/* Mobile: always-visible conversion bar */}
       <div
+        data-mobile-bar
         className={
           "fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-ink/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 md:hidden " +
           (showBar ? "visible translate-y-0" : "invisible translate-y-full")

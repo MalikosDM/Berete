@@ -22,11 +22,14 @@ import type { MediaItem, Piece } from "@/data/types";
 import { YONI_MEDIA } from "@/data/yoniMedia";
 import { Link, useContentText, useI18n, useLocale } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
+import { srcSetOf } from "@/lib/responsive";
 import { getLenis } from "@/lib/gsap";
 import { homeText, useHomeTexts } from "@/lib/homeTexts";
 import { waLink } from "@/lib/site";
 import { useAtelierPublic } from "@/lib/atelierPublic";
 import { BEYOND_CREATION, PRIVATE_ATELIER, YONI } from "@/data/yoni2711";
+import { SAFE_LINK_HOME, SAFE_LINK_SLUG, safeLinkCrop } from "@/data/safeLink";
+import { useSafeLinkSettings } from "@/components/SafeLink";
 import { useWhatsAppMessage } from "@/lib/whatsapp";
 
 /*
@@ -135,7 +138,7 @@ function HomeLoop({ src, poster, label, className = "", data, attrs }: { src: st
  * row (28/11/2026) and its way in. On a phone: the piece, then its words, centred. `after`: what follows under both (the
  * other mechanisms of the house).
  */
-function Feature({ id, data, side, visual, title, heading = "h2", lead, name, block, text, more = [], thumbs, links = [], attrs, after, wide = false }: { id: string; data: string; side: Side; visual: ReactNode; title: string; heading?: "h1" | "h2"; lead?: string; name?: string; block: string; text: string; more?: string[]; thumbs?: ReactNode; links?: { to: string; label: string; attrs?: Record<string, string> }[]; attrs?: Record<string, string>; after?: ReactNode; wide?: boolean }) {
+function Feature({ id, data, side, visual, title, heading = "h2", lead, leadClass = "mt-5 text-base leading-relaxed text-bone", name, block, text, more = [], thumbs, links = [], attrs, after, wide = false }: { id: string; data: string; side: Side; visual: ReactNode; title: string; heading?: "h1" | "h2"; lead?: string; leadClass?: string; name?: string; block: string; text: string; more?: string[]; thumbs?: ReactNode; links?: { to: string; label: string; attrs?: Record<string, string> }[]; attrs?: Record<string, string>; after?: ReactNode; wide?: boolean }) {
   const H = heading;
   return (
     <section id={id} aria-labelledby={id + "-title"} data-home-story={data} data-home-side={side} {...attrs} className="scroll-mt-0 border-t border-white/10">
@@ -148,7 +151,7 @@ function Feature({ id, data, side, visual, title, heading = "h2", lead, name, bl
             <H id={id + "-title"} className={"title-caps tracking-[0.12em] text-white [text-wrap:balance] " + (heading === "h1" ? "t-hero" : "t-title")}>
               {title}
             </H>
-            {lead ? <p className="mt-5 text-base leading-relaxed text-bone">{lead}</p> : null}
+            {lead ? <p data-home-lead className={leadClass}>{lead}</p> : null}
             {name ? (
               <>
                 <span aria-hidden="true" className="bg-rose-gold mt-8 block h-px w-12 lg:mt-6" />
@@ -237,6 +240,59 @@ function House() {
         ) : null
       }
     />
+  );
+}
+
+/**
+ * The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026: « Introduce it on the homepage through a dedicated
+ * editorial feature… Use one powerful photograph… Avoid a large amount of text »), right after the house. One strong real
+ * close-up, whole (chosen in the admin, « Textes de l'accueil » → « The Safe Link »): on a computer its wide frame across the whole
+ * block (scripts/safe-link-media.mjs: its studio black at the black of the page, prolonged on the left), its name, « The Birth of a
+ * Signature. » and its way in on that black, beside the jewel; on a phone the photo upright, the words just under it. One screen
+ * at most on a computer (1280 × 800 included).
+ */
+function SafeLinkFeature() {
+  const tc = useContentText();
+  const cat = useCatalogue();
+  const settings = useSafeLinkSettings();
+  const piece = cat.pieces.find((p) => p.slug === SAFE_LINK_SLUG);
+  if (!piece) return null;
+  const upright = photoOf(piece, settings.homePhoto) ?? piece.cover;
+  const wide = safeLinkCrop("wide-" + settings.homePhoto);
+  const href = "/pieces/" + piece.slug;
+  return (
+    <section id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-photo-name={settings.homePhoto} className="border-t border-white/10">
+      <div className="wrap py-16 lg:py-12">
+        <div data-home-safe-link-frame className="relative mx-auto lg:aspect-video lg:w-[min(100%,calc((100svh-9rem)*16/9))]">
+          <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={wide?.src ?? upright.src} className="relative block aspect-square w-full overflow-hidden border border-white/10 bg-ink lg:absolute lg:inset-0 lg:aspect-auto lg:border-0">
+            <picture>
+              {wide ? <source media="(min-width: 1024px)" type="image/webp" srcSet={srcSetOf(wide.src, wide.width) ?? wide.src} sizes="min(92vw, 80rem)" /> : null}
+              <img
+                src={upright.src}
+                srcSet={srcSetOf(upright.src, upright.width)}
+                sizes="(max-width: 1023px) 92vw, 80rem"
+                alt={upright.alt ?? piece.title}
+                width={upright.width}
+                height={upright.height}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </picture>
+          </Link>
+          {/* Its words on the black on the left of the jewel (left on the screen in every language: the photo is never mirrored). */}
+          <div data-home-safe-link-words className="mt-8 flex flex-col items-center text-center lg:absolute lg:inset-y-0 lg:left-0 lg:mt-0 lg:w-[40%] lg:items-start lg:justify-center lg:pr-[3%] lg:pl-[6%] lg:text-start rtl:lg:items-end">
+            <h2 id="home-safe-link-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
+              {piece.title}
+            </h2>
+            <p data-home-lead className="piece-lead mt-3">{tc(SAFE_LINK_HOME.subtitle)}</p>
+            <Link to={href} data-cta data-home-safe-link-cta className="btn-secondary mt-7 lg:mt-9">
+              {tc(SAFE_LINK_HOME.cta)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -580,6 +636,7 @@ export default function Home() {
     <>
       <MuseumHero onDiscover={() => scrollToId("home-next")} />
       <House />
+      <SafeLinkFeature />
       <Mechanism />
       {SPECIAL_PROJECT.map((r, i) => (
         <Commission key={r.slug} slug={r.slug} index={i + 1} />

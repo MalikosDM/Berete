@@ -1,0 +1,41 @@
+{
+ "version": "ce6e4ea337",
+ "crops": {
+  "composition": {
+   "src": "/media/pages/safe-link/composition.ce6e4ea337.webp",
+   "width": 981,
+   "height": 1226,
+   "from": "front"
+  },
+  "halo": {
+   "src": "/media/pages/safe-link/halo.ce6e4ea337.webp",
+   "width": 853,
+   "height": 1066,
+   "from": "flower"
+  },
+  "contrast": {
+   "src": "/media/pages/safe-link/contrast.ce6e4ea337.webp",
+   "width": 789,
+   "height": 986,
+   "from": "side"
+  },
+  "card": {
+   "src": "/media/pages/safe-link/card.ce6e4ea337.webp",
+   "width": 1067,
+   "height": 1334,
+   "from": "three-quarter"
+  },
+  "wide-flower": {
+   "src": "/media/pages/safe-link/wide-flower.ce6e4ea337.webp",
+   "width": 3072,
+   "height": 1728,
+   "from": "flower"
+  },
+  "wide-clasp": {
+   "src": "/media/pages/safe-link/wide-clasp.ce6e4ea337.webp",
+   "width": 3129,
+   "height": 1760,
+   "from": "clasp"
+  }
+ }
+}

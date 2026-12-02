@@ -150,7 +150,14 @@ export const EXPLAIN: Record<string, Explain[]> = {
   // The engraved back and its BRT mark.
   "michy-batshuayi-butterfly-pendant": [{ photo: "p69", texts: [{ story: 0, sentences: [1] }] }],
   // The clasp, a flower of marquise diamonds around the BRT mark; the story of the chain stays at the top.
-  "the-safi-link": [{ photo: "clasp", texts: [{ story: 1 }] }],
+  // The four details of the brief « The Safe Link » (Yoni, 2/12/2026), each beside a real photo: the back of its links (how they
+  // join), a flower up close (its halos), its clasp (the removable connection), its side (rose gold and diamonds).
+  "the-safi-link": [
+    { photo: "links", texts: [{ detail: 0 }] },
+    { photo: "halo", texts: [{ detail: 1 }] },
+    { photo: "clasp", texts: [{ detail: 2 }] },
+    { photo: "contrast", texts: [{ detail: 3 }] },
+  ],
   // Chain and plate in their trunk, on its red lining.
   sirius: [{ photo: "p04", texts: [{ story: 0, sentences: [3] }] }],
   // The back carved with stars and the BRT mark.
@@ -199,6 +206,8 @@ export const OVERVIEW: Record<string, string[]> = {
   "noah-okafor-oka-pendant": ["p05", "p08", "p07", "p14"],
   // (27/11/2026, Yoni: Every Angle on every page, right after the vision: the jersey whole, its back, its collar, its base.)
   "noah-okafor-jersey-pendant": ["p20", "p06", "p10", "p12"],
+  // (2/12/2026, brief « The Safe Link »: the complete chain, its front composition, three quarters, the macro of a flower.)
+  "the-safi-link": ["front", "composition", "three-quarter", "flower"],
   // The AngeL Pendant: whole from the front with its angel, three-quarters for the relief of the L, the mosaic, the angel.
   "deniz-undav-l-pendant": ["p10", "p08", "p05", "p04"],
   // The AS Pendant: whole from the front, three-quarters for its construction, the invisible-set baguettes, the round diamonds.

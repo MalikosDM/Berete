@@ -1,3 +1,4 @@
+import { ATELIER_SCENE } from "@/components/AtelierHero";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ChevronLeft, ChevronRight, Minus, Plus, X } from "lucide-react";
 import { forceMuted, posterBehind } from "@/components/Media";
@@ -374,6 +375,17 @@ export default function Lightbox({ items, index, onIndex, onClose }: LightboxPro
 
   return (
     <div role="dialog" aria-modal="true" aria-label={item.alt ?? t.gallery.photo} data-lenis-prevent data-lightbox className="fixed inset-0 z-[90] flex flex-col bg-ink">
+      {/* (Yoni, 29/11/2026) A film never plays on a flat background: the dark atelier of the house behind it, blurred and darkened,
+          as in the window of The Atelier (src/components/AtelierRoom.tsx). */}
+      {item.type === "video" && ATELIER_SCENE ? (
+        <div aria-hidden="true" data-film-backdrop className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={ATELIER_SCENE.roomPhone} />
+            <img src={ATELIER_SCENE.room} alt="" className="h-full w-full scale-110 object-cover opacity-80 blur-[6px]" />
+          </picture>
+          <span className="absolute inset-0 bg-black/50" />
+        </div>
+      ) : null}
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <p className="text-base text-bone">
           <span className="text-rose-gold font-display text-xl">{String(index + 1).padStart(2, "0")}</span>

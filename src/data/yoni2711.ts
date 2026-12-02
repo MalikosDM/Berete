@@ -7,9 +7,13 @@
  *            line is a figure is shown large), an empty label a free line ("⸻": a fine rule), a label in small letters a note;
  *   details  « The Art of Detail », [title, text], each beside the photo that shows it (src/data/magazine.ts).
  */
+import { SAFE_LINK_DETAILS, SAFE_LINK_SPECS, SAFE_LINK_STORY, SAFE_LINK_TEXTS } from "./safeLink.js";
+
 type Texts = { story: string[]; specs?: [string, string][]; details?: [string, string][] };
 
 export const YONI: Record<string, Texts> = {
+  // The signature chain of the house (Yoni, brief « The Safe Link », 2/12/2026): src/data/safeLink.ts.
+  "the-safi-link": { story: SAFE_LINK_STORY, specs: SAFE_LINK_SPECS, details: SAFE_LINK_DETAILS },
   "kevin-schade-dragon-ball-pendant": {
     story: [
       "Created for Kevin Schade, a passionate Dragon Ball Z admirer, this piece began with a challenge: to reinterpret Goku's iconic Genki Dama through high jewellery.",
@@ -373,6 +377,8 @@ export type PageSection =
   | "evolution"
   | "chain"
   | "as-victory"
+  | "language"
+  | "motion"
   | "trunk"
   | "presentation"
   | "atelier"
@@ -404,6 +410,10 @@ export const PAGE_ORDER: Record<string, PageSection[]> = {
   "angelo-stiller-as-pendant": ["vision", "angles", "composition", "details", "model3d", "chain", "as-victory", "circle", "atelier", "press"],
   "samuel-ballet-jesus-piece": ["vision", "angles", "composition", "details", "model3d", "circle", "atelier", "press"],
   "malik-tillman-cross-pendant": ["vision", "angles", "composition", "details", "model3d", "circle", "atelier", "press"],
+  // The signature chain (brief « The Safe Link » of Yoni, 2/12/2026), in the order of the brief: its vision beside a real photo,
+  // Every Angle, its composition, its four details, The Language of Links, A Signature in Motion; then the jersey of Noah Okafor
+  // it is also worn with; its call to action closes the page (src/pages/PiecePage.tsx).
+  "the-safi-link": ["vision", "angles", "composition", "details", "model3d", "language", "motion", "worn-with", "atelier", "press"],
 };
 
 /** The four photos of the Inter case shown first in « The Art of Presentation »: its lid, open, the ring in it, its card. */
@@ -479,6 +489,7 @@ export const BEYOND_CREATION = { title: "BEYOND THE CREATION", text: "An exclusi
 
 /** The texts of these sections, to translate in every language (scripts/i18n-check.ts). */
 export const SECTION_TEXTS: string[] = [
+  ...SAFE_LINK_TEXTS,
   INTER_STORY.title,
   INTER_STORY.lead,
   ...INTER_STORY.paragraphs,

@@ -1,7 +1,7 @@
 import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useParams } from "react-router";
-import { ArrowRight, ArrowUpRight, Newspaper } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Newspaper, Play } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import MagazineGallery from "@/components/MagazineGallery";
 import { Lightbox } from "@/components/HorizontalGallery";
@@ -28,13 +28,16 @@ import { findPiece, initials, peopleOf, personHref, portraitOf, removedPieceTarg
 import { resolveAtelier, resolveReveal } from "@/data/atelier";
 import { completeMakingOf, makingSteps } from "@/data/making";
 import MakingSteps, { photoKey } from "@/components/MakingSteps";
-import { ATELIER_SCENE, artisanOf } from "@/components/AtelierHero";
+import { ATELIER_SCENE } from "@/components/AtelierHero";
+import { LanguageOfLinks, SignatureInMotion, VisionPhoto } from "@/components/SafeLink";
+import { SAFE_LINK_CLASP_FILM, SAFE_LINK_CTA, SAFE_LINK_HERO, SAFE_LINK_SLUG, SAFE_LINK_VISION_PHOTO } from "@/data/safeLink";
 import { adminOrdered, magazineOf } from "@/data/magazine";
 import openingMasks from "@/data/opening-masks.generated.json" with { type: "json" };
 import { pieceMediaOf, sameViewsOf } from "@/data/pageMedia";
 import { KeepCase } from "@/lib/pieceName";
 import { resolveShowcase } from "@/data/showcase";
 import { pressOfPiece } from "@/data/press";
+import { withLinkName } from "@/lib/linkName";
 import { storyBlocks, type StoryBlock } from "@/data/story";
 import { BACKDROPS, jewelOf, resolveTheme } from "@/data/themes";
 import type { MediaItem, Person, Piece, Spec } from "@/data/types";
@@ -172,7 +175,10 @@ export default function PiecePage() {
   const hasFilm = Boolean(atelier || completeMakingOf(piece.slug, piece.atelier));
   const hasSteps = makingSteps(piece, box?.images[0]).length > 0;
   const inAtelier = hasFilm || hasSteps;
-  const artisan = ATELIER_SCENE?.artisans[artisanOf(piece.slug)];
+  // The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026): its own sections (src/components/SafeLink.tsx).
+  const safeLink = piece.slug === SAFE_LINK_SLUG;
+  // Its real photo beside its vision (never again in Every Angle nor in See More).
+  const visionPhoto = safeLink ? [piece.cover, ...piece.gallery].find((m) => fileBase(m.src) === SAFE_LINK_VISION_PHOTO) : undefined;
 
   // The lines of its composition that are filled (the others never show).
   const specs = piece.specs
@@ -188,7 +194,7 @@ export default function PiecePage() {
   const isChain = (m: MediaItem) => chainFiles.length > 0 && m.src.includes("/" + piece.slug + "/") && chainFiles.includes(fileBase(m.src));
   // Its chain in a section of its own (the tennis chain of the AS Pendant): its photos never in Every Angle.
   const chainItems = chainFiles.map((f) => [piece.cover, ...piece.gallery].find((m) => isChain(m) && fileBase(m.src) === f)).filter((m): m is MediaItem => Boolean(m));
-  const galleryItems = (partApart ? angles : [...angles, ...partPhotos.filter((m) => !angles.some((x) => x.src === m.src))]).filter((m) => !isChain(m));
+  const galleryItems = (partApart ? angles : [...angles, ...partPhotos.filter((m) => !angles.some((x) => x.src === m.src))]).filter((m) => !isChain(m) && m.src !== visionPhoto?.src);
   // Photos it may still show beside a detail or first in Every Angle: the photos of its opening, a photo of its chain kept in the
   // folder of the chain (src/data/magazine.ts).
   const foreign = (EXPLAIN[piece.slug] ?? [])
@@ -205,7 +211,7 @@ export default function PiecePage() {
     .filter((m): m is MediaItem => Boolean(m));
   // The close-up of TIKUS and the 9 of the Inter ring, from the 4K original of its film (1/12/2026).
   const ownExtra = piece.slug === "campione-d-italia-2023-2024" && YONI_MEDIA.interPhotos?.tikus ? [YONI_MEDIA.interPhotos.tikus] : [];
-  const extra = [piece.cover, ...piece.gallery, ...foreign, ...ownExtra].filter((m) => m.src && !isChain(m));
+  const extra = [piece.cover, ...piece.gallery, ...foreign, ...ownExtra].filter((m) => m.src && !isChain(m) && m.src !== visionPhoto?.src);
   // The story at the top, beside its film: without the sentences told beside the photos of its details (src/data/magazine.ts).
   const mag = magazineOf(piece, own, galleryItems, { lang: locale, ordered, sameViews: sameViewsOf(piece.slug), extra });
   const topStory = mag.story;
@@ -256,8 +262,10 @@ export default function PiecePage() {
                 {shownFilm.text && !yoniPage ? <p className="mt-2 max-w-md text-center text-base text-mist">{shownFilm.text}</p> : null}
               </div>
             </div>
+          ) : visionPhoto ? (
+            <VisionPhoto item={visionPhoto} title={piece.title} />
           ) : null}
-          <div data-piece-story className={"min-w-0 " + (shownFilm ? "lg:col-span-6" : "lg:col-span-8 lg:col-start-3")}>
+          <div data-piece-story className={"min-w-0 " + (shownFilm ? "lg:col-span-6" : visionPhoto ? "lg:col-span-7 lg:self-center" : "lg:col-span-8 lg:col-start-3")}>
             {/* Its name stands right above, in the opening: once on the page (the rule of the house). */}
             <h2 id="piece-story-title" className="title-caps leading-[1.15] tracking-[0.12em] t-title text-white [text-wrap:balance]">{t.piece.story}</h2>
             {line ? <p data-piece-line className="mt-5 font-display t-lead font-light italic leading-[1.25] text-white [text-wrap:balance]">{line}</p> : null}
@@ -272,7 +280,7 @@ export default function PiecePage() {
     // The Art of Detail: each detail beside the close-up that shows it.
     details: (
       <div id="piece-details" className="scroll-mt-32">
-        <MagazineGallery piece={piece} english={own} items={galleryItems} ordered={ordered} model={model} sameViews={sameViewsOf(piece.slug)} extra={extra} part="details" loops={piece.slug === "malik-tillman-cross-pendant" && YONI_MEDIA.tillmanSpin ? { p13: YONI_MEDIA.tillmanSpin } : undefined} />
+        <MagazineGallery piece={piece} english={own} items={galleryItems} ordered={ordered} model={model} sameViews={sameViewsOf(piece.slug)} extra={extra} part="details" loops={piece.slug === "malik-tillman-cross-pendant" && YONI_MEDIA.tillmanSpin ? { p13: YONI_MEDIA.tillmanSpin } : safeLink && SAFE_LINK_CLASP_FILM ? { clasp: SAFE_LINK_CLASP_FILM } : undefined} />
       </div>
     ),
     model3d: model ? <Piece3D piece={piece} model={model} /> : null,
@@ -297,7 +305,7 @@ export default function PiecePage() {
     // by piece: never a figure made up).
     // (28/11/2026: a composition that says almost nothing, « Type: Pendant », waits for its figures: Yoni's composition, or at
     // least the weight of its gold or the carats of its diamonds written in the admin.)
-    composition: specs.length > 0 && (specs.some((s) => isCaps(s.row ?? s.label)) || specs.some((s) => s.value.trim() !== "" && (/^(gold weight|total diamond weight|diamond weight|carats?)$/i.test((s.row ?? s.label).trim()) || /\d\s*(ct|carats?)\b/i.test(s.value)))) ? <Composition rows={compositionRows} hideClosing={hideClosing} /> : null,
+    composition: specs.length > 0 && (specs.some((s) => isCaps(s.row ?? s.label)) || specs.some((s) => s.value.trim() !== "" && (/^(gold weight|total diamond weight|diamond weight|carats?)$/i.test((s.row ?? s.label).trim()) || /\d\s*(ct|carats?)\b/i.test(s.value)))) ? <Composition rows={compositionRows} hideClosing={hideClosing} even={safeLink} /> : null,
     // 6. Created exclusively for…: one section (24/11/2026) for whom it was made and the photos where it is worn; a chain of the
     // house is "A Berete Signature". Shown only when it has someone or something to show (25/11/2026).
     "created-for":
@@ -357,6 +365,9 @@ export default function PiecePage() {
         </div>
       </section>
     ),
+    // The signature chain (Yoni, 2/12/2026): The Language of Links, then A Signature in Motion.
+    language: safeLink ? <LanguageOfLinks piece={piece} /> : null,
+    motion: safeLink ? <SignatureInMotion /> : null,
     // The Inter ring: the story behind it, then the champions with their rings (Yoni, 26/11/2026).
     "story-ring": <StoryRing />,
     champions: <Champions people={people3} worn={worn} title={piece.title} />,
@@ -387,14 +398,14 @@ export default function PiecePage() {
           </div>
           {hasFilm ? (
             <Link to={"/atelier?piece=" + piece.slug} data-cta data-enter-atelier-link className="group flex shrink-0 items-center gap-4">
-              {artisan ? (
+              {ATELIER_SCENE ? (
                 <img
-                  src={artisan.crop.src}
-                  srcSet={artisan.crop.webp.map((x) => x.src + " " + x.w + "w").join(", ")}
+                  src={ATELIER_SCENE.bench.src}
+                  srcSet={ATELIER_SCENE.bench.webp.map((x) => x.src + " " + x.w + "w").join(", ")}
                   sizes="7rem"
                   alt=""
-                  width={artisan.crop.width}
-                  height={artisan.crop.height}
+                  width={ATELIER_SCENE.bench.width}
+                  height={ATELIER_SCENE.bench.height}
                   loading="lazy"
                   decoding="async"
                   data-atelier-artisan
@@ -496,6 +507,14 @@ export default function PiecePage() {
             <Showcase slug={piece.slug} title={piece.title} views={opening.views} jewel={jewel} large={opening.large} xl={opening.xl} kind={piece.type} />
           )}
         </div>
+        {/* Phones: « Watch the Making Of » at the foot of the jewel, seen without scrolling (Yoni, 29/11/2026). */}
+        {hasFilm ? (
+          <div className="relative z-10 -mt-3 flex justify-center px-5 lg:hidden">
+            <Link to={"/atelier?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary min-h-12 border border-white/25 bg-black/55 px-5 backdrop-blur-sm">
+              <Play className="size-3.5 fill-current" aria-hidden="true" /> {t.piece.watchMakingOf}
+            </Link>
+          </div>
+        ) : null}
         {/* The piece before and the piece after, straight from one universe to the next (src/components/PieceNav.tsx). */}
         <PieceNav slug={piece.slug} />
         {/* Its words, discreet (Yoni, 20/11/2026), so that the jewel shines: one small label (its collection), its name, its
@@ -509,8 +528,15 @@ export default function PiecePage() {
               <h1 id="piece-title" data-u-title className="title-caps mt-2 leading-[1.15] tracking-[0.08em] break-words text-white [text-wrap:balance]">
                 <KeepCase title={piece.title}>{unbroken}</KeepCase>
               </h1>
-              {/* Its words under its name, as on Yoni's mock-up (the Genki Dama): in italics, a fine rule, for whom. */}
-              {HERO_LINES[piece.slug] ? (
+              {/* Its words under its name, as on Yoni's mock-up (the Genki Dama): in italics, a fine rule, for whom. The signature
+                  chain (2/12/2026): « Chapter I », discreet, then its subtitle. */}
+              {safeLink ? (
+                <div data-hero-lines>
+                  <p data-hero-chapter className="eyebrow mt-3 text-mist">{tc(SAFE_LINK_HERO.chapter)}</p>
+                  <span aria-hidden="true" data-hero-rule className="mt-4 block h-px w-16" style={{ background: "color-mix(in srgb, var(--u-glow, #e8b4a0) 70%, transparent)" }} />
+                  <p data-hero-tagline className="mt-4 font-display text-[1.375rem] leading-snug font-normal italic text-white lg:text-[1.5rem]">{tc(SAFE_LINK_HERO.subtitle)}</p>
+                </div>
+              ) : HERO_LINES[piece.slug] ? (
                 <div data-hero-lines>
                   <p data-hero-tagline className="mt-3 font-display text-[1.375rem] leading-snug font-normal italic text-white lg:text-[1.5rem]">{tc(HERO_LINES[piece.slug]!.tagline)}</p>
                   <span aria-hidden="true" data-hero-rule className="mt-4 block h-px w-16" style={{ background: "color-mix(in srgb, var(--u-glow, #e8b4a0) 70%, transparent)" }} />
@@ -518,15 +544,21 @@ export default function PiecePage() {
                 </div>
               ) : null}
               {/* For whom, when no one can be shown below (a private collector): a fine line under its name, never a section. */}
-              {!showsPerson && !signature && !HERO_LINES[piece.slug] ? <p data-made-for-line className="mt-2 text-base text-mist">{t.common.madeFor(who, piece.type)}</p> : null}
+              {!showsPerson && !signature && !HERO_LINES[piece.slug] && !safeLink ? <p data-made-for-line className="mt-2 text-base text-mist">{t.common.madeFor(who, piece.type)}</p> : null}
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
               <Link to={"/contact?piece=" + piece.slug} data-cta data-want-piece className="btn-primary">
-                {t.common.startPiece}
+                {safeLink ? withLinkName(tc(SAFE_LINK_CTA.label)) : t.common.startPiece}
               </Link>
               <a href={wa} target="_blank" rel="noreferrer" data-cta data-piece-whatsapp className="btn-secondary">
                 <BrandIcon name="whatsapp" className="size-4" /> {t.common.whatsapp}
               </a>
+              {/* (Yoni, 29/11/2026) Its making-of, from its opening: its film opens at once in The Atelier, over the dark atelier. */}
+              {hasFilm ? (
+                <Link to={"/atelier?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary hidden min-h-11 border border-white/30 bg-black/40 px-5 backdrop-blur-sm transition-colors hover:border-rose-light/70 lg:inline-flex">
+                  <Play className="size-3.5 fill-current" aria-hidden="true" /> {t.piece.watchMakingOf}
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>
@@ -541,13 +573,21 @@ export default function PiecePage() {
       <section aria-labelledby="want-title" data-piece-end data-piece-section="end" className="border-t border-white/10 bg-black/35">
         <div className="wrap py-16 lg:py-20">
           <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 id="want-title" className="title-caps tracking-[0.12em] t-title [text-wrap:balance]">{t.piece.ctaTitle}</h2>
-              <p className="mt-5 max-w-xl text-base text-bone">{t.piece.ctaText}</p>
-            </div>
+            {safeLink ? (
+              // Its call to action (brief « The Safe Link »): the normal enquiry of the house, the creation already named in it;
+              // never a price, a basket or a payment.
+              <div className="max-w-2xl" data-safe-link-cta>
+                <h2 id="want-title" className="font-display t-lead font-light italic leading-[1.25] text-white [text-wrap:balance]">{tc(SAFE_LINK_CTA.text)}</h2>
+              </div>
+            ) : (
+              <div className="max-w-2xl">
+                <h2 id="want-title" className="title-caps tracking-[0.12em] t-title [text-wrap:balance]">{t.piece.ctaTitle}</h2>
+                <p className="mt-5 max-w-xl text-base text-bone">{t.piece.ctaText}</p>
+              </div>
+            )}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-7">
-              <Link to={"/contact?piece=" + piece.slug} data-cta className="btn-primary">
-                {t.common.startPiece}
+              <Link to={"/contact?piece=" + piece.slug} data-cta data-enquire={safeLink ? "" : undefined} className="btn-primary">
+                {safeLink ? withLinkName(tc(SAFE_LINK_CTA.label)) : t.common.startPiece}
               </Link>
               <a href={wa} target="_blank" rel="noreferrer" data-cta className="btn-secondary">
                 <BrandIcon name="whatsapp" className="size-4" /> {t.common.whatsapp}
@@ -752,9 +792,28 @@ const isFigure = (value: string) => /^[\d][\d.,]*\s?(g|ct|mm|cm)\b/.test(value.s
  * (the weight of the gold, the carats); then its cuts and its making in two columns; its fine rules; its notes, small, beneath.
  * The others: one short line each, only the lines that are filled.
  */
-function Composition({ rows, hideClosing }: { rows: (Spec & { en: string })[]; hideClosing: boolean }) {
+function Composition({ rows, hideClosing, even }: { rows: (Spec & { en: string })[]; hideClosing: boolean; even?: boolean }) {
   const { t } = useI18n();
   const rich = rows.some((r) => isCaps(r.en));
+  // The signature chain (brief « The Safe Link », 2/12/2026: « Present the technical information in the established BERETE format »,
+  // its six lines in the order of the brief): one regular grid, three by two on a computer, two by three on a phone, every line the
+  // same size, nothing larger than the others, no gap.
+  if (even)
+    return (
+      <section aria-labelledby="sheet-title" data-composition data-composition-even data-piece-section="composition" className="wrap border-t border-white/10 py-16 lg:py-24">
+        <h2 id="sheet-title" className="title-caps tracking-[0.12em] t-title ">{t.piece.sheet}</h2>
+        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12">
+          {rows
+            .filter((r) => r.en !== "" && r.value.trim() !== "")
+            .map((r) => (
+              <div key={r.en} data-composition-cell className="border-t pt-5" style={{ borderColor: "color-mix(in srgb, var(--u-glow, #e8b4a0) 45%, transparent)" }}>
+                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.22em] text-mist max-md:text-base max-md:tracking-[0.12em]">{r.label}</dt>
+                <dd className="mt-3 font-display text-[1.5rem] leading-tight font-normal tracking-[0.01em] text-white lg:text-[1.875rem]">{r.value}</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
+    );
   if (!rich)
     return (
       <section aria-labelledby="sheet-title" data-composition data-piece-section="composition" className="wrap border-t border-white/10 py-14 lg:py-16">

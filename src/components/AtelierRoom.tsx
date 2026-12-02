@@ -61,7 +61,6 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
   const [muted, setMuted] = useState(true);
   const [time, setTime] = useState(0);
   const [waiting, setWaiting] = useState(true);
-  const [interlude, setInterlude] = useState(false);
   const [ended, setEnded] = useState(false);
   // Another film chosen in "Up next": the same room starts again with it, from its making-of.
   const [shownSlug, setShownSlug] = useState(slug);
@@ -69,7 +68,6 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
     setShownSlug(slug);
     setKind("making");
     setEnded(false);
-    setInterlude(false);
     setTime(0);
   }
   const next = onPick ? upNext[0] : undefined;
@@ -150,16 +148,6 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
     if (videoRef.current) videoRef.current.muted = muted;
   }, [muted]);
 
-  // After the making-of, its title card, then the finished piece.
-  useEffect(() => {
-    if (!interlude) return undefined;
-    const id = window.setTimeout(() => {
-      setInterlude(false);
-      setKind("reveal");
-    }, reduced ? 900 : 1600);
-    return () => window.clearTimeout(id);
-  }, [interlude, reduced]);
-
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -169,7 +157,6 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
   };
   const choose = (next: FilmKind) => {
     setEnded(false);
-    setInterlude(false);
     if (next === kind) {
       const v = videoRef.current;
       if (v) {
@@ -185,10 +172,8 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
     playRef.current?.focus({ preventScroll: true });
   };
   const onChapter = (e: ReactMouseEvent<HTMLButtonElement>) => choose(e.currentTarget.dataset.chapter === "reveal" ? "reveal" : "making");
-  const onEnded = () => {
-    if (kind === "making" && atelier.reveal) setInterlude(true);
-    else setEnded(true);
-  };
+  // Never a film that starts by itself after another (2/12/2026): at the end, the finished piece is offered, with the other ways on.
+  const onEnded = () => setEnded(true);
 
   // The end of a film: the focus on its first choice (a keyboard goes on from there).
   useEffect(() => {
@@ -250,8 +235,12 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
             a black window). */}
         {/* (28/11/2026, Yoni: « I had asked for a background of the atelier ») The atelier of the house with its craftsmen, the same as
             at the top of The Atelier, blurred and darkened (scripts/scene-media.mjs); the photo of the bench when it is missing. */}
+        {/* (29/11/2026, Yoni: « l'atelier sombre » behind every film) the dark atelier, its upright crop on a phone. */}
         {ATELIER_SCENE ? (
-          <img src={ATELIER_SCENE.room} alt="" data-atelier-scene="atelier" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.85] blur-[6px]" />
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={ATELIER_SCENE.roomPhone} />
+            <img src={ATELIER_SCENE.room} alt="" data-atelier-scene="atelier" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.85] blur-[6px]" />
+          </picture>
         ) : bench ? (
           <img src={bench.src} alt="" data-atelier-scene className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.5] blur-[10px]" />
         ) : null}
@@ -342,18 +331,17 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
                 <span className="sr-only">{t.films.loading}</span>
               </span>
             ) : null}
-            {interlude ? (
-              <div data-interlude className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 px-6 text-center">
-                <span className="text-rose-gold font-display text-3xl">02</span>
-                <p className={"title-caps mt-3 t-lead tracking-[0.14em] text-white " + (reduced ? "" : "ar-rise")}>{t.films.reveal}</p>
-              </div>
-            ) : null}
             {ended ? (
               // The end of the film: its two ways on (27/11/2026): the page of its finished piece, the next making-of; "Watch again"
               // small under them. A film wider than tall (short on a phone): the two side by side, without the name.
               <div ref={endRef} data-atelier-end className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-black/85 px-4 py-4">
                 {wide ? null : <p className="title-caps mb-2 text-center t-lead tracking-[0.12em] text-white">{title}</p>}
                 <div className={"flex w-full gap-3 " + (wide ? "max-w-md flex-row" : "max-w-xs flex-col")}>
+                  {kind === "making" && atelier.reveal ? (
+                    <button type="button" onClick={() => choose("reveal")} data-atelier-end-reveal className={endBtn + " border-rose-light/70 hover:bg-rose-light/10"}>
+                      <span className="text-rose-gold font-display">02</span> {t.films.reveal}
+                    </button>
+                  ) : null}
                   {world ? (
                     <Link to={"/pieces/" + slug} replace data-atelier-end-world className={endBtn + " border-rose-light/70 hover:bg-rose-light/10"}>
                       {t.common.enterWorld} <ArrowRight className="size-5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />

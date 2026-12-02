@@ -13,6 +13,7 @@ import type { PieceDetailPoints } from "./details3d.js";
 import type { PieceShowcase } from "./showcase.js";
 import type { PieceTheme } from "./themes.js";
 import { trunkPhotos } from "./trunks.js";
+import { SAFE_LINK_HERO, safeLinkCrop } from "./safeLink.js";
 import { YONI } from "./yoni2711.js";
 import type { Box, Making, MakingKey, MediaItem, Piece, PieceType, Press } from "./types.js";
 import yoni2811 from "./yoni2811.generated.json" with { type: "json" };
@@ -137,6 +138,8 @@ export const RENAMED_PIECES: Record<string, string> = {
   "infinity-link-chain": "pear-link-chain",
   "marcus-thuram-infinity-chain": "pear-link-chain",
   "two-row-tennis-chain": "noah-okafor-octagon-pendant#its-chain",
+  // Its name when « “The Safe Link„ » is chosen in the admin (brief of Yoni, 2/12/2026): its address stays the-safi-link.
+  "the-safe-link": "the-safi-link",
   "cross-infinity-chain": "lois-openda-script-pendant#its-chain",
   // "Bouzou — Pendant" (folder 14) is the pendant of Loïs Openda (Yoni, 21/11/2026): one piece, at his address.
   "script-nameplate-pendant": "lois-openda-script-pendant",
@@ -1256,31 +1259,38 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "the-safi-link",
+    // Its name: « The Safi Link » until Yoni chooses « “The Safe Link„ » in the admin (src/lib/linkName.ts); its address stays.
     title: "The Safi Link",
     type: "chain",
-    line: "Flowers of marquise diamonds, link after link.",
-    // The chain of the jersey pendant of Noah Okafor, worn on its own (Yoni, 22–23/11/2026); all in rose gold.
-    story:
-      "This is the chain of Noah Okafor's jersey pendant. Unclipped from the jersey, it is closed by a connecting piece and worn alone, under the name the house gave it: the Safi Link.\n\n" +
-      "Its links are flowers of marquise-cut diamonds in rose gold, and the clasp is a flower too, around the BRT mark.",
+    // The brief « The Safe Link » of Yoni (2/12/2026, src/data/safeLink.ts), word for word: its vision, its composition, its four
+    // details, each beside a real photo (the back of its links, a flower up close, its clasp, its side). Its old words (the chain
+    // of the jersey of Noah Okafor, unclipped) are gone; the jersey still leads to it and back (WORN_TOGETHER).
+    line: SAFE_LINK_HERO.subtitle,
+    ...yoniTexts("the-safi-link", [
+      extra("the-safi-link", "links"),
+      safeLinkCrop("halo"),
+      extra("the-safi-link", "clasp"),
+      safeLinkCrop("contrast"),
+    ]),
     people: ["noah-okafor"],
-    theme: { preset: "roses", glow: "#f6e2da" },
-    // Its photos on the same deep black as its cover (Yoni, 24/11/2026: the flower and the clasp were lighter), the chain whole
-    // from the front first (scripts/extra-media.mjs); worn, in "Worn by".
-    cover: extra("the-safi-link", "front", at("The Safi Link chain on a black bust, from the front")),
+    // Its own world, drawn in code (src/components/universe/SafeLinkWorld.tsx): never roses again (« Avoid obvious floral
+    // backgrounds »).
+    theme: { preset: "safe-link" },
+    // Its photos on the same deep black as its cover (Yoni, 24/11/2026), the chain whole from the front first
+    // (scripts/extra-media.mjs); three crops of them for its front composition, its halos and its contrast
+    // (scripts/safe-link-media.mjs).
+    cover: extra("the-safi-link", "front", at("The Safi Link on a black bust, from the front: the whole necklace")),
     gallery: [
+      safeLinkCrop("composition"),
       extra("the-safi-link", "three-quarter", at("The Safi Link on a black bust, at three quarters")),
-      extra("the-safi-link", "flower", at("A flower of marquise and pear-shaped diamonds", "The flower")),
-      extra("the-safi-link", "clasp", at("The clasp, a flower with the BRT mark", "The clasp")),
-      extra("the-safi-link", "links", at("The twisted rose gold links between the flowers")),
+      extra("the-safi-link", "flower", at("A flower of The Safi Link: marquise and pear-shaped diamonds in their halos, and the links on either side")),
+      extra("the-safi-link", "links", at("The Safi Link from behind: the rose gold construction of its links")),
+      safeLinkCrop("halo"),
+      extra("the-safi-link", "clasp", at("The clasp of The Safi Link, a flower around the BRT mark: its removable connection")),
+      safeLinkCrop("contrast"),
       extra("the-safi-link", "side", at("The Safi Link on a black bust, from the side")),
-      yoni("the-safi-link", "p01", { ...at("A chain of diamond flowers seen from behind, worn"), onBlack: false }),
+      yoni("the-safi-link", "p01", { ...at("The Safi Link worn, seen from behind"), onBlack: false }),
     ],
-    specs: [
-      ["Type", "Chain"],
-      ["Links", "Flowers of marquise-cut diamonds"],
-    ],
-    seen: "Rose gold · round diamonds in pavé, marquise-cut diamonds",
   }),
   piece({
     slug: "sirius",

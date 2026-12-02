@@ -6,7 +6,7 @@
  * transform or an opacity (light on a phone), paused off screen and deep in the page, none with "reduce motion".
  */
 
-.universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) {
+.universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
   /* A phone: the jewel at the top of the screen. */
   --s-x: 50cqw;
   --s-y: calc(5rem + (62cqh - 5rem) / 2);
@@ -15,31 +15,31 @@
   --s-top: calc(var(--s-y) + var(--s-u) * 38);
 }
 @media (min-width: 64rem) {
-  .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) {
+  .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
     --s-x: 70.8cqw;
     --s-y: calc(7rem + (min(100cqh, 60rem) - 10rem) / 2);
     --s-u: calc((min(100cqh, 60rem) - 10rem) / 100);
   }
-  [dir="rtl"] .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) {
+  [dir="rtl"] .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
     --s-x: 29.2cqw;
   }
 }
 @media (min-width: 80rem) {
-  .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) {
+  .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
     --s-x: 66.67cqw;
   }
-  [dir="rtl"] .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) {
+  [dir="rtl"] .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
     --s-x: 33.33cqw;
   }
 }
 /* The small window of the admin: the world in the middle of its frame. */
-.universe[data-preview]:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) {
+.universe[data-preview]:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
   --s-x: 50cqw;
   --s-y: 46cqh;
   --s-u: 0.8cqh;
 }
 /* The camera of an entrance (the dolly of the tunnel, the zoom of every world) moves towards the jewel. */
-.universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"]) .universe-stage {
+.universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) .universe-stage {
   transform-origin: var(--s-x) var(--s-y);
 }
 
@@ -345,7 +345,7 @@
 }
 
 /* Off screen and deep in the page the world rests. */
-.universe:is([data-scene-idle], [data-deep]) :is(.s-plane, .s-haze, .s-ray, .s-cone, .s-lit, .s-glint) {
+.universe:is([data-scene-idle], [data-deep]) :is(.s-plane, .s-haze, .s-ray, .s-cone, .s-lit, .s-glint, .s-safe-rosette) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -357,5 +357,27 @@
   .u-scene .s-lit,
   .u-scene .s-glint {
     animation: none !important;
+  }
+}
+
+/* ---------- The world of the Safe Link (2/12/2026) ---------- */
+/* The rosette behind the chain breathes very slowly; the light from above stays still. */
+.u-scene .s-safe-rosette {
+  transform-origin: 0 0;
+  animation: s-safe-breathe 14s ease-in-out infinite alternate;
+}
+@keyframes s-safe-breathe {
+  from {
+    opacity: 0.55;
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(4deg) scale(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-scene .s-safe-rosette {
+    animation: none;
   }
 }

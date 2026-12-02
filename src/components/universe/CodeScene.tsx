@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CodeSceneKind } from "@/data/themes";
 import { SignatureStudyStage } from "./AsSignature";
 import { OctagonGalleryStage } from "./OctagonGallery";
+import { SafeLinkStage } from "./SafeLinkWorld";
 import { TrophyRoomNear, TrophyRoomStage } from "./TrophyRoom";
 
 /*
@@ -239,7 +240,7 @@ export function SceneStage({ kind, still }: { kind: CodeSceneKind; still: boolea
 
   return (
     <div ref={ref} className="u-scene" data-scene={kind}>
-      {kind === "trophy-room" ? <TrophyRoomStage /> : kind === "as-signature" ? <SignatureStudyStage /> : <OctagonGalleryStage />}
+      {kind === "trophy-room" ? <TrophyRoomStage /> : kind === "as-signature" ? <SignatureStudyStage /> : kind === "safe-link" ? <SafeLinkStage /> : <OctagonGalleryStage />}
     </div>
   );
 }

@@ -97,7 +97,7 @@ for (const slug of PIECES) {
   });
 }
 
-test("after the making-of comes The Finished Piece, then the end", async ({ page }, info) => {
+test("after the making-of, The Finished Piece is offered (never started by itself, 2/12/2026), then the end", async ({ page }, info) => {
   // (24/11/2026: the reveal films of the Inter ring and of Dragon Ball were 3D renders, set to none: the VfB ring here.)
   const slug = "vfb-stuttgart-dfb-pokal-2025";
   await page.goto("/atelier?piece=" + slug);
@@ -108,8 +108,13 @@ test("after the making-of comes The Finished Piece, then the end", async ({ page
     const el = v as HTMLVideoElement;
     el.currentTime = el.duration - 0.6;
   });
-  await expect(room.locator("[data-interlude]")).toBeVisible({ timeout: 15_000 });
-  await shot(page, "interlude", info.project.name);
+  // The end of the making-of: its ways on, the finished piece first; nothing plays by itself.
+  await expect(room.locator("[data-atelier-end]")).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(2500);
+  await expect(room).toHaveAttribute("data-film", "making");
+  expect(await video.evaluate((v) => (v as HTMLVideoElement).paused || (v as HTMLVideoElement).ended)).toBe(true);
+  await shot(page, "fin-fabrication", info.project.name);
+  await room.locator("[data-atelier-end-reveal]").click();
   await expect(room).toHaveAttribute("data-film", "reveal", { timeout: 15_000 });
   const reveal = FILMS[slug]!.reveal!;
   await expect(video).toHaveAttribute("src", info.project.name === "desktop" ? reveal.src : reveal.mobile);
@@ -119,9 +124,10 @@ test("after the making-of comes The Finished Piece, then the end", async ({ page
     el.currentTime = el.duration - 0.4;
   });
   await expect(room.locator("[data-atelier-end]")).toBeVisible({ timeout: 15_000 });
+  await expect(room.locator("[data-atelier-end-reveal]")).toHaveCount(0);
   await shot(page, "end", info.project.name);
   // Watch again: the making-of from its start.
-  await room.locator("[data-atelier-end] button").first().click();
+  await room.locator("[data-atelier-replay]").click();
   await expect(room).toHaveAttribute("data-film", "making");
 });
 
@@ -137,7 +143,7 @@ test("the Inter ring: no Final Reveal (its film was a 3D render), the end right 
     el.currentTime = el.duration - 0.4;
   });
   await expect(room.locator("[data-atelier-end]")).toBeVisible({ timeout: 15_000 });
-  await expect(room.locator("[data-interlude]")).toHaveCount(0);
+  await expect(room.locator("[data-atelier-end-reveal]")).toHaveCount(0);
   await expect(room).toHaveAttribute("data-film", "making");
 });
 

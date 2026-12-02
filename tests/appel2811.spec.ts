@@ -29,17 +29,21 @@ async function visit(page: Page, path: string) {
 
 type Box = { top: number; bottom: number; left: number; right: number };
 
-test("1. the museum: the trunk and every bust whole under the menu, the room drawn first, each bust a link with its bubble", async ({ page }, info) => {
-  test.setTimeout(4 * 60_000);
+// Since 2/12/2026 two versions of the room (Yoni, 29/11): A, the Safi Link on the central plinth (no trunk); B, the room all
+// black, the Sirius trunk on the floor. Each checked at every size.
+const STAGE = { x: 0.27, y: 0.125, w: 0.46, h: 0.65 };
+test("1. the museum (A and B): the trunk and every bust whole under the menu, the room drawn first, each bust a link with its bubble", async ({ page }, info) => {
+  test.setTimeout(6 * 60_000);
   const sizes = phone(info.project.name) ? [null] : SIZES;
-  for (const size of sizes) {
+  for (const size of sizes) for (const version of ["a", "b"] as const) {
     if (size) await page.setViewportSize(size);
     const t0 = Date.now();
-    await visit(page, "/");
+    await visit(page, "/?musee=" + version);
+    await expect(page.locator("[data-home-musee]")).toHaveAttribute("data-musee-version", version);
     // The room in under two seconds on this machine, then the busts.
     await page.locator("[data-musee-decor]").evaluate((i: HTMLImageElement) => (i.complete ? null : new Promise((r) => i.addEventListener("load", r, { once: true }))));
     expect(Date.now() - t0, "the room drawn in under 2 s").toBeLessThan(phone(info.project.name) ? 4000 : 2000);
-    await expect(page.locator("[data-musee-bust][data-loaded]")).toHaveCount(6, { timeout: 15_000 });
+    await expect(page.locator("[data-musee-bust][data-loaded]")).toHaveCount(version === "a" ? 7 : 6, { timeout: 15_000 });
     const m = await page.evaluate(() => {
       const r = (e: Element | null): Box | null => {
         if (!e) return null;
@@ -58,8 +62,8 @@ test("1. the museum: the trunk and every bust whole under the menu, the room dra
         vh: innerHeight,
       };
     });
-    const where = size ? size.width + "x" + size.height : "iphone";
-    expect(m.busts.map((b) => b.slug), where).toEqual(MUSEE_DEFAULT);
+    const where = (size ? size.width + "x" + size.height : "iphone") + " " + version;
+    expect(m.busts.map((b) => b.slug), where).toEqual(version === "a" ? [...MUSEE_DEFAULT, "the-safi-link"] : MUSEE_DEFAULT);
     for (const b of m.busts) {
       expect(b.href, where + " " + b.slug).toContain("/pieces/" + b.slug);
       // Whole: never under the menu, never below the screen, inside the stage (a phone reaches the sides by a swipe).
@@ -72,23 +76,26 @@ test("1. the museum: the trunk and every bust whole under the menu, the room dra
         expect(b.box.right, where + " " + b.slug).toBeLessThanOrEqual(m.vw + 1);
       }
     }
-    // The trunk (in the room): its place in the stage, whole on the screen (a phone shows it in the middle at first).
-    const tr = scenes.musee.trunk;
-    const sx = (x: number) => m.stage.left + ((x - 0.22) / 0.56) * (m.stage.right - m.stage.left);
-    const sy = (y: number) => m.stage.top + ((y - 0.17) / 0.63) * (m.stage.bottom - m.stage.top);
-    const trunk = { left: sx(tr.x - tr.w / 2), right: sx(tr.x + tr.w / 2), top: sy(tr.y - tr.h * 1.15), bottom: sy(tr.y) };
-    expect(trunk.top, where + " trunk under the menu").toBeGreaterThanOrEqual(m.header);
-    expect(trunk.bottom, where).toBeLessThanOrEqual(m.vh);
-    expect(trunk.left, where).toBeGreaterThanOrEqual(0);
-    expect(trunk.right, where).toBeLessThanOrEqual(m.vw);
-    // The signature on the floor, under the trunk.
-    expect(m.caption.top, where + " the signature under the trunk").toBeGreaterThan(trunk.bottom);
+    // The trunk (in the room of version B): its place in the stage, whole on the screen (a phone shows it in the middle at first).
+    if (version === "b") {
+      const tr = scenes.musee.trunk;
+      const sx = (x: number) => m.stage.left + ((x - STAGE.x) / STAGE.w) * (m.stage.right - m.stage.left);
+      const sy = (y: number) => m.stage.top + ((y - STAGE.y) / STAGE.h) * (m.stage.bottom - m.stage.top);
+      const trunk = { left: sx(tr.x - tr.w / 2), right: sx(tr.x + tr.w / 2), top: sy(tr.y - tr.h * 1.15), bottom: sy(tr.y) };
+      expect(trunk.top, where + " trunk under the menu").toBeGreaterThanOrEqual(m.header);
+      expect(trunk.bottom, where).toBeLessThanOrEqual(m.vh);
+      expect(trunk.left, where).toBeGreaterThanOrEqual(0);
+      expect(trunk.right, where).toBeLessThanOrEqual(m.vw);
+      // The signature on the floor, under the trunk.
+      expect(m.caption.top, where + " the signature under the trunk").toBeGreaterThan(trunk.bottom - 2);
+    }
     expect(m.caption.bottom, where).toBeLessThanOrEqual(m.vh);
     await page.screenshot({ path: info.outputPath("musee-" + where + ".jpg"), type: "jpeg", quality: 60 });
   }
-  // A bubble on each bust (hover on a computer; a first touch on a phone), then its page.
+  // A bubble on each bust (hover on a computer; a first touch on a phone), then its page: version A, the central one too.
+  await visit(page, "/?musee=a");
   const busts = page.locator("[data-musee-bust]");
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 7; i++) {
     const bust = busts.nth(i);
     const slug = (await bust.getAttribute("data-musee-bust"))!;
     if (phone(info.project.name)) {
@@ -104,60 +111,16 @@ test("1. the museum: the trunk and every bust whole under the menu, the room dra
   }
   const last = busts.nth(5);
   const slug = (await last.getAttribute("data-musee-bust"))!;
-  if (phone(info.project.name)) await page.locator("[data-musee-bubble='" + slug + "']").tap();
-  else await last.click();
+  if (phone(info.project.name)) {
+    // (The bubble open is the one of the last bust touched, the central one: a first touch on this one, then its bubble.)
+    await last.scrollIntoViewIfNeeded();
+    await last.tap();
+    await page.locator("[data-musee-bubble='" + slug + "']").tap();
+  } else await last.click();
   await expect(page).toHaveURL(new RegExp("/pieces/" + slug));
 });
 
-test("2. the Atelier: four craftsmen, four different pieces, a new four on the next visit, his bench then the making on the atelier", async ({ page }, info) => {
-  test.setTimeout(3 * 60_000);
-  await visit(page, "/atelier");
-  const artisans = page.locator("[data-artisan]");
-  await expect(artisans).toHaveCount(4);
-  const first = await artisans.evaluateAll((l) => l.map((a) => a.getAttribute("data-artisan-piece")));
-  expect(new Set(first).size).toBe(4);
-  // No more full screen chapters, no more black and white: four still photos in their colours, beside their words.
-  await expect(page.locator("[data-atelier-chapter]")).toHaveCount(4);
-  await expect(page.locator("[data-atelier-chapter] video")).toHaveCount(0);
-  expect(await page.locator("[data-atelier-chapters] .sticky, [data-atelier-chapter].sticky").count()).toBe(0);
-  const still = page.locator("[data-chapter-still]").first();
-  await still.scrollIntoViewIfNeeded();
-  await expect.poll(() => still.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
-  // (Its slow fade in, then the photo.)
-  await page.waitForTimeout(2000);
-  const buf = await still.screenshot();
-  const { data } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  let sat = 0;
-  for (let i = 0; i < data.length; i += 3) sat += Math.max(data[i]!, data[i + 1]!, data[i + 2]!) - Math.min(data[i]!, data[i + 1]!, data[i + 2]!);
-  expect(sat / (data.length / 3), "the chapters in colour, never black and white").toBeGreaterThan(12);
-  // The Art of Setting waits for Yoni's list: not shown.
-  await expect(page.locator("[data-art-of-setting]")).toHaveCount(0);
-  // The next visit: never the same four.
-  await visit(page, "/atelier");
-  const second = await artisans.evaluateAll((l) => l.map((a) => a.getAttribute("data-artisan-piece")));
-  expect([...second].sort().join(","), "a new four").not.toBe([...first].sort().join(","));
-  // A craftsman: his bench, then the window of the making with the film of his piece, on the atelier.
-  await page.evaluate(() => scrollTo(0, 0));
-  const one = artisans.nth(phone(info.project.name) ? 0 : 2);
-  const piece = (await one.getAttribute("data-artisan-piece"))!;
-  await one.click();
-  const room = page.locator(".atelier-room");
-  await expect(room).toBeVisible({ timeout: 8000 });
-  const title = (await one.getAttribute("aria-label"))!.replace(/^Enter the making of /, "").replace(/, on the bench of this craftsman$/, "");
-  expect(piece.length).toBeGreaterThan(0);
-  await expect(room).toContainText(title);
-  await expect(room.locator("img[data-atelier-scene='atelier']")).toHaveCount(1);
-  await expect(room.locator("video").first()).toHaveJSProperty("muted", true);
-  await page.screenshot({ path: info.outputPath("atelier-room.jpg"), type: "jpeg", quality: 60 });
-  await page.keyboard.press("Escape");
-  await expect(room).toHaveCount(0);
-  // From the page of a piece: that piece on one of the four, in the light, and its making opens at once.
-  await visit(page, "/atelier?piece=vfb-stuttgart-dfb-pokal-2025");
-  await expect(page.locator("[data-artisan-piece='vfb-stuttgart-dfb-pokal-2025']")).toHaveCount(1);
-  await expect(page.locator(".atelier-room")).toBeVisible({ timeout: 8000 });
-  const others = await artisans.evaluateAll((l) => l.map((a) => a.getAttribute("data-artisan-piece")));
-  expect(new Set(others).size).toBe(4);
-});
+// 2. The Atelier: its four craftsmen to click are gone since 2/12/2026 (Yoni, 29/11): the dark atelier, tests/yoni0212.spec.ts.
 
 test("3. every piece whole in its universe, under the menu, never hanging from the top; the Genki Dama under its whole sphere", async ({ page }, info) => {
   test.setTimeout(14 * 60_000);

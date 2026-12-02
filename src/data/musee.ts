@@ -1,35 +1,59 @@
 /*
- * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik): the real Sirius trunk in the middle, and six
- * real black busts of Yoni's photos wearing his pieces, on museum plinths in a V going back into the depth
- * (scripts/scene-media.mjs, scripts/musee-compose.py, src/data/scenes.generated.json). Each bust is a link to its piece.
- * Which piece stands on which plinth is chosen in the admin (« Textes de l'accueil », the mannequins), among the busts made.
+ * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
+ * black plinths, and the real black busts of Yoni's photos wearing his pieces (scripts/scene-media.mjs, scripts/musee-compose.py,
+ * src/data/scenes.generated.json). Each bust is a link to its piece. Two versions, Yoni chooses (the admin, « Textes de
+ * l'accueil »; to compare: /?musee=a, /?musee=b):
+ *   A  no trunk: the Safi Link on its bust on the central plinth, in front, the six other plinths around it;
+ *   B  the room all black, the real Sirius trunk on the floor in the middle, the six plinths around it.
+ * Which piece stands on which of the six plinths is chosen in the admin (the mannequins), among the busts made.
  */
 import scenes from "./scenes.generated.json" with { type: "json" };
 
-export type MuseeBust = { ratio: number; webp: { w: number; src: string }[]; src: string; photo: string };
+type Files = { webp: { w: number; src: string }[]; avif: { w: number; src: string }[] };
+/** A bust: its proportions (height / width), its width in shoulders (scale), its files. */
+export type MuseeBust = { ratio: number; scale: number; webp: { w: number; src: string }[]; src: string; photo: string };
+/** A plinth: x (centre) and y (its top) as shares of the decor, w: the width of the shoulders of a bust on it, depth: -1 the
+ * central plinth, 0 front, 1 middle, 2 back. */
+export type MuseePlinth = { x: number; y: number; w: number; depth: number };
 export type MuseeScene = {
   version: string;
   width: number;
   height: number;
-  decor: { webp: { w: number; src: string }[]; avif: { w: number; src: string }[] };
-  /** The six plinths, left to right: x (centre) and y (top) as shares of the decor, w: the width of a bust, depth: 0 front. */
-  plinths: { x: number; y: number; w: number; depth: number }[];
+  decor: { a: Files; b: Files };
+  /** The six plinths around, left to right. */
+  plinths: MuseePlinth[];
+  /** The central plinth of version A. */
+  centre: MuseePlinth;
+  /** The trunk on the floor of version B (x its middle, y the floor under it). */
   trunk: { x: number; y: number; w: number; h: number };
   busts: Record<string, MuseeBust>;
 };
 
 export const MUSEE = (scenes as { musee?: MuseeScene }).musee ?? null;
 
+export type MuseeVersion = "a" | "b";
+export const MUSEE_VERSIONS: MuseeVersion[] = ["a", "b"];
+/** The version shown until Yoni chooses (Malik, 2/12/2026: version A by default). */
+export const MUSEE_VERSION_DEFAULT: MuseeVersion = "a";
+/** The key of the version chosen in the admin (ServerSetting). */
+export const MUSEE_VERSION_KEY = "home.musee.version";
+export const isMuseeVersion = (v: unknown): v is MuseeVersion => v === "a" || v === "b";
+
+/** The piece on the central plinth of version A (29/11/2026, Yoni: « mettre le Safi Link au milieu, comme ça on le met bien en
+ * valeur »). */
+export const MUSEE_CENTRE = "the-safi-link";
+
 /**
  * The pieces on the six plinths, left to right (front left, middle left, back left, back right, middle right, front right):
- * pendants and chains in turn, the strongest in front (the Genki Dama, the Butterfly), to be validated by Yoni.
+ * pendants and chains in turn, the strongest in front (the Genki Dama, the Butterfly), to be validated by Yoni. Never the piece of
+ * the central plinth.
  */
 export const MUSEE_DEFAULT = [
   "kevin-schade-dragon-ball-pendant",
   "malik-tillman-cross-pendant",
   "baguette-cuban-chain",
   "lois-openda-script-pendant",
-  "the-safi-link",
+  "noah-okafor-octagon-pendant",
   "michy-batshuayi-butterfly-pendant",
 ];
 
@@ -37,19 +61,20 @@ export const MUSEE_DEFAULT = [
 export const MUSEE_KEY = "home.musee";
 
 /**
- * A choice as kept: six pieces among the busts made, each once; a plinth left empty or unknown takes the piece of the default
- * choice that is not on another plinth yet.
+ * A choice as kept: six pieces among the busts made (never the piece of the central plinth), each once; a plinth left empty or
+ * unknown takes the piece of the default choice that is not on another plinth yet.
  */
 export function cleanMusee(value: unknown, busts: Record<string, unknown> = MUSEE?.busts ?? {}): string[] {
   const given = Array.isArray(value) ? value : [];
   const out: string[] = [];
+  const ok = (v: unknown): v is string => typeof v === "string" && v in busts && v !== MUSEE_CENTRE;
   for (let i = 0; i < 6; i++) {
     const v = given[i];
-    out.push(typeof v === "string" && v in busts && !out.includes(v) ? v : "");
+    out.push(ok(v) && !out.includes(v) ? v : "");
   }
   for (let i = 0; i < 6; i++) {
     if (out[i]) continue;
-    out[i] = [...MUSEE_DEFAULT, ...Object.keys(busts)].find((s) => s in busts && !out.includes(s)) ?? "";
+    out[i] = [...MUSEE_DEFAULT, ...Object.keys(busts)].find((s) => ok(s) && !out.includes(s)) ?? "";
   }
   return out;
 }

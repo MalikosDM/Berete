@@ -58,7 +58,7 @@ test("home: one photo of the Sirius trunk full screen, its signature in the blac
     await open(page, lang + "/");
     const photo = page.locator("[data-home-photo-img]");
     await expect(photo).toBeVisible();
-    await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).currentSrc)).toMatch(/\/media\/pages\/musee\/decor-\d+\.[0-9a-f]{10}\.(avif|webp)$/);
+    await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).currentSrc)).toMatch(/\/media\/pages\/musee\/decor-[ab]-\d+\.[0-9a-f]{10}\.(avif|webp)$/);
     const box = (await page.locator("[data-home-photo]").boundingBox())!;
     const view = page.viewportSize()!;
     // Full screen on a computer; on a screen held upright (27/11/2026) the photo fills the top under the header, the page goes on.

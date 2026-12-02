@@ -257,6 +257,16 @@
       "statusCode": 301
     },
     {
+      "source": "/pieces/the-safe-link",
+      "destination": "https://beretejewellers.com/pieces/the-safi-link",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(fr|es|de|nl|ar)/pieces/the-safe-link",
+      "destination": "https://beretejewellers.com/:lang/pieces/the-safi-link",
+      "statusCode": 301
+    },
+    {
       "source": "/pieces/cross-infinity-chain",
       "destination": "https://beretejewellers.com/pieces/lois-openda-script-pendant#its-chain",
       "statusCode": 301

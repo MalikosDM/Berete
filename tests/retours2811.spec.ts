@@ -271,7 +271,7 @@ test("the universes: VfB vertical on a phone, more constellations on the left of
   const img = await page.locator("[data-universe] picture img").first().evaluate((e: HTMLImageElement) => e.currentSrc);
   // The phone: the stadium at night drawn upright (« vfb », since the evening of 28/11/2026: tests/corrections2811.spec.ts);
   // the computer: the new one, unchanged.
-  if (phone(info.project.name)) expect(img).toMatch(/\/vfb-m-/);
+  if (phone(info.project.name)) expect(img).toMatch(/\/vfb(-calme)?-m-/);
   else expect(img).toMatch(/vfb-victoire-v2-/);
   await open(page, "celestial-initial-medallion");
   const side = phone(info.project.name) ? "--mx" : "--dx";

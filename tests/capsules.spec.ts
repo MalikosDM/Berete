@@ -20,7 +20,9 @@ const ready = (page: Page) => expect(page.locator("article[data-piece]")).not.to
 const filmState = (page: Page) =>
   page.locator("[data-feature-video]").evaluate((el) => {
     const v = el as HTMLVideoElement;
-    return { time: v.currentTime, paused: v.paused, muted: v.muted, loop: v.loop, src: v.currentSrc, width: v.videoWidth };
+    // A film that starts past its first frames (data-start, PLAY_FROM of src/data/featureFilms.ts, 28/11/2026) loops back there by
+    // script, not by the attribute.
+    return { time: v.currentTime, paused: v.paused, muted: v.muted, loop: v.loop || v.hasAttribute("data-start"), src: v.currentSrc, width: v.videoWidth };
   });
 
 /* ---------- The film of the finished piece: its own section right after the opening (Yoni, 24/11/2026) ---------- */

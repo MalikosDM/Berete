@@ -157,7 +157,8 @@ export const nl: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Een zwarte museumzaal onder spots: de Sirius-koffer op zijn lage sokkel en zes zwarte bustes met stukken van het huis op hun sokkels",
+    heroAlt: "Een zwarte museumzaal onder spots: The Safi Link op een zwarte buste in het midden, en zes zwarte bustes met stukken van het huis op hun slanke sokkels",
+    heroAltB: "Een zwarte museumzaal onder spots: de Sirius-koffer op de vloer in het midden, onder een spot, en zes zwarte bustes met stukken van het huis op hun slanke sokkels",
     discoverMore: "Ontdek meer",
     discoverHouse: "Ontdek het Huis",
     sketchLabel: "Van de eerste schets tot het juweel, al scrollend",
@@ -378,9 +379,7 @@ export const nl: Messages = {
   },
 
   atelier: {
-    artisansAlt: "Een haute-joaillerieatelier in het halfduister: vier ambachtslieden in zwarte T-shirts met BRT aan hun houten werkbanken, onder messing lampen",
-    artisanLabel: (title) => "Bekijk hoe " + title + " ontstaat, op de werkbank van deze ambachtsman",
-    artisansHint: "Kies een ambachtsman en zie het stuk op zijn werkbank ontstaan.",
+    heroAlt: "Een haute-joaillerieatelier in het halfduister: een houten werkbank in het licht van een messing lamp, het gereedschap en een dienblad met stenen; twee ambachtslieden aan het werk achterin",
     philosophy: {
       eyebrow: "Onze filosofie",
       title: "Geen visie te gedurfd, geen detail zonder betekenis.",

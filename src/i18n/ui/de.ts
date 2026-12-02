@@ -167,7 +167,8 @@ export const de: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Ein schwarzer Museumsraum im Licht der Spots: die Sirius-Schatulle auf ihrem niedrigen Sockel und sechs schwarze Büsten mit Stücken des Hauses auf ihren Sockeln",
+    heroAlt: "Ein schwarzer Museumsraum im Licht der Spots: The Safi Link auf ihrer schwarzen Büste in der Mitte und sechs schwarze Büsten mit Stücken des Hauses auf ihren schmalen Sockeln",
+    heroAltB: "Ein schwarzer Museumsraum im Licht der Spots: die Sirius-Schatulle in der Mitte auf dem Boden, unter einem Spot, und sechs schwarze Büsten mit Stücken des Hauses auf ihren schmalen Sockeln",
     discoverMore: "Mehr entdecken",
     discoverHouse: "Das Haus entdecken",
     sketchLabel: "Von der ersten Skizze zum Schmuckstück, beim Scrollen",
@@ -391,9 +392,7 @@ export const de: Messages = {
   },
 
   atelier: {
-    artisansAlt: "Ein Haute-Joaillerie-Atelier im Halbdunkel: vier Goldschmiede in schwarzen T-Shirts mit BRT an ihren Holzwerkbänken, unter Messinglampen",
-    artisanLabel: (title) => "Die Entstehung von " + title + " an der Werkbank dieses Goldschmieds ansehen",
-    artisansHint: "Wählen Sie einen Goldschmied und sehen Sie, wie das Stück an seiner Werkbank entsteht.",
+    heroAlt: "Ein Haute-Joaillerie-Atelier im Halbdunkel: eine Holzwerkbank im Licht einer Messinglampe, ihre Werkzeuge und ein Tablett mit Steinen; zwei Goldschmiede bei der Arbeit im Hintergrund",
     philosophy: {
       eyebrow: "Unsere Philosophie",
       title: "Keine Vision zu kühn, kein Detail ohne Sinn.",

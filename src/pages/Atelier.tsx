@@ -41,8 +41,6 @@ export default function Atelier() {
   const films = atelierFilms(cat.pieces);
   // The piece whose making is open (its films taken from the catalogue as it is now: the choices of the admin arrive with it).
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  // Each closing of the window: the view of the atelier goes back to the whole room.
-  const [closed, setClosed] = useState(0);
   const open = openSlug ? (films.find((f) => f.piece.slug === openSlug) ?? null) : null;
   // "Up next" beside the film (27/11/2026): the other making-of films, the closest first (same person, same category, same
   // collection, then the others); one chosen plays in the same room.
@@ -58,11 +56,19 @@ export default function Atelier() {
       })
     : [];
   const askedOk = asked && films.some((f) => f.piece.slug === asked) ? asked : null;
+  // Coming from the page of a piece (« Watch the Making Of », /atelier?piece=<slug>): its film opens at once, over the atelier.
+  const openedAsked = useRef(false);
+  useEffect(() => {
+    if (!askedOk || openedAsked.current) return;
+    openedAsked.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the film opens once the page is in the browser
+    setOpenSlug(askedOk);
+  }, [askedOk]);
 
   return (
     <div ref={root}>
-      {/* The atelier with its four craftsmen (28/11/2026): a click on one, his eyes become yours, the making of his piece. */}
-      <AtelierHero pieces={films.map((f) => f.piece)} asked={askedOk} onOpen={setOpenSlug} closed={closed} />
+      {/* The dark atelier of the house (Yoni, 29/11/2026): a decor, nothing to click; the films open below and from the pieces. */}
+      <AtelierHero />
 
       {/* The philosophy of the house (Yoni, 23/11/2026). */}
       <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 border-t border-white/10 bg-ink">
@@ -116,7 +122,6 @@ export default function Atelier() {
           onPick={setOpenSlug}
           onClose={() => {
             setOpenSlug(null);
-            setClosed((n) => n + 1);
           }}
         />
       ) : null}

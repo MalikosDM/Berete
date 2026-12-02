@@ -12,6 +12,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { Link as RouterLink, NavLink as RouterNavLink, Navigate as RouterNavigate, useLocation, type LinkProps, type NavigateProps, type NavLinkProps } from "react-router";
 import { madeFor } from "@/data/relations";
 import type { Catalogue, Piece } from "@/data/types";
+import { linkNameNow, withLinkName, withLinkNameDeep } from "@/lib/linkName";
 import { listOf } from "./format";
 import { LOCALE_INFO, localeOfPath, localizePath, type Locale } from "./locales";
 import { en, type Messages } from "./ui/en";
@@ -81,12 +82,24 @@ export type I18n = {
   path: (to: string) => string;
 };
 
+/**
+ * The words of the interface with the name of the signature chain chosen in the admin (« the Safi Link and BRT Flowers »: the same
+ * words as the page the server sent, src/lib/linkName.ts), made once per language and name.
+ */
+const named = new WeakMap<Messages, Messages>();
+function namedUi(ui: Messages): Messages {
+  if (linkNameNow() === "safi") return ui;
+  let done = named.get(ui);
+  if (!done) named.set(ui, (done = withLinkNameDeep(ui)));
+  return done;
+}
+
 export function useI18n(): I18n {
   const locale = useLocale();
   const v = useBundleVersion();
   return useMemo(() => {
     const info = LOCALE_INFO[locale];
-    return { locale, t: bundleOf(locale).ui, dir: info.dir, intl: info.intl, path: (to: string) => localizePath(to, locale) };
+    return { locale, t: namedUi(bundleOf(locale).ui), dir: info.dir, intl: info.intl, path: (to: string) => localizePath(to, locale) };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- v: a language has just been loaded
   }, [locale, v]);
 }
@@ -100,7 +113,8 @@ export function useContentText(): (english: string) => string {
   const v = useBundleVersion();
   return useMemo(() => {
     const dict = bundleOf(locale).content;
-    return (english: string) => dict[english] ?? english;
+    // With the name of the signature chain chosen in the admin (src/lib/linkName.ts).
+    return (english: string) => withLinkName(dict[english] ?? english);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- v: a language has just been loaded
   }, [locale, v]);
 }

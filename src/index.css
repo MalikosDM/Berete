@@ -3552,23 +3552,22 @@ html[lang="ar"] [data-piece] [data-u-title] {
     top: auto;
     translate: none;
     width: auto;
-    /* (1/12/2026) Never so high that the trunk and the two busts behind it leave a narrow screen: the room as high as 1.6 times the
-       width of the screen at most, centred in the height left. */
-    height: min(100%, 160cqw);
-    top: calc((100cqh - min(100cqh, 160cqw)) / 2);
-    overflow: clip;
+    /* (2/12/2026) Never so high that the middle of the room and the two busts behind it leave a narrow screen: the stage as high
+       as 1.36 times the width of the screen at most, centred in the height; the room above and below it still fills the screen
+       (only its sides are clipped: the swipe ends where the busts end). */
+    height: min(100%, 136cqw);
+    top: calc((100cqh - min(100cqh, 136cqw)) / 2);
+    overflow-x: clip;
+    overflow-y: visible;
   }
   .musee-bubble {
     width: 13rem;
   }
 }
 
-/* The top of The Atelier (src/components/AtelierHero.tsx, 28/11/2026): the atelier as wide as the screen, its four craftsmen ways
-   in; under the pointer a soft warm light on one and its label; a click, the view comes close to his bench. Upright: the image as
-   wide as two screens, a swipe to the four. */
-.atelier-hero-scroll {
-  overflow: hidden;
-}
+/* The top of The Atelier (src/components/AtelierHero.tsx; the dark atelier of 29/11/2026): as wide as the screen, never taller
+   than it under the menu; its bottom fades into the black of the page. Upright: the image framed on its bench (the lamp, the
+   tools, the stones), most of the height of the screen. */
 .atelier-hero-stage {
   position: relative;
   width: 100%;
@@ -3576,95 +3575,25 @@ html[lang="ar"] [data-piece] [data-u-title] {
   max-height: calc(100svh - 7rem);
   overflow: hidden;
 }
-.atelier-hero-view {
-  position: absolute;
-  inset: 0;
-  transition: scale 0.95s cubic-bezier(0.45, 0, 0.2, 1);
+.atelier-hero-stage img {
+  object-position: 50% 62%;
 }
-.atelier-artisan {
+.atelier-hero-stage::after {
+  content: "";
   position: absolute;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.atelier-artisan:focus-visible {
-  outline: 1px solid var(--color-rose-light);
-  outline-offset: -4px;
-}
-.atelier-artisan-light {
-  position: absolute;
-  inset: -6% -10% 0;
-  background: radial-gradient(52% 46% at 50% 40%, rgb(255 214 170 / 0.3), rgb(255 200 150 / 0.09) 60%, transparent 78%);
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.atelier-artisan-label {
-  position: absolute;
-  left: 50%;
-  top: -0.5rem;
-  translate: -50% -100%;
-  width: max-content;
-  max-width: min(18rem, 150%);
-  padding: 0.45rem 0.85rem;
-  border: 1px solid rgb(232 180 160 / 0.5);
-  background: rgb(10 10 10 / 0.86);
-  color: #fff;
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.35;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(to bottom, transparent, var(--color-ink));
   pointer-events: none;
 }
-.atelier-artisan:is(:hover, :focus-visible, [data-lit]) .atelier-artisan-light,
-.atelier-artisan:is(:hover, :focus-visible, [data-lit]) .atelier-artisan-label {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .atelier-hero-view {
-    transition: none;
-  }
-}
 @media (max-aspect-ratio: 1/1) {
-  .atelier-hero-scroll {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .atelier-hero-scroll::-webkit-scrollbar {
-    display: none;
-  }
   .atelier-hero-stage {
-    width: 200vw;
+    aspect-ratio: auto;
+    height: min(62svh, 150vw);
     max-height: none;
-    background: linear-gradient(to right, transparent 49.9%, transparent 50%);
   }
-  .atelier-hero-stage::before,
-  .atelier-hero-stage::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 1px;
-    height: 1px;
-    scroll-snap-align: start;
-  }
-  .atelier-hero-stage::before {
-    left: 0;
-  }
-  .atelier-hero-stage::after {
-    left: 50%;
-  }
-  /* On a phone the label of each craftsman shows at once (no pointer to bring it). */
-  .atelier-artisan-label {
-    opacity: 1;
-    top: 0.5rem;
-    translate: -50% 0;
-    max-width: 92%;
-    padding: 0.35rem 0.5rem;
-    font-size: 0.75rem;
+  .atelier-hero-stage img {
+    object-position: 58% 70%;
   }
 }
 

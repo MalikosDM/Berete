@@ -36,7 +36,8 @@ const UNIVERSES: { backdrop: string; preset: string; pieces: string[] }[] = [
     // (The L of Deniz Undav in the sky since 23/11/2026: tests/yoni2311d.spec.ts.)
     pieces: ["samuel-ballet-jesus-piece", "malik-tillman-cross-pendant", "lois-openda-script-pendant", "baguette-cross-pendant", "crown-of-thorns-jesus-piece"],
   },
-  { backdrop: "roses", preset: "roses", pieces: ["thorns-and-roses-crucifix", "marcus-thuram-thorned-t-pendant", "tanguy-nianzou-fam-medallion", "the-safi-link", "brt-flower-chain"] },
+  { backdrop: "roses", preset: "roses", pieces: ["thorns-and-roses-crucifix", "marcus-thuram-thorned-t-pendant", "tanguy-nianzou-fam-medallion", "brt-flower-chain"] },
+  // (The Safi Link in its own world since 2/12/2026, « The Safe Link », made in code: tests/yoni0212.spec.ts.)
   { backdrop: "velours", preset: "velours", pieces: ["jesus-piece-red-flowers", "rose-iced-cuban-chain"] },
   {
     backdrop: "facettes",

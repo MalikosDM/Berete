@@ -1,29 +1,42 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useSearchParams } from "react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { MUSEE, type MuseeBust } from "@/data/musee";
+import { isMuseeVersion, MUSEE, MUSEE_CENTRE, MUSEE_VERSION_DEFAULT, type MuseeBust, type MuseePlinth, type MuseeVersion } from "@/data/musee";
 import { BACKDROPS, resolveTheme } from "@/data/themes";
 import type { Piece } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { useMusee } from "@/lib/homeTexts";
+import { withLinkName } from "@/lib/linkName";
 
 /*
- * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik): the black room with its plinths in a V going back
- * into the depth, a spot over each; in the middle, on its low plinth, the real Sirius trunk (« the final work, with the
- * packaging »), smaller than before so that the busts are seen; on the six plinths, the real black busts of Yoni's photos wearing
- * his pieces (src/data/musee.ts, scripts/musee-compose.py: one light, one black, shadows, grain). The room is drawn once; each bust
- * in a layer of its own, a link to its piece: on a computer, a small bubble opens over it on hover (the image of its universe, its
- * name), a click enters its world; on a phone, a first touch opens the bubble, a second the piece. A very light depth follows the
- * mouse (the busts in front a little more than those behind); nothing moves with reduced motion.
- * Computers: the part of the room that matters (the stage: every bust, the trunk, the floor under it for the signature) is
- * contained in the screen under the menu, the rest of the room around it. Phones: the room as high as the screen, the trunk in the
- * middle with two or three busts, the others a light swipe away.
+ * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
+ * black plinths going back into the depth in a V, a spot over each; on them, the real black busts of Yoni's photos wearing his
+ * pieces (src/data/musee.ts, scripts/musee-compose.py: slimmed by their outline only, never the jewel; one light, soft shadows).
+ * Two versions, chosen in the admin (« Textes de l'accueil »), /?musee=a and /?musee=b to compare without changing the choice:
+ *   A  no trunk: the Safi Link on its bust on the central plinth, in front, lit, the six busts of the admin around it;
+ *   B  the room all black, the real Sirius trunk (the photo of Anthony, cut out) on the floor in the middle, at the size of a real
+ *      case in the room (2/12/2026), under its spot, its contact shadow and a discreet reflection, the six busts around it.
+ * The server writes the version in the page (server/pages.ts: data-musee-version, its room): it never changes under the eyes.
+ * Each bust is a link to its piece: on a computer a small bubble over it on hover (the image of its universe, its name), a click
+ * enters its world; on a phone a first touch opens the bubble, a second the piece. A very light depth follows the mouse (the busts
+ * in front a little more than those behind); nothing moves with reduced motion.
+ * Computers: the part of the room that matters (the stage: every bust whole, the floor under them for the signature) contained in
+ * the screen under the menu, the rest of the room around it. Phones: the room as high as the screen, the middle of the room in the
+ * middle (the Safi Link or the trunk, the two busts behind it whole), the others a light swipe away.
  */
 
 /** The part of the room that is always seen (shares of the decor): every bust whole, the trunk, the floor for the signature. */
-const STAGE = { x: 0.22, y: 0.17, w: 0.56, h: 0.63 };
-/** The depth of the mouse, in pixels, by the depth of the plinth (front, middle, back). */
-const DEPTH_PX = [7, 4.5, 2.5];
+const STAGE = { x: 0.27, y: 0.125, w: 0.46, h: 0.65 };
+/** The depth of the mouse, in pixels, by the depth of the plinth (the central one, front, middle, back). */
+const DEPTH_PX: Record<number, number> = { [-1]: 8, 0: 7, 1: 4.5, 2: 2.5 };
+
+/** The version written by the server in the page (the pre-render: A). */
+function versionInPage(): MuseeVersion | null {
+  if (typeof document === "undefined") return null;
+  const v = document.querySelector("[data-home-musee]")?.getAttribute("data-musee-version");
+  return isMuseeVersion(v) ? v : null;
+}
 
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => s.src + " " + s.w + "w").join(", ");
 
@@ -45,7 +58,12 @@ type Bubble = { slug: string; x: number; y: number; side: "above" | "right" | "l
 export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   const { t } = useI18n();
   const cat = useCatalogue();
-  const chosen = useMusee();
+  const setting = useMusee();
+  const [params] = useSearchParams();
+  const asked = params.get("musee")?.toLowerCase();
+  // The version: asked in the address, else as the server wrote it in the page, else the choice of the admin once known.
+  const [inPage] = useState<MuseeVersion | null>(versionInPage);
+  const version: MuseeVersion = isMuseeVersion(asked) ? asked : (inPage ?? setting.version ?? MUSEE_VERSION_DEFAULT);
   const frameRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -67,8 +85,9 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
         return;
       }
       if (moved) return;
-      const trunkX = MUSEE ? (MUSEE.trunk.x - STAGE.x) / STAGE.w : 0.5;
-      s.scrollLeft = Math.max(0, trunkX * s.scrollWidth - s.clientWidth / 2);
+      // The middle of the room (the Safi Link, or the trunk) in the middle of the screen.
+      const middle = (0.5 - STAGE.x) / STAGE.w;
+      s.scrollLeft = Math.max(0, middle * s.scrollWidth - s.clientWidth / 2);
     };
     centre();
     const ro = new ResizeObserver(centre);
@@ -129,7 +148,14 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
 
   if (!MUSEE) return null;
   const scene = MUSEE;
-  const pieces = chosen.map((slug) => cat.pieces.find((p) => p.slug === slug && p.published !== false));
+  const pieces = setting.musee.map((slug) => cat.pieces.find((p) => p.slug === slug && p.published !== false));
+  // Version A: the Safi Link on the central plinth, first of all (Yoni, 29/11/2026: « on le met bien en valeur »).
+  const centre = version === "a" ? cat.pieces.find((p) => p.slug === MUSEE_CENTRE && p.published !== false) : undefined;
+  const stands: { plinth: MuseePlinth; piece: Piece | undefined }[] = [
+    ...scene.plinths.map((plinth, i) => ({ plinth, piece: pieces[i] })),
+    ...(centre ? [{ plinth: scene.centre, piece: centre }] : []),
+  ];
+  const decor = scene.decor[version];
 
   /**
    * The bubble of a bust: centred over its top when there is room under the menu, else beside its shoulder, towards the middle of
@@ -160,10 +186,11 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     }
   };
 
-  const shown = bubble ? pieces.find((p) => p?.slug === bubble.slug) : undefined;
+  // Any bust of the room, the one on the central plinth too.
+  const shown = bubble ? stands.find((x) => x.piece?.slug === bubble.slug)?.piece : undefined;
 
   return (
-    <section aria-label="Berete Jewellers" data-home-photo data-home-musee className="relative flex h-svh min-h-[26rem] flex-col overflow-hidden bg-ink pt-[calc(4rem+1px)] desk:pt-[calc(6.25rem+1px)]">
+    <section aria-label="Berete Jewellers" data-home-photo data-home-musee data-musee-version={version} className="relative flex h-svh min-h-[26rem] flex-col overflow-hidden bg-ink pt-[calc(4rem+1px)] desk:pt-[calc(6.25rem+1px)]">
       <div ref={frameRef} data-home-photo-frame className="musee-frame relative min-h-0 flex-1" style={{ "--sr": (STAGE.w * scene.width) / (STAGE.h * scene.height) } as CSSProperties}>
         <div ref={scrollRef} dir="ltr" data-musee-scroll className="musee-scroll absolute inset-0">
           <div ref={stageRef} data-musee-stage className="musee-stage">
@@ -173,12 +200,12 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
               style={{ left: (-STAGE.x / STAGE.w) * 100 + "%", top: (-STAGE.y / STAGE.h) * 100 + "%", width: 100 / STAGE.w + "%", height: 100 / STAGE.h + "%" } as CSSProperties}
             >
               <picture>
-                <source type="image/avif" srcSet={srcset(scene.decor.avif)} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" />
+                <source type="image/avif" srcSet={srcset(decor.avif)} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" />
                 <img
-                  src={scene.decor.webp.at(-1)!.src}
-                  srcSet={srcset(scene.decor.webp)}
+                  src={decor.webp.at(-1)!.src}
+                  srcSet={srcset(decor.webp)}
                   sizes="(max-aspect-ratio: 1/1) 400svh, 180vw"
-                  alt={t.home.heroAlt}
+                  alt={withLinkName(version === "b" ? t.home.heroAltB : t.home.heroAlt)}
                   width={scene.width}
                   height={scene.height}
                   fetchPriority="high"
@@ -188,23 +215,25 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                   className="musee-decor"
                 />
               </picture>
-              {scene.plinths.map((plinth, i) => {
-                const piece = pieces[i];
+              {stands.map(({ plinth, piece }, i) => {
                 const bust: MuseeBust | undefined = piece ? scene.busts[piece.slug] : undefined;
                 if (!piece || !bust) return null;
+                // A bust as wide as the shoulders of its plinth times its own width in shoulders (scripts/musee-compose.py).
+                const w = plinth.w * (bust.scale || 1);
                 const style = {
-                  left: (plinth.x - plinth.w / 2) * 100 + "%",
+                  left: (plinth.x - w / 2) * 100 + "%",
                   bottom: (1 - plinth.y) * 100 + "%",
-                  width: plinth.w * 100 + "%",
+                  width: w * 100 + "%",
                   aspectRatio: 1 / bust.ratio,
                   "--d": DEPTH_PX[plinth.depth] + "px",
                   zIndex: 3 - plinth.depth,
                 } as CSSProperties;
                 return (
                   <Link
-                    key={i}
+                    key={plinth.depth === -1 ? "centre" : i}
                     to={"/pieces/" + piece.slug}
                     data-musee-bust={piece.slug}
+                    data-musee-centre={plinth.depth === -1 ? "" : undefined}
                     data-depth={plinth.depth}
                     data-loaded={loaded[piece.slug] ? "" : undefined}
                     aria-label={piece.title + " · " + t.common.enterWorld}
@@ -228,7 +257,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                     <img
                       src={bust.src}
                       srcSet={srcset(bust.webp)}
-                      sizes={"(max-aspect-ratio: 1/1) " + Math.round(plinth.w * 400 * (scene.width / scene.height) * 10) / 10 + "svh, " + Math.round(plinth.w * 180) + "vw"}
+                      sizes={"(max-aspect-ratio: 1/1) " + Math.round(w * 400 * (scene.width / scene.height) * 10) / 10 + "svh, " + Math.round(w * 180) + "vw"}
                       alt=""
                       width={640}
                       height={Math.round(640 * bust.ratio)}
@@ -266,7 +295,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
             </span>
           </Link>
         ) : null}
-        {/* On the floor of the room, small, under the trunk. */}
+        {/* On the floor of the room, small, under the busts. */}
         <div className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
           <p data-home-tagline className="font-display text-base font-light uppercase tracking-[0.16em] text-balance text-bone sm:whitespace-nowrap sm:text-[0.9375rem] sm:tracking-[0.32em]">
             {t.site.tagline}

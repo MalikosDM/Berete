@@ -15,6 +15,7 @@ import { resumeJobs } from "./models/jobs.js";
 import { models } from "./routes/models.js";
 import { modelExtras } from "./routes/model-extras.js";
 import { hdri } from "./routes/hdri.js";
+import { sendPage } from "./pages.js";
 import { homeTexts } from "./routes/home-texts.js";
 import { shares } from "./routes/shares.js";
 import { vip } from "./routes/vip.js";
@@ -108,10 +109,11 @@ app.use((req, res, next) => {
   } catch {
     return next();
   }
-  if (address === "" || path.extname(address) !== "") return next();
-  const file = path.join(dist, address + ".html");
+  if (path.extname(address) !== "") return next();
+  // (The home page too: the choices of the admin are written in it, server/pages.ts.)
+  const file = address === "" ? path.join(dist, "index.html") : path.join(dist, address + ".html");
   if (!file.startsWith(dist + path.sep)) return next();
-  fs.stat(file, (error, stats) => (error || !stats.isFile() ? next() : res.sendFile(file, { headers: { "Cache-Control": PAGE_CACHE } })));
+  fs.stat(file, (error, stats) => (error || !stats.isFile() ? next() : void sendPage(req, res, file, dist, { "Cache-Control": PAGE_CACHE }).catch(next)));
 });
 app.use(express.static(dist, { redirect: false, setHeaders: (res, file) => res.setHeader("Cache-Control", cacheFor(file)) }));
 
