@@ -48,6 +48,10 @@ export function FilmFrame({ film, label, tall = "min(74svh, 40rem", className = 
   // A film told as a moment (a hand-over, a reveal: Yoni, 26-27/11/2026) never starts by itself: its poster and a play button;
   // pressed, it plays from its start, with its sound (the visitor asked for it).
   const [started, setStarted] = useState(false);
+  // Its poster stays over it until the film draws an image from its start on (2/12/2026, Malik: a black frame in full-page
+  // captures, the film of the VfB seen from its beginning): never a black box, never its fade from black, never its first
+  // seconds when it starts later (`start`). Back over it when it rests off screen.
+  const [shown, setShown] = useState(false);
   const still = useRef(false);
 
   useEffect(() => {
@@ -73,7 +77,10 @@ export function FilmFrame({ film, label, tall = "min(74svh, 40rem", className = 
         if (e.isIntersecting && !still.current && !manual) {
           setSrc(file);
           void video.play().catch(() => undefined);
-        } else if (!e.isIntersecting) video.pause();
+        } else if (!e.isIntersecting) {
+          video.pause();
+          setShown(false);
+        }
       },
       { threshold: 0.35 },
     );
@@ -84,6 +91,18 @@ export function FilmFrame({ film, label, tall = "min(74svh, 40rem", className = 
       seen.disconnect();
     };
   }, [film.video, film.mobile, manual]);
+
+  // Shown once it has drawn an image from its start on (requestVideoFrameCallback: the image really on screen; else its time).
+  const from = film.start ?? 0;
+  const watch = (video: HTMLVideoElement) => {
+    const v = video as HTMLVideoElement & { requestVideoFrameCallback?: (cb: (now: number, meta: { mediaTime: number }) => void) => number };
+    if (typeof v.requestVideoFrameCallback !== "function") return;
+    const look = (_: number, meta: { mediaTime: number }) => {
+      if (meta.mediaTime >= from - 0.05) setShown(true);
+      else if (!video.paused) v.requestVideoFrameCallback!(look);
+    };
+    v.requestVideoFrameCallback(look);
+  };
 
   // Its file just given: it starts if it is on screen.
   useEffect(() => {
@@ -144,10 +163,11 @@ export function FilmFrame({ film, label, tall = "min(74svh, 40rem", className = 
         style={{ aspectRatio: film.width + " / " + film.height, width: "calc(" + height + " * " + film.width + " / " + film.height + ")", maxWidth: "100%" }}
       >
         {/* Its poster also under the film (posterBehind: Safari draws nothing while a film loads). A film that opens on black
-            (`start`: the Dragon Ball pendant fades in from black for 2 s) starts past it and loops back there, never a black box. */}
+            (`start`: the Dragon Ball pendant fades in from black for 3 s) starts past it (#t= and its time set once known) and
+            loops back there, never a black box. */}
         <video
           ref={videoRef}
-          src={src}
+          src={src && film.start ? src + "#t=" + film.start : src}
           poster={film.poster}
           muted={muted}
           loop={!film.start && !manual}
@@ -164,11 +184,32 @@ export function FilmFrame({ film, label, tall = "min(74svh, 40rem", className = 
             e.currentTarget.currentTime = film.start;
             void e.currentTarget.play().catch(() => undefined);
           }}
-          onPlaying={() => setPlaying(true)}
+          onPlaying={(e) => {
+            setPlaying(true);
+            watch(e.currentTarget);
+          }}
+          onTimeUpdate={(e) => {
+            if (!shown && !e.currentTarget.paused && e.currentTarget.currentTime >= from - 0.05) setShown(true);
+          }}
+          onSeeked={(e) => {
+            // Pulled by its bar while it rests: the image asked for.
+            if (e.currentTarget.paused && e.currentTarget.readyState >= 2 && e.currentTarget.currentTime >= from - 0.05) setShown(true);
+          }}
+          onEmptied={() => setShown(false)}
           onPause={() => setPlaying(false)}
           onClick={togglePlay}
           className="h-full w-full cursor-pointer object-contain"
           style={posterBehind(film.poster)}
+        />
+        {/* Its poster over it until it shows an image of its own (the piece sharp and lit: scripts/film-posters.mjs). */}
+        <img
+          src={film.poster}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          data-film-poster
+          data-shown={shown ? "film" : "poster"}
+          className={"pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-300 " + (shown ? "opacity-0" : "opacity-100")}
         />
         {manual && !started ? (
           <button type="button" onClick={start} data-film-start aria-label={t.feature.play + " · " + label} className="group absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/45 via-transparent to-transparent">

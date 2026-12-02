@@ -206,8 +206,9 @@ export const OVERVIEW: Record<string, string[]> = {
   "noah-okafor-oka-pendant": ["p05", "p08", "p07", "p14"],
   // (27/11/2026, Yoni: Every Angle on every page, right after the vision: the jersey whole, its back, its collar, its base.)
   "noah-okafor-jersey-pendant": ["p20", "p06", "p10", "p12"],
-  // (2/12/2026, brief « The Safe Link »: the complete chain, its front composition, three quarters, the macro of a flower.)
-  "the-safi-link": ["front", "composition", "three-quarter", "flower"],
+  // (2/12/2026, brief « The Safe Link »: the complete chain, its front composition, three quarters, the macro of a flower; its
+  // three quarters up close, the whole necklace at three quarters being its card in The Language of Links.)
+  "the-safi-link": ["front", "composition", "depth", "flower"],
   // The AngeL Pendant: whole from the front with its angel, three-quarters for the relief of the L, the mosaic, the angel.
   "deniz-undav-l-pendant": ["p10", "p08", "p05", "p04"],
   // The AS Pendant: whole from the front, three-quarters for its construction, the invisible-set baguettes, the round diamonds.

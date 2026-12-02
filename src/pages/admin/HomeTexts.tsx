@@ -289,12 +289,11 @@ const HOME_PHOTO_NAMES: Record<string, string> = {
 };
 
 /**
- * The signature chain (brief « The Safe Link » of Yoni, 2/12/2026; src/data/safeLink.ts): its name everywhere on the site (« The
- * Safi Link » or « “The Safe Link„ »: its address stays), the pieces of the cards of The Language of Links, the photo of its block on
- * the home page.
+ * The signature chain (brief of Yoni, 2/12/2026; src/data/safeLink.ts): the pieces of the cards of The Language of Links, the photo of
+ * its block on the home page. (Its name is no longer a choice: « The Safi Link », Malik, 2/12/2026.)
  */
 function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; onExpired: () => void; titleOf: (slug: string) => string; pieces: string[] }) {
-  type S = { name: "safi" | "safe"; flower: string; butterfly: string; homePhoto: string };
+  type S = { flower: string; butterfly: string; homePhoto: string };
   const [form, setForm] = useState<S | null>(null);
   const [saved, setSaved] = useState<S | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
@@ -305,7 +304,7 @@ function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; 
     adminCall(token, "GET", "/api/admin/safe-link").then(
       (json) => {
         if (!alive) return;
-        const v: S = { name: json.name === "safe" ? "safe" : "safi", flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
+        const v: S = { flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
         setForm(v);
         setSaved(v);
         setPhotos((json.homePhotos as string[]) ?? []);
@@ -325,7 +324,7 @@ function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; 
     setMsg("");
     try {
       const json = await adminCall(token, "PUT", "/api/admin/safe-link", form);
-      const v: S = { name: json.name === "safe" ? "safe" : "safi", flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
+      const v: S = { flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
       setForm(v);
       setSaved(v);
       setMsg("Enregistré : le site utilise ces choix (rechargez la page du site).");
@@ -340,20 +339,11 @@ function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; 
   return (
     <form onSubmit={save} className="mx-auto grid w-full max-w-3xl gap-5" data-admin-safe-link>
       <div>
-        <h2 className="title-caps text-2xl tracking-[0.12em]">The Safe Link</h2>
+        <h2 className="title-caps text-2xl tracking-[0.12em]">The Safi Link</h2>
         <p className="mt-3 text-base text-bone">
-          La chaîne signature de la maison. Son nom s'affiche partout (titre, textes de sa page, menu, Créations, accueil, formulaire de demande) ; son adresse ne change pas. Les deux cartes « The Flower Link » et « The Butterfly Link » de sa section « The Language of Links » mènent aux pièces choisies ici. La photo de son bloc sur l'accueil est l'une de ses vraies photos.
+          La chaîne signature de la maison (son nom est « The Safi Link »). Les deux cartes « The Flower Link » et « The Butterfly Link » de sa section « The Language of Links » mènent aux pièces choisies ici. La photo de son bloc sur l'accueil est l'une de ses vraies photos.
         </p>
       </div>
-      <fieldset className="grid gap-3 border border-white/15 p-5" data-safe-link-name>
-        <legend className="px-2 text-base text-white">Nom de la création</legend>
-        {(["safi", "safe"] as const).map((v) => (
-          <label key={v} className="flex min-h-12 items-center gap-3 text-base text-bone">
-            <input type="radio" name="safe-link-name" value={v} checked={form.name === v} onChange={() => { setMsg(""); setForm({ ...form, name: v }); }} data-safe-link-name-choice={v} className="size-5 accent-[#e8b4a0]" />
-            {v === "safi" ? "The Safi Link (nom actuel)" : "“The Safe Link„ (nom du texte de Yoni du 2/12)"}
-          </label>
-        ))}
-      </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-base text-bone">
           Carte « The Flower Link »

@@ -21,21 +21,24 @@ export type FeatureFilmData = { video: string; mobile?: string; poster: string; 
 // (28/11/2026: the new film of the jersey is black until 4.7 s; the film of the VfB ring opens on its trunk and the player
 // until 6.5 s, that of Loïs Openda on a black trunk until 2.8 s: each plays from the piece.)
 // (28/11/2026, evening: the jersey from 5.0 s, its first image the OKA up close and lit — 4.75 s was still almost black, 47/255.)
+// (2/12/2026, Malik: the VfB from its rings set down, 4.0 s — the trunk and the players fade out until 3.8 s; the Genki Dama past
+// its fade from black, 3.0 s; the D&E past its white first image; the panther from the pendant on black, 4.0 s, after its trunk.)
 export const PLAY_FROM: Record<string, number> = {
   "kenan-yildiz-celebration-pendant": 5.7,
   "noah-okafor-jersey-pendant": 5,
-  "vfb-stuttgart-dfb-pokal-2025": 6.55,
+  "vfb-stuttgart-dfb-pokal-2025": 4,
   "lois-openda-script-pendant": 3.6,
   // (28/11/2026, evening) Every first film starts on an image where the piece is seen, never on black (measured frame by frame:
   // its first image ≥ 30/255, tests/corrections2811.spec.ts).
   "angelo-stiller-as-pendant": 2.9,
   "baguette-cuban-chain": 5.1,
   "brt-flower-chain": 1.9,
+  "ampersand-initials-pendant": 0.1,
   "celestial-initial-medallion": 0.7,
   "deniz-undav-l-pendant": 0.9,
-  "kevin-schade-dragon-ball-pendant": 2.2,
+  "kevin-schade-dragon-ball-pendant": 3,
   "michy-batshuayi-butterfly-pendant": 4.9,
-  "panther-champion-pendant": 2,
+  "panther-champion-pendant": 4,
   "samuel-ballet-jesus-piece": 0.3,
   "sirius": 0.4,
   "the-hand": 0.6,

@@ -34,8 +34,13 @@ const CROPS = {
   halo: { from: "flower", box: [0.25, 0.29, 0.4] },
   // The right of the necklace, from the side: rose gold and diamonds, flower after link.
   contrast: { from: "side", box: [0.58, 0.32, 0.37] },
-  // The fall of the necklace at three quarters: its links one after the other (its card in The Language of Links).
-  card: { from: "three-quarter", box: [0.36, 0.49, 0.5] },
+  // The fall of the necklace at three quarters: its links one after the other, depth and volume (its third photo of Every Angle).
+  depth: { from: "three-quarter", box: [0.36, 0.49, 0.5] },
+  // Its card in The Language of Links (2/12/2026, Malik: the whole chain, framed like the cards of the Flower Link and the Butterfly
+  // Link): the whole necklace at three quarters, as wide in its frame as theirs (88 % of it), its top at the same height (18.5 %).
+  // (Its only real photo of the whole chain that is neither its Vision photo, from the side, nor its first of Every Angle, from
+  // the front.)
+  card: { from: "three-quarter", box: [0.029, 0.12, 0.952] },
 };
 
 /**

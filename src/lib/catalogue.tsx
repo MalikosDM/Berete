@@ -4,7 +4,6 @@ import { publicCatalogue } from "@/data/relations";
 import type { Catalogue, Piece } from "@/data/types";
 import { bundleOf, useBundleVersion, useLocale } from "@/i18n";
 import { localizeCatalogue } from "@/i18n/content";
-import { withLinkNameDeep } from "@/lib/linkName";
 import { afterLoad } from "@/lib/idle";
 import { HAS_SERVER } from "@/lib/site";
 
@@ -53,8 +52,7 @@ export function CatalogueProvider({ children }: { children: ReactNode }) {
 
   const localized = useMemo(() => {
     const bundle = bundleOf(locale);
-    // The name of the signature chain chosen in the admin, as the server wrote it in the page (src/lib/linkName.ts).
-    return withLinkNameDeep(localizeCatalogue(catalogue, locale, bundle.content, bundle.ui.stories.alt, bundle.ui.piece.sketchAlt));
+    return localizeCatalogue(catalogue, locale, bundle.content, bundle.ui.stories.alt, bundle.ui.piece.sketchAlt);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- version: a language has just been loaded
   }, [catalogue, locale, version]);
 
@@ -86,7 +84,7 @@ export function useLocalizedPiece(slug: string | null | undefined): Piece | unde
     const found = slug ? defaultCatalogue.pieces.find((p) => p.slug === slug) : undefined;
     if (!found) return undefined;
     const bundle = bundleOf(locale);
-    return withLinkNameDeep(localizeCatalogue({ ...defaultCatalogue, pieces: [found], stories: [], boxes: [] }, locale, bundle.content, bundle.ui.stories.alt, bundle.ui.piece.sketchAlt).pieces[0]);
+    return localizeCatalogue({ ...defaultCatalogue, pieces: [found], stories: [], boxes: [] }, locale, bundle.content, bundle.ui.stories.alt, bundle.ui.piece.sketchAlt).pieces[0];
     // eslint-disable-next-line react-hooks/exhaustive-deps -- version: a language has just been loaded
   }, [slug, locale, version]);
 }

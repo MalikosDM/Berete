@@ -2,7 +2,6 @@ import { Router } from "express";
 import { z } from "zod";
 import { cleanHomeTexts, HOME_BLOCKS, HOME_TEXTS_KEY, type HomeTexts } from "../../src/data/homeTexts.js";
 import { cleanMusee, isMuseeVersion, MUSEE, MUSEE_DEFAULT, MUSEE_KEY, MUSEE_VERSION_DEFAULT, MUSEE_VERSION_KEY, type MuseeVersion } from "../../src/data/musee.js";
-import { isLinkName, LINK_NAME_DEFAULT, LINK_NAME_KEY, type LinkName } from "../../src/lib/linkName.js";
 import { cleanSafeLink, SAFE_LINK_DEFAULTS, SAFE_LINK_HOME_PHOTOS, SAFE_LINK_KEY, type SafeLinkSettings } from "../../src/data/safeLink.js";
 import { forgetPageChoices } from "../pages.js";
 import { prisma } from "../db.js";
@@ -123,12 +122,10 @@ homeTexts.put("/admin/home-musee", requireAdmin, async (req, res) => {
  * The page of the signature chain (brief « The Safe Link » of Yoni, 2/12/2026; src/data/safeLink.ts):
  *   GET /safe-link           { links, homePhoto }: the pieces of the cards « The Flower Link » and « The Butterfly Link », the
  *                            photo of its block on the home page
- *   GET /admin/safe-link     the same, its name (« The Safi Link » or « “The Safe Link„ ») and what can be chosen
- *   PUT /admin/safe-link     { name?, flower?, butterfly?, homePhoto? }
- * Its name (key piece.the-safi-link.name) is written by the server in every page it sends (server/pages.ts); the rest is kept
- * under piece.the-safi-link.settings.
+ *   GET /admin/safe-link     the same and what can be chosen
+ *   PUT /admin/safe-link     { flower?, butterfly?, homePhoto? }
+ * Kept under piece.the-safi-link.settings. (Its name is no longer a choice: « The Safi Link », Malik, 2/12/2026.)
  */
-const readName = () => readSetting<LinkName>(LINK_NAME_KEY, isLinkName, LINK_NAME_DEFAULT);
 
 async function readSafeLink(): Promise<SafeLinkSettings> {
   try {
@@ -146,11 +143,10 @@ homeTexts.get("/safe-link", async (_req, res) => {
 
 homeTexts.get("/admin/safe-link", requireAdmin, async (_req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  res.json({ name: await readName(), ...(await readSafeLink()), defaults: SAFE_LINK_DEFAULTS, homePhotos: SAFE_LINK_HOME_PHOTOS });
+  res.json({ ...(await readSafeLink()), defaults: SAFE_LINK_DEFAULTS, homePhotos: SAFE_LINK_HOME_PHOTOS });
 });
 
 const SafeLinkIn = z.object({
-  name: z.enum(["safi", "safe"]).optional(),
   flower: z.string().max(120).optional(),
   butterfly: z.string().max(120).optional(),
   homePhoto: z.string().max(40).optional(),
@@ -163,13 +159,12 @@ homeTexts.put("/admin/safe-link", requireAdmin, async (req, res) => {
     res.status(400).json({ error: "Choix invalide." });
     return;
   }
-  const { name, ...rest } = body.data;
-  if (name) await writeSetting(LINK_NAME_KEY, name, LINK_NAME_DEFAULT);
+  const rest = body.data;
   if (Object.keys(rest).length > 0) {
     const next = cleanSafeLink({ ...(await readSafeLink()), ...rest });
     const value = JSON.stringify(next);
     if (value === JSON.stringify(SAFE_LINK_DEFAULTS)) await prisma.serverSetting.deleteMany({ where: { key: SAFE_LINK_KEY } });
     else await prisma.serverSetting.upsert({ where: { key: SAFE_LINK_KEY }, create: { key: SAFE_LINK_KEY, value }, update: { value } });
   }
-  res.json({ name: await readName(), ...(await readSafeLink()) });
+  res.json(await readSafeLink());
 });

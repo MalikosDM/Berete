@@ -131,7 +131,8 @@ test("the first film of a page never opens on a trunk; the VfB ring plays from t
   }
   expect(wrong).toEqual([]);
   await open(page, "vfb-stuttgart-dfb-pokal-2025");
-  expect(Number(await page.locator("[data-feature-film] video").first().getAttribute("data-start"))).toBeGreaterThanOrEqual(6.5);
+  // (2/12/2026, Malik: from its rings set down, 4 s; the trunk and the players fade out until 3.8 s.)
+  expect(Number(await page.locator("[data-feature-film] video").first().getAttribute("data-start"))).toBeGreaterThanOrEqual(3.9);
 });
 
 async function vision(page: Page, key: string) {

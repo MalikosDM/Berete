@@ -138,7 +138,7 @@ export const RENAMED_PIECES: Record<string, string> = {
   "infinity-link-chain": "pear-link-chain",
   "marcus-thuram-infinity-chain": "pear-link-chain",
   "two-row-tennis-chain": "noah-okafor-octagon-pendant#its-chain",
-  // Its name when « “The Safe Link„ » is chosen in the admin (brief of Yoni, 2/12/2026): its address stays the-safi-link.
+  // The name of the brief of Yoni (2/12/2026) before Malik chose « The Safi Link »: old links lead to its page.
   "the-safe-link": "the-safi-link",
   "cross-infinity-chain": "lois-openda-script-pendant#its-chain",
   // "Bouzou — Pendant" (folder 14) is the pendant of Loïs Openda (Yoni, 21/11/2026): one piece, at his address.
@@ -1259,7 +1259,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "the-safi-link",
-    // Its name: « The Safi Link » until Yoni chooses « “The Safe Link„ » in the admin (src/lib/linkName.ts); its address stays.
+    // Its name: « The Safi Link » (Malik, 2/12/2026); the old « Safe Link » addresses lead here (301).
     title: "The Safi Link",
     type: "chain",
     // The brief « The Safe Link » of Yoni (2/12/2026, src/data/safeLink.ts), word for word: its vision, its composition, its four
@@ -1282,7 +1282,8 @@ const SITE_PIECES: Piece[] = [
     cover: extra("the-safi-link", "front", at("The Safi Link on a black bust, from the front: the whole necklace")),
     gallery: [
       safeLinkCrop("composition"),
-      extra("the-safi-link", "three-quarter", at("The Safi Link on a black bust, at three quarters")),
+      // (The whole necklace at three quarters is its card in The Language of Links: never twice on the page.)
+      safeLinkCrop("depth"),
       extra("the-safi-link", "flower", at("A flower of The Safi Link: marquise and pear-shaped diamonds in their halos, and the links on either side")),
       extra("the-safi-link", "links", at("The Safi Link from behind: the rose gold construction of its links")),
       safeLinkCrop("halo"),

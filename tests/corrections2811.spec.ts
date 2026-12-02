@@ -112,17 +112,20 @@ test("3. the first film of every page: its poster and the image it starts on are
     const film = page.locator("[data-feature-film] video").first();
     if ((await film.count()) === 0) continue;
     const r = await film.evaluate(async (v: HTMLVideoElement) => {
-      const lum = (draw: (g: CanvasRenderingContext2D) => void) => {
+      // Its mean brightness and that of its brightest 2 % (a lit jewel on black: dark around, bright on the piece).
+      const tones = (draw: (g: CanvasRenderingContext2D) => void) => {
         const c = document.createElement("canvas");
         c.width = 48;
         c.height = 86;
         const g = c.getContext("2d")!;
         draw(g);
         const d = g.getImageData(0, 0, 48, 86).data;
-        let s = 0;
-        for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
-        return s / (d.length / 4);
+        const all: number[] = [];
+        for (let i = 0; i < d.length; i += 4) all.push(0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!);
+        all.sort((a, b) => a - b);
+        return { mean: all.reduce((a, b) => a + b, 0) / all.length, top: all[Math.floor(all.length * 0.98)]! };
       };
+      const lum = (draw: (g: CanvasRenderingContext2D) => void) => tones(draw).mean;
       const img = new Image();
       img.src = v.poster;
       await img.decode();
@@ -138,18 +141,24 @@ test("3. the first film of every page: its poster and the image it starts on are
       await new Promise((res) => v.addEventListener("seeked", res, { once: true }));
       // WebKit may draw the frame a moment after « seeked »: measured again until it is there.
       let first = 0;
+      let top = 0;
       for (let k = 0; k < 6 && first < 25; k++) {
         await new Promise((res) => setTimeout(res, 150 + k * 150));
-        first = Math.max(first, lum((g) => g.drawImage(v, 0, 0, 48, 86)));
+        const t = tones((g) => g.drawImage(v, 0, 0, 48, 86));
+        first = Math.max(first, t.mean);
+        top = Math.max(top, t.top);
       }
-      return { poster: Math.round(poster), first: Math.round(first), start };
+      return { poster: Math.round(poster), first: Math.round(first), top: Math.round(top), start };
     });
     // Its image before it plays (jewels on black: a bright piece on a dark ground) and the image it starts on: never almost
     // black (the jersey measured at 43/255 on the evening of 28/11/2026).
     // The image it starts on is measured with Chromium (the phone plays the same film, same seconds): WebKit draws a film
     // read from the live site as black in a canvas (28/11/2026), its posters are measured.
+    // (2/12/2026: the VfB from its rings set down on black, 4.0 s: dark around them, the rings bright — 10/255 on average, its
+    // brightest 2 % at 166: a lit piece on black passes too, never a fade from black, 5/255 and 49.)
     const frames = info.project.name === "desktop";
-    if (r.poster < 55 || (frames && r.first < 25)) wrong.push(p.slug + " " + JSON.stringify(r));
+    const lit = r.first >= 25 || (r.first >= 8 && r.top >= 100);
+    if (r.poster < 55 || (frames && !lit)) wrong.push(p.slug + " " + JSON.stringify(r));
   }
   expect(wrong, info.project.name).toEqual([]);
 });

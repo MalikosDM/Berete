@@ -7,7 +7,6 @@ import type { Piece } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { useMusee } from "@/lib/homeTexts";
-import { withLinkName } from "@/lib/linkName";
 
 /*
  * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
@@ -205,7 +204,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                   src={decor.webp.at(-1)!.src}
                   srcSet={srcset(decor.webp)}
                   sizes="(max-aspect-ratio: 1/1) 400svh, 180vw"
-                  alt={withLinkName(version === "b" ? t.home.heroAltB : t.home.heroAlt)}
+                  alt={version === "b" ? t.home.heroAltB : t.home.heroAlt}
                   width={scene.width}
                   height={scene.height}
                   fetchPriority="high"

@@ -30,14 +30,13 @@ import { completeMakingOf, makingSteps } from "@/data/making";
 import MakingSteps, { photoKey } from "@/components/MakingSteps";
 import { ATELIER_SCENE } from "@/components/AtelierHero";
 import { LanguageOfLinks, SignatureInMotion, VisionPhoto } from "@/components/SafeLink";
-import { SAFE_LINK_CLASP_FILM, SAFE_LINK_CTA, SAFE_LINK_HERO, SAFE_LINK_SLUG, SAFE_LINK_VISION_PHOTO } from "@/data/safeLink";
+import { SAFE_LINK_CLASP_FILM, SAFE_LINK_CTA, SAFE_LINK_HERO, SAFE_LINK_NAME, SAFE_LINK_SLUG, SAFE_LINK_VISION_PHOTO } from "@/data/safeLink";
 import { adminOrdered, magazineOf } from "@/data/magazine";
 import openingMasks from "@/data/opening-masks.generated.json" with { type: "json" };
 import { pieceMediaOf, sameViewsOf } from "@/data/pageMedia";
 import { KeepCase } from "@/lib/pieceName";
 import { resolveShowcase } from "@/data/showcase";
 import { pressOfPiece } from "@/data/press";
-import { withLinkName } from "@/lib/linkName";
 import { storyBlocks, type StoryBlock } from "@/data/story";
 import { BACKDROPS, jewelOf, resolveTheme } from "@/data/themes";
 import type { MediaItem, Person, Piece, Spec } from "@/data/types";
@@ -49,6 +48,9 @@ import { usePieceModel } from "@/lib/models";
 import { HAS_SERVER, waLink } from "@/lib/site";
 import NotFound from "@/pages/NotFound";
 import { pressDate } from "@/pages/Press";
+
+/** The captions Yoni wrote himself for the photos where a piece is worn (shown word for word, whatever the others). */
+const YONI_CAPTIONS = new Set(Object.values(YONI_MEDIA.worn ?? {}).flatMap((m) => (m?.caption ? [m.caption] : [])));
 
 const shadow = "[text-shadow:0_2px_30px_rgba(0,0,0,0.8)]";
 
@@ -173,10 +175,13 @@ export default function PiecePage() {
   // Its making-of film in The Atelier, and the real steps of its making shown at the foot of its page (28/11/2026, Yoni: « in each
   // piece we had the steps, and we lost that »).
   const hasFilm = Boolean(atelier || completeMakingOf(piece.slug, piece.atelier));
-  const hasSteps = makingSteps(piece, box?.images[0]).length > 0;
-  const inAtelier = hasFilm || hasSteps;
   // The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026): its own sections (src/components/SafeLink.tsx).
   const safeLink = piece.slug === SAFE_LINK_SLUG;
+  // Its steps never show its sketch (brief of Yoni, 2/12/2026: « Do not refer to the original sketches; they were specific to the
+  // Instagram presentation »): its other steps stay; without one, no section. The steps of the other pieces are unchanged.
+  const stepPiece = safeLink ? { ...piece, making: { ...piece.making, sketch: undefined, sketch2: undefined } } : piece;
+  const hasSteps = makingSteps(stepPiece, box?.images[0]).length > 0;
+  const inAtelier = hasFilm || hasSteps;
   // Its real photo beside its vision (never again in Every Angle nor in See More).
   const visionPhoto = safeLink ? [piece.cover, ...piece.gallery].find((m) => fileBase(m.src) === SAFE_LINK_VISION_PHOTO) : undefined;
 
@@ -331,8 +336,9 @@ export default function PiecePage() {
                         <MediaView item={m} alt={m.alt ?? t.piece.wornAlt(piece.title)} fit="cover" sizes={wide ? "(max-width: 1023px) 92vw, 36rem" : wornShown.length > 1 ? "(max-width: 1023px) 46vw, 18rem" : "(max-width: 639px) 92vw, 24rem"} frame={wide ? 8 / 5 : 4 / 5} />
                       </span>
                     </button>
-                    {/* (1/12/2026, Yoni) Every photo with its caption, or none: a caption only when they all have one. */}
-                    {m.caption && wornShown.every((x) => x.caption) ? <p data-worn-caption className="mt-3 text-base text-bone">{tc(m.caption)}</p> : null}
+                    {/* (1/12/2026, Yoni) Every photo with its caption, or none: a caption only when they all have one. Yoni's own
+                        captions, word for word, always (« JL + 14 mm Cuban », 27/11/2026: hidden by that rule from 1/12 to 2/12). */}
+                    {m.caption && (wornShown.every((x) => x.caption) || YONI_CAPTIONS.has(m.caption)) ? <p data-worn-caption className="mt-3 text-base text-bone">{tc(m.caption)}</p> : null}
                   </Reveal>
                 </li>
                 );
@@ -385,7 +391,7 @@ export default function PiecePage() {
       <section aria-labelledby="atelier-title" data-enter-atelier data-piece-section="atelier" className="border-t border-white/10">
         {/* The steps of its making (croquis, the raw metal, the setting, the finish…), a sober row, each photo with its magnifying
             glass full screen; then the way to its making-of in The Atelier, with the craftsman of the atelier at his bench. */}
-        {hasSteps ? <MakingSteps piece={piece} boxImage={box?.images[0]} compact id="piece-making-title" exclude={shownElsewhere} /> : null}
+        {hasSteps ? <MakingSteps piece={stepPiece} boxImage={box?.images[0]} compact id="piece-making-title" exclude={shownElsewhere} /> : null}
         {/* (1/12/2026, Yoni: a title « The Atelier » with nothing to follow it) The way to The Atelier only with a film of its making
             there; the Inter ring keeps its « Behind the Creation » and its sentence. */}
         {hasFilm || piece.slug === "campione-d-italia-2023-2024" ? (
@@ -526,7 +532,7 @@ export default function PiecePage() {
                 {collectionName}
               </Link>
               <h1 id="piece-title" data-u-title className="title-caps mt-2 leading-[1.15] tracking-[0.08em] break-words text-white [text-wrap:balance]">
-                <KeepCase title={piece.title}>{unbroken}</KeepCase>
+                {safeLink ? <span data-link-quoted>{SAFE_LINK_NAME}</span> : <KeepCase title={piece.title}>{unbroken}</KeepCase>}
               </h1>
               {/* Its words under its name, as on Yoni's mock-up (the Genki Dama): in italics, a fine rule, for whom. The signature
                   chain (2/12/2026): « Chapter I », discreet, then its subtitle. */}
@@ -548,7 +554,7 @@ export default function PiecePage() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
               <Link to={"/contact?piece=" + piece.slug} data-cta data-want-piece className="btn-primary">
-                {safeLink ? withLinkName(tc(SAFE_LINK_CTA.label)) : t.common.startPiece}
+                {safeLink ? tc(SAFE_LINK_CTA.label) : t.common.startPiece}
               </Link>
               <a href={wa} target="_blank" rel="noreferrer" data-cta data-piece-whatsapp className="btn-secondary">
                 <BrandIcon name="whatsapp" className="size-4" /> {t.common.whatsapp}
@@ -587,7 +593,7 @@ export default function PiecePage() {
             )}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-7">
               <Link to={"/contact?piece=" + piece.slug} data-cta data-enquire={safeLink ? "" : undefined} className="btn-primary">
-                {safeLink ? withLinkName(tc(SAFE_LINK_CTA.label)) : t.common.startPiece}
+                {safeLink ? tc(SAFE_LINK_CTA.label) : t.common.startPiece}
               </Link>
               <a href={wa} target="_blank" rel="noreferrer" data-cta className="btn-secondary">
                 <BrandIcon name="whatsapp" className="size-4" /> {t.common.whatsapp}

@@ -186,26 +186,33 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       à la fin du making-of le film s'arrête, la fenêtre propose « 02 The Finished Piece » (`data-atelier-end-reveal`), « à suivre » reste.
 - [x] **« WATCH THE MAKING OF »** dans l'ouverture de chaque pièce qui a un making-of (`data-watch-making` de `PiecePage.tsx` : bouton
       encadré sur ordinateur, sous la pièce sur iPhone, au-dessus de la barre du bas), vu sans défiler, vers `/atelier?piece=<pièce>`.
-- [x] **The Safe Link** (adresse `/pieces/the-safi-link` gardée ; `/creations/the-safe-link`, `/pieces/the-safe-link` → 301) : textes du
-      brief mot pour mot (`src/data/safeLink.ts`, écrits avec « The Safi Link »), traduits en 5 langues (`src/i18n/content/<langue>.ts`).
-      **Nom** : admin → Textes de l'accueil → The Safe Link → « Nom de la création » (« The Safi Link » par défaut ou « “The Safe Link„ »,
-      `piece.the-safi-link.name`) : le serveur l'écrit dans la page (`data-link-name`), le site le reprend partout (`src/lib/linkName.ts` :
-      catalogue, textes, titres Google) ; « Safi » seul (sa grand-mère) ne change jamais ; aperçu : `?nom=safe` / `?nom=safi`.
-      Page dans l'ordre du brief : ouverture (« Chapter I » discret, sous-titre ; univers `safe-link` fait en code, `SafeLinkWorld.tsx` :
+- [x] **The Safi Link** (adresse `/pieces/the-safi-link` ; `/creations/the-safe-link`, `/pieces/the-safe-link` → 301) : textes du
+      brief mot pour mot (`src/data/safeLink.ts`), traduits en 5 langues (`src/i18n/content/<langue>.ts`). **Nom définitif « The Safi
+      Link »** (Malik, 02/12 ; plus de choix dans l'admin ni d'aperçu `?nom=`) : « “The Safi Link„ » (`SAFE_LINK_NAME`, ponctuation du
+      brief) au grand titre de l'ouverture, au bloc de l'accueil et dans les textes de la Vision, de The Language of Links et de A Signature
+      in Motion ; sans guillemets ailleurs (menus, grille, listes, bouton « ENQUIRE ABOUT THE SAFI LINK »). Sa page n'a pas de croquis
+      (`stepPiece` de `PiecePage.tsx` : plus aucune étape, donc ni frise ni passage vers l'Atelier). Page dans l'ordre du brief : ouverture (« Chapter I » discret, sous-titre ; univers `safe-link` fait en code, `SafeLinkWorld.tsx` :
       arches en marquise, reflets or rose, sans roses ; la vraie chaîne détourée) → Vision (vraie photo à gauche, `VisionPhoto`) → Every
       Angle (4 + SEE MORE ; recadrages de vraies photos, `scripts/safe-link-media.mjs` → `public/media/pages/safe-link/`) → Composition
       (les 6 chiffres seuls, ordre du brief, une taille, grille 3 × 2 / 2 × 3 : `even` de `Composition` dans `PiecePage.tsx`) → The Art of Detail 01–04 (03 = le fermoir ; `SAFE_LINK_CLASP_FILM` attend le film de Yoni) → THE LANGUAGE OF
-      LINKS (3 cartes ; Flower → `brt-flower-chain`, Butterfly → `butterfly-chain`, modifiables dans l'admin, `/api/safe-link`) → A
-      SIGNATURE IN MOTION → « ENQUIRE ABOUT THE SAFE LINK » (formulaire habituel, nom déjà écrit, aucun prix). Porté avec le maillot
+      LINKS (3 cartes ; Flower → `brt-flower-chain`, Butterfly → `butterfly-chain`, modifiables dans l'admin, `/api/safe-link` ; sa
+      propre carte : la chaîne entière de trois quarts, `card` de `safe-link-media.mjs`, cadrée comme les deux autres ; Every Angle garde
+      le trois quarts en gros plan, `depth`) → A SIGNATURE IN MOTION → « ENQUIRE ABOUT THE SAFI LINK » (formulaire habituel, nom déjà écrit, aucun prix). Porté avec le maillot
       d'Okafor gardé. **Accueil** : bloc juste après « la Maison » (`SafeLinkFeature` de `Home.tsx`) : sur ordinateur un gros plan
       16:9 sur toute la largeur (`wide-flower` ou `wide-clasp` de `safe-link-media.mjs` : vraie photo, son noir prolongé à gauche), les mots
       dessus à gauche ; iPhone : la photo en carré, les mots dessous ; fleur ou fermoir au choix dans l'admin (`homePhoto`).
 - Relecture de Malik (02/12) : écrin B, composition, bloc de l'accueil corrigés ; tout envoyé et capturé en ligne.
-- Registre : 27 demandes ajoutées (ACC-16 à 21, ATE-12 à 14, GEN-20, SAF-01 à 17) : 206 demandes, 187 FAIT, 7 EN COURS, 12 ATTEND YONI.
+- Relecture complète de Malik (02/12 au soir) : le nom (voir plus haut), la page sans croquis, la carte de la chaîne entière, et les
+      **films** : l'image d'attente est posée par-dessus chaque film (`data-film-poster` de `FilmFrame`, `FeatureFilm.tsx`) tant qu'il n'a
+      pas montré une image de son départ (`requestVideoFrameCallback`), et revient quand il s'arrête hors de l'écran ; départs revus
+      image par image (`PLAY_FROM` : VfB 4 s, les bagues posées ; Genki Dama 3 s ; D&E 0,1 s ; panthère 4 s) ; `#t=` dans l'adresse du film.
+      `tests/films0212.spec.ts` : capture pleine page de chaque page de pièce, films bloqués, aucun cadre noir ; le départ VfB / Genki Dama.
+- Registre : 27 demandes ajoutées (ACC-16 à 21, ATE-12 à 14, GEN-20, SAF-01 à 17) : 206 demandes, 188 FAIT, 7 EN COURS, 11 ATTEND YONI
+      (SAF-01 fait le 02/12 au soir ; VFB-05, GKD-08 refaits avec de nouvelles captures ; les points de Malik en fin de registre).
       Captures en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/` (`.local/scripts/shots-0212.mjs`), planches avec les mots de Yoni :
       `~/Downloads/_verif-yoni-0212/planche-*.jpg` (`.local/scripts/planches-0212.py`). Tests : `tests/yoni0212.spec.ts` (et `appel2811`,
       `atelier` mis à jour). Une fiche modifiée dans l'admin garde ses anciens textes : `pieceDrift` / `followSite` (voir plus bas).
-- [ ] Yoni : version A ou B ; le nom (Safi ou Safe) ; les pages de « The Flower Link » et « The Butterfly Link » ; la vidéo du fermoir
+- [ ] Yoni : version A ou B ; les pages de « The Flower Link » et « The Butterfly Link » ; la vidéo du fermoir
       amovible ; valider l'univers « safe-link » et relire les traductions.
 
 ## Passe « retours de Yoni à 100 % » (registre complet, écrins uniformes, détails) — état au 01/12/2026

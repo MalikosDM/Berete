@@ -12,10 +12,12 @@ import {
   SAFE_LINK_HOME,
   SAFE_LINK_LANGUAGE,
   SAFE_LINK_MOTION,
+  SAFE_LINK_NAME,
   SAFE_LINK_SPECS,
   SAFE_LINK_STORY,
+  SAFE_LINK_VISION_PHOTO,
 } from "../src/data/safeLink";
-import { withLinkName } from "../src/lib/linkName";
+import safeLinkCrops from "../src/data/safelink.generated.json" with { type: "json" };
 import { watch } from "./helpers";
 
 // The pass of 2/12/2026: Yoni's notes of 29/11 and his brief « The Safe Link » (.local/yoni-0212/). The museum of the home page in
@@ -303,7 +305,7 @@ test("6. its block on the home page, right after the house: its name, « The Bir
   const after = await page.evaluate(() => document.querySelector("#home-next")?.nextElementSibling?.id);
   expect(after).toBe("home-safe-link");
   await block.scrollIntoViewIfNeeded();
-  await expect(block.locator("h2")).toHaveText(/The Safi Link|The Safe Link/i);
+  await expect(block.locator("h2")).toHaveText(SAFE_LINK_NAME);
   await expect(block.locator("[data-home-lead]")).toHaveText(SAFE_LINK_HOME.subtitle);
   await expect(block.locator("[data-home-safe-link-cta]")).toHaveText(new RegExp(SAFE_LINK_HOME.cta, "i"));
   await expect(block.locator("[data-home-safe-link-cta]")).toHaveAttribute("href", /\/pieces\/the-safi-link$/);
@@ -335,7 +337,9 @@ test("6. its block on the home page, right after the house: its name, « The Bir
   expect(problems.errors).toEqual([]);
 });
 
-test("7. its other names lead to its page; its name chosen in the admin changes every text, never the grandmother's name", async ({ request }) => {
+const LANGS = ["", "/fr", "/es", "/de", "/nl", "/ar"] as const;
+
+test("7. its old names lead to its page", async ({ request }) => {
   for (const path of ["/creations/the-safe-link", "/pieces/the-safe-link", "/fr/creations/the-safe-link"]) {
     // Online, behind the door of the site under construction: the short test pass (without it, every address answers « Coming soon »).
     const pass = process.env.ACCESS_TEST_TOKEN;
@@ -343,28 +347,136 @@ test("7. its other names lead to its page; its name chosen in the admin changes 
     expect(res.status(), path).toBe(301);
     expect(res.headers()["location"], path).toMatch(/\/pieces\/the-safi-link$/);
   }
-  expect(withLinkName("ENQUIRE ABOUT THE SAFI LINK", "safe")).toBe("ENQUIRE ABOUT THE SAFE LINK");
-  expect(withLinkName("The Safi Link will continue to evolve", "safe")).toBe("“The Safe Link„ will continue to evolve");
-  expect(withLinkName("Suspended from BERETE's detachable Safi Link", "safe")).toBe("Suspended from BERETE's detachable Safe Link");
-  expect(withLinkName("Named in honour of my late grandmother, Safi, the piece", "safe")).toBe("Named in honour of my late grandmother, Safi, the piece");
-  expect(withLinkName("The Safi Link", "safi")).toBe("The Safi Link");
 });
 
-test("8. ?nom=safe shows its other name everywhere, for the whole visit, without changing the choice of the admin", async ({ page }) => {
-  await visit(page, SAFE + "?nom=safe");
-  await expect(page.locator("html")).toHaveAttribute("data-link-name", "safe");
-  await expect(page.locator("h1")).toContainText("Safe Link");
-  await expect(page.locator("[data-enquire]").first()).toContainText("ENQUIRE ABOUT THE SAFE LINK");
-  const text = await page.locator("main").innerText();
-  expect(text).not.toContain("Safi Link");
-  expect(text.toUpperCase()).not.toContain("SAFI LINK");
-  // The grandmother's name stays hers.
-  expect(text).toContain("grandmother, Safi,");
-  // Its card on The Creations, reached inside the site, keeps the same name.
-  await visit(page, "/creations/chains?nom=safe");
-  await expect(page.locator("[data-piece-card]").filter({ hasText: /Safe Link/ }).first()).toBeVisible();
-  await expect(page.locator("[data-piece-card]").filter({ hasText: /Safi Link/ })).toHaveCount(0);
-  // Without it, the name of the admin (« The Safi Link » until Yoni chooses).
-  await visit(page, SAFE + "?nom=safi");
-  await expect(page.locator("h1")).toContainText("Safi Link");
+test("8. its name is « The Safi Link » (Malik, 2/12/2026): “The Safi Link„ in its title, its home block and the words of the brief; plain in the menus, the grid, its button; in 6 languages", async ({ page }) => {
+  test.setTimeout(4 * 60_000);
+  for (const lang of LANGS) {
+    // ?nom=safe (the old preview) changes nothing.
+    await visit(page, lang + SAFE + "?nom=safe");
+    expect(await page.locator("html").getAttribute("data-link-name"), lang).toBeNull();
+    await expect(page.locator("[data-piece-opening] h1"), lang).toHaveText(SAFE_LINK_NAME);
+    // (Its words as written: its title is drawn in capitals.)
+    const main = (await page.locator("main").textContent()) ?? "";
+    // Its title, then the words of the brief that name it: two paragraphs of its vision, The Language of Links, A Signature in Motion.
+    expect(main.split(SAFE_LINK_NAME).length - 1, lang + ": the name with its quotation marks").toBeGreaterThanOrEqual(5);
+    expect(main, lang).not.toMatch(/Safe Link/i);
+    expect(main, lang + ": the grandmother's name stays hers").toMatch(/Safi[,،]/);
+    // Its button, its card in The Language of Links, the menu, the footer: the name plain.
+    const enquire = await page.locator("[data-enquire]").first().innerText();
+    expect(enquire, lang).toMatch(/SAFI LINK/i);
+    expect(enquire, lang).not.toMatch(/[“„”"«»]/);
+    await expect(page.locator("[data-link-card='the-safi-link'] [data-link-card-name]"), lang).toHaveText(/^(The )?Safi Link$/i);
+    const chrome = (await page.locator("header").innerText()) + (await page.locator("footer").innerText());
+    expect(chrome, lang).not.toMatch(/[“„]The Safi Link|Safe Link/i);
+    // The grid of its collection.
+    await visit(page, lang + "/creations/chains");
+    const card = page.locator("[data-piece-card]").filter({ hasText: /Safi Link/i }).first();
+    await expect(card, lang).toBeVisible();
+    expect(await card.innerText(), lang).not.toMatch(/[“„]|Safe Link/i);
+    // Its block on the home page.
+    await visit(page, lang + "/");
+    await expect(page.locator("[data-home-safe-link] h2"), lang).toHaveText(SAFE_LINK_NAME);
+  }
+});
+
+test("9. its page has no sketch (Malik, 2/12/2026): no steps section, no image of a sketch, no word for it, in 6 languages", async ({ page }) => {
+  test.setTimeout(3 * 60_000);
+  const WORD: Record<string, RegExp> = { "": /sketch/i, "/fr": /croquis|esquisse/i, "/es": /boceto|esbozo/i, "/de": /skizze/i, "/nl": /schets/i, "/ar": /مخطط/ };
+  for (const lang of LANGS) {
+    await visit(page, lang + SAFE);
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 40));
+      }
+    });
+    await expect(page.locator("[data-making]"), lang).toHaveCount(0);
+    await expect(page.locator("[data-piece-section='atelier']"), lang).toHaveCount(0);
+    const found = await page.evaluate((src) => {
+      const re = new RegExp(src.s, src.f);
+      const out: string[] = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) if (re.test(walk.currentNode.textContent ?? "")) out.push((walk.currentNode.textContent ?? "").trim().slice(0, 80));
+      for (const e of document.querySelectorAll("[alt], [aria-label], [title]"))
+        for (const a of ["alt", "aria-label", "title"]) {
+          const v = e.getAttribute(a);
+          if (v && re.test(v)) out.push(a + ": " + v.slice(0, 80));
+        }
+      for (const e of document.querySelectorAll("img, source, video, link[rel='preload']")) {
+        const v = (e.getAttribute("src") ?? "") + (e.getAttribute("srcset") ?? "") + (e.getAttribute("poster") ?? "") + (e.getAttribute("href") ?? "");
+        if (/sketch/.test(v)) out.push("file: " + v.slice(0, 80));
+      }
+      return out;
+    }, { s: WORD[lang]!.source, f: WORD[lang]!.flags });
+    expect(found, lang).toEqual([]);
+  }
+  // The other pieces keep their sketch (the Butterfly: the hand of Yoni, then the metal).
+  await visit(page, "/pieces/michy-batshuayi-butterfly-pendant");
+  await expect(page.locator("[data-making-step='sketch']").first()).toBeAttached();
+});
+
+test("10. The Language of Links: its own card a real photo of the whole chain, framed like the Flower Link and the Butterfly Link, never its Vision photo nor its first of Every Angle", async ({ page }) => {
+  // Its card: a crop of a real photo of the whole necklace, never the photo of its Vision, nor the first photo of Every Angle.
+  const crops = (safeLinkCrops as { crops: Record<string, { from: string }> }).crops;
+  expect(crops.card?.from).toBe("three-quarter");
+  expect([SAFE_LINK_VISION_PHOTO, "front"]).not.toContain(crops.card?.from);
+  await visit(page, SAFE);
+  const cards = page.locator("[data-link-card]");
+  await cards.first().scrollIntoViewIfNeeded();
+  await expect(page.locator("[data-link-card='the-safi-link'] img")).toHaveAttribute("src", /\/media\/pages\/safe-link\/card\./);
+  const firstAngle = await page.locator("[data-piece-section='angles'] [data-angle] img").first().getAttribute("src");
+  expect(firstAngle).toMatch(/\/the-safi-link\/front\./);
+  // The three cards: same frame, the necklace whole in each, as wide and as high in its frame.
+  const m = await cards.evaluateAll(async (els) => {
+    const out = [];
+    for (const el of els) {
+      const shown = el.querySelector("img") as HTMLImageElement;
+      await shown.decode().catch(() => undefined);
+      const r = shown.getBoundingClientRect();
+      // Its file as drawn (its own pixels: the natural size of a picture of a srcset follows its density).
+      const img = new Image();
+      img.src = shown.currentSrc || shown.src;
+      await img.decode();
+      // The part of the photo the frame shows (object-fit: cover, centred), drawn small.
+      const s = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const sw = r.width / s;
+      const sh = r.height / s;
+      const c = document.createElement("canvas");
+      c.width = 80;
+      c.height = 100;
+      const g = c.getContext("2d")!;
+      g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, 80, 100);
+      const d = g.getImageData(0, 0, 80, 100).data;
+      const cols: number[] = [];
+      const rows: number[] = [];
+      for (let y = 0; y < 100; y++)
+        for (let x = 0; x < 80; x++) {
+          const i = (y * 80 + x) * 4;
+          if (0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]! > 100) {
+            cols.push(x);
+            rows.push(y);
+          }
+        }
+      cols.sort((a, b) => a - b);
+      rows.sort((a, b) => a - b);
+      const q = (a: number[], f: number) => a[Math.floor(a.length * f)]!;
+      out.push({ slug: el.getAttribute("data-link-card"), w: Math.round(r.width), h: Math.round(r.height), left: q(cols, 0.02) / 80, right: q(cols, 0.98) / 80, top: q(rows, 0.02) / 100, bottom: q(rows, 0.98) / 100 });
+    }
+    return out;
+  });
+  expect(m.map((x) => x.slug)).toEqual(["brt-flower-chain", "butterfly-chain", "the-safi-link"]);
+  for (const x of m) {
+    expect(Math.abs(x.w - m[0]!.w), x.slug + " frame").toBeLessThanOrEqual(1);
+    expect(Math.abs(x.h - m[0]!.h), x.slug + " frame").toBeLessThanOrEqual(1);
+    // Whole: never against an edge of its frame.
+    expect(x.left, x.slug).toBeGreaterThan(0.01);
+    expect(x.right, x.slug).toBeLessThan(0.99);
+    expect(x.bottom, x.slug).toBeLessThan(0.97);
+  }
+  const safi = m[2]!;
+  for (const other of m.slice(0, 2)) {
+    expect(Math.abs(safi.right - safi.left - (other.right - other.left)), "as wide as " + other.slug).toBeLessThan(0.1);
+    expect(Math.abs(safi.top - other.top), "its top as high as " + other.slug).toBeLessThan(0.08);
+  }
 });

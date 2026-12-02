@@ -3,11 +3,10 @@
  * .local/yoni-0212/the-safe-link-brief-yoni.txt): its texts word for word in English (the other languages translate them in
  * src/i18n/content/<lang>.ts, keyed by the English text), in the order of the brief.
  *
- * Its name: the texts are written with « The Safi Link », its name until now; when « “The Safe Link„ » is chosen in the admin, the
- * server writes it in every page (server/pages.ts) and the page takes it from there (src/lib/linkName.ts). Its address stays
- * /pieces/the-safi-link (/creations/the-safe-link and /pieces/the-safe-link lead there).
+ * Its name: « The Safi Link » (Malik, 2/12/2026: final; SAFE_LINK_NAME below for its punctuation). Its address is
+ * /pieces/the-safi-link (/creations/the-safe-link and /pieces/the-safe-link, old links, lead there).
  *
- * Settings of the admin (« Textes de l'accueil » → « The Safe Link »), kept in ServerSetting under SAFE_LINK_KEY:
+ * Settings of the admin (« Textes de l'accueil » → « The Safi Link »), kept in ServerSetting under SAFE_LINK_KEY:
  *   flower, butterfly  the pieces of the cards « The Flower Link » and « The Butterfly Link » of The Language of Links (Malik's
  *                      reading, to be confirmed by Yoni: the BRT Flowers chain and the chain of the Butterfly);
  *   homePhoto          the photo of its block on the home page (one of its real photos).
@@ -29,8 +28,8 @@ export const SAFE_LINK_STORY: string[] = [
   "But behind this creation lies something far more personal.",
   "Named in honour of my late grandmother, Safi, the piece carries a name I wanted to preserve through my art.",
   "The vision extended beyond its appearance. A removable connection allows different pendants to become part of the chain, offering new possibilities without compromising its identity.",
-  "Alongside the Flower Link and the Butterfly Link created for SKP, The Safi Link belongs to an evolving family of sculptural chains within BERETE. Each carries its own character, yet all share a common philosophy: the link itself becomes the signature.",
-  "Conceived as the first chapter of a new BERETE signature, The Safi Link will continue to evolve through future interpretations.",
+  "Alongside the Flower Link and the Butterfly Link created for SKP, “The Safi Link„ belongs to an evolving family of sculptural chains within BERETE. Each carries its own character, yet all share a common philosophy: the link itself becomes the signature.",
+  "Conceived as the first chapter of a new BERETE signature, “The Safi Link„ will continue to evolve through future interpretations.",
   "A name that lives on. A design that moves forward.",
 ];
 
@@ -57,7 +56,7 @@ export const SAFE_LINK_LANGUAGE = {
   title: "THE LANGUAGE OF LINKS",
   paragraphs: [
     "At BERETE, the chain is more than a setting for a pendant. It is an expression of design in its own right.",
-    "From the Flower Link to the Butterfly Link and The Safi Link, each creation explores a different interpretation of form, movement and proportion.",
+    "From the Flower Link to the Butterfly Link and “The Safi Link„, each creation explores a different interpretation of form, movement and proportion.",
     "Distinct in character, connected by a shared vision.",
   ],
   closing: "A family of links. A language of its own.",
@@ -69,7 +68,7 @@ export const SAFE_LINK_LANGUAGE = {
 export const SAFE_LINK_MOTION = {
   title: "A SIGNATURE IN MOTION",
   paragraphs: [
-    "Chapter I introduces the first interpretation of The Safi Link.",
+    "Chapter I introduces the first interpretation of “The Safi Link„.",
     "Its distinctive link construction establishes the foundation for future expressions of the design — each exploring new proportions, compositions and possibilities while preserving a recognizable identity.",
   ],
   closing: "The first chapter of a continuing story.",
@@ -78,8 +77,16 @@ export const SAFE_LINK_MOTION = {
 /** Its call to action: the normal enquiry of the house, the creation already named; never a price, a basket or a payment. */
 export const SAFE_LINK_CTA = { label: "ENQUIRE ABOUT THE SAFI LINK", text: "Explore the possibilities of a personal interpretation." } as const;
 
+/**
+ * Its name as the brief writes it (« Keep the name exactly as written, including its punctuation »), with the name decided by Malik
+ * on 2/12/2026: « The Safi Link » (« The Safe Link » of the brief was a typo). With its quotation marks where the brief puts them: the
+ * title of its opening, its block on the home page, and inside the words of the brief (its Vision, The Language of Links, A Signature
+ * in Motion). Without them everywhere else: the menus, the grid of the creations, the lists, its button « ENQUIRE ABOUT THE SAFI LINK ».
+ */
+export const SAFE_LINK_NAME = "“The Safi Link„";
+
 /** Its block on the home page, right after The House (« Introduce it on the homepage through a dedicated editorial feature »). */
-export const SAFE_LINK_HOME = { title: "The Safi Link", subtitle: "The Birth of a Signature.", cta: "DISCOVER THE CREATION" } as const;
+export const SAFE_LINK_HOME = { title: SAFE_LINK_NAME, subtitle: "The Birth of a Signature.", cta: "DISCOVER THE CREATION" } as const;
 
 /**
  * Its real photo shown beside « The Vision Behind the Creation » (« Main creation visual… on the left »): the whole chain on its
@@ -101,7 +108,8 @@ const ALT: Record<string, string> = {
   composition: "The Safi Link on its bust, from the front: three flowers of diamonds and the links between them",
   halo: "A flower of The Safi Link up close: its pear-shaped and marquise diamonds, each framed by a halo",
   contrast: "The Safi Link from the side: rose gold and diamonds, flower after link",
-  card: "The Safi Link at three quarters: its links one after the other",
+  depth: "The Safi Link at three quarters: its links one after the other",
+  card: "The Safi Link on a black bust, at three quarters",
 };
 export function safeLinkCrop(name: keyof typeof ALT | string): MediaItem | null {
   const c = CROPS[name];

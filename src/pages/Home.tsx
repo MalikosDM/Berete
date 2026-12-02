@@ -246,7 +246,7 @@ function House() {
 /**
  * The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026: « Introduce it on the homepage through a dedicated
  * editorial feature… Use one powerful photograph… Avoid a large amount of text »), right after the house. One strong real
- * close-up, whole (chosen in the admin, « Textes de l'accueil » → « The Safe Link »): on a computer its wide frame across the whole
+ * close-up, whole (chosen in the admin, « Textes de l'accueil » → « The Safi Link »): on a computer its wide frame across the whole
  * block (scripts/safe-link-media.mjs: its studio black at the black of the page, prolonged on the left), its name, « The Birth of a
  * Signature. » and its way in on that black, beside the jewel; on a phone the photo upright, the words just under it. One screen
  * at most on a computer (1280 × 800 included).
@@ -283,7 +283,7 @@ function SafeLinkFeature() {
           {/* Its words on the black on the left of the jewel (left on the screen in every language: the photo is never mirrored). */}
           <div data-home-safe-link-words className="mt-8 flex flex-col items-center text-center lg:absolute lg:inset-y-0 lg:left-0 lg:mt-0 lg:w-[40%] lg:items-start lg:justify-center lg:pr-[3%] lg:pl-[6%] lg:text-start rtl:lg:items-end">
             <h2 id="home-safe-link-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
-              {piece.title}
+              {SAFE_LINK_HOME.title}
             </h2>
             <p data-home-lead className="piece-lead mt-3">{tc(SAFE_LINK_HOME.subtitle)}</p>
             <Link to={href} data-cta data-home-safe-link-cta className="btn-secondary mt-7 lg:mt-9">

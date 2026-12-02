@@ -69,7 +69,7 @@ test("on every piece page: the piece in its universe, then The Vision Behind the
   }
 });
 
-test("the Genki Dama: its name and its words as on Yoni's mock-up, its sphere 15 % higher", async ({ page }) => {
+test("the Genki Dama: its name and its words as on Yoni's mock-up, its sphere crowning it", async ({ page }) => {
   await open(page, "kevin-schade-dragon-ball-pendant");
   await expect(page.locator("[data-piece-eyebrow]")).toHaveText(/^Pendants$/i);
   expect(await page.locator("[data-piece-eyebrow]").evaluate((e) => getComputedStyle(e).textTransform)).toBe("uppercase");
@@ -79,13 +79,11 @@ test("the Genki Dama: its name and its words as on Yoni's mock-up, its sphere 15
   await expect(page.locator("[data-hero-rule]")).toBeVisible();
   await expect(page.locator("[data-hero-dedication]")).toHaveText("A one-of-one creation for Kevin Schade");
   await expect(page.locator("[data-made-for-line]")).toHaveCount(0);
-  // Its sphere: the image placed 15 % of the height of the universe higher than before (5 % above its top on a computer, 10 % on
-  // a phone, instead of 10 % and 5 % under it).
+  // Its sphere: since 28/11/2026 the universe « crowns » the piece (the whole sphere under the menu, the piece just under it, its
+  // place measured in tests/appel2811.spec.ts) instead of the image raised by 15 % of 27/11.
   const u = page.locator(".universe");
   await expect(u).toHaveAttribute("data-free", "");
-  const m = await u.evaluate((e) => ({ t: parseFloat(getComputedStyle(e).getPropertyValue("--u-img-t")), h: e.getBoundingClientRect().height, tall: e.getAttribute("data-anchored") === "tall" }));
-  const sh = await page.evaluate(() => window.innerHeight);
-  expect(m.t / sh).toBeCloseTo(m.tall ? -0.1 : -0.05, 2);
+  await expect(u).toHaveAttribute("data-crown", /.*/);
   // Its name everywhere: the cards of the creations, in every language.
   await page.goto("/fr/creations");
   await expect(page.locator("[data-piece-name]", { hasText: /^Genki Dama$/ }).first()).toBeVisible();

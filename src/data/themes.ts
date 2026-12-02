@@ -192,7 +192,7 @@ export const CODE_SCENES = {
   "trophy-room": { name: "La salle des trophées : socle en marbre noir, lumière chaude du haut, lignes d'un terrain de nuit" },
   "octagon-gallery": { name: "La galerie octogonale : arches de pierre noire, lumière froide à gauche, rose à droite, sol miroir" },
   "as-signature": { name: "La signature : étude architecturale en diamants (chevrons des baguettes et silhouette en pointe, en traits de lumière)" },
-  "safe-link": { name: "Le monde du Safe Link : enfilade d'arches en marquise, reflets or rose, rosace de pétales, sol miroir" },
+  "safe-link": { name: "Le monde de la Safi Link : enfilade d'arches en marquise, reflets or rose, rosace de pétales, sol miroir" },
 } as const;
 export type CodeSceneKind = keyof typeof CODE_SCENES;
 export const isCodeScene = (value: unknown): value is CodeSceneKind => typeof value === "string" && Object.prototype.hasOwnProperty.call(CODE_SCENES, value);
@@ -434,7 +434,7 @@ THEME_PRESETS["as-signature"] = {
 // (src/components/universe/SafeLinkWorld.tsx): an enfilade of marquise arches in black stone, rose-gold light from both sides, a
 // rosette of marquise petals in their halos behind the chain, a light from above, a black mirror floor. Replaces the roses.
 THEME_PRESETS["safe-link"] = {
-  name: "Le monde du Safe Link : arches en marquise, or rose, rosace (la chaîne signature)",
+  name: "Le monde de la Safi Link : arches en marquise, or rose, rosace (la chaîne signature)",
   theme: { base: "#050405", tint: "#140d0c", glow: "#f4c4b0", texture: "grain", light: "halo", font: "maison", backdrop: "safe-link", entrance: "glint", effects: ["dust", "jewel-sheen"], mark: "" },
 };
 
