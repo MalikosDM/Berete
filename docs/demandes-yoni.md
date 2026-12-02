@@ -10,10 +10,14 @@ et son état :
 
 Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-yoni-100/planche-<page>.jpg`.
 
-**Compte** : 179 demandes — 164 FAIT, 7 EN COURS, 8 ATTEND YONI.
+**Compte** : 206 demandes — 187 FAIT, 7 EN COURS, 12 ATTEND YONI (mis à jour le 02/12 : retours de Yoni du 29/11 et brief « The Safe Link », 27 demandes ; leurs captures en ligne dans `~/Downloads/_verif-yoni-0212/en-ligne/`, planches `~/Downloads/_verif-yoni-0212/planche-<sujet>.jpg`).
 
 ## Ce qui attend (Yoni ou Malik)
 
+- **ACC-20** (ATTEND YONI) : accueil, version A (la Safi Link au centre, sans écrin) ou B (l'écrin Sirius au sol, salle noire) : les deux en ligne (`/?musee=a`, `/?musee=b`), A par défaut
+- **SAF-01** (ATTEND YONI) : le nom « The Safi Link » ou « “The Safe Link„ » (réglage de l'admin ; aperçu `/pieces/the-safi-link?nom=safe`)
+- **SAF-08** (ATTEND YONI) : une vraie vidéo du fermoir amovible (on l'ouvre, on accroche un pendentif) pour le détail 03
+- **SAF-11** (ATTEND YONI) : quelles pages pour « The Flower Link » et « The Butterfly Link » (aujourd'hui la BRT Flowers Chain et la Butterfly Chain)
 - **ATE-09** (ATTEND YONI) : la section est prête et cachée : il manque la liste des techniques de sertissage (noms, une phrase, une photo)
 - **INT-15** (ATTEND YONI) : la « photo 2 » sans filigrane (photo-2-v2.jpeg) n'est jamais arrivée, et il faut l'accord du photographe : la photo actuelle est gardée
 - **JER-06** (ATTEND YONI) : aucun film de fabrication du maillot : pas de lien vers l'Atelier tant qu'il n'y en a pas
@@ -103,6 +107,10 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - *repris (résumé du prompt)* : « Il passe des heures à les écrire. Des détails sont oubliés qu'un humain aurait vus tout de suite, par exemple la photo coupée dans « The Story Behind the Ring ». » → chaque demande vérifiée à l'écran et cochée.
   - **État** : **FAIT** — ce registre : chaque demande avec les mots de Yoni, son état et sa capture en ligne
 
+- **GEN-20** — *date / source* : 29/11 00 h 41, message WhatsApp — *page* : toutes les pages de pièces qui ont un film de fabrication (ouverture)
+  - *mots de Yoni* : « Quand tu rentres dans un univers, le bouton pour rentrer dans l'atelier pour découvrir les vidéos n'est plus là »
+  - **État** : **FAIT** — « WATCH THE MAKING OF » dans l'ouverture de chaque pièce qui a un making-of, visible sans défiler (ordinateur et iPhone, testé sur toutes les pages) ; il ouvre `/atelier?piece=<pièce>` ; le lien du bas reste ; aucun bouton pour une pièce sans film ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/btn-inter-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/btn-inter-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/btn-dragon-ball-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/btn-dragon-ball-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/btn-octogone-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/btn-octogone-iphone.jpg`
+
 ## 2. Accueil (ACC)
 
 - **ACC-01** — *date / source* : 26/11 21 h 05, vidéo WhatsApp (Video 2026-11-26 at 21.05.54) ; repris GENERAL § B1 — *page* : accueil, écran de chargement
@@ -128,11 +136,11 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - **ACC-07** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, ouverture « musée »
   - *mots de Yoni* : « Garder l'écrin Sirius au centre : c'est « le travail final, avec le packaging ». »
   - *repris (résumé du prompt)* : « Autour et derrière, des mannequins noirs (les bustes des photos de Yoni) qui portent ses pièces phares, posés sur des socles de musée et disposés en triangle (en V) qui s'enfonce en profondeur. Éclairage de musée : un spot du dessus par socle, tout le reste dans le noir. » ; « Garde la signature « Made by us. Inspired by you. » et « Discover More » sur le sol. »
-  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+  - **État** : **FAIT** (29/11 : deux versions, ACC-17 et ACC-18 ; capture d'avant) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
 - **ACC-08** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, ouverture « musée »
   - *mots de Yoni* : « je ne veux pas que ça donne l'impression que je vends des coffrets »
   - *repris (résumé du prompt)* : « L'accent est sur les bijoux. … L'écrin peut donc être un peu plus petit qu'aujourd'hui, pour que les mannequins se voient. »
-  - **État** : **FAIT** — l'écrin plus petit, les bustes devant ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
+  - **État** : **FAIT** (29/11 : deux versions, ACC-17 et ACC-18 ; capture d'avant) — l'écrin plus petit, les bustes devant ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-top-iphone.jpg`
 - **ACC-09** — *date / source* : 28/11, appel (appel 28-11 § 1) — *page* : accueil, ouverture « musée »
   - *mots de Yoni* : « il ne faut pas que ça ait l'air juste collé »
   - *repris (résumé du prompt)* : « Tout doit avoir l'air photographié ensemble, dans la même pièce … Même lumière du dessus, mêmes noirs, ombres de contact sur les socles, flou léger pour les socles du fond, échelles cohérentes, même grain. »
@@ -156,6 +164,25 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - **ACC-15** — *date / source* : appels du 23 au 25/11 (liste, « Accueil ») — *page* : accueil, phrase d'accroche
   - *mots de Yoni* : (résumé de la liste) « Phrase d'accroche : « We don't begin with what has been done. We begin with what could be. » »
   - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/acc-maison-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/acc-maison-iphone.jpg`
+
+- **ACC-16** — *date / source* : 29/11 00 h 20, vocal WhatsApp ; photo du buste envoyée juste après (WhatsApp Image 2026-11-29 at 00.21.44) — *page* : accueil, salle de musée (socles et bustes)
+  - *mots de Yoni* : « Par contre, la page d'accueil, c'est pas mal. […] Mais je pense que les socles ne doivent pas être aussi larges, ils doivent être beaucoup plus fins. Ouais, ils doivent être beaucoup plus fins […]. Les mannequins que tu as utilisés, c'est bien mais ils sont un peu trop larges en bas. Je vais t'envoyer, normalement, si tu regardes dans les photos, tu verras comment les mannequins ils sont. »
+  - **État** : **FAIT** — nouveau décor aux socles fins et hauts (décor IA, jamais une pièce), bustes affinés vers le bas comme le buste de sa photo ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
+- **ACC-17** — *date / source* : 29/11 00 h 23, vocal WhatsApp ; « Accueil : faire les deux options, Yoni choisit » (Malik, 02/12) — *page* : accueil, version A (par défaut)
+  - *mots de Yoni* : « Mais la DA elle est bien, il faudra juste bien checker ça et peut-être enlever la boîte alors, du coup enlever la boîte au milieu et peut-être mettre le Safi Link au milieu, comme ça du coup on le met bien en valeur, et on regarde ce que ça donne avec juste les socles, sans la boîte. On voit ce que ça donne. »
+  - **État** : **FAIT** — plus d'écrin ; la Safi Link sur son buste, sur le socle central de devant, la plus grande et dans la lumière ; les 6 autres socles portent les bustes choisis dans l'admin ; aperçu : `https://beretejewellers.com/?musee=a` ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`
+- **ACC-18** — *date / source* : 29/11 00 h 23, même vocal ; « Option 2 : la photo au sol = l'écrin Sirius » (Malik, 02/12) — *page* : accueil, version B
+  - *mots de Yoni* : « Et sinon, une deuxième option qu'on pourrait faire aussi, c'est faire en sorte que tout l'endroit soit noir, dans une chambre noire, que le sol soit noir, et du coup mettre la photo d'Anthony par terre alors, mais en grand au milieu, et comme ça je pense ça pourra aller, enfin il faut voir. »
+  - **État** : **FAIT** — la salle toute noire, sol noir, la vraie photo de l'écrin Sirius détourée, posée sur le sol au milieu, juste devant les socles de devant, à la taille d'une vraie malle vue à quelques mètres (02/12, relecture de Malik : avant, trop grande, collée sur l'image), sous son spot, une ombre de contact et un reflet discret sur le sol ; elle ne recouvre ni la phrase « Made by us. Inspired by you. » ni aucun buste, sur ordinateur comme sur iPhone (test) ; les 6 bustes autour ; aperçu : `https://beretejewellers.com/?musee=b` ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
+- **ACC-19** — *date / source* : 29/11 00 h 28 – 00 h 30, 3 images de référence (expositions Cartier, Van Cleef & Arpels, Cartier au V&A) puis 2 messages WhatsApp — *page* : accueil, les deux versions
+  - *mots de Yoni* : « Juste fais attention que ça porte pas confusion comme si c'était mon showroom » ; « On doit rester en termes de visuel et expérience et apparence dans le top du niveau mondial de la haute joaillerie/bijouterie »
+  - **État** : **FAIT** — une salle d'exposition dans le noir (socles, spots), aucun comptoir, aucune vitrine de magasin, aucun prix ; dans les deux versions chaque pièce est entière, jamais coupée par le bord de l'écran ni par le menu (test, ordinateur et iPhone) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
+- **ACC-20** — *date / source* : 29/11 00 h 23 ; prompt du 02/12 (« réglage dans l'admin « Musée : version A / version B » ») — choix de Yoni — *page* : accueil, version montrée à tous
+  - *mots de Yoni* : « On voit ce que ça donne. » (les deux options, « enfin il faut voir »)
+  - **État** : **ATTEND YONI** — les deux versions sont en ligne ; la version A est montrée par défaut ; Yoni choisit A ou B (admin → Textes de l'accueil → « Musée : version A / version B », ou on le règle pour lui) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
+- **ACC-21** — *date / source* : prompt du 02/12 (§ 1, accueil musée) — *page* : accueil, bustes
+  - *mots de Yoni* : (résumé du prompt) « chaque buste est un lien vers sa pièce » ; « la Safi Link entière et centrée » sur ordinateur et sur iPhone.
+  - **État** : **FAIT** — chaque buste, celui du centre compris : au survol une bulle (l'univers et le nom), au clic sa page ; sur iPhone, la Safi Link au centre et deux bustes du fond entiers, glissement pour les autres ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-bulle-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-bulle-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`
 
 ## 3. Menu et navigation (NAV)
 
@@ -195,13 +222,13 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - **ATE-05** — *date / source* : 28/11, appel (appel 28-11 § 2b.1) — *page* : Atelier, haut de la page (atelier aux 4 artisans)
   - *mots de Yoni* : « quand tu rentres dans l'atelier, tu ressens vraiment que tu es dans l'espace où tout se crée » ; au clic, « tes yeux deviennent ses yeux ».
   - *repris (résumé du prompt)* : « Chaque artisan est cliquable. Au survol, une lumière douce et une petite étiquette : le nom de la pièce qu'il travaille. Au clic … on s'approche de son établi (zoom doux sur lui), puis la fenêtre de fabrication s'ouvre avec le film de cette pièce … Sur iPhone : l'image recadrée sur 2 artisans, glissement horizontal pour les 4, toucher = ouvrir. »
-  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-survol-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-survol-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-iphone.jpg`
+  - **État** : **FAIT** (remplacé le 29/11 par ATE-12 : plus d'artisans à cliquer ; capture d'avant) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-survol-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-survol-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-fenetre-iphone.jpg`
 - **ATE-06** — *date / source* : 28/11, appel (appel 28-11 § 2b.1) — *page* : Atelier, artisans
   - *mots de Yoni* : (résumé du prompt) « Chaque visite montre 4 pièces différentes sur les 4 artisans, tirées parmi les pièces qui ont un film de fabrication. Pas toujours les mêmes, et jamais deux fois la même combinaison de suite ».
-  - **État** : **FAIT** — 4 pièces tirées à chaque visite, jamais les mêmes 4 de suite (test) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`
+  - **État** : **FAIT** (remplacé le 29/11 par ATE-12 : plus d'artisans à cliquer ; capture d'avant) — 4 pièces tirées à chaque visite, jamais les mêmes 4 de suite (test) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`
 - **ATE-07** — *date / source* : 28/11, appel (appel 28-11 § 2b.1) — *page* : Atelier, arrivée depuis une page de pièce
   - *mots de Yoni* : (résumé du prompt) « Arrivée depuis la page d'une pièce (« Watch the making of », /atelier?piece=<slug>) : on arrive sur cet atelier, et la pièce demandée est sur l'un des 4 artisans, mise en lumière avec son étiquette, puis sa fabrication s'ouvre directement. Les 3 autres artisans ont d'autres pièces. »
-  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-depuis-piece-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-depuis-piece-iphone.jpg`
+  - **État** : **FAIT** (remplacé le 29/11 par ATE-12 : plus d'artisans à cliquer ; capture d'avant) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-depuis-piece-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-depuis-piece-iphone.jpg`
 - **ATE-08** — *date / source* : 28/11, appel (appel 28-11 § 2b.2, 2b.4, 2b.6) ; liste (« Engineering the Extraordinary ») — *page* : Atelier, sections gardées
   - *mots de Yoni* : (résumé du prompt) « Our Philosophy : ne change pas. » ; « Engineering the Extraordinary : ne change pas (la boule qui tourne, les bagues qui s'ouvrent, la croix qui tourne). » ; « Every piece, its making-of : la grille actuelle reste. »
   - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-mecanismes-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-mecanismes-iphone.jpg`
@@ -215,6 +242,16 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - **ATE-11** — *date / source* : appels du 23 au 28/11 (liste, « Atelier ») — *page* : Atelier / menu
   - *mots de Yoni* : (résumé de la liste) « Tout reste dans l'Atelier, pas de nouvelle entrée de menu. »
   - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-top-iphone.jpg`
+
+- **ATE-12** — *date / source* : 29/11 00 h 19, vocal WhatsApp ; « Atelier : sombre, les artisans à peine visibles au fond » (Malik, 02/12) — *page* : Atelier, haut de la page
+  - *mots de Yoni* : « Alors j'ai regardé l'atelier, je t'avoue que c'est bien exécuté mais j'aime pas trop. Je n'aime pas trop, c'est pas la DA que je voulais. Je voulais vraiment quelque chose de sombre, qu'on ne voit pas trop les gens mais qu'on les voit derrière. Donc après, l'atelier, je pense qu'il va être... ça va être trop compliqué parce que si quatre personnes à l'un à l'autre comme ça, en rang, c'est pas ce que je voyais. Donc on va peut-être zapper cette idée-là alors. »
+  - **État** : **FAIT** — en haut l'atelier sombre (établi en noyer sous sa lampe, deux artisans dans la pénombre au fond ; décor IA, jamais une pièce) ; les 4 artisans à cliquer retirés (remplace ATE-05 à ATE-07) ; le reste de la page ne change pas ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/ate-top-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/ate-top-iphone.jpg`
+- **ATE-13** — *date / source* : 29/11 00 h 32, message WhatsApp, suivi de 2 vidéos de référence (00 h 35 et 00 h 36 : jamais mises sur le site) — *page* : Atelier, fenêtre de fabrication ; pages des pièces quand un making-of s'ouvre
+  - *mots de Yoni* : « Créer un univers atelier de luxe/design en fond d'écran de chaque vidéo qui joue »
+  - **État** : **FAIT** — derrière chaque film qui joue, l'atelier sombre, flouté et assombri, sur ordinateur et sur iPhone ; jamais un fond uni ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/ate-film-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/ate-film-iphone.jpg`
+- **ATE-14** — *date / source* : prompt du 02/12 (§ 2, Atelier) — *page* : Atelier, fenêtre de fabrication
+  - *mots de Yoni* : (résumé du prompt) « pas de défilement image par image ; pas de films qui s'enchaînent tout seuls ; le principe « à suivre » façon YouTube reste ».
+  - **État** : **FAIT** — à la fin du making-of le film s'arrête ; la fenêtre propose « 02 The Finished Piece », « Enter the World » et « à suivre » (Up next) ; rien ne se lance seul (test) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/ate-film-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/ate-film-iphone.jpg`
 
 ## 6. Signature Trunks (TRK)
 
@@ -588,6 +625,61 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - *mots de Yoni* : « La taille de la pièce est parfaite et c'est de la faire descendre un peu parce que si tu as coupé, fais la descendre et si tu vois que quand tu dépasses, alors fais en sorte qu'elle soit un peu plus petite pour que l'entierté du pendentif puisse être en image. »
   - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/bgc-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/bgc-top-iphone.jpg`
 
+## 7.17 The Safe Link / The Safi Link (SAF)
+
+- **SAF-01** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 1 ; « Nom « The Safe Link » / « The Safi Link » : Malik vérifie avec Yoni » (Malik, 02/12) — *page* : partout (titre, textes, menu, Créations, accueil, formulaire)
+  - *mots de Yoni* : « Official name: “The Safe Link„ » ; « Keep the name exactly as written, including its punctuation. »
+  - **État** : **ATTEND YONI** — réglage de l'admin « Nom de la création » (Textes de l'accueil → The Safe Link) : « The Safi Link » (aujourd'hui) ou « “The Safe Link„ », écrit partout d'un coup ; le prénom de sa grand-mère, Safi, ne change jamais ; l'adresse reste `/pieces/the-safi-link`, `/creations/the-safe-link` y mène ; aperçu avec l'autre nom sans rien changer : `https://beretejewellers.com/pieces/the-safi-link?nom=safe` ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-top-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-top-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-nom-safe-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-nom-safe-iphone.jpg`
+- **SAF-02** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 1 — *page* : The Safe Link, ouverture
+  - *mots de Yoni* : « Edition: Chapter I » ; « Artistic subtitle: A Personal Tribute. The Birth of a Signature. » ; « Display Chapter I discreetly beneath the main title rather than making it equally prominent. »
+  - **État** : **FAIT** — « Chapter I » en petit sous le titre, puis « A Personal Tribute. The Birth of a Signature. » ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-top-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-top-iphone.jpg`
+- **SAF-03** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 2 — *page* : The Safe Link, univers
+  - *mots de Yoni* : « The existing background needs to be replaced. » ; « A refined, dark, architectural atmosphere. * Subtle rose-gold reflections and controlled lighting. * Sculptural forms inspired by the chain’s repeating geometry. » ; « Avoid obvious floral backgrounds, generic luxury interiors, excessive decoration or effects that distract from the piece. » ; « The full chain must be clearly presented, with proportions and diamond arrangements faithfully preserved. »
+  - **État** : **FAIT** — nouvel univers fait en code (architecture sombre, arches qui reprennent la géométrie des maillons, reflets or rose, lumière tenue, aucune rose) ; la vraie chaîne détourée, entière, au centre ; à valider par Yoni ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-top-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-top-iphone.jpg`
+- **SAF-04** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 3 — *page* : The Safe Link, The Vision Behind the Creation
+  - *mots de Yoni* : « Layout: Main creation visual or video on the left, storytelling on the right. » ; « Use the following text as the final website copy. » (texte de « A Personal Tribute… » à « A name that lives on. A design that moves forward. ») ; « Do not refer to the original sketches » ; « Do not mention the other jeweller or the viral Cuban chain »
+  - **État** : **FAIT** — la vraie photo de la chaîne à gauche, son texte mot pour mot à droite (test caractère par caractère) ; ni croquis, ni autre joaillier ; le nom écrit dans le texte suit le réglage de SAF-01 ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-vision-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-vision-iphone.jpg`
+- **SAF-05** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 4 — *page* : The Safe Link, Every Angle
+  - *mots de Yoni* : « Begin with four carefully selected images: 1. Complete chain […] 2. Front composition […] 3. Three-quarter perspective […] 4. Macro detail […] Add SEE MORE to reveal the remaining photographs. » ; « Do not generate or alter diamond arrangements, stone shapes, link proportions or mechanical details. »
+  - **État** : **FAIT** — 4 vraies photos (la chaîne entière, la composition de face, de trois quarts, gros plan des poires et marquises dans leurs halos ; recadrages de vraies photos, rien de retouché), puis SEE MORE ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-angles-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-angles-iphone.jpg`
+- **SAF-06** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 5 ; « Chiffres de composition du Safe Link : oui, en ligne » (Malik, 02/12) — *page* : The Safe Link, Composition & Craftsmanship
+  - *mots de Yoni* : « Gold — Rose Gold & White Gold ; Gold Weight — 355.19 g ; Total Diamond Weight — 116.779 ct ; Round Diamonds — 64.843 ct ; Marquise Diamonds — 28.986 ct ; Pear-Shaped Diamonds — 22.950 ct » ; « Do not publish gold purity, diamond origin or unverified stone grades. »
+  - **État** : **FAIT** — les 6 lignes dans l'ordre du brief (Gold, Gold Weight, Total Diamond Weight, Round, Marquise, Pear-Shaped), toutes à la même taille, en grille régulière (3 × 2 sur ordinateur, 2 × 3 sur iPhone ; 02/12, relecture de Malik : avant, en désordre, tailles différentes) ; rien d'autre (ni titre de l'or, ni origine, ni qualité) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-composition-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-composition-iphone.jpg`
+- **SAF-07** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 6 — *page* : The Safe Link, The Art of Detail
+  - *mots de Yoni* : « 01 — THE SCULPTURAL LINK » « Show the actual construction and how the links connect. » ; « 02 — THE HALO COMPOSITION » « Use a close-up showing the halo construction clearly. » ; « 03 — THE INTERCHANGEABLE CONNECTION » ; « 04 — THE ART OF CONTRAST » « Show the interplay of metal colors and diamond surfaces. »
+  - **État** : **FAIT** — les 4 détails mot pour mot, chacun à côté de sa vraie photo (le dos des maillons, une fleur et ses halos, le fermoir, le côté or rose et diamants) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-details-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-details-iphone.jpg`
+- **SAF-08** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 6 (03) ; « Vidéo du fermoir amovible : on la demande à Yoni » (Malik, 02/12) — *page* : The Safe Link, détail 03
+  - *mots de Yoni* : « If authentic footage is available, show the connection being removed and a pendant being attached. »
+  - **État** : **ATTEND YONI** — l'emplacement est prêt (le film jouera sans son dans le coin du détail 03, la photo du fermoir reste) ; il manque une vraie vidéo du fermoir qu'on ouvre et d'un pendentif qu'on accroche ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-details-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-details-iphone.jpg`
+- **SAF-09** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 6 — *page* : The Safe Link, The Art of Detail
+  - *mots de Yoni* : « Any named setting technique mentioned on the page should link directly to its corresponding individual page within Atelier → The Art of Setting » ; « Do not create a new setting category merely for a decorative halo or link shape »
+  - **État** : **FAIT** — aucune technique de sertissage n'est nommée sur la page, aucune catégorie créée ; The Art of Setting attend sa liste (ATE-09) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-details-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-details-iphone.jpg`
+- **SAF-10** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 7 — *page* : The Safe Link, THE LANGUAGE OF LINKS
+  - *mots de Yoni* : « Section title: THE LANGUAGE OF LINKS » (texte mot pour mot) ; « Display three creations side by side or in an elegant, mobile-friendly horizontal presentation » ; « Each creation should link to its individual product page when available. » ; « Keep this section relatively compact. »
+  - **État** : **FAIT** — le texte mot pour mot, 3 cartes côte à côte (à faire glisser sur iPhone) avec une vraie photo de chaque chaîne ; chaque carte mène à sa page, la carte de la chaîne elle-même non ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-language-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-language-iphone.jpg`
+- **SAF-11** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 7 ; « Flower Link / Butterfly Link : quelles pages du site ? Malik ne sait pas, on demande à Yoni » (Malik, 02/12) — *page* : The Safe Link, cartes « The Flower Link » et « The Butterfly Link »
+  - *mots de Yoni* : « The Flower Link — the established floral-inspired link expression. » ; « The Butterfly Link — the distinctive link design associated with the SKP chain. »
+  - **État** : **ATTEND YONI** — aujourd'hui « The Flower Link » mène à la BRT Flowers Chain et « The Butterfly Link » à la Butterfly Chain ; à confirmer par Yoni, modifiable dans l'admin (Textes de l'accueil → The Safe Link) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-language-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-language-iphone.jpg`
+- **SAF-12** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 8 — *page* : The Safe Link, A SIGNATURE IN MOTION
+  - *mots de Yoni* : « Section title: A SIGNATURE IN MOTION » (texte mot pour mot) ; « Avoid suggesting that later chapters are already available unless they have been released. »
+  - **État** : **FAIT** — le texte mot pour mot, aucun autre chapitre annoncé ni montré ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-motion-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-motion-iphone.jpg`
+- **SAF-13** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 9 — *page* : The Safe Link, fin de page
+  - *mots de Yoni* : « Primary CTA: ENQUIRE ABOUT THE SAFE LINK » ; « Supporting text: Explore the possibilities of a personal interpretation. » ; « The CTA should lead to the normal BERETE enquiry process, ideally with the creation name already included in the message. » ; « Do not display a generic checkout »
+  - **État** : **FAIT** — le bouton et sa phrase mot pour mot, vers le formulaire de demande habituel avec le nom de la création déjà écrit ; aucun prix, aucun panier, aucun paiement ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-fin-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-fin-iphone.jpg`
+- **SAF-14** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 10 — *page* : accueil, juste après « la Maison »
+  - *mots de Yoni* : « Introduce it on the homepage through a dedicated editorial feature » ; « “The Safe Link„ / The Birth of a Signature. / DISCOVER THE CREATION » ; « Use one powerful photograph or a short, authentic video. Avoid a large amount of text. »
+  - **État** : **FAIT** — une grande photo sur toute la largeur du bloc sur ordinateur (02/12, relecture de Malik : avant, petite au milieu d'un grand vide) : un gros plan entier d'une vraie photo, une fleur de la chaîne (ou son fermoir, au choix dans l'admin), son fond noir prolongé ; le nom, « The Birth of a Signature. » et « DISCOVER THE CREATION » dessus, à gauche du bijou ; sur iPhone la photo en carré, les mots juste dessous ; un écran au plus ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-safe-link-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-safe-link-iphone.jpg`
+- **SAF-15** — *date / source* : 02/12, brief de Yoni « “The Safe Link„ — Website updates & final content » (`.local/yoni-0212/the-safe-link-brief-yoni.txt`) § 11 — *page* : The Safe Link, toute la page
+  - *mots de Yoni* : « The entire page must feel worthy of a leading international high-jewellery house. » ; « Avoid exaggerated claims, excessive animations, repetitive storytelling or generic luxury slogans. »
+  - **État** : **FAIT** — la page dans l'ordre du brief (ouverture → Vision → Every Angle → Composition → The Art of Detail → The Language of Links → A Signature in Motion → demande), aucune photo deux fois, aucun texte ajouté ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-page-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-page-iphone.jpg`
+- **SAF-16** — *date / source* : prompt du 02/12 (§ 4) — *page* : The Safe Link, 5 autres langues
+  - *mots de Yoni* : (résumé du prompt) « anglais mot pour mot ; traductions fidèles en fr/es/de/nl/ar »
+  - **État** : **FAIT** — traduits en français, espagnol, allemand, néerlandais et arabe, chiffres identiques ; à faire relire par des natifs, surtout l'arabe ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-fr-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-fr-iphone.jpg`
+- **SAF-17** — *date / source* : prompt du 02/12 (§ 4) ; demande plus ancienne (« la chaîne qui devient la Safi Link », 22-23/11) — *page* : The Safe Link et le maillot d'Okafor
+  - *mots de Yoni* : (résumé du prompt) « garde WORN_TOGETHER avec le maillot d'Okafor »
+  - **État** : **FAIT** — « Worn with » le pendentif maillot de Noah Okafor reste sur la page, dans les deux sens ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-porte-avec-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-porte-avec-iphone.jpg`
+
+
 ## 8. The Bespoke Journey (BES)
 
 - **BES-01** — *date / source* : appels du 23 au 25/11 (liste, « Autres pages ») — *page* : The Bespoke Journey
@@ -705,10 +797,12 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - Atelier : chapitres en films plein écran (ATE-01, 25-27/11) → mise en page magazine, sans plein écran (ATE-03, 28/11).
 - Ouverture de l'accueil : photo de l'écrin plein écran (ACC-04, 28/11) → salle de musée avec bustes (ACC-07 à ACC-12, 28/11).
 - Créations : grille 3 par 3 (CRE-01) → 4 par ligne (CRE-02, 23-24/11).
+- Atelier : 4 artisans à cliquer en haut de la page (ATE-05 à ATE-07, 28/11) → l'atelier sombre, les artisans à peine visibles au fond, plus rien à cliquer (ATE-12, 29/11).
+- Accueil : l'écrin Sirius au centre de la salle (ACC-07, ACC-08, 28/11) → version A sans écrin, la Safi Link au centre, ou version B, l'écrin au sol d'une salle toute noire (ACC-17, ACC-18, 29/11 : Yoni choisit, ACC-20).
 - Ordre des pages OKA, Octagon, T9 (Every Angle avant la Vision, 26-27/11) → Vision toujours en 2e (GEN-09, 27/11 13 h 08).
 
 
-## Points relevés par Malik (hors compte), revus le 01/12
+## Points relevés par Malik (hors compte), revus le 01/12 et le 02/12
 
 - VfB, « Created exclusively for » : le joueur de gauche coupé (photo 1), un montage de deux images aux têtes coupées (photo 3), des légendes sur certaines photos seulement
   - **État** : **FAIT** — la photo de groupe entière (sur deux places), le montage remplacé par une vraie photo entière, une légende pour chaque photo (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-iphone.jpg`
@@ -724,3 +818,11 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - **État** : **FAIT** — le bloc retiré quand la pièce n'a pas de film dans l'Atelier (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ken-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ken-fin-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/fam-fin-iphone.jpg`, `~/Downloads/_verif-yoni-100/captures/jl-fin-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jl-fin-iphone.jpg`
 - Les films de l'Atelier qui s'enchaînaient en plein écran (Malik, appel du 28/11)
   - **État** : **FAIT** — plus de plein écran enchaîné : chaque film s'ouvre seul, à la demande ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/ate-films-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/ate-films-iphone.jpg`
+- Relecture des planches du 02/12 : rien n'était en ligne (aucun envoi depuis le 01/12, captures prises sur le Mac)
+  - **État** : **FAIT** — tout envoyé sur GitHub (main), le site en ligne mis à jour, chaque capture de cette passe refaite sur beretejewellers.com avec le pass de test (02/12) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`
+- Accueil, version B : l'écrin Sirius trop grand, comme collé sur l'image, touche « MADE BY US. INSPIRED BY YOU. », cache les bustes sur iPhone
+  - **État** : **FAIT** — voir ACC-18 : posé sur le sol, à la taille d'une vraie malle, ombre de contact, reflet, spot ; ni la phrase ni un buste recouverts (02/12) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
+- The Safe Link, Composition sur ordinateur : les 6 lignes en désordre, tailles différentes, des trous
+  - **État** : **FAIT** — voir SAF-06 : l'ordre du brief, une seule taille, grille 3 × 2 (02/12) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-composition-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-composition-iphone.jpg`
+- Accueil, bloc The Safe Link : la photo petite au milieu d'un grand vide
+  - **État** : **FAIT** — voir SAF-14 : un gros plan fort sur toute la largeur du bloc, les mots à côté du bijou (02/12) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-safe-link-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-safe-link-iphone.jpg`

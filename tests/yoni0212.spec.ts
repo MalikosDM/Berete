@@ -337,7 +337,9 @@ test("6. its block on the home page, right after the house: its name, « The Bir
 
 test("7. its other names lead to its page; its name chosen in the admin changes every text, never the grandmother's name", async ({ request }) => {
   for (const path of ["/creations/the-safe-link", "/pieces/the-safe-link", "/fr/creations/the-safe-link"]) {
-    const res = await request.get(path, { maxRedirects: 0 });
+    // Online, behind the door of the site under construction: the short test pass (without it, every address answers « Coming soon »).
+    const pass = process.env.ACCESS_TEST_TOKEN;
+    const res = await request.get(path, { maxRedirects: 0, headers: pass ? { cookie: "bj_test=" + pass } : {} });
     expect(res.status(), path).toBe(301);
     expect(res.headers()["location"], path).toMatch(/\/pieces\/the-safi-link$/);
   }

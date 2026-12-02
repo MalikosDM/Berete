@@ -170,6 +170,44 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « retours de Yoni du 29/11 et brief « The Safe Link » (02/12) » — état au 02/12/2026
+- Sources : `.local/yoni-0212/` (vocaux et messages du 29/11 transcrits, réponses de Malik, brief anglais de Yoni ; `sources/` =
+      références seulement : les 2 vidéos 00.35.11 et 00.36.43 ne vont jamais sur le site ; `ia/` = 2 décors IA, jamais une pièce).
+- [x] **Accueil, deux versions** (`src/data/musee.ts`, `MuseumHero.tsx`, `scripts/scene-media.mjs --only=musee` → `musee-compose.py`) :
+      décor aux socles fins (`ia/musee-socles-fins-ia.jpg`), bustes affinés vers le bas. **A** (par défaut) : plus d'écrin, la Safi Link
+      sur son buste sur le socle central de devant, la plus grande ; **B** : la salle toute noire, l'écrin Sirius détouré posé sur le sol
+      juste devant les socles de devant, à la taille d'une vraie malle (`TRUNK_W`, `TRUNK_FLOOR` de `musee-compose.py` ; place dans
+      `scenes.generated.json` → `musee.trunk`), spot, ombre de contact, reflet discret ; ni la phrase ni un buste recouverts (test). Les 6 autres socles : les bustes de l'admin. Choix : admin → Textes de l'accueil → « Musée : version A /
+      version B » (`home.musee.version`) ; aperçu sans rien changer : `/?musee=a`, `/?musee=b` (le serveur écrit la version dans la page :
+      `server/pages.ts`). Chaque buste, celui du centre compris, a sa bulle et mène à sa pièce.
+- [x] **Atelier** (`AtelierHero.tsx`, `--only=atelier`) : en haut l'atelier sombre (`ia/atelier-sombre-ia.jpg`, deux artisans au fond),
+      plus rien à cliquer (les 4 artisans, `bj-atelier-last`, retirés). Derrière chaque film qui joue (`AtelierRoom.tsx`, fenêtre de
+      l'Atelier et making-of ouverts depuis une pièce) : ce décor flouté et assombri, iPhone compris. **Plus aucun film qui s'enchaîne** :
+      à la fin du making-of le film s'arrête, la fenêtre propose « 02 The Finished Piece » (`data-atelier-end-reveal`), « à suivre » reste.
+- [x] **« WATCH THE MAKING OF »** dans l'ouverture de chaque pièce qui a un making-of (`data-watch-making` de `PiecePage.tsx` : bouton
+      encadré sur ordinateur, sous la pièce sur iPhone, au-dessus de la barre du bas), vu sans défiler, vers `/atelier?piece=<pièce>`.
+- [x] **The Safe Link** (adresse `/pieces/the-safi-link` gardée ; `/creations/the-safe-link`, `/pieces/the-safe-link` → 301) : textes du
+      brief mot pour mot (`src/data/safeLink.ts`, écrits avec « The Safi Link »), traduits en 5 langues (`src/i18n/content/<langue>.ts`).
+      **Nom** : admin → Textes de l'accueil → The Safe Link → « Nom de la création » (« The Safi Link » par défaut ou « “The Safe Link„ »,
+      `piece.the-safi-link.name`) : le serveur l'écrit dans la page (`data-link-name`), le site le reprend partout (`src/lib/linkName.ts` :
+      catalogue, textes, titres Google) ; « Safi » seul (sa grand-mère) ne change jamais ; aperçu : `?nom=safe` / `?nom=safi`.
+      Page dans l'ordre du brief : ouverture (« Chapter I » discret, sous-titre ; univers `safe-link` fait en code, `SafeLinkWorld.tsx` :
+      arches en marquise, reflets or rose, sans roses ; la vraie chaîne détourée) → Vision (vraie photo à gauche, `VisionPhoto`) → Every
+      Angle (4 + SEE MORE ; recadrages de vraies photos, `scripts/safe-link-media.mjs` → `public/media/pages/safe-link/`) → Composition
+      (les 6 chiffres seuls, ordre du brief, une taille, grille 3 × 2 / 2 × 3 : `even` de `Composition` dans `PiecePage.tsx`) → The Art of Detail 01–04 (03 = le fermoir ; `SAFE_LINK_CLASP_FILM` attend le film de Yoni) → THE LANGUAGE OF
+      LINKS (3 cartes ; Flower → `brt-flower-chain`, Butterfly → `butterfly-chain`, modifiables dans l'admin, `/api/safe-link`) → A
+      SIGNATURE IN MOTION → « ENQUIRE ABOUT THE SAFE LINK » (formulaire habituel, nom déjà écrit, aucun prix). Porté avec le maillot
+      d'Okafor gardé. **Accueil** : bloc juste après « la Maison » (`SafeLinkFeature` de `Home.tsx`) : sur ordinateur un gros plan
+      16:9 sur toute la largeur (`wide-flower` ou `wide-clasp` de `safe-link-media.mjs` : vraie photo, son noir prolongé à gauche), les mots
+      dessus à gauche ; iPhone : la photo en carré, les mots dessous ; fleur ou fermoir au choix dans l'admin (`homePhoto`).
+- Relecture de Malik (02/12) : écrin B, composition, bloc de l'accueil corrigés ; tout envoyé et capturé en ligne.
+- Registre : 27 demandes ajoutées (ACC-16 à 21, ATE-12 à 14, GEN-20, SAF-01 à 17) : 206 demandes, 187 FAIT, 7 EN COURS, 12 ATTEND YONI.
+      Captures en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/` (`.local/scripts/shots-0212.mjs`), planches avec les mots de Yoni :
+      `~/Downloads/_verif-yoni-0212/planche-*.jpg` (`.local/scripts/planches-0212.py`). Tests : `tests/yoni0212.spec.ts` (et `appel2811`,
+      `atelier` mis à jour). Une fiche modifiée dans l'admin garde ses anciens textes : `pieceDrift` / `followSite` (voir plus bas).
+- [ ] Yoni : version A ou B ; le nom (Safi ou Safe) ; les pages de « The Flower Link » et « The Butterfly Link » ; la vidéo du fermoir
+      amovible ; valider l'univers « safe-link » et relire les traductions.
+
 ## Passe « retours de Yoni à 100 % » (registre complet, écrins uniformes, détails) — état au 01/12/2026
 - [x] **Registre** `docs/demandes-yoni.md` : chaque demande de Yoni depuis le 23/11 (vocaux transcrits `.local/yoni-vocaux-videos-26-28-11.txt`,
       prompts, appels), avec ses mots, la page, l'état (FAIT / EN COURS / ATTEND YONI) et sa capture **en ligne** (1440 et iPhone,
