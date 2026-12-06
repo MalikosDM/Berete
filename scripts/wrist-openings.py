@@ -29,16 +29,33 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "src", "data", "wrist-openings.generated.json")
 
 # film: a film of the site; at: its second (the sharpest image where the watch is whole, chosen image by image);
-# watch: its outline in that image (pixels, traced by eye on the image, case and bracelet), never touched;
+# watch: its outline in that image (pixels, traced on a fine grid at the edge of the case, the crown and the bracelet: no skin
+# left inside it, nothing grey of the watch outside it), never touched;
 # reach: how far the photo goes beyond it before it is gone (pixels); wide: a horizontal step counts that much more (the arm
 # leaves the image on both sides: it fades sooner across than along it).
 WATCHES = {
     "tajon-buchanan-iced-watch": {
         "film": "/media/stories/tajon-buchanan/02.mp4",
         "at": 6.75,
-        "watch": [(175, 415), (230, 400), (505, 398), (545, 430), (560, 520), (585, 545), (590, 610), (560, 625), (555, 680), (540, 698), (522, 712), (510, 730), (500, 752), (492, 775), (484, 800), (474, 822), (462, 845), (450, 900), (440, 990), (400, 1000), (240, 995), (227, 988), (225, 960), (230, 780), (215, 760), (180, 700), (165, 640), (165, 450)],
+        "watch": [
+            (255, 401), (216, 418), (191, 436), (192, 441), (188, 448), (188, 463), (184, 470), (184, 485), (181, 493), (182, 504), (178, 508), (182, 512),
+            (179, 529), (180, 541), (174, 551), (177, 557), (170, 570), (168, 599), (166, 601), (168, 604), (168, 613), (166, 615), (168, 618), (167, 636),
+            (177, 646), (178, 654), (181, 657), (178, 663), (189, 671), (194, 678), (195, 690), (202, 698), (201, 705), (210, 716), (206, 723), (212, 732),
+            (214, 744), (210, 748), (216, 752), (215, 762), (225, 774), (233, 771), (236, 775), (236, 816), (234, 818), (236, 831), (232, 839), (234, 858),
+            (229, 880), (226, 940), (224, 956), (227, 983), (245, 987), (280, 990), (320, 993), (360, 996), (385, 997), (396, 994), (403, 985), (410, 976), (426, 942), (432, 924), (431, 917),
+            (436, 912), (445, 873), (449, 867), (449, 855), (454, 846), (460, 815), (468, 803), (483, 794), (495, 774), (495, 769), (505, 751), (512, 731),
+            (517, 726), (521, 717), (539, 699), (540, 694), (548, 684), (549, 677), (553, 673), (553, 661), (555, 659), (554, 652), (551, 649), (554, 641),
+            (553, 636), (556, 633), (556, 626), (563, 615), (578, 600), (580, 593), (579, 578), (574, 568), (560, 556), (558, 544), (543, 522), (544, 516),
+            (537, 501), (537, 493), (533, 489), (533, 484), (528, 475), (521, 471), (514, 462), (514, 455), (511, 452), (503, 454), (482, 440), (465, 432),
+            (460, 427), (449, 424), (443, 425), (365, 412), (358, 413), (355, 410), (337, 409), (322, 405), (315, 406), (311, 403), (298, 401), (294, 403),
+            (278, 400), (271, 405), (266, 401),
+        ],
         "reach": 150,
         "wide": 1.25,
+        # Its outline already follows the edge of the pavé: one pixel around it, and the wrist dark right after it (never a
+        # rim of skin lit around the watch).
+        "margin": 1,
+        "rim": 1.5,
     },
     "radja-nainggolan-iced-watch": {
         "film": "/media/stories/radja-nainggolan/01.mp4",
@@ -50,9 +67,10 @@ WATCHES = {
         "noRed": True,
     },
 }
-# Pixels kept around the traced outline (drawn by eye on a fine grid: the watch whole inside it, nothing that looks like the
-# watch left just outside it).
+# Pixels kept around the traced outline (drawn on a fine grid: the watch whole inside it, nothing that looks like the watch
+# left just outside it), unless the watch says otherwise ("margin"); how fast the light falls just outside it ("rim", pixels).
 MARGIN = 3
+RIM = 3.0
 
 
 def still(film: str, at: float, out: str) -> None:
@@ -77,7 +95,7 @@ def main() -> None:
             width, height = img.size
             outline = Image.new("L", (width, height), 0)
             ImageDraw.Draw(outline).polygon(w["watch"], fill=255)
-            watch = ndi.binary_dilation(np.asarray(outline) > 0, iterations=MARGIN)
+            watch = ndi.binary_dilation(np.asarray(outline) > 0, iterations=w.get("margin", MARGIN))
             # How far each pixel is from the watch (0 on it).
             far = ndi.distance_transform_edt(~watch, sampling=(1.0, w["wide"]))
             reach = float(w["reach"])
@@ -89,7 +107,7 @@ def main() -> None:
             hx, hy = (wx.max() - wx.min()) / 2 * 0.95, (wy.max() - wy.min()) / 2 * 0.95
             yy, xx = np.mgrid[0:height, 0:width]
             spot = np.sqrt(((xx - cx) / hx) ** 2 + ((yy - cy) / hy) ** 2)
-            light = np.maximum(0.12 + 0.88 * np.exp(-far / 3.0), 0.12 + 0.24 * smooth(1 - (spot - 0.65) / 0.9))[:, :, None]
+            light = np.maximum(0.12 + 0.88 * np.exp(-far / w.get("rim", RIM)), 0.12 + 0.24 * smooth(1 - (spot - 0.65) / 0.9))[:, :, None]
             rgb = np.clip(np.round(np.asarray(img, dtype=np.float64) * light), 0, 255).astype(np.uint8)
             rgba = np.dstack([rgb, np.round(alpha * 255).astype(np.uint8)])
             # The watch untouched: its pixels are those of the film, fully opaque.
