@@ -1,6 +1,6 @@
 // The House (/about), 22/11/2026: the black and white portrait of Yoni as the main photo of the page. Since 24/11/2026 the
-// chapters show only his own photos (chapters 4 and 11 from the folder, 5, 8, 9, 10 and 12 his WhatsApp photos; 1, 2, 3, 6
-// and 7 none), the quotes none. His face whole, on a computer and on an iPhone. Silent. Screenshots go to verification/maison/.
+// chapters show only his own photos (chapters 4 and 11 from the folder, 5, 9 and 10 his WhatsApp photos; since 6/12/2026 never
+// two photos of one sitting: 8 and 12 none, like 1, 2, 3, 6 and 7), the quotes none. His face whole, on a computer and on an iPhone. Silent. Screenshots go to verification/maison/.
 import { mkdirSync } from "node:fs";
 import { expect, test } from "./fixtures";
 import { defaultCatalogue } from "../src/data/catalogue";
@@ -11,8 +11,8 @@ import { skipIntro, watch } from "./helpers";
 const DIR = "verification/maison";
 mkdirSync(DIR, { recursive: true });
 
-/** The chapters (1 to 12) with a photo of Yoni (24/11/2026). */
-const WITH_PHOTO = [4, 5, 8, 9, 10, 11, 12];
+/** The chapters (1 to 12) with a photo of Yoni (24/11/2026; 6/12/2026: 8 and 12 repeated 5 and 10). */
+const WITH_PHOTO = [4, 5, 9, 10, 11];
 
 test("the data: the portrait and the photos of chapters 4 and 11 from the folder; his own photos only", () => {
   expect(Object.keys(media.house ?? {}).sort()).toEqual(["chapitre-04", "chapitre-11", "portrait"]);
@@ -31,7 +31,7 @@ for (const lang of ["", "/fr"]) {
     await skipIntro(page);
     await page.goto(lang + "/about", { waitUntil: "load" });
     const photos = page.locator("[data-house-photo]");
-    // The portrait at the top, then the photos of Yoni of seven chapters (24/11/2026), none on the quotes, no empty frame.
+    // The portrait at the top, then the photos of Yoni of five chapters (24/11/2026, 6/12/2026), none on the quotes, no empty frame.
     await expect(photos).toHaveCount(1 + WITH_PHOTO.length);
     await expect(page.locator("[data-house-chapter] [data-house-photo]")).toHaveCount(WITH_PHOTO.length);
     for (const n of WITH_PHOTO) await expect(page.locator("[data-house-chapter='" + n + "'] [data-house-photo]")).toHaveCount(1);

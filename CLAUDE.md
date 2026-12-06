@@ -170,6 +170,24 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « finitions du 06/12 » (relecture de Malik des 43 pages et de tout le site) — état au 06/12/2026
+- [x] **The House, jamais deux fois la même photo** (`housePagePhotos` de `src/data/house.ts`) : portrait, puis chaque chapitre, puis sa
+      citation ; une photo déjà montrée plus haut (même fichier ou même séance : `HOUSE_SITTINGS`) laisse sa place vide. Chapitres avec
+      photo : 4, 5, 9, 10, 11 (8 et 12 n'en ont plus). L'accueil (bloc The House) garde seul le portrait.
+- [x] **Montres de Tajon Buchanan et de Radja Nainggolan** : le détourage par macOS n'est pas propre (Radja : manche, tissu rouge, texte de
+      la story ; Tajon : l'avant-bras en bloc) ; donc la photo au poignet fondue dans le décor (`scripts/wrist-openings.py` →
+      `public/media/pieces/<pièce>/opening.<v>.webp`, `src/data/wrist-openings.generated.json`, `WristOpeningView` de `PiecePage.tsx`) :
+      image tirée du film de la story, contour de la montre tracé à la main sur une grille fine (`watch`), la montre jamais retouchée (ses
+      pixels ceux du film, vérifié par le script), le poignet doucement éclairé autour (spot ovale) puis qui disparaît, jamais un
+      rectangle, jamais plus grande que son fichier. `FRAMED_OPENINGS` (le cadre fin du 28/11) retiré.
+- [x] **The Bespoke Journey sur ordinateur** (`src/pages/Process.tsx`, classes `lg:`/`xl:` seulement, iPhone inchangé) : les 6 étapes en
+      frise sur toute la largeur (6 de front dès 1 280 px, 3 × 2 dessous), « Follow your piece, live » sous 03 et 04, les 3 questions sur
+      une ligne, The Private Atelier sur deux colonnes ; textes inchangés.
+- Tests : `tests/finitions0612.spec.ts` (6 langues ; les deux montres ; la frise à 1024, 1280, 1440, 1920 ; iPhone) ; `maison`, `identity`,
+      `yoni2311`, `yoni2311b`, `audit2411`, `corrections2811` mis à jour. Registre : les 3 points en fin de `docs/demandes-yoni.md`.
+      Captures en ligne : `~/Downloads/_verif-0612/`.
+- [ ] Yoni : une photo studio de chaque montre seule ; HOU-01 (sa bio raccourcie, ses photos par chapitre).
+
 ## Passe « retours de Yoni du 29/11 et brief « The Safe Link » (02/12) » — état au 02/12/2026
 - Sources : `.local/yoni-0212/` (vocaux et messages du 29/11 transcrits, réponses de Malik, brief anglais de Yoni ; `sources/` =
       références seulement : les 2 vidéos 00.35.11 et 00.36.43 ne vont jamais sur le site ; `ia/` = 2 décors IA, jamais une pièce).

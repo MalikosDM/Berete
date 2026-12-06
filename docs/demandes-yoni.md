@@ -10,7 +10,7 @@ et son état :
 
 Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-yoni-100/planche-<page>.jpg`.
 
-**Compte** : 206 demandes — 188 FAIT, 7 EN COURS, 11 ATTEND YONI (mis à jour le 02/12 : retours de Yoni du 29/11 et brief « The Safe Link », 27 demandes ; le soir, relecture de Malik : le nom « The Safi Link » confirmé, VFB-05 et GKD-08 refaits ; leurs captures en ligne dans `~/Downloads/_verif-yoni-0212/en-ligne/`, planches `~/Downloads/_verif-yoni-0212/planche-<sujet>.jpg`).
+**Compte** : 206 demandes — 188 FAIT, 7 EN COURS, 11 ATTEND YONI (le 06/12 : 3 finitions relevées par Malik, hors compte, en fin de registre ; mis à jour le 02/12 : retours de Yoni du 29/11 et brief « The Safe Link », 27 demandes ; le soir, relecture de Malik : le nom « The Safi Link » confirmé, VFB-05 et GKD-08 refaits ; leurs captures en ligne dans `~/Downloads/_verif-yoni-0212/en-ligne/`, planches `~/Downloads/_verif-yoni-0212/planche-<sujet>.jpg`).
 
 ## Ce qui attend (Yoni ou Malik)
 
@@ -22,6 +22,7 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - **JER-06** (ATTEND YONI) : aucun film de fabrication du maillot : pas de lien vers l'Atelier tant qu'il n'y en a pas
 - **T9-05** (ATTEND YONI) : la frise est en ligne ; il manque les photos des étapes 1 à 4 du T
 - **HOU-01** (ATTEND YONI) : sa bio raccourcie et ses photos par chapitre (un chapitre sans photo n'en affiche pas)
+- **Montres de Tajon Buchanan et de Radja Nainggolan** (ATTEND YONI, relevé du 06/12, hors compte) : une photo studio de chaque montre seule ; en attendant, la photo au poignet fondue dans le décor
 - **PRE-01** (ATTEND YONI) : ATTEND LE LIEN BILD : l'article du 24/09/2025 garde la 1re place mais reste caché tant que son lien manque
 - **PAT-09** (ATTEND YONI) : ses conditions commerciales et son échéancier, à écrire dans l'admin (Private Atelier → Réglages)
 - **PAT-11** (ATTEND YONI) : confirmer le calcul de l'acompte (50 % du total, les 1 000 € de design comptés dedans)
@@ -546,7 +547,7 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 
 - **JL-01** — *date / source* : 27/11 (PA 27-11 § A6) — *page* : JL, section où la pièce est portée
   - *mots de Yoni* : légende de Yoni : « JL + 14 mm Cuban » ; (résumé du prompt) « La photo où il porte le JL avec la cubaine de 14 mm … va sur sa page, dans la section où la pièce est portée. »
-  - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jl-porte-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jl-porte-iphone.jpg`
+  - **État** : **FAIT** — la photo en tête de « Created exclusively for », sa légende dessous ; la légende était cachée du 01/12 au 02/12 (règle « une légende pour toutes ou aucune » de la passe VfB), revue à la relecture du 02/12 : les légendes de Yoni, mot pour mot, s'affichent toujours ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/jl-legende-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/jl-legende-iphone.jpg`
 
 ## 7.12 Samuel Ballet — Jesus Piece (BAL)
 
@@ -694,7 +695,7 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - *mots de Yoni* : (résumé de la liste) « The House : photo par chapitre. … (bio raccourcie et photos ; il la fait en dernier) ».
 
 (Résumé de The House sur l'accueil : ACC-06.)
-  - **État** : **ATTEND YONI** — sa bio raccourcie et ses photos par chapitre (un chapitre sans photo n'en affiche pas) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/hou-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/hou-top-iphone.jpg`
+  - **État** : **ATTEND YONI** — sa bio raccourcie et ses photos par chapitre (un chapitre sans photo n'en affiche pas) ; depuis le 06/12, chaque photo une seule fois sur la page (voir les points de Malik) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/hou-top-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/hou-top-iphone.jpg`
 
 ## 10. Press (PRE)
 
@@ -801,7 +802,7 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - Ordre des pages OKA, Octagon, T9 (Every Angle avant la Vision, 26-27/11) → Vision toujours en 2e (GEN-09, 27/11 13 h 08).
 
 
-## Points relevés par Malik (hors compte), revus le 01/12 et le 02/12
+## Points relevés par Malik (hors compte), revus le 01/12, le 02/12 et le 06/12
 
 - VfB, « Created exclusively for » : le joueur de gauche coupé (photo 1), un montage de deux images aux têtes coupées (photo 3), des légendes sur certaines photos seulement
   - **État** : **FAIT** — la photo de groupe entière (sur deux places), le montage remplacé par une vraie photo entière, une légende pour chaque photo (01/12) ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/vfb-cree-pour-iphone.jpg`
@@ -833,3 +834,9 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - **État** : **FAIT** — une vraie photo de la chaîne entière, de trois quarts sur son buste, cadrée comme les cartes Flower Link et Butterfly Link (même cadre, même largeur, le haut du collier à la même hauteur) ; ni la photo de la Vision (de côté), ni la 1re d'Every Angle (de face) ; Every Angle garde son trois quarts en gros plan, jamais deux fois la même photo (02/12) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/safe-language-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/safe-language-iphone.jpg`
 - Films « The Vision » : cadres noirs dans les captures pleine page (Genki Dama et d'autres)
   - **État** : **FAIT** — sur toutes les pages, l'image d'attente de chaque film par-dessus lui dès que le cadre est à l'écran, tant qu'il n'a pas montré une image de son départ (de nouveau quand il s'arrête hors de l'écran) ; départs revus image par image : VfB 4 s, Genki Dama 3 s, D&E 0,1 s (sa 1re image blanche), panthère 4 s (après l'écrin) ; test : capture pleine page de chaque page de pièce, films bloqués, aucun cadre noir (ordinateur, iPhone) (02/12) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/vfb-page-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/vfb-page-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/gkd-page-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/gkd-page-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/inter-page-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/inter-page-iphone.jpg`
+- The House : la même photo deux fois (chapitres 05 et 08 : Yoni au bureau avec le plateau ; 10 et 12 : presque la même devant le mur de l'Inter) ; règle de Yoni : jamais deux fois la même photo sur une page
+  - **État** : **FAIT** — chaque photo une seule fois : le premier chapitre la garde, le second n'a plus de photo (08 et 12), le portrait, les chapitres et les citations comparés photo par photo et séance par séance ; 6 langues ; sur l'accueil, le bloc The House garde seul le portrait (test) (06/12) ; capture en ligne : `~/Downloads/_verif-0612/maison-1440-page.jpg`, `~/Downloads/_verif-0612/maison-iphone-page.jpg`, `~/Downloads/_verif-0612/accueil-1440-page.jpg`, `~/Downloads/_verif-0612/accueil-iphone-page.jpg`
+- Montres de Radja Nainggolan et de Tajon Buchanan : à l'ouverture, la photo au poignet collée telle quelle, en rectangle, au milieu du décor des rouages
+  - **État** : **FAIT** — le détourage a été essayé (macOS) : pas propre (pour Radja, la manche, le tissu rouge et le texte de la story viennent avec le bras ; pour Tajon, l'avant-bras en bloc) ; donc la photo au poignet elle-même, fondue dans le décor : le contour de la montre tracé à la main, la montre jamais retouchée (ses pixels ceux du film, vérifié), le poignet éclairé doucement autour d'elle puis qui disparaît dans le noir, jamais un rectangle, jamais plus grande que son fichier ; ordinateur et iPhone (test) ; les photos studio des montres seules restent attendues de Yoni (06/12) ; capture en ligne : `~/Downloads/_verif-0612/montre-tajon-1440-haut.jpg`, `~/Downloads/_verif-0612/montre-tajon-iphone-haut.jpg`, `~/Downloads/_verif-0612/montre-radja-1440-haut.jpg`, `~/Downloads/_verif-0612/montre-radja-iphone-haut.jpg`
+- The Bespoke Journey sur ordinateur : la moitié droite vide (tout dans une colonne de 760 px), alors que Yoni la voulait « compris en 5 secondes, en images » (BES-01)
+  - **État** : **FAIT** — sur ordinateur, les 6 étapes en frise sur toute la largeur de la page (6 de front dès 1 280 px, 3 sur deux lignes en dessous), images plus grandes, « Follow your piece, live » sous les étapes 03 et 04, les 3 questions sur une ligne, The Private Atelier sur deux colonnes ; textes mot pour mot ; iPhone inchangé (test) (06/12) ; capture en ligne : `~/Downloads/_verif-0612/journey-1440-haut.jpg`, `~/Downloads/_verif-0612/journey-1440-page.jpg`, `~/Downloads/_verif-0612/journey-iphone-haut.jpg`, `~/Downloads/_verif-0612/journey-iphone-page.jpg`

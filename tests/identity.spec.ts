@@ -174,9 +174,9 @@ test("The House: Yoni Berete's story in chapters, his three quotes, the signatur
     await expect(quotes.nth(i)).toContainText(label);
     await expect(quotes.nth(i)).toContainText("Yoni Berete");
   }
-  // His portrait (22/11/2026), and since 24/11/2026 only his own photos in the chapters (seven of them: 4, 5, 8 to 12); no
-  // empty frame, none on the quotes.
-  await expect(page.locator("[data-house-photo]")).toHaveCount(8);
+  // His portrait (22/11/2026), and since 24/11/2026 only his own photos in the chapters (since 6/12/2026 one per sitting: 4, 5,
+  // 9, 10, 11); no empty frame, none on the quotes.
+  await expect(page.locator("[data-house-photo]")).toHaveCount(6);
   await expect(page.locator("[data-house-quote] [data-house-photo]")).toHaveCount(0);
   await quotes.nth(0).scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
@@ -420,7 +420,7 @@ test("admin: the removed pieces and the drafts unpublished, the universe of a pi
   await expect(portrait.getByText("Enregistré.")).toBeVisible();
   const about = await page.context().newPage();
   await about.goto("/about", { waitUntil: "load" });
-  await expect(about.locator("[data-house-photo]")).toHaveCount(8, { timeout: 20_000 });
+  await expect(about.locator("[data-house-photo]")).toHaveCount(6, { timeout: 20_000 });
   await about.waitForTimeout(1500);
   await about.screenshot({ path: shotPath(info, "admin-4-photo-dans-la-maison"), type: "jpeg", quality: 70 });
   await about.close();

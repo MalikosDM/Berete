@@ -33,6 +33,7 @@ import { LanguageOfLinks, SignatureInMotion, VisionPhoto } from "@/components/Sa
 import { SAFE_LINK_CLASP_FILM, SAFE_LINK_CTA, SAFE_LINK_HERO, SAFE_LINK_NAME, SAFE_LINK_SLUG, SAFE_LINK_VISION_PHOTO } from "@/data/safeLink";
 import { adminOrdered, magazineOf } from "@/data/magazine";
 import openingMasks from "@/data/opening-masks.generated.json" with { type: "json" };
+import wristOpenings from "@/data/wrist-openings.generated.json" with { type: "json" };
 import { pieceMediaOf, sameViewsOf } from "@/data/pageMedia";
 import { KeepCase } from "@/lib/pieceName";
 import { resolveShowcase } from "@/data/showcase";
@@ -59,8 +60,36 @@ const shadow = "[text-shadow:0_2px_30px_rgba(0,0,0,0.8)]";
  *  better one comes. */
 const SMALL_WORN = new Set(["kenan-yildiz-celebration-pendant"]);
 
-/** The openings shown as a sharp photo in a fine frame (no clean cut-out possible: the watches on the wrist, 28/11/2026). */
-const FRAMED_OPENINGS = new Set(["tajon-buchanan-iced-watch", "radja-nainggolan-iced-watch"]);
+/**
+ * The openings of the watches only ever filmed on the wrist (6/12/2026, Malik: the photo was pasted as a rectangle in the middle
+ * of the gears, the only piece of the site not cut out). No clean cut-out was possible (macOS lifts Radja's sleeve and the red
+ * cloth beside him, Tajon's forearm as a block): the photo on the wrist itself, melting into the decor around the outline of the
+ * watch, the watch in its own light, the wrist darkening away from it (scripts/wrist-openings.py). The watch itself untouched,
+ * never larger than its file.
+ */
+type WristOpening = { src: string; width: number; height: number };
+const WRIST_OPENINGS = wristOpenings as Record<string, WristOpening>;
+
+/** A watch on the wrist in its world: whole, centred, as high as its place allows and never larger than its file. */
+function WristOpeningView({ opening, alt }: { opening: WristOpening; alt: string }) {
+  return (
+    <span className="flex h-full w-full items-center justify-center">
+      <span data-opening-wrist className="relative block max-w-full" style={{ aspectRatio: opening.width + " / " + opening.height, height: "min(100%, " + opening.height + "px)" }}>
+        {/* A soft pool of dark behind it: the gears calm down around the watch, its light is the light of the page. */}
+        <span aria-hidden="true" className="opening-halo" />
+        <img
+          src={opening.src}
+          width={opening.width}
+          height={opening.height}
+          alt={alt}
+          fetchPriority="high"
+          decoding="async"
+          className="relative block h-full w-full object-contain"
+        />
+      </span>
+    </span>
+  );
+}
 
 function unbroken(title: string): ReactNode {
   // The long dash « — » in the letters of the house (28/11/2026: the font of the watches, Michroma, drew it as a short « - »).
@@ -479,15 +508,8 @@ export default function PiecePage() {
               {/* A photo on black (no clean cut-out of the jewel): whole, its edges faded into the black (25/11/2026). A photo
                   with its soft outline (scripts/opening-masks.mjs, 26/11/2026: the pendant L, whose black showed as a rectangle
                   on the sky): only the jewel and a thin dark edge melting into its world, never the rectangle of the photo. */}
-              {FRAMED_OPENINGS.has(piece.slug) && piece.cover.width && piece.cover.height ? (
-                // A real photo on the wrist that no cut-out can keep whole (28/11/2026: the watches of Tajon Buchanan and Radja
-                // Nainggolan, only ever filmed on the wrist, their bracelet behind it): sharp, never faded at its edges; smaller
-                // since the evening of 28/11, in the same fine frame as the film of the page, never larger than its file.
-                <span className="flex h-full w-full items-center justify-center">
-                  <span data-opening-framed className="relative block max-w-full border border-white/10 bg-black" style={{ aspectRatio: piece.cover.width + " / " + piece.cover.height, height: "min(68%, " + piece.cover.height + "px)" }}>
-                    <MediaView item={piece.cover} alt={piece.cover.alt ?? piece.title} fit="cover" priority sizes="(max-width: 1023px) 75vw, 40vw" />
-                  </span>
-                </span>
+              {WRIST_OPENINGS[piece.slug] ? (
+                <WristOpeningView opening={WRIST_OPENINGS[piece.slug]!} alt={piece.cover.alt ?? piece.title} />
               ) : piece.cover.onBlack !== false && piece.cover.width && piece.cover.height ? (
                 <span className="flex h-full w-full items-center justify-center">
                   <span className="relative block h-full max-w-full" style={{ aspectRatio: piece.cover.width + " / " + piece.cover.height }}>

@@ -202,9 +202,10 @@ test("Jesus Pieces, the press, the trunks, the house", async ({ page }, info) =>
   await expect(page.locator("[data-custom-box='campione-d-italia-case'] [data-box-section-photo]")).toHaveCount(4);
   await page.locator("[data-custom-box='campione-d-italia-case'] [data-box-more]").click();
   await expect(page.locator("[data-custom-box='campione-d-italia-case'] [data-box-section-photo]")).toHaveCount(10);
-  // The house: the photos of Yoni in his chapters (24/11/2026: five of his WhatsApp photos, none of a jewel).
+  // The house: the photos of Yoni in his chapters (24/11/2026: his WhatsApp photos, none of a jewel; 6/12/2026: three, one
+  // per sitting).
   await open(page, "/about");
-  await expect(page.locator("[data-house-chapter] img[src*='/media/extra/house/']")).toHaveCount(5);
+  await expect(page.locator("[data-house-chapter] img[src*='/media/extra/house/']")).toHaveCount(3);
   await page.locator("[data-house-chapter='9']").scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
   await page.screenshot({ path: shotPath(info, "yoni2311b-maison") });

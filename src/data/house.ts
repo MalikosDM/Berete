@@ -48,24 +48,61 @@ const plain = (m: MediaItem | null | undefined): MediaItem | null => (m?.src ? {
  * photo: a chapter without a personal photo of Yoni shows none. Chapters 6 and 7 lost theirs (almost the same as chapter 5);
  * chapter 6 will get the photo of his first jewel, chapter 1 his grandfather at his desk (chapitre-06.jpg, chapitre-01.jpg in
  * the folder). Chapter 4 (Antwerp, at the loupe, in black and white) and 11 (his former office in Belgium) come from the folder.
+ * Since 6/12/2026 (Malik: chapters 5 and 8 at the same desk with the same tray, 10 and 12 before the same Inter wall), chapters 8
+ * and 12 have none: one photo of a sitting on the page, never two.
  */
 const own = (name: string): MediaItem | null => plain(extra("house", name, { onBlack: false }));
-const CHAPTER_IMAGES: (() => MediaItem | null)[] = [
-  () => null,
-  () => null,
-  () => null,
-  () => null,
-  () => own("desk-tray"),
-  () => null,
-  () => null,
-  () => own("desk-smile"),
-  () => own("inter-rings"),
-  () => own("inter-case-open"),
-  () => null,
-  () => own("inter-ring"),
-];
+const CHAPTER_IMAGES: (string | null)[] = [null, null, null, null, "desk-tray", null, null, null, "inter-rings", "inter-case-open", null, null];
 
-/** The photo of a chapter: his own (the admin, the folder), else the image of the house chosen for it. */
+/** The sitting each of his photos comes from (the same desk, the same wall): never two photos of one sitting on the page. */
+export const HOUSE_SITTINGS: Record<string, string> = {
+  "desk-tray": "desk",
+  "desk-smile": "desk",
+  "desk-smile-wide": "desk",
+  "desk-pointing": "desk",
+  "desk-scale": "desk",
+  "inter-case-open": "inter-wall",
+  "inter-case-closed": "inter-wall",
+  "inter-ring": "inter-wall",
+  "inter-rings": "rings",
+};
+
+/** The file of a photo, whatever its size or its version ("desk-tray.eacef1e19e.w640.webp" → "desk-tray"). */
+export const photoFile = (src: string): string => (src.split("/").pop() ?? src).split(".")[0]!;
+
+/** The photo of a chapter alone: his own (the admin, the folder), else the image of the house chosen for it. */
+function chapterPhoto(cat: Catalogue, i: number): MediaItem | null {
+  const name = CHAPTER_IMAGES[i];
+  return housePhoto(cat, housePhotoKey.chapter(i)) ?? (name ? own(name) : null);
+}
+
+/**
+ * The photos of the page as it shows them, in its order (the portrait, then each chapter and the quote after it) (6/12/2026,
+ * Yoni's rule: never the same photo twice on a page): a photo already shown higher (the same file, or another photo of the same
+ * sitting) leaves its place without one; a place without a photo of its own shows none.
+ */
+export function housePagePhotos(cat: Catalogue): { portrait: MediaItem | null; chapters: (MediaItem | null)[]; quotes: (MediaItem | null)[] } {
+  const seen = new Set<string>();
+  const fresh = (m: MediaItem | null): MediaItem | null => {
+    if (!m?.src) return null;
+    const file = photoFile(m.src);
+    const keys = [m.src, "file:" + file, ...(HOUSE_SITTINGS[file] ? ["sitting:" + HOUSE_SITTINGS[file]] : [])];
+    if (keys.some((k) => seen.has(k))) return null;
+    keys.forEach((k) => seen.add(k));
+    return m;
+  };
+  const portrait = fresh(housePhoto(cat, housePhotoKey.portrait));
+  const chapters: (MediaItem | null)[] = [];
+  const quotes: (MediaItem | null)[] = HOUSE_QUOTES_AFTER.map(() => null);
+  for (let i = 0; i < HOUSE_CHAPTERS; i++) {
+    chapters.push(fresh(chapterPhoto(cat, i)));
+    const q = HOUSE_QUOTES_AFTER.indexOf(i as (typeof HOUSE_QUOTES_AFTER)[number]);
+    if (q >= 0) quotes[q] = fresh(housePhoto(cat, housePhotoKey.quote(q)));
+  }
+  return { portrait, chapters, quotes };
+}
+
+/** The photo of a chapter, as the page shows it (never one already shown higher). */
 export function houseChapterPhoto(cat: Catalogue, i: number): MediaItem | null {
-  return housePhoto(cat, housePhotoKey.chapter(i)) ?? CHAPTER_IMAGES[i]?.() ?? null;
+  return housePagePhotos(cat).chapters[i] ?? null;
 }

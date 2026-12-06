@@ -301,8 +301,8 @@ test("atelier, journey, house, press", async ({ page }, info) => {
   await open(page, "/about");
   const chapters = page.locator("[data-house-chapter]");
   await expect(chapters).toHaveCount(12);
-  // (24/11/2026: only the photos of Yoni himself, seven chapters.)
-  await expect(page.locator("[data-house-chapter] [data-house-photo]")).toHaveCount(7);
+  // (24/11/2026: only the photos of Yoni himself; 6/12/2026: one per sitting, five chapters.)
+  await expect(page.locator("[data-house-chapter] [data-house-photo]")).toHaveCount(5);
 
   await open(page, "/press");
   const cards = page.locator("[data-press-card]");

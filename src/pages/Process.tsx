@@ -54,15 +54,19 @@ const TIMELINE_LINKS: (string | null)[] = [null, "/atelier", "/atelier", "/ateli
  * number, its title, one line and what is paid by then), then how to order and how long it takes. One version of the payment
  * and of the time everywhere: the design deposit starts the design; 50% of production at the approval of the design; the
  * balance before the handover; around ten weeks on average.
+ * On a computer (6/12/2026, Malik: everything in a column of 760 px, the right half of the screen empty; Yoni: « compris en 5
+ * secondes, en images »), the page fills the screen like the others: the six steps as a frieze with larger images (one line from
+ * 1280 px, three by three below), « Follow your piece, live » under steps 03 and 04, the three questions on one line, The Private
+ * Atelier in two columns. On a phone, the same column as before.
  */
 export default function Process() {
   const { t } = useI18n();
   return (
     <>
       <section aria-labelledby="journey-title" data-journey className="bg-ink pt-24 pb-4 desk:pt-28">
-        {/* One centred column of about 760 px (25/11/2026): the title, the six steps and the two questions under each other. */}
+        {/* One centred column of about 760 px on a phone or a tablet (25/11/2026); the width of the page on a computer (6/12/2026). */}
         <div className="wrap">
-          <div className="mx-auto max-w-[760px]">
+          <div className="mx-auto max-w-[760px] lg:max-w-none">
             <h1 id="journey-title" className="title-caps tracking-[0.12em] t-hero text-white">{t.process.title}</h1>
             <p className="mt-3 text-base text-bone">{t.process.quick.lead}</p>
           </div>
@@ -81,32 +85,38 @@ function Timeline({ steps }: { steps: ReturnType<typeof stepsOf> }) {
   return (
     <section aria-label={t.process.overviewTitle} data-timeline className="bg-ink pt-8 pb-14 lg:pt-10 lg:pb-16">
       <div className="wrap">
-        <ol data-timeline-list className="relative mx-auto max-w-[760px]">
+        {/* A phone, a tablet: the steps under each other on a fine vertical line. A computer: a frieze, the fine line across the
+            top joining their points, three steps a line, six from 1280 px; « Follow your piece, live » between 03 and 04 (centred
+            under them on one line). */}
+        <ol data-timeline-list className="relative mx-auto max-w-[760px] lg:grid lg:max-w-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 xl:grid-cols-6 xl:gap-x-6 xl:gap-y-10">
           {/* The fine line that joins the steps. */}
-          <span aria-hidden="true" className="absolute top-2 bottom-2 start-[0.6875rem] w-px bg-white/15" />
+          <span aria-hidden="true" className="absolute top-2 bottom-2 start-[0.6875rem] w-px bg-white/15 lg:hidden" />
           {steps.map((s, i) => {
             const image = TIMELINE_IMAGES[i];
             const live = i === 2 ? <LiveStep key="live" /> : null;
             const to = TIMELINE_LINKS[i];
             const text = i === 3 && HAS_SERVER ? t.process.liveWithSpace : s.text;
-            const frame = image ? <MediaView item={image} alt={s.title} fit="cover" sizes="11rem" /> : null;
+            const frame = image ? <MediaView item={image} alt={s.title} fit="cover" sizes="(min-width: 1280px) 12rem, (min-width: 1024px) 30vw, 11rem" /> : null;
+            // On a computer, the fine line from its point to the next step (none after the last of a line).
+            const across = i === 5 ? "" : i === 2 ? " xl:block" : " lg:block";
             return [
-              <li key={s.n} data-timeline-step={s.n} className="relative grid grid-cols-[1.375rem_1fr] gap-x-5 pb-10 last:pb-0 sm:gap-x-7">
-                <span aria-hidden="true" className="relative z-10 mt-1.5 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light/70 bg-ink">
+              <li key={s.n} data-timeline-step={s.n} className="relative grid grid-cols-[1.375rem_1fr] gap-x-5 pb-10 last:pb-0 sm:gap-x-7 lg:block lg:self-start lg:pb-0">
+                <span aria-hidden="true" className={"absolute top-[0.6875rem] start-[1.375rem] end-[-2rem] hidden h-px bg-white/15 xl:end-[-1.5rem]" + across} />
+                <span aria-hidden="true" className="relative z-10 mt-1.5 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light/70 bg-ink lg:mt-0">
                   <span className="bg-rose-gold block size-1.5 rounded-full" />
                 </span>
-                <div className="grid gap-4 sm:grid-cols-[9rem_1fr] sm:gap-6 lg:grid-cols-[11rem_1fr]">
+                <div className="grid gap-4 sm:grid-cols-[9rem_1fr] sm:gap-6 lg:mt-6 lg:grid-cols-1 lg:gap-5">
                   {to ? (
-                    <Link to={to} data-timeline-link={to} aria-label={s.title} className="relative block aspect-[4/3] w-36 overflow-hidden border border-white/10 bg-ink-soft transition-opacity duration-500 hover:opacity-85 sm:w-full">
+                    <Link to={to} data-timeline-link={to} aria-label={s.title} className="relative block aspect-[4/3] w-36 overflow-hidden border border-white/10 bg-ink-soft transition-opacity duration-500 hover:opacity-85 sm:w-full xl:aspect-[4/5]">
                       {frame}
                     </Link>
                   ) : (
-                    <div className="relative aspect-[4/3] w-36 overflow-hidden border border-white/10 bg-ink-soft sm:w-full">{frame}</div>
+                    <div className="relative aspect-[4/3] w-36 overflow-hidden border border-white/10 bg-ink-soft sm:w-full xl:aspect-[4/5]">{frame}</div>
                   )}
                   <div>
                     <h2 className="flex items-baseline gap-3">
                       <span className="text-rose-gold font-display text-xl leading-none">{pad(s.n)}</span>
-                      <span className="title-caps t-sub tracking-[0.1em] text-white">{s.title}</span>
+                      <span className="title-caps t-sub tracking-[0.1em] text-white lg:[text-wrap:balance]">{s.title}</span>
                     </h2>
                     <p className="mt-2 text-base leading-relaxed text-bone">{text}</p>
                     {i === 1 && HAS_SERVER ? <p data-timeline-space className="mt-1.5 text-base leading-relaxed text-bone">{t.process.spaceAfterDeposit}</p> : null}
@@ -132,11 +142,12 @@ function Timeline({ steps }: { steps: ReturnType<typeof stepsOf> }) {
 function LiveStep() {
   const { t } = useI18n();
   return (
-    <li data-timeline-live className="relative grid grid-cols-[1.375rem_1fr] gap-x-5 pb-10 sm:gap-x-7">
-      <span aria-hidden="true" className="relative z-10 mt-6 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light bg-ink">
+    // A computer: a whole line between the two lines of steps; on one line of six, under 03 and 04 (after them in the grid).
+    <li data-timeline-live className="relative grid grid-cols-[1.375rem_1fr] gap-x-5 pb-10 sm:gap-x-7 lg:col-span-3 lg:block lg:pb-0 xl:order-1 xl:col-span-2 xl:col-start-3">
+      <span aria-hidden="true" className="relative z-10 mt-6 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light bg-ink lg:hidden">
         <span className="bg-rose-gold block size-2 rounded-full" />
       </span>
-      <div className="border border-rose-light/40 bg-ink-soft/60 p-5 sm:p-6">
+      <div className="border border-rose-light/40 bg-ink-soft/60 p-5 sm:p-6 lg:px-8 xl:px-6 xl:text-center">
         <p className="eyebrow">{t.common.signature}</p>
         <h2 className="title-caps mt-2 t-sub tracking-[0.1em] text-white">{t.process.live.title}</h2>
         <p className="mt-2 text-base leading-relaxed text-bone">{t.process.live.text}</p>
@@ -151,7 +162,8 @@ function Questions() {
   return (
     <section aria-label={t.process.quick.orderQ} data-journey-questions className="bg-ink pb-14 lg:pb-16">
       <div className="wrap">
-        <dl className="mx-auto grid max-w-[760px] gap-px border border-white/10 bg-white/10 md:grid-cols-2">
+        {/* The three questions on one line on a computer (6/12/2026). */}
+        <dl className="mx-auto grid max-w-[760px] gap-px border border-white/10 bg-white/10 md:grid-cols-2 lg:max-w-none lg:grid-cols-3">
           <div data-journey-order className="bg-ink p-6">
             <dt className="title-caps t-sub tracking-[0.1em] text-white">{t.process.quick.orderQ}</dt>
             <dd className="mt-2 text-base leading-relaxed text-bone">{t.process.quick.orderA}</dd>
@@ -161,7 +173,7 @@ function Questions() {
             <dd className="mt-2 text-base leading-relaxed text-bone">{t.process.quick.timeA}</dd>
           </div>
           {/* How the price is set (Yoni, 25/11/2026): what it depends on, never a figure. */}
-          <div data-journey-price className="bg-ink p-6 md:col-span-2">
+          <div data-journey-price className="bg-ink p-6 md:col-span-2 lg:col-span-1">
             <dt className="title-caps t-sub tracking-[0.1em] text-white">{t.process.price.title}</dt>
             <dd className="mt-2">
               <ul className="grid gap-2">
@@ -194,16 +206,20 @@ function PrivateAtelier() {
   return (
     <section id="private-atelier" aria-labelledby="private-atelier-title" data-private-atelier className="scroll-mt-28 border-t border-white/10 bg-ink">
       <div className="wrap py-16 lg:py-20">
-        <div className="mx-auto max-w-[760px]">
-          <h2 id="private-atelier-title" className="title-caps tracking-[0.12em] t-title text-white">{tc(PRIVATE_ATELIER.title)}</h2>
-          <p data-private-atelier-lead className="piece-lead mt-5">{tc(PRIVATE_ATELIER.lead)}</p>
-          {PRIVATE_ATELIER.paragraphs.map((p) => (
-            <p key={p} data-private-atelier-text className="piece-text mt-5">{tc(p)}</p>
-          ))}
-          <p data-private-atelier-closing className="piece-lead mt-8">{tc(PRIVATE_ATELIER.closing)}</p>
-          <ol data-private-journey className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+        {/* A computer: his words on the left, the journey in short on the right (6/12/2026). */}
+        <div className="mx-auto max-w-[760px] lg:grid lg:max-w-none lg:grid-cols-12 lg:items-center lg:gap-x-16">
+          <div className="lg:col-span-7">
+            <h2 id="private-atelier-title" className="title-caps tracking-[0.12em] t-title text-white">{tc(PRIVATE_ATELIER.title)}</h2>
+            <p data-private-atelier-lead className="piece-lead mt-5">{tc(PRIVATE_ATELIER.lead)}</p>
+            {PRIVATE_ATELIER.paragraphs.map((p) => (
+              <p key={p} data-private-atelier-text className="piece-text mt-5">{tc(p)}</p>
+            ))}
+            <p data-private-atelier-closing className="piece-lead mt-8">{tc(PRIVATE_ATELIER.closing)}</p>
+          </div>
+          <div className="lg:col-span-5">
+          <ol data-private-journey className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-0 lg:grid-cols-1">
             {steps.map((j, i) => (
-              <li key={j.key} data-private-step={j.key} className={"bg-ink p-5" + (steps.length % 2 === 1 && i === steps.length - 1 ? " sm:col-span-2" : "")}>
+              <li key={j.key} data-private-step={j.key} className={"bg-ink p-5" + (steps.length % 2 === 1 && i === steps.length - 1 ? " sm:col-span-2 lg:col-span-1" : "")}>
                 <p className="flex items-baseline gap-3">
                   <span aria-hidden="true" className="font-display text-rose-light">{pad(i + 1)}</span>
                   <span className="title-caps t-sub tracking-[0.1em] text-white">{tc(j.title)}</span>
@@ -222,6 +238,7 @@ function PrivateAtelier() {
               {t.privateAtelier.nav}
             </Link>
           ) : null}
+          </div>
         </div>
       </div>
     </section>

@@ -189,9 +189,9 @@ test("11–13. Every Angle without captions, four different views first; the pla
   expect(sitemap).not.toContain("/creations/chains/tennis");
   if (!phoneOf(info.project.name)) {
     await page.goto("/process", { waitUntil: "load" });
+    // (6/12/2026: on a computer the steps fill the page in a frieze, no longer a column of 760 px: tests/finitions0612.spec.ts.)
     const list = (await page.locator("[data-timeline-list]").boundingBox())!;
     const vw = page.viewportSize()!.width;
-    expect(list.width).toBeLessThanOrEqual(762);
     expect(Math.abs(list.x + list.width / 2 - vw / 2)).toBeLessThan(12);
     const a = (await page.locator("[data-journey-order]").boundingBox())!;
     const b = (await page.locator("[data-journey-time]").boundingBox())!;
