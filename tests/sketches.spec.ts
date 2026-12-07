@@ -106,7 +106,7 @@ test("every published piece with a file of the hand of Yoni shows it", async ({ 
   // The pieces published on 20/11/2026 have no drawing of his hand yet: their step shows the atelier.
   const drawn = Object.keys((media as unknown as { sketches: Record<string, unknown> }).sketches);
   // A piece renamed keeps the file of its old address (the Butterfly pendant, 22/11/2026).
-  const fileOf = (slug: string) => (slug === "michy-batshuayi-butterfly-pendant" ? "michy-batshuayi-butterfly-chain" : slug);
+  const fileOf = (slug: string) => (slug === "skp-the-butterfly-effect" ? "michy-batshuayi-butterfly-chain" : slug);
   for (const p of pieces!) {
     if (p.slug === "kevin-schade-dragon-ball-pendant") continue;
     if (!drawn.includes(fileOf(p.slug))) continue;

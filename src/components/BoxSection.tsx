@@ -20,7 +20,7 @@ export const onTrunksPage = (box: Box): boolean => onPage(box.slug);
  * click opens them full screen); the way to the page of the trunks when it is there, where it opens in its film. A trunk
  * still waiting for its film (the trunks of Keita and of Malik Tillman) is shown here only.
  */
-export default function BoxSection({ boxes, title, id, first }: { boxes: Box[]; title: string; id: string; first?: string[] }) {
+export default function BoxSection({ boxes, title, id, first, subtitle, text }: { boxes: Box[]; title: string; id: string; first?: string[]; subtitle?: string; text?: string }) {
   const { t } = useI18n();
   const [open, setOpen] = useState<{ box: number; photo: number } | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -48,8 +48,10 @@ export default function BoxSection({ boxes, title, id, first }: { boxes: Box[]; 
       </h2>
       {shown.map((box, b) => (
         <div key={box.slug} data-box-block={box.slug} data-custom-box={box.slug} className="mt-8">
-          {shown.length > 1 || title !== box.name ? <h3 className="title-caps t-sub tracking-[0.1em] text-white">{box.name}</h3> : null}
-          {box.description ? <p className="mt-3 max-w-3xl text-base text-bone">{box.description}</p> : null}
+          {/* Yoni's own words for it on the page of its piece (Losene Keita, 07/12/2026: « THE CUSTOM PRESENTATION BOX » and its sentence),
+              else its name and its text. */}
+          {subtitle ?? (shown.length > 1 || title !== box.name ? box.name : null) ? <h3 data-box-subtitle={subtitle ? "" : undefined} className="title-caps t-sub tracking-[0.1em] text-white">{subtitle ?? box.name}</h3> : null}
+          {text ?? box.description ? <p data-box-text={text ? "" : undefined} className="piece-text mt-3 max-w-3xl">{text ?? box.description}</p> : null}
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {(first && !expanded ? box.images.slice(0, first.length) : box.images).map((m, i) => (
               <li key={m.src}>

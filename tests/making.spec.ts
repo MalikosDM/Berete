@@ -44,7 +44,7 @@ test("the making-of of every piece: real media only, never an image of the ateli
 });
 
 /** Six capsules: the Inter ring, the VfB ring, the T-Serpent, the Butterfly chain, the panther, a piece from the stories. */
-const PAGES = ["campione-d-italia-2023-2024", "vfb-stuttgart-dfb-pokal-2025", "marcus-thuram-t-serpent-pendant", "michy-batshuayi-butterfly-pendant", "panther-champion-pendant", "samuel-ballet-jesus-piece"];
+const PAGES = ["campione-d-italia-2023-2024", "vfb-stuttgart-dfb-pokal-2025", "marcus-thuram-t-serpent-pendant", "skp-the-butterfly-effect", "losene-keita-black-panther", "samuel-ballet-jesus-piece"];
 
 for (const slug of PAGES) {
   test(slug + ": one scroll from the opening to its content, its real making-of, its amateur films last", async ({ page }, info) => {
@@ -155,7 +155,7 @@ test("the panther: the knockout, the open cage and the celebration follow one an
   const problems = watch(page);
   const phone = info.project.name !== "desktop";
   await skipIntro(page);
-  await page.goto("/fr/pieces/panther-champion-pendant", { waitUntil: "load" });
+  await page.goto("/fr/pieces/losene-keita-black-panther", { waitUntil: "load" });
   const world = page.locator("article[data-piece] > .universe[data-backdrop='keita']");
   await expect(world).toHaveCount(1);
   expect(BACKDROPS.keita!.sequence).toEqual(["keita-ko", "keita-cage", "keita-tribune"]);
@@ -187,7 +187,7 @@ test("the panther: the knockout, the open cage and the celebration follow one an
 test("asked for less motion: the panther shows the celebration, still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await skipIntro(page);
-  await page.goto("/pieces/panther-champion-pendant", { waitUntil: "load" });
+  await page.goto("/pieces/losene-keita-black-panther", { waitUntil: "load" });
   await expect(page.locator(".universe .u-backdrop[data-frame='2']")).toHaveAttribute("data-on", "", { timeout: 10_000 });
   await page.waitForTimeout(9000);
   await expect(page.locator(".universe .u-backdrop[data-frame='2']")).toHaveAttribute("data-on", "");

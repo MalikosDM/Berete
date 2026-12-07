@@ -25,7 +25,7 @@ const SCRATCH = "test-results/yoni2211-files";
 mkdirSync(SCRATCH, { recursive: true });
 const shot = (page: Page, name: string, full = false) => page.screenshot({ path: DIR + "/" + name + ".jpg", type: "jpeg", quality: 70, fullPage: full });
 const CAT = publicCatalogue(defaultCatalogue);
-const PENDANT = "michy-batshuayi-butterfly-pendant";
+const PENDANT = "skp-the-butterfly-effect";
 const CHAIN = "butterfly-chain";
 const ONLINE = /vercel\.app/.test(process.env.BASE_URL ?? "");
 

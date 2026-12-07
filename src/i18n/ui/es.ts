@@ -383,9 +383,10 @@ export const es: Messages = {
   atelier: {
     heroAlt: "Un taller de alta joyería en penumbra: un banco de madera iluminado por una lámpara de latón, sus herramientas y una bandeja de piedras; dos artesanos trabajando al fondo",
     philosophy: {
-      eyebrow: "Nuestra filosofía",
-      title: "Ninguna visión demasiado audaz, ningún detalle sin propósito.",
-      text: ["Berete trabaja con equipos de artesanos especializados.", "Juntos exploran nuevos engastes, nuevas construcciones y nuevos mecanismos, y llevan más lejos los límites de la alta joyería."],
+      eyebrow: "Más allá de lo esperado",
+      title: "Ninguna visión demasiado audaz. Ningún detalle sin propósito.",
+      text: ["Berete trabaja con equipos de artesanos especializados, explora nuevas posibilidades de engaste, de construcción y de mecanismos, y busca constantemente ir más allá de los límites convencionales de la joyería."],
+      signature: "No partimos de lo que ya se ha hecho. Partimos de lo que podría ser.",
     },
     engineering: {
       eyebrow: "Mecanismos",

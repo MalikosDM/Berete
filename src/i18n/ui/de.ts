@@ -394,9 +394,10 @@ export const de: Messages = {
   atelier: {
     heroAlt: "Ein Haute-Joaillerie-Atelier im Halbdunkel: eine Holzwerkbank im Licht einer Messinglampe, ihre Werkzeuge und ein Tablett mit Steinen; zwei Goldschmiede bei der Arbeit im Hintergrund",
     philosophy: {
-      eyebrow: "Unsere Philosophie",
-      title: "Keine Vision zu kühn, kein Detail ohne Sinn.",
-      text: ["Berete arbeitet mit Teams spezialisierter Kunsthandwerker.", "Gemeinsam erkunden sie neue Fassungen, neue Konstruktionen und neue Mechanismen und verschieben die Grenzen der Haute Joaillerie."],
+      eyebrow: "Jenseits des Erwarteten",
+      title: "Keine Vision zu kühn. Kein Detail ohne Sinn.",
+      text: ["Berete arbeitet mit Teams spezialisierter Kunsthandwerker, erkundet neue Möglichkeiten der Fassung, der Konstruktion und der Mechanik und sucht stets, die herkömmlichen Grenzen der Schmuckkunst zu überschreiten."],
+      signature: "Wir beginnen nicht mit dem, was schon gemacht wurde. Wir beginnen mit dem, was sein könnte.",
     },
     engineering: {
       eyebrow: "Mechanismen",

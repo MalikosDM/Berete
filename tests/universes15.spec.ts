@@ -21,7 +21,7 @@ const PUBLISHED = defaultCatalogue.pieces.filter((p) => p.published);
  */
 const UNIVERSES: { backdrop: string; preset: string; pieces: string[] }[] = [
   // The panther: since 21/11/2026 the night of his celebration (a sequence of three images, tests/making.spec.ts).
-  { backdrop: "keita", preset: "keita", pieces: ["panther-champion-pendant"] },
+  { backdrop: "keita", preset: "keita", pieces: ["losene-keita-black-panther"] },
   { backdrop: "bianconero", preset: "bianconero", pieces: ["kenan-yildiz-celebration-pendant"] },
   { backdrop: "serpent", preset: "serpent", pieces: ["marcus-thuram-t-serpent-pendant"] },
   // Since 21/11/2026 (feedback of Yoni): the Japanese night (the starry sky before; tests/yoni2111.spec.ts).

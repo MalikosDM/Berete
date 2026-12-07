@@ -14,7 +14,7 @@ import { skipIntro } from "./helpers";
 const SHOTS = join(homedir(), "Downloads/_verif-corrections-27-11/navigation");
 mkdirSync(SHOTS, { recursive: true });
 
-const BUTTERFLY = "michy-batshuayi-butterfly-pendant";
+const BUTTERFLY = "skp-the-butterfly-effect";
 const DRAGON = "kevin-schade-dragon-ball-pendant";
 
 type Entry = { slug: string; title: string };

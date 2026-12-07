@@ -48,7 +48,7 @@ const TOOL = join(ROOT, ".local", "bin", "cutout-mask");
  */
 export const MUSEE_BUSTS = {
   "kevin-schade-dragon-ball-pendant": "kevin-schade-dragon-ball-pendant/p20",
-  "michy-batshuayi-butterfly-pendant": "michy-batshuayi-butterfly-chain/p54",
+  "skp-the-butterfly-effect": "michy-batshuayi-butterfly-chain/p54",
   "the-safi-link": "the-safi-link/p07",
   "malik-tillman-cross-pendant": "malik-tillman-cross-pendant/p06",
   "baguette-cuban-chain": "baguette-cuban-chain/p05",

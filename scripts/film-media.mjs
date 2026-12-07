@@ -59,7 +59,7 @@ export const FILMS = [
   { slug: "kenan-yildiz-celebration-pendant", folder: "11", reveal: "11/v01", posterAt: { reveal: 6 } },
   { slug: "the-hand", folder: "12", reveal: "12/v01", posterAt: { reveal: 20.5 } },
   // The pendant of Michy Batshuayi (its chain is a piece of its own since 22/11/2026).
-  { slug: "michy-batshuayi-butterfly-pendant", folder: "23", reveal: "23/v04" },
+  { slug: "skp-the-butterfly-effect", folder: "23", reveal: "23/v04" },
   // The short edit of the finished pendant (32/v02 is the film of its delivery: the trunk, Noah Okafor and his friends).
   // Its image: the Swiss emblem lit among the diamonds, at 2.4 s (its film opens on black).
   { slug: "noah-okafor-jersey-pendant", folder: "32", reveal: "32/v03", posterAt: { reveal: 2.4 } },
@@ -72,7 +72,7 @@ export const FILMS = [
   { slug: "thorns-and-roses-crucifix", folder: "05", making: "05/v02", reveal: "05/v01" },
   // "Bouzou" (folder 14): the pendant of Loïs Openda (21/11/2026).
   { slug: "lois-openda-script-pendant", folder: "14", reveal: "14/v01" },
-  { slug: "panther-champion-pendant", folder: "19", making: "19/v01", reveal: "19/v02" },
+  { slug: "losene-keita-black-panther", folder: "19", making: "19/v01", reveal: "19/v02" },
   // The album "Jesus piece red ruby" of Yoni (folder 20): its studio film in HD, its making-of.
   { slug: "jesus-piece-red-flowers", folder: "20", making: "20/v01", reveal: "20/v02" },
   // The album "BRT-Flower" (folder 36, 20/11/2026): its studio film and its making-of, both in ProRes (31/v02 and 08/v15

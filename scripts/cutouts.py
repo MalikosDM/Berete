@@ -39,6 +39,13 @@ subject lifting (scripts/cutout-mask.swift), a transparent image whose edges fol
 - hug: a number of pixels (of a 3600 px photo): the jewel only within that distance of the outline of macOS (a lit backdrop behind
   it, a grey panel seen between its parts, is not kept as its edge).
 - solid: polygons of the photo known to be the jewel through and through (a face as dark as the background): opaque there.
+- enamel: {"areas": [polygons], "level": l, "smooth": px, "holes": f} (07/12/2026, the black enamel of the panther's belt): a part
+  of the jewel as black as the studio, lost by macOS and eaten by the defringe. On a background clipped to pure black its own faint
+  light draws its outline: inside the areas (rough polygons whose border runs in the black or deep inside the jewel, never along
+  its edge), every pixel lighter than l is the jewel (its holes smaller than f of the jewel's box filled: its darkest
+  reflections), its edge where its light falls to half the light of the jewel just inside it, that outline smoothed over px pixels
+  of a 3600 px photo (the steps of the compression in its darkest bevels); there it replaces the outline of macOS and of the
+  defringe, its colours those of the photo unmixed against the black. The floor still applies.
 - lift: {"areas": [polygons], "amount": a, "soften": px} (28/11/2026): in those areas the darkest tones lifted a little (a black
   pixel gains a, a pixel lit at 0.5 or more nothing; the colour of the pixel kept, its own hue), and the outline softened there
   (a Gaussian of soften pixels of a 3600 px photo on the alpha near the outside): a dark face against a bright backdrop no
@@ -222,7 +229,7 @@ def polygon_mask(areas, h, w):
     return poly
 
 
-def cutout(work, mask_path, mode, solo=False, stones=False, ring=False, floor=None, fill=False, level=None, neutral=False, seed=None, keep_edge=False, cut=None, near_colour=False, fade_at=None, clear=None, holes=None, largest=False, peel=None, edge_px=None, defringe_on=True, drop=None, harden=None, solid_areas=None, lift=None, hug=None):
+def cutout(work, mask_path, mode, solo=False, stones=False, ring=False, floor=None, fill=False, level=None, neutral=False, seed=None, keep_edge=False, cut=None, near_colour=False, fade_at=None, clear=None, holes=None, largest=False, peel=None, edge_px=None, defringe_on=True, drop=None, harden=None, solid_areas=None, lift=None, hug=None, enamel=None):
     img = cv2.cvtColor(cv2.imread(work, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
     h, w = img.shape[:2]
     m = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
@@ -437,6 +444,53 @@ def cutout(work, mask_path, mode, solo=False, stones=False, ring=False, floor=No
             line = np.interp(np.arange(w) / max(w - 1, 1), [p[0] for p in pts], [p[1] for p in pts]) * h
             inside = inside * np.clip(line[None, :] - np.arange(h, dtype=np.float32)[:, None], 0, 1)
         alpha = np.maximum(alpha, inside)
+    raised = None
+    if enamel:
+        # A part of the jewel as black as the studio (the black enamel of a belt): on a background clipped to pure black, its own
+        # faint light draws its outline (never a polygon). Its region: every pixel whose light rises above level, its small holes
+        # filled. Its edge: where its light falls to half the light of the jewel just inside it (a blurred step is half way at its
+        # true edge: no dark haze of its defocus kept around it). That outline then smoothed over `smooth` pixels (of a 3600 px
+        # photo): the steps of the compression in its darkest bevels go, its corners barely rounded. Only inside its areas, the
+        # floor still applied.
+        lev = float(enamel.get("level", 0.02))
+        sm = float(enamel.get("smooth", 10)) * s
+        lum_s = cv2.GaussianBlur(lum, (0, 0), 1.5 * s + 0.2)
+        region = (lum_s > lev).astype(np.uint8)
+        ys, xs = np.nonzero(alpha > 0.5)
+        box = (ys.max() - ys.min() + 1) * (xs.max() - xs.min() + 1) if len(ys) else h * w
+
+        def filled(m):
+            # Its darkest reflections, holes smaller than a share of the jewel's box, filled (never the background seen between
+            # two parts of the jewel, larger).
+            n, labels, stats, _ = cv2.connectedComponentsWithStats(1 - m, connectivity=4)
+            small = np.zeros(n, bool)
+            for i in range(1, n):
+                x, y, bw, bh, area = stats[i]
+                small[i] = area < float(enamel.get("holes", 0.002)) * box and not (x == 0 or y == 0 or x + bw >= w or y + bh >= h)
+            return m | small[labels].astype(np.uint8)
+
+        region = filled(region)
+        R = 8 * s
+        dist = cv2.distanceTransform(region, cv2.DIST_L2, 3)
+        deep = (dist > R).astype(np.float32)
+        yl, den = local_mean(lum_s, deep, 2 * R + 0.5)
+        yl2, den2 = local_mean(lum_s, deep, 6 * R + 0.5)
+        yl = np.where(den > 0.03, yl, np.where(den2 > 0.01, yl2, 0.1))
+        inside = (((lum_s > np.maximum(lev, 0.5 * yl)) | (dist > R)) & (region > 0)).astype(np.uint8)
+        inside = filled(inside)
+        inside = (cv2.GaussianBlur(inside.astype(np.float32), (0, 0), sm) > 0.5).astype(np.uint8)
+        inside = cv2.morphologyEx(inside, cv2.MORPH_OPEN, disk(0.5 * sm))
+        e = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), 0.6 * s + 0.2)
+        if floor is not None:
+            pts = [[0, floor], [1, floor]] if isinstance(floor, (int, float)) else sorted(floor)
+            line = np.interp(np.arange(w) / max(w - 1, 1), [p[0] for p in pts], [p[1] for p in pts]) * h
+            e = e * np.clip(line[None, :] - np.arange(h, dtype=np.float32)[:, None], 0, 1)
+        # Inside its areas this outline replaces the one of macOS and of the defringe (both made for a jewel lighter than the
+        # background: teeth of noise and a dark haze along the enamel): on pure black, a pixel is as opaque as its light is near
+        # the light of the jewel next to it, its colour that light unmixed against the black (below), for the gold plates too.
+        zone = cv2.GaussianBlur(polygon_mask(enamel.get("areas"), h, w).astype(np.float32), (0, 0), 2 * s + 0.3)
+        alpha = alpha * (1 - zone) + e * zone
+        raised = zone > 0.02
     alpha[alpha < 0.02] = 0
 
     # Colours without the background (unpremultiplied against it).
@@ -455,6 +509,9 @@ def cutout(work, mask_path, mode, solo=False, stones=False, ring=False, floor=No
     if fix is not None:
         # The edge redrawn: its colour is the jewel's next to it (never the black behind), its own where it is as bright.
         band, local, t = fix
+        if raised is not None:
+            # The enamel added after the defringe keeps its own colours (unmixed against the black), never the jewel's nearby.
+            band = band & ~raised
         fg = np.where(band[..., None], np.clip(local * (1 - t[..., None]) + fg * t[..., None], 0, 1), fg)
     if solid_areas:
         # Where the jewel was made opaque, its own colours (the photo), not unmixed against a background it does not show.
@@ -540,7 +597,7 @@ def main():
         if job.get("mode") == "png":
             out, report = as_is(job["work"])
         else:
-            out, report = cutout(job["work"], job["mask"], job.get("mode", "mask"), job.get("solo", False), job.get("stones", False), job.get("ring", False), job.get("floor"), job.get("fill", False), job.get("level"), job.get("neutral", False), job.get("seed"), job.get("keepEdge", False), job.get("cut"), job.get("near", False), job.get("fadeAt"), job.get("clear"), job.get("holes"), job.get("largest", False), job.get("peel"), job.get("edge"), job.get("defringe", True), job.get("drop"), job.get("harden"), job.get("solid"), job.get("lift"), job.get("hug"))
+            out, report = cutout(job["work"], job["mask"], job.get("mode", "mask"), job.get("solo", False), job.get("stones", False), job.get("ring", False), job.get("floor"), job.get("fill", False), job.get("level"), job.get("neutral", False), job.get("seed"), job.get("keepEdge", False), job.get("cut"), job.get("near", False), job.get("fadeAt"), job.get("clear"), job.get("holes"), job.get("largest", False), job.get("peel"), job.get("edge"), job.get("defringe", True), job.get("drop"), job.get("harden"), job.get("solid"), job.get("lift"), job.get("hug"), job.get("enamel"))
         if out is not None:
             Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA").save(job["out"], compress_level=3)
         print(json.dumps({"out": job["out"], **report}), flush=True)

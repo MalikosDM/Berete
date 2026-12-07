@@ -94,6 +94,13 @@ const PREVIEW = previewArg ? previewArg.slice(10) : null;
  *   tones are lifted a little (amount: the most added to a black pixel, 0.1 = a tenth of white; a pixel lit at 0.5 or more
  *   is untouched, so the glints of the stones and the colours stay), and the outline there is softened over soften pixels
  *   of a 3600 px photo (a dark face against a bright backdrop no longer reads as a black contour).
+ * - enamel: { areas: [polygons], level, smooth, holes } (07/12/2026, the black enamel of the panther's belt): a part of the jewel
+ *   as black as the studio, missed by macOS and eaten by the defringe. On a background clipped to pure black its own faint light
+ *   draws its outline: inside the areas (rough polygons whose border lies in the black or deep inside the jewel, never along its
+ *   edge) every pixel lighter than level (0.02 by default) is the jewel, its small holes filled (holes: a share of its box), its
+ *   edge where its light falls to half the light of the jewel just inside it, that outline smoothed over smooth pixels of a 3600 px
+ *   photo (10 by default: the steps of the compression in its darkest bevels go); its colours those of the photo unmixed against
+ *   the black. The floor still applies.
  * - level (on black): the least light kept, so that a dim surface in the shadow does not stay as a grey smudge. clear: a
  *   light level: the black seen through the gaps of a chain, filled by macOS, cleared (a jewel without black parts).
  *   near (mode "luma"): the colour of a half-transparent edge taken from the jewel next to it, not brightened. holes: a
@@ -121,7 +128,7 @@ const VIEWS = {
   // the neck of the bust: cut below that place.
   // p68, the pendant alone: from its photo at full resolution (cropped on the pendant), so that its 1600 px file comes
   // from a cutout twice as large.
-  "michy-batshuayi-butterfly-pendant": [
+  "skp-the-butterfly-effect": [
     { id: "p54", kind: "face", from: "hd:23/p54", mode: "luma", cut: { top: 0.26 } },
     { id: "p68", kind: "detail", from: "hd:23/p68", crop: [0, 0.2, 1, 0.88] },
   ],
@@ -318,8 +325,26 @@ const VIEWS = {
     { id: "p16", kind: "profile", from: "hd:22/p16" },
   ],
   // The panther of Lasana Keita (folder 19), cut out at last (27/11/2026): standing on a mirror, cut where it stands (floor).
-  "panther-champion-pendant": [
-    { id: "p10", kind: "face", from: "hd:19/p10", solo: true, floor: 0.7 },
+  // p10 redone on 07/12/2026 (Yoni: « vraiment mal détourée »): its belt is black enamel on the black studio, macOS saw only half
+  // of it and the old floor (0.7) cut the bottom of the LASANA plate and of the belt. Now the whole jewel kept by its light (whole),
+  // cut only where the tip of the plate touches its reflection (floor 0.7435, measured column by column: the tip ends at 0.7405,
+  // the reflection starts at 0.75), the belt drawn by its own faint light (enamel) inside a rough polygon around it: the left end
+  // under the paw, the bottom, the right end; the border of the polygon runs in the black or inside the panther, the paw and the
+  // body of the panther keep the edge of the defringe. From the loupe copy of the site (2134 x 3200, the external disk was not
+  // connected): "hd:19/p10" gives the same with the same fractions when the disk is there.
+  "losene-keita-black-panther": [
+    {
+      id: "p10",
+      kind: "face",
+      from: "/media/hd/panther-champion-pendant/p10.loupe.c5a9fa410c.webp",
+      whole: true,
+      solo: true,
+      floor: 0.7435,
+      enamel: {
+        level: 0.025,
+        areas: [[[0.115, 0.76], [0.115, 0.622], [0.135, 0.622], [0.15, 0.605], [0.16, 0.57], [0.18, 0.535], [0.22, 0.51], [0.3, 0.495], [0.4, 0.5], [0.55, 0.5], [0.62, 0.5], [0.7, 0.505], [0.8, 0.512], [0.885, 0.527], [0.93, 0.533], [0.93, 0.76]]],
+      },
+    },
     { id: "p09", kind: "back", from: "hd:19/p9", solo: true, floor: 0.8 },
   ],
   // The L of Deniz Undav (folder 38), cut out at last (27/11/2026): macOS lifts its cherub only, so the whole jewel is kept by
@@ -679,7 +704,7 @@ for (const [slug, views] of Object.entries(VIEWS)) {
   await writeFile(
     jobFile,
     JSON.stringify(
-      jobs.map(({ view, work, mask, out, mode }) => ({ work, mask, out, mode, solo: !!view.solo, stones: !!view.stones, ring: !!(view.ring || view.whole), fill: view.fill ?? false, floor: view.floor ?? null, level: view.level ?? null, neutral: !!view.neutral, seed: view.seed ?? null, keepEdge: view.keepEdge ?? false, cut: view.cut ?? null, near: !!view.near, fadeAt: view.fadeAt ?? null, clear: view.clear ?? null, holes: view.holes ?? null, largest: !!view.largest, peel: view.peel ?? null, edge: view.edge ?? null, defringe: view.defringe ?? true, drop: view.drop ?? null, harden: view.harden ?? null, solid: view.solid ?? null, lift: view.lift ?? null, hug: view.hug ?? null })),
+      jobs.map(({ view, work, mask, out, mode }) => ({ work, mask, out, mode, solo: !!view.solo, stones: !!view.stones, ring: !!(view.ring || view.whole), fill: view.fill ?? false, floor: view.floor ?? null, level: view.level ?? null, neutral: !!view.neutral, seed: view.seed ?? null, keepEdge: view.keepEdge ?? false, cut: view.cut ?? null, near: !!view.near, fadeAt: view.fadeAt ?? null, clear: view.clear ?? null, holes: view.holes ?? null, largest: !!view.largest, peel: view.peel ?? null, edge: view.edge ?? null, defringe: view.defringe ?? true, drop: view.drop ?? null, harden: view.harden ?? null, solid: view.solid ?? null, lift: view.lift ?? null, hug: view.hug ?? null, enamel: view.enamel ?? null })),
     ),
   );
   const py = spawnSync("python3", [join(ROOT, "scripts", "cutouts.py"), jobFile], { encoding: "utf8", maxBuffer: 1 << 24 });

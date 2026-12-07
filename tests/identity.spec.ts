@@ -74,10 +74,10 @@ test("the drafts made from Yoni's photos are published (20/11/2026): each with i
     expect(piece!.gallery.length + 1, slug + " has its photos").toBeGreaterThanOrEqual(2);
     // (The panther is the piece of the fighter of the circle, Losene Keita: linked on 23/11/2026; BRT Flowers, since 24/11/2026
     // the sheet of the twisted chain of Kevin Schade, is linked to him.)
-    const linked: Record<string, string[]> = { "panther-champion-pendant": ["keita-losene"], "brt-flower-chain": ["kevin-schade"] };
+    const linked: Record<string, string[]> = { "losene-keita-black-panther": ["keita-losene"], "brt-flower-chain": ["kevin-schade"] };
     expect(piece!.people, slug + " linked to no page of a person").toEqual(linked[slug] ?? []);
     // Made for a private collector, but the panther: made for Losene Keita (the album of Yoni, 20/11/2026).
-    if (slug === "panther-champion-pendant") expect(piece!.client).toBe("Losene Keita");
+    if (slug === "losene-keita-black-panther") expect(piece!.client).toBe("Losene Keita");
     else expect(piece!.clientPublic, slug).toBe(false);
     // Never the first names engraved on the back of N14.
     expect(piece!.title + " " + piece!.line + " " + piece!.story, slug).not.toMatch(/Nathalie|José|Jose\b|Loan|Elya|Annie/i);
@@ -272,7 +272,7 @@ test("entering the world: the AI backdrop, the title typography, a cinematic ent
   const cases: [slug: string, backdrop: string][] = [
     // Since 20/11/2026: its own world, the Genkidama (tests/capsules.spec.ts).
     ["kevin-schade-dragon-ball-pendant", "genkidama-v1"],
-    ["michy-batshuayi-butterfly-pendant", "butterfly"],
+    ["skp-the-butterfly-effect", "butterfly"],
     // (24/11/2026: the versions v2 of the victories of Inter and VfB, INTER_VICTORY and VFB_VICTORY of src/data/themes.ts.)
     ["campione-d-italia-2023-2024", INTER_VICTORY],
     ["vfb-stuttgart-dfb-pokal-2025", VFB_VICTORY],

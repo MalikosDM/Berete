@@ -193,6 +193,7 @@ export const CODE_SCENES = {
   "octagon-gallery": { name: "La galerie octogonale : arches de pierre noire, lumière froide à gauche, rose à droite, sol miroir" },
   "as-signature": { name: "La signature : étude architecturale en diamants (chevrons des baguettes et silhouette en pointe, en traits de lumière)" },
   "safe-link": { name: "Le monde de la Safi Link : enfilade d'arches en marquise, reflets or rose, rosace de pétales, sol miroir" },
+  "family-bond": { name: "Le lien de la famille : six lumières sur un cercle autour du médaillon, anneau cannelé de l'héritage, pénombre chaude" },
 } as const;
 export type CodeSceneKind = keyof typeof CODE_SCENES;
 export const isCodeScene = (value: unknown): value is CodeSceneKind => typeof value === "string" && Object.prototype.hasOwnProperty.call(CODE_SCENES, value);
@@ -436,6 +437,17 @@ THEME_PRESETS["as-signature"] = {
 THEME_PRESETS["safe-link"] = {
   name: "Le monde de la Safi Link : arches en marquise, or rose, rosace (la chaîne signature)",
   theme: { base: "#050405", tint: "#140d0c", glow: "#f4c4b0", texture: "grain", light: "halo", font: "maison", backdrop: "safe-link", entrance: "glint", effects: ["dust", "jewel-sheen"], mark: "" },
+};
+
+// 7/12/2026 (Yoni, of the FAM medallion of Tanguy Nianzou: « a completely new visual universe… family, unity and legacy, without
+// using literal roses… intimate, refined and emotionally meaningful, without unnecessary visual effects »): drawn in code
+// (src/components/universe/FamilyBond.tsx), around the medallion itself: six soft lights on a circle (six lives: its six marquise
+// diamonds), joined by fine rose-gold arcs into one unbroken circle (one bond), breathing one after the other; farther out a
+// fluted band in the dark (the fluted border of the medallion, its legacy) and the faint rings of the generations; a warm light
+// behind the medallion, a little haze. No flower, no petal, nothing that turns. Replaces the roses.
+THEME_PRESETS["fam-family"] = {
+  name: "Le lien de la famille : six lumières, un cercle, l'héritage (Tanguy Nianzou, médaillon FAM)",
+  theme: { base: "#060404", tint: "#1a100d", glow: "#f0c2a6", texture: "grain", light: "halo", font: "maison", backdrop: "family-bond", entrance: "ignite", effects: ["jewel-warm"], mark: "" },
 };
 
 export const DEFAULT_PRESET = "maison";

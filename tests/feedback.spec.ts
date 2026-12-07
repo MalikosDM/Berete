@@ -132,7 +132,7 @@ test("Créations: four pieces on a row, a smaller title, two columns on a phone"
 });
 
 /** The pieces of the feedback, and three other capsules. */
-const CAPSULES = ["sirius", "brt-flower-chain", "deniz-undav-l-pendant", "marcus-thuram-ruby-t-necklace", "campione-d-italia-2023-2024", "noah-okafor-oka-pendant", "michy-batshuayi-butterfly-pendant"];
+const CAPSULES = ["sirius", "brt-flower-chain", "deniz-undav-l-pendant", "marcus-thuram-ruby-t-necklace", "campione-d-italia-2023-2024", "noah-okafor-oka-pendant", "skp-the-butterfly-effect"];
 
 for (const slug of CAPSULES) {
   test(slug + ": a discreet opening, smaller photos of the details, its atelier playing by itself", async ({ page }, info) => {

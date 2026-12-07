@@ -151,7 +151,7 @@ test("the magnifying glass: none over the page; a photo opened large zooms where
   await expect(page.locator("[data-lightbox]")).toBeVisible();
   await page.keyboard.press("Escape");
   // A film opened large has no magnifying glass.
-  await open(page, "/pieces/michy-batshuayi-butterfly-pendant");
+  await open(page, "/pieces/skp-the-butterfly-effect");
   const film = page.locator("[data-every-angle] [data-angle][data-angle-type='video'] button").first();
   if ((await film.count()) > 0) {
     if ((await page.locator("[data-angle-more]").count()) > 0) await page.locator("[data-angle-more]").click();

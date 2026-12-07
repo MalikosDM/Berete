@@ -56,7 +56,7 @@
     "note": ""
    }
   ],
-  "michy-batshuayi-butterfly-pendant": [
+  "skp-the-butterfly-effect": [
    {
     "id": "p54",
     "kind": "face",
@@ -1449,21 +1449,21 @@
     "note": ""
    }
   ],
-  "panther-champion-pendant": [
+  "losene-keita-black-panther": [
    {
     "id": "p10",
     "kind": "face",
     "width": 1600,
-    "height": 1735,
+    "height": 1836,
     "widths": [
      480,
      960,
      1600
     ],
-    "version": "b72e9367af",
+    "version": "d26de256a7",
     "cut": null,
     "clean": true,
-    "source": "Dossiers icloud/19 Pendentif tete animal/19 Pendentif tete animal - 10.jpg",
+    "source": "site /media/hd/panther-champion-pendant/p10.loupe.c5a9fa410c.webp",
     "note": ""
    },
    {

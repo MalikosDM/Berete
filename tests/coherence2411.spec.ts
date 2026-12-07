@@ -82,10 +82,11 @@ test("one word for each thing: the menu, the pages named by it, the contact in t
 
 test("the names: Losene Keita, the pieces without « — Pendant », in French the words agree with the piece", async ({ page }) => {
   await skipIntro(page);
-  await page.goto("/pieces/panther-champion-pendant");
+  await page.goto("/pieces/losene-keita-black-panther");
   await expect(page.locator("#piece-title")).toHaveText(/Losene Keita/i);
   const body = await page.locator("main").innerText();
-  expect(body).not.toMatch(/Lasana|Keita Losene/);
+  // (7/12/2026) Lasana is the name of his son in Yoni's text: only the wrong names of the fighter are refused.
+  expect(body).not.toMatch(/Lasana Keita|Keita Losene/);
   await page.goto("/pieces/the-hand");
   await expect(page.locator("#piece-title")).toHaveText(/^The Hand$/i);
   await page.goto("/fr/pieces/kevin-schade-dragon-ball-pendant");

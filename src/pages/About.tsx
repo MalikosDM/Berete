@@ -77,7 +77,7 @@ export default function About() {
               const quotePhoto = q >= 0 ? (quotes[q] ?? null) : null;
               return (
                 <Fragment key={i}>
-                  <li data-house-chapter={i + 1} className="grid gap-6 border-t border-white/12 py-10 lg:grid-cols-12 lg:gap-12 lg:py-14">
+                  <li data-house-chapter={i + 1} className="grid gap-8 border-t border-white/12 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
                     <div className="lg:col-span-4">
                       <span aria-hidden="true" className="text-rose-gold block font-display text-3xl font-light leading-none lg:text-4xl">
                         {String(i + 1).padStart(2, "0")}
@@ -85,25 +85,25 @@ export default function About() {
                       <h3 className="title-caps mt-4 t-sub leading-[1.25] tracking-[0.1em] text-white [text-wrap:balance]">{chapter.title}</h3>
                       <HousePhoto photo={photo} alt={chapter.title} className="mt-7 max-w-xs" />
                     </div>
-                    <div className="max-w-2xl space-y-4 lg:col-span-7 lg:col-start-6">
+                    <div className="max-w-2xl space-y-5 lg:col-span-7 lg:col-start-6">
                       {chapter.paragraphs.map((paragraph, k) => (
                         <Reveal key={k} delay={Math.min(k, 3) * 0.04}>
-                          <p className={"text-base leading-relaxed " + (k === 0 ? "text-white" : "text-bone")}>{paragraph}</p>
+                          <p className={"text-base leading-[1.8] " + (k === 0 ? "text-white" : "text-bone")}>{paragraph}</p>
                         </Reveal>
                       ))}
                     </div>
                   </li>
                   {quote ? (
-                    <li data-house-quote={q + 1} className="border-t border-white/12 py-12 lg:py-16">
+                    <li data-house-quote={q + 1} className="border-y border-rose-light/30 bg-white/[0.025] py-20 sm:py-24 lg:py-32">
                       <div className={"grid gap-12 " + (quotePhoto ? "lg:grid-cols-12 lg:items-center lg:gap-16" : "")}>
-                        <figure className={quotePhoto ? "lg:col-span-7" : "mx-auto max-w-5xl text-center"}>
+                        <figure className={quotePhoto ? "lg:col-span-7" : "mx-auto max-w-4xl px-2 text-center"}>
                           <p className="eyebrow">{t.about.quoteNumber(q + 1, quote.label)}</p>
-                          <blockquote className="mt-5">
-                            <p className="font-display t-lead font-light italic leading-[1.25] text-white [text-wrap:balance]">
+                          <blockquote className="mt-7">
+                            <p data-house-quote-text className="font-display text-[1.625rem] font-light italic leading-[1.3] text-white [text-wrap:balance] sm:text-[2rem] lg:text-[2.25rem]">
                               {t.about.quoted(quote.text)}
                             </p>
                           </blockquote>
-                          <figcaption className={"mt-6 flex items-center gap-4 text-base uppercase tracking-[0.2em] text-rose-light lg:text-[0.75rem] " + (quotePhoto ? "" : "justify-center")}>
+                          <figcaption className={"mt-8 flex items-center gap-4 text-base uppercase tracking-[0.2em] text-rose-light lg:text-[0.75rem] " + (quotePhoto ? "" : "justify-center")}>
                             <span className="rule-rose w-12" aria-hidden="true" />
                             {house.name}
                           </figcaption>

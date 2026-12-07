@@ -67,7 +67,7 @@ export const SUBCATEGORIES: SubCategory[] = [
     name: "Celebration Pendants",
     intro: "The goal celebrations of the players, sculpted in diamonds: a gesture on the pitch, kept for good.",
     hero: "kenan-yildiz-celebration-pendant",
-    pieces: ["kenan-yildiz-celebration-pendant", "noah-okafor-jersey-pendant", "kevin-schade-dragon-ball-pendant", "panther-champion-pendant"],
+    pieces: ["kenan-yildiz-celebration-pendant", "noah-okafor-jersey-pendant", "kevin-schade-dragon-ball-pendant", "losene-keita-black-panther"],
   },
   {
     parent: "pendant",

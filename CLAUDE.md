@@ -170,6 +170,37 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « tous les messages écrits de Yoni (34 documents) » — état au 07/12/2026
+- Sources : `.local/messages-yoni/` (`Y.rtf` à `Y copie 33.rtf`, réunis dans `TOUT-messages-yoni.txt`) et 5 points de Malik du 07/12.
+      Registre : partie « Messages écrits de Yoni » en fin de `docs/demandes-yoni.md`. Captures en ligne :
+      `~/Downloads/_verif-messages-yoni/captures/` (`.local/scripts/shots-messages.mjs`, 1440, 2560, iPhone), planches par document.
+- [x] **The Art of Setting** (Y copie 31, `src/data/artOfSetting.ts`, `src/pages/ArtOfSetting.tsx`) : 12 techniques dans l'Atelier (vraie
+      macro, nom officiel, sa phrase), une page chacune `/atelier/art-of-setting/<technique>` (au plan du site), « CREATIONS FEATURING THIS
+      SETTING », « EXPLORE THE CREATION ». Les noms écrits dans Composition et The Art of Detail deviennent des liens (`SettingText.tsx`,
+      `settingMatches`) : **dans les traductions, les noms officiels restent en anglais** (« Phantom Setting »…), sinon pas de lien.
+      Renommés partout : Invisible → Phantom, chevrons → Phantom Weave, Prong → Claw.
+- [x] **SKP — The Butterfly Effect** (adresse `skp-the-butterfly-effect`), **N°14 — Astralis** (v07 supprimé partout), **Losene Keita —
+      Black Panther** (`losene-keita-black-panther`, ancienne adresse en 301), **FAM 1** (univers « fam-family » fait en code, plus aucun
+      univers de roses sur le site ; ni Atelier ni Cercle) : textes de Yoni mot pour mot (`YONI` de `src/data/yoni2711.ts`), ordre de ses
+      pages, `HERO_LINES` (sous-titre, dédicace, ligne technique), photos qu'il nomme (`EXPLAIN`, `OVERVIEW` de `src/data/magazine.ts`,
+      `inset` = petite 2e photo d'un détail), recadrages `scripts/messages-yoni-media.mjs`.
+- [x] Dragon Ball : « Not power taken, but power entrusted. » en citation à la fin de la Vision (`VISION_QUOTE`). T9 : The Evolution
+      of a Signature = les 5 T de Marcus en galerie (3 photos, la 4e liée à sa page) ; Every Angle face, trois-quarts, profil, gros plan.
+- [x] Y copie 2 : accueil « THE ART OF INDIVIDUALITY » / « Where Diamond Heritage Meets Contemporary Culture » / « EXPLORE THE
+      CREATIONS » au pied du musée, modifiables dans l'admin (3 blocs de « Textes de l'accueil », `OPENING_*` de `src/data/homeTexts.ts`) ;
+      Atelier « BEYOND THE EXPECTED » + sa phrase signature ; The House : citations plus grandes et encadrées, chapitres plus aérés.
+- [x] Relecture des 24 autres documents : « WATCH THE MAKING OF » en bas des pièces ; ordres finaux du maillot, de l'OKA et de
+      l'octogone (sections en trop retirées) ; « Noah Okafor — NO Octagon Pendant » ; composition du maillot réduite à sa liste finale.
+- [x] **La pièce de l'ouverture à la même taille sur tous les ordinateurs** (sur un grand écran elle rapetissait : le Genki Dama à un
+      cinquième de la hauteur en 2560 × 1440) : l'ouverture fait la hauteur de l'écran et ses marges suivent sa hauteur (`--o` de
+      `src/index.css`, un soixantième de l'écran, 16 px au moins) ; référence 1440 × 900. `tests/piece-scale.spec.ts` : toutes les pièces à
+      1280, 1440, 1920, 2560 et 3840 px, même part de l'écran (±12 %), entière, jamais sous le menu ni sous les mots.
+- Tests : `tests/messages-yoni.spec.ts`, `tests/fam-universe.spec.ts`, `tests/piece-scale.spec.ts` (ordinateur, iPhone) ; `contenus2711`,
+      `accueil2811`, `capsules`, `coherence2411`, `corrections2711`, `retours2811` mis à jour.
+- [ ] Yoni : vidéo de la remise à Keita ; photos de « The Original T » et « The T with a Rose-Gold Hand » ; accord de Tanguy Nianzou
+      (Cercle) ; vidéo du ballon de l'OKA qui tourne ; photo trois-quarts de l'AS ; la pièce de « Y copie 17 » ; le studio IA à 49 € (Y
+      copie 3) ou non ; chiffres de la Safi Link confirmés ; relire les traductions.
+
 ## Passe « finitions du 06/12 » (relecture de Malik des 43 pages et de tout le site) — état au 06/12/2026
 - [x] **The House, jamais deux fois la même photo** (`housePagePhotos` de `src/data/house.ts`) : portrait, puis chaque chapitre, puis sa
       citation ; une photo déjà montrée plus haut (même fichier ou même séance : `HOUSE_SITTINGS`) laisse sa place vide. Chapitres avec

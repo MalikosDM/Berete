@@ -1,3 +1,4 @@
+import SettingText from "@/components/SettingText";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Play, ZoomIn } from "lucide-react";
@@ -49,7 +50,7 @@ export default function MagazineGallery({
   const [expanded, setExpanded] = useState(false);
   const items = ordered ? given : strongestFirst(given);
   const mag = magazineOf(piece, english, items, { lang: locale, ordered, sameViews, extra });
-  const all = [...mag.overview, ...mag.blocks.map((b) => b.item), ...mag.rest];
+  const all = [...mag.overview, ...mag.blocks.flatMap((b) => (b.inset ? [b.item, b.inset] : [b.item])), ...mag.rest];
   if (all.length === 0) return null;
   // Only the captions Yoni wrote in the admin are shown (under the photo and full screen); the others stay in the alt texts.
   const captionShown = (item: MediaItem) => (ownCaption(english, item.src) ? (angleOf(piece, item.src)?.title.trim() ?? "") : "");
@@ -70,7 +71,7 @@ export default function MagazineGallery({
   const more = mag.rest.length > 0 ? (
     <div className="mt-10 lg:mt-12">
       {expanded ? (
-        <Grid items={mag.rest} first={mag.overview.length + mag.blocks.length + 1} onOpen={show} nameOf={nameOf} captionOf={captionShown} rest />
+        <Grid items={mag.rest} first={mag.overview.length + mag.blocks.reduce((n, b) => n + (b.inset ? 2 : 1), 0) + 1} onOpen={show} nameOf={nameOf} captionOf={captionShown} rest />
       ) : (
         <div className="flex justify-center">
           <button type="button" onClick={() => setExpanded(true)} data-angle-more data-cta className="btn-primary">
@@ -123,11 +124,12 @@ export default function MagazineGallery({
                 const photoCols = b.big ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
                 return (
                   <li key={b.item.src} data-magazine-block={i + 1} data-big={b.big ? "" : undefined} data-angle={mag.overview.length + i + 1} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-12">
+                    <div className={"relative aspect-[4/5] sm:w-full " + (b.big ? "w-full " : "w-3/4 ") + photoCols + (flip ? "justify-self-end sm:order-2 " + (b.big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}>
                     <button
                       type="button"
                       onClick={(e) => show(b.item, e)}
                       data-magazine-photo
-                      className={"group relative block aspect-[4/5] cursor-zoom-in overflow-hidden bg-ink sm:w-full " + (b.big ? "w-full " : "w-3/4 ") + photoCols + (flip ? "justify-self-end sm:order-2 " + (b.big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}
+                      className="group absolute inset-0 block cursor-zoom-in overflow-hidden bg-ink"
                       aria-label={t.gallery.open(nameOf(b.item))}
                     >
                       <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
@@ -142,11 +144,25 @@ export default function MagazineGallery({
                         <ZoomIn className="size-4" aria-hidden="true" />
                       </span>
                     </button>
+                    {/* A second photo in its corner (the clasp beside the reverse of FAM 1, the SKP logo beside its reverse), small,
+                        opening large on its own (Yoni, 07/12/2026). */}
+                    {b.inset ? (
+                      <button
+                        type="button"
+                        onClick={(e) => show(b.inset!, e)}
+                        data-detail-inset={fileBase(b.inset.src)}
+                        className={"absolute top-3 block aspect-square w-[34%] cursor-zoom-in overflow-hidden border border-rose-light/45 bg-ink shadow-[0_0_28px_rgba(0,0,0,0.7)] transition-colors hover:border-rose-light " + (flip ? "start-3" : "end-3")}
+                        aria-label={t.gallery.open(nameOf(b.inset))}
+                      >
+                        <MediaView item={b.inset} alt={nameOf(b.inset)} fit="cover" sizes="(max-width: 639px) 26vw, 14rem" frame={1} />
+                      </button>
+                    ) : null}
+                    </div>
                     <div data-magazine-text className={"self-center " + (b.big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (b.big ? "" : "lg:col-start-2") : "sm:order-2 " + (b.big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8"))}>
                       {b.texts.map((x, k) => (
                         <div key={k} className={k > 0 ? "mt-6" : ""}>
                           {x.title ? <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{x.title}</h3> : null}
-                          <p className={"piece-text whitespace-pre-line " + (x.title ? "mt-3" : "")}>{x.text}</p>
+                          <p className={"piece-text whitespace-pre-line " + (x.title ? "mt-3" : "")}><SettingText text={x.text} /></p>
                         </div>
                       ))}
                     </div>
@@ -170,7 +186,7 @@ export default function MagazineGallery({
                     ) : (
                       <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{d.title}</h3>
                     )}
-                    <p className="mt-2 text-base text-bone">{d.text}</p>
+                    <p className="mt-2 text-base text-bone"><SettingText text={d.text} /></p>
                   </li>
                 );
               })}

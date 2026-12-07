@@ -3680,7 +3680,7 @@
         "onBlack": false
       }
     },
-    "panther-champion-pendant": {
+    "losene-keita-black-panther": {
       "p10": {
         "type": "image",
         "src": "/media/hd/panther-champion-pendant/p10.webp",
@@ -3807,15 +3807,6 @@
         "width": 1440,
         "height": 2160,
         "onBlack": true
-      },
-      "v07": {
-        "type": "video",
-        "src": "/media/hd/celestial-initial-medallion/v07.mp4",
-        "poster": "/media/hd/celestial-initial-medallion/v07-poster.webp",
-        "width": 720,
-        "height": 1280,
-        "duration": 12,
-        "audio": false
       },
       "p01": {
         "type": "image",
@@ -5393,7 +5384,7 @@
         "light": false
       }
     },
-    "michy-batshuayi-butterfly-pendant": {
+    "skp-the-butterfly-effect": {
       "reveal": {
         "src": "/media/films/michy-batshuayi-butterfly-pendant/reveal.mp4",
         "mobile": "/media/films/michy-batshuayi-butterfly-pendant/reveal.m.mp4",
@@ -5540,7 +5531,7 @@
         "light": false
       }
     },
-    "panther-champion-pendant": {
+    "losene-keita-black-panther": {
       "making": {
         "src": "/media/films/panther-champion-pendant/making.mp4",
         "mobile": "/media/films/panther-champion-pendant/making.m.mp4",
@@ -7196,7 +7187,7 @@
         "view": "mark"
       }
     ],
-    "panther-champion-pendant": [
+    "losene-keita-black-panther": [
       {
         "file": "p10",
         "view": "front"

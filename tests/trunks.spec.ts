@@ -28,7 +28,7 @@ const ORDER: [string, string | null][] = [
   ["dfb-pokal-2025-display", "vfb-stuttgart-dfb-pokal-2025"],
   ["world-cup-display", "bosnia-and-herzegovina-world-cup-2026-ring"],
   ["brt-coral-case", null],
-  ["butterfly-trunk", "michy-batshuayi-butterfly-pendant"],
+  ["butterfly-trunk", "skp-the-butterfly-effect"],
   ["okafor-trunk", "noah-okafor-octagon-pendant"],
 ];
 /** Still in their v2 films, waiting for their v3 files: kept (nothing removed), off the page of the trunks. */

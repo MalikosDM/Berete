@@ -54,7 +54,7 @@ export const MUSEE_DEFAULT = [
   "baguette-cuban-chain",
   "lois-openda-script-pendant",
   "noah-okafor-octagon-pendant",
-  "michy-batshuayi-butterfly-pendant",
+  "skp-the-butterfly-effect",
 ];
 
 /** The key of the choice of the admin in the table ServerSetting. */

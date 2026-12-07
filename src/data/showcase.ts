@@ -57,7 +57,7 @@ export type PieceShowcase = {
 /** The five priority universes (Dragon Ball, Butterfly, Inter, VfB, Noah Okafor): the showcase by default. */
 export const SHOWCASE_BY_DEFAULT = new Set([
   "kevin-schade-dragon-ball-pendant",
-  "michy-batshuayi-butterfly-pendant",
+  "skp-the-butterfly-effect",
   "campione-d-italia-2023-2024",
   "vfb-stuttgart-dfb-pokal-2025",
   "noah-okafor-jersey-pendant",
@@ -76,7 +76,7 @@ export const BAIL_TOP: Record<string, number> = {
   "kevin-schade-dragon-ball-pendant/p19": 0.13,
   "noah-okafor-jersey-pendant/p20": 0.47,
   "tanguy-nianzou-fam-medallion/f06": 0.175,
-  "michy-batshuayi-butterfly-pendant/p54": 0.46,
+  "skp-the-butterfly-effect/p54": 0.46,
 };
 
 export const cutoutSrc = (slug: string, v: CutoutView, w: number) =>

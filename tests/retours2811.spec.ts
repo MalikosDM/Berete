@@ -215,7 +215,8 @@ test("the jersey of Noah Okafor: its new film plays from the piece; the FAM and 
   const fam = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? ""));
   expect(fam.filter((s) => /\/stories\/nz\//.test(s))).toEqual([]);
   await expect(page.locator("[data-every-angle] ol:not([data-angle-rest]) > li")).toHaveCount(4);
-  await expect(page.locator("[data-worn-by] li")).toHaveCount(2);
+  // (7/12/2026, Y copie 28) its worn photo: a discreet moment at the foot of the page (« The creation in real life »).
+  await expect(page.locator("[data-piece-section='real-life'] li")).toHaveCount(1);
   await open(page, "malik-tillman-tm-pendant", true);
   const tm = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? ""));
   expect(tm.filter((s) => /\/stories\/malik-tillman-ii\/01[.]/.test(s))).toEqual([]);

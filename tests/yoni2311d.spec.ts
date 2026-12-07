@@ -29,7 +29,7 @@ test("the magnifying glass: in the full screen only, photos only, never a film; 
   const lb = page.locator("[data-lightbox]");
   const zoom = async () => Number(await lb.locator("[data-lightbox-stage]").getAttribute("data-zoom"));
   // (The L of Deniz Undav opens on its photo since 25/11/2026, no cut-out view to click: tests/retours2511.spec.ts.)
-  const pieces = ["kevin-schade-dragon-ball-pendant", "campione-d-italia-2023-2024", "vfb-stuttgart-dfb-pokal-2025", "michy-batshuayi-butterfly-pendant", "the-hand"];
+  const pieces = ["kevin-schade-dragon-ball-pendant", "campione-d-italia-2023-2024", "vfb-stuttgart-dfb-pokal-2025", "skp-the-butterfly-effect", "the-hand"];
   for (const slug of pieces) {
     await open(page, "/pieces/" + slug);
     await expect(page.locator("article[data-piece]")).not.toHaveAttribute("data-entering", "", { timeout: 20_000 });

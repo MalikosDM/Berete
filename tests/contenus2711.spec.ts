@@ -121,7 +121,7 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
     await expect(page.locator("[data-box-section] h2")).toHaveText(/^The Art of Presentation$/i);
     await expect(page.locator("[data-box-section] [data-box-section-link]")).toHaveAttribute("href", /\/boxes/);
     await expect(page.locator("[data-atelier-text]")).toHaveText("Discover the craftsmanship behind Inter Milan's historic championship rings.");
-    await expect(page.locator("[data-enter-atelier-link]")).toHaveText(/Discover the making of in The Atelier/i);
+    await expect(page.locator("[data-enter-atelier-link]")).toHaveText(/Watch the Making Of/i);
     expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "story-ring", "champions", "trunk", "atelier", "press", "end"]);
   });
 
@@ -142,19 +142,22 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
     await expect(cuban).toContainText(/The Two-Tone Baguette Cuban/i);
     await expect(cuban).toHaveAttribute("href", /\/pieces\/baguette-cuban-chain$/);
     // The vision second on every page (Yoni, 27/11/2026 afternoon), then Every Angle.
-    expect((await order(page)).slice(0, 7)).toEqual(["opening", "film", "angles", "composition", "details", "worn-with", "created-for"]);
+    // (7/12/2026) Yoni's final page order (Y copie 20): no « Created exclusively for » section.
+    expect((await order(page)).slice(0, 7)).toEqual(["opening", "film", "angles", "composition", "details", "worn-with", "atelier"]);
   });
 
   test("The jersey of Noah Okafor: the Trophy Room, its vision, its composition and notes, eight details, the Safi Link, the moment of reveal", async ({ page }) => {
     await open(page, PIECES.jersey);
     await vision(page, "jersey-vision");
-    await composition(page, "jersey-composition", "jersey-notes");
+    // (7/12/2026) « Keep this section minimal » (Y copie 19): the notes of his earlier list (Y copie 16) are gone.
+    await composition(page, "jersey-composition");
+    await expect(page.locator("[data-composition]")).not.toContainText("Oversized pendant with detachable chain system.");
     await details(page, "jersey-details");
     const reveal = groups(Y["jersey-reveal"]!);
     await expect(page.locator("#reveal-title")).toHaveText(new RegExp("^" + reveal[0]![0] + "$", "i"));
     const shown = norm((await page.locator("[data-reveal]").textContent()) ?? "");
     for (const g of reveal.slice(1)) expect(shown).toContain(norm(g.join(" ")));
-    expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "worn-with", "reveal", "created-for", "atelier", "end"]);
+    expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "worn-with", "reveal", "atelier", "end"]);
     await expect(page.locator("[data-made-for] [data-worn-by]")).toHaveCount(0);
   });
 
@@ -168,11 +171,11 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
     await expect(page.locator("[data-circle-link]")).toHaveText(/Discover His World/i);
   });
 
-  test("T9: its name, Every Angle (front, three-quarters, back, macro), vision, composition, five details, the evolution of the T", async ({ page }) => {
+  test("T9: its name, Every Angle (front, three-quarters, side, macro), vision, composition, five details, the evolution of the T", async ({ page }) => {
     await open(page, PIECES.t9);
     await expect(page.locator("#piece-title")).toHaveText("Marcus Thuram — T9 Pendant");
     const srcs = await page.locator("[data-every-angle] > ol > li img").evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
-    expect(srcs.map((s) => /\/(p\d+)\./.exec(s)?.[1])).toEqual(["p08", "p17", "p04", "p01"]);
+    expect(srcs.map((s) => /\/(p\d+)\./.exec(s)?.[1])).toEqual(["p08", "p17", "p10", "p04"]);
     await vision(page, "t9-vision");
     await composition(page, "t9-composition");
     await details(page, "t9-details");
@@ -198,7 +201,7 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
 
 // The old texts that Yoni's replaced never show, in any language.
 const OLD = [
-  "Not power taken, but power entrusted",
+  // (« Not power taken, but power entrusted. » came back on 7/12/2026, Malik: the quote at the end of the Vision.)
   "Six Months of Craftsmanship",
   "A Friend's Military Service",
   "Gold Over Diamonds",

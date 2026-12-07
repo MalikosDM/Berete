@@ -25,7 +25,7 @@ const OUT = join(ROOT, "src", "data", "thumbs.generated.json");
 /** Boxes given by hand (shares of the photo): the jewel without its reflection or its stand. */
 const BOX: Record<string, [number, number, number, number]> = {
   // The panther and its belt, without their reflection in the mirror under them.
-  "panther-champion-pendant": [0.06, 0.1, 0.85, 0.63],
+  "losene-keita-black-panther": [0.06, 0.1, 0.85, 0.63],
   // The ring, without its reflection.
   "oval-eternity-band": [0.13, 0.21, 0.74, 0.52],
   // The Jesus piece, its light floor left out (the frame fades its foot).

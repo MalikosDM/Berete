@@ -1,0 +1,181 @@
+/*
+ * ---------- The world of the FAM medallion: the family bond (7/12/2026, src/components/universe/FamilyBond.tsx) ----------
+ * Drawn around the medallion itself: the page measures its centre and its radius on the photo of the jewel (--s-mx, --s-my,
+ * --s-mr, src/components/universe/CodeScene.tsx); the values below only hold the first paint, before it measures. The planes,
+ * their drift and their depth are those of every world drawn in code (scenes.css). Every motion is an opacity or a transform,
+ * paused off screen and deep in the page, none with "reduce motion".
+ */
+
+.universe[data-backdrop="family-bond"] {
+  /* A phone: the jewel at the top of the screen, its medallion in the lower part of its box. */
+  --s-x: 50cqw;
+  --s-y: calc(5rem + (62cqh - 5rem) / 2);
+  --s-u: calc((62cqh - 5rem) / 100);
+  --s-mx: var(--s-x);
+  --s-my: calc(var(--s-y) + var(--s-u) * 14);
+  --s-mr: calc(var(--s-u) * 24);
+  /* The size of the world around the medallion: a little closer on the narrow screen of a phone. */
+  --fb-k: 0.86;
+}
+@media (min-width: 64rem) {
+  .universe[data-backdrop="family-bond"] {
+    --s-x: 70.8cqw;
+    --s-y: calc(7 * var(--o, 1rem) + (100cqh - 10 * var(--o, 1rem)) / 2);
+    --s-u: calc((100cqh - 10 * var(--o, 1rem)) / 100);
+    --fb-k: 1;
+  }
+  [dir="rtl"] .universe[data-backdrop="family-bond"] {
+    --s-x: 29.2cqw;
+  }
+}
+@media (min-width: 80rem) {
+  .universe[data-backdrop="family-bond"] {
+    --s-x: 66.67cqw;
+  }
+  [dir="rtl"] .universe[data-backdrop="family-bond"] {
+    --s-x: 33.33cqw;
+  }
+}
+/* The small window of the admin: the world in the middle of its frame. */
+.universe[data-preview][data-backdrop="family-bond"] {
+  --s-x: 50cqw;
+  --s-y: 46cqh;
+  --s-u: 0.8cqh;
+  --fb-k: 0.8;
+}
+.universe[data-backdrop="family-bond"] .universe-stage {
+  transform-origin: var(--s-mx) var(--s-my);
+}
+
+/* The room goes back into the dark once the medallion has left the screen (more than the other worlds: its circles are drawn
+   around the medallion). */
+.u-scene[data-scene="family-bond"] {
+  opacity: calc(1 - var(--u-scroll) * 0.8);
+}
+/* The drawings: their point 0, 0 on the centre of the medallion, 100 units its radius (a plane of the room is 32 px larger than
+   the screen on every side; the bond, out of the stage, is not). */
+.u-scene[data-scene="family-bond"] .s-art {
+  left: calc(var(--s-mx) + 32px - var(--s-mr) * var(--fb-k) * 7);
+  top: calc(var(--s-my) + 32px - var(--s-mr) * var(--fb-k) * 7);
+  width: calc(var(--s-mr) * var(--fb-k) * 14);
+  height: calc(var(--s-mr) * var(--fb-k) * 14);
+}
+.u-scene-near[data-scene="family-bond"] .fb-art {
+  position: absolute;
+  left: calc(var(--s-mx) - var(--s-mr) * var(--fb-k) * 7);
+  top: calc(var(--s-my) - var(--s-mr) * var(--fb-k) * 7);
+  width: calc(var(--s-mr) * var(--fb-k) * 14);
+  height: calc(var(--s-mr) * var(--fb-k) * 14);
+  max-width: none;
+}
+/* The heart of the world, for the checks: the centre of the medallion. */
+.u-scene[data-scene="family-bond"] .s-focus {
+  left: var(--s-mx);
+  top: var(--s-my);
+}
+
+/* The warm light of the house behind the medallion (the halo of the universe, on the medallion and round like it). */
+.universe[data-backdrop="family-bond"] .u-light {
+  background: radial-gradient(
+    calc(var(--s-mr) * 2.7) calc(var(--s-mr) * 2.5) at var(--s-mx) var(--s-my),
+    color-mix(in oklab, var(--u-glow) 16%, transparent),
+    color-mix(in oklab, var(--u-glow) 5%, transparent) 46%,
+    transparent 74%
+  );
+  transform-origin: var(--s-mx) var(--s-my);
+}
+
+/* The six lives: a soft light each, on the circle (its place in radii of the medallion), in the light from above (--lit). */
+.u-scene-near .fb-life {
+  position: absolute;
+  left: calc(var(--s-mx) + var(--s-mr) * var(--fb-k) * var(--lx));
+  top: calc(var(--s-my) + var(--s-mr) * var(--fb-k) * var(--ly));
+  width: calc(var(--s-mr) * var(--fb-k) * 0.68);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: var(--lit);
+}
+.u-scene-near .fb-life > i,
+.u-scene-near .fb-breath {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+}
+.u-scene-near .fb-breath {
+  background:
+    radial-gradient(closest-side, rgb(255 246 236) 0 4.2%, rgb(255 228 208 / 0.8) 7%, rgb(250 204 178 / 0.45) 12%, rgb(246 192 166 / 0) 26%),
+    radial-gradient(closest-side, rgb(250 212 188 / 0.34), rgb(240 176 148 / 0.11) 35%, rgb(240 176 148 / 0));
+  /* They breathe slowly, one after the other: a wave going round the family, about every sixteen seconds. */
+  animation: fb-breathe 16s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 2.667s - 16s);
+}
+@keyframes fb-breathe {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* The haze: soft veils of warm light in the dark air, drifting. */
+.u-scene .fb-haze {
+  left: calc(var(--s-mx) + 32px + var(--s-mr) * (var(--hx) - var(--hw) / 2));
+  top: calc(var(--s-my) + 32px + var(--s-mr) * (var(--hy) - var(--hh) / 2));
+  width: calc(var(--s-mr) * var(--hw));
+  height: calc(var(--s-mr) * var(--hh));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(236 186 160 / var(--a)), rgb(236 186 160 / calc(var(--a) * 0.4)) 55%, transparent);
+  animation: fb-haze var(--t) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -13s);
+}
+@keyframes fb-haze {
+  from {
+    transform: translate3d(-5%, 2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, -3%, 0) scale(1.08);
+  }
+}
+
+/* The entrance (the first visit): the six lives come on one by one, and the circle closes from each to the next. */
+[data-entering] .u-scene-near[data-scene="family-bond"] .fb-on {
+  animation: fb-life-on 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) calc(0.2s + var(--k) * 0.14s) both;
+}
+@keyframes fb-life-on {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-entering] .u-scene-near[data-scene="family-bond"] .fb-arc {
+  stroke-dasharray: 1;
+  animation: fb-arc-draw 0.34s ease-in-out calc(0.32s + var(--k) * 0.14s) both;
+}
+@keyframes fb-arc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Off screen and deep in the page the world rests. */
+.universe:is([data-scene-idle], [data-deep]) :is(.fb-breath, .fb-haze) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-scene-near .fb-breath,
+  .u-scene .fb-haze,
+  .u-scene-near .fb-on,
+  .u-scene-near .fb-arc {
+    animation: none !important;
+  }
+}

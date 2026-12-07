@@ -207,7 +207,7 @@ export const HD = [
     gallery: ["p12:front", "p11:angle", "p4:side", "p6:detail", "p2:detail", "p7:setting", "p9:bail", "p8:bail", "p3:bail", "p14:detail", "p5:detail", "p15:detail", "p16:light", "p18:back", "p1:back", "p17:mark"],
   },
   {
-    dir: "panther-champion-pendant",
+    dir: "losene-keita-black-panther",
     folder: "19",
     gallery: ["p10:front", "p8:angle", "v3:film", "08/v8:film", "p5:detail", "p7:detail", "p4:detail", "p6:detail", "p9:back"],
     // Its making-of steps (21/11/2026, frames of its films looked at one by one): the setting, the raw piece, the polishing, its trunk (at 1 s, before the photograph of its lid);
@@ -218,9 +218,10 @@ export const HD = [
   {
     dir: "celestial-initial-medallion",
     folder: "22",
+    // (07/12/2026, Yoni, Y copie 30) Its film 22/v07, the medallion handled in a bare hand, is removed: never on the site again.
     // 21/11/2026: Yoni agrees to show its engraved back (its whole back, at an angle, its BRT mark); p05 shows the N with the
     // figure beside it. Left out: the close-ups of the first names (p11, p12, p13, p14: the same back, closer).
-    gallery: ["p7:front", "p16:whole", "v7:film", "p1:detail", "p5:detail", "p8:detail", "p4:detail", "p3:setting", "p2:side", "p6:bail", "p9:bail", "p15:back", "p17:back", "p10:mark"],
+    gallery: ["p7:front", "p16:whole", "p1:detail", "p5:detail", "p8:detail", "p4:detail", "p3:setting", "p2:side", "p6:bail", "p9:bail", "p15:back", "p17:back", "p10:mark"],
     // Its making-of steps (21/11/2026, frames of its films looked at one by one): the finished piece checked in white gloves.
     also: ["v3@44.8"],
   },

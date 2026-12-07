@@ -28,7 +28,7 @@ const filmState = (page: Page) =>
 /* ---------- The film of the finished piece: its own section right after the opening (Yoni, 24/11/2026) ---------- */
 
 // (The Inter ring left this list on 24/11/2026: its film was a 3D render, set to none; no film section on its page.)
-const ENTERED = ["vfb-stuttgart-dfb-pokal-2025", "michy-batshuayi-butterfly-pendant", "noah-okafor-oka-pendant", "tulips-on-tour-medallion", "the-hand"];
+const ENTERED = ["vfb-stuttgart-dfb-pokal-2025", "skp-the-butterfly-effect", "noah-okafor-oka-pendant", "tulips-on-tour-medallion", "the-hand"];
 
 for (const slug of ENTERED) {
   test("entering " + slug + " by a click: the piece first, then its film in its section, silent, in a loop, whole on screen", async ({ page }, info) => {
@@ -177,11 +177,11 @@ test("Dragon Ball: black, the sphere of the Genkidama breathing, the light risin
   await page.waitForTimeout(1500);
   await shot(page, info.project.name + "-genkidama-story");
   await page.keyboard.press("Escape");
-  // The chain of Kevin Schade is not in the Genkidama: since 24/11/2026 it is BRT Flowers (its address leads there), in the
-  // roses of its own world.
+  // The chain of Kevin Schade is not in the Genkidama: since 24/11/2026 it is BRT Flowers (its address leads there); since 7/12/2026
+  // (Yoni, Y copie 28: no rose backgrounds any more) in the world of the links of the house.
   await page.goto("/pieces/kevin-schade-twisted-chain", { waitUntil: "load" });
   await expect(page).toHaveURL(/\/pieces\/brt-flower-chain$/);
-  await expect(page.locator("article[data-piece] .universe")).toHaveAttribute("data-universe", "roses");
+  await expect(page.locator("article[data-piece] .universe")).toHaveAttribute("data-universe", "safe-link");
   await expect(page.locator(".u-genki")).toHaveCount(0);
   expect(problems.errors).toEqual([]);
 });

@@ -111,12 +111,12 @@ test("Dragon Ball: The Art of Detail back after its composition, with the valida
   expect(order.indexOf("details")).toBe(order.indexOf("composition") + 1);
 });
 
-test("the T9: the evolution of the T as a frieze, no empty frame, the T9 alone illustrated", async ({ page }) => {
+// (7/12/2026, Malik) The evolution shows the 5 T pendants of Marcus (never making steps): a gallery, a photo for each one found.
+test("the T9: the evolution of the T, the five T pendants of Marcus in a gallery", async ({ page }) => {
   await open(page, "/pieces/marcus-thuram-t-serpent-pendant");
   const ev = page.locator("[data-evolution]");
   await expect(ev.locator("[data-evolution-step]")).toHaveCount(5);
-  await expect(ev.locator("[data-evolution-step] img, [data-evolution-step] [aria-hidden] .font-display")).toHaveCount(0);
-  await expect(ev.locator("[data-evolution-photo] img")).toHaveCount(1);
+  await expect(ev.locator("[data-evolution-step][data-has-photo] img")).toHaveCount(3);
 });
 
 test("the octagon: Every Angle whole, four chains then See More", async ({ page }) => {

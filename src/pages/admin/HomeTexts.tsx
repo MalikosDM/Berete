@@ -122,7 +122,7 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
       <div>
         <h2 className="title-caps text-2xl tracking-[0.12em]">Textes de l'accueil</h2>
         <p className="mt-3 text-base text-bone">
-          Sur l'accueil, chaque pièce est d'un côté et un court texte de l'autre. Sans texte ici, c'est la « Phrase d'accroche » de la pièce (sa page), traduite par le site : elle est écrite en gris dans chaque case. Un texte écrit ici la remplace, dans sa langue seulement. Une ou deux phrases ; jamais un chiffre à faire valider. Le dernier bloc, « The House », est le court résumé de l'histoire de Yoni à côté de son portrait (après Press) : par défaut, des phrases de la page The House.
+          Sur l'accueil, chaque pièce est d'un côté et un court texte de l'autre. Sans texte ici, c'est la « Phrase d'accroche » de la pièce (sa page), traduite par le site : elle est écrite en gris dans chaque case. Un texte écrit ici la remplace, dans sa langue seulement. Une ou deux phrases ; jamais un chiffre à faire valider. Les trois premiers blocs sont les mots posés au bas du musée de l'ouverture (le titre, la phrase et le bouton de Yoni). Le dernier bloc, « The House », est le court résumé de l'histoire de Yoni à côté de son portrait (après Press) : par défaut, des phrases de la page The House.
         </p>
       </div>
       {blocks.map((block) => (
@@ -134,7 +134,7 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
             <label key={lang} className="block text-base text-bone">
               {LANG_NAMES[lang]} ({lang.toUpperCase()})
               <textarea
-                rows={block.defaults ? 6 : 2}
+                rows={block.rows ?? (block.defaults ? 6 : 2)}
                 maxLength={block.max ?? HOME_TEXT_MAX}
                 dir={lang === "ar" ? "rtl" : "ltr"}
                 lang={lang}
@@ -156,7 +156,7 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
               className={btn + " justify-self-start"}
               onClick={() => setForm((f) => ({ ...f, [block.id]: Object.fromEntries(HOME_LANGS.map((l) => [l, ""])) as Record<HomeLang, string> }))}
             >
-              {block.defaults ? "Revenir au résumé tiré de la page The House" : "Revenir à la phrase de la pièce"}
+              {block.reset ?? (block.defaults ? "Revenir au résumé tiré de la page The House" : "Revenir à la phrase de la pièce")}
             </button>
           ) : null}
         </fieldset>

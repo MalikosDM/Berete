@@ -54,7 +54,7 @@ const WORLDS: [string, string, string[], string][] = [
   // Since 23/11/2026: its victory (the squad behind the ring), a light rain of gold and red confetti; since 24/11/2026 its
   // version v2 (VFB_VICTORY of src/data/themes.ts).
   ["vfb-stuttgart-dfb-pokal-2025", VFB_VICTORY, ["confetti"], "VfB"],
-  ["michy-batshuayi-butterfly-pendant", "butterfly", ["butterflies", "glints", "moon"], "Butterfly"],
+  ["skp-the-butterfly-effect", "butterfly", ["butterflies", "glints", "moon"], "Butterfly"],
 ];
 
 for (const [slug, backdrop, effects] of WORLDS) {
@@ -106,7 +106,7 @@ test("the Butterfly: its world around its story", async ({ page }, info) => {
   const problems = watch(page);
   await skipIntro(page);
   // (Opened from the profile: no stories on the pages of the pieces since 24/11/2026.)
-  await page.goto("/fr/players/michy-batshuayi?story=michy-batshuayi&piece=michy-batshuayi-butterfly-pendant", { waitUntil: "load" });
+  await page.goto("/fr/players/michy-batshuayi?story=michy-batshuayi&piece=skp-the-butterfly-effect", { waitUntil: "load" });
   await expect(page.locator('[role="dialog"][data-story]')).toBeVisible();
   const world = page.locator(".universe[data-fixed][data-backdrop='butterfly']");
   await expect(world).toHaveCount(1, { timeout: 15_000 });

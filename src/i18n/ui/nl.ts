@@ -381,9 +381,10 @@ export const nl: Messages = {
   atelier: {
     heroAlt: "Een haute-joaillerieatelier in het halfduister: een houten werkbank in het licht van een messing lamp, het gereedschap en een dienblad met stenen; twee ambachtslieden aan het werk achterin",
     philosophy: {
-      eyebrow: "Onze filosofie",
-      title: "Geen visie te gedurfd, geen detail zonder betekenis.",
-      text: ["Berete werkt met teams van gespecialiseerde ambachtslieden.", "Samen verkennen ze nieuwe zettingen, nieuwe constructies en nieuwe mechanismen, en verleggen ze de grenzen van de haute joaillerie."],
+      eyebrow: "Voorbij het verwachte",
+      title: "Geen visie te gedurfd. Geen detail zonder betekenis.",
+      text: ["Berete werkt met teams van gespecialiseerde ambachtslieden, verkent nieuwe mogelijkheden in zetting, constructie en mechanismen, en zoekt voortdurend de conventionele grenzen van de juwelierskunst te overstijgen."],
+      signature: "We beginnen niet bij wat al gedaan is. We beginnen bij wat zou kunnen zijn.",
     },
     engineering: {
       eyebrow: "Mechanismen",

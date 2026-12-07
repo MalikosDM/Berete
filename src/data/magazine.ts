@@ -28,6 +28,11 @@ export type Explain = {
   texts: TextRef[];
   /** The strongest moment of the section (the mechanism of the Inter ring): its photo larger. */
   big?: boolean;
+  /**
+   * A second photo, small, in the corner of the first (Yoni, 07/12/2026: the reverse and the clasp of FAM 1 « together if the
+   * layout allows »; the original SKP logo beside the reverse it inspired). Found like `photo`; it opens large on its own.
+   */
+  inset?: string;
 };
 
 /** At most five photos with their paragraph: no endless page (25/11/2026). */
@@ -98,7 +103,17 @@ export const EXPLAIN: Record<string, Explain[]> = {
     { photo: "two-row-tennis-chain/p03", texts: [{ detail: 3 }] },
   ],
   // The panther, jaws open, claws polished black, on its belt; the story of the night stays at the top.
-  "panther-champion-pendant": [{ photo: "p05", texts: [{ story: 0 }] }],
+  // Losene Keita — Black Panther (Yoni, Y copie 29, 07/12/2026): the panther up close, its marquise eyes, its fangs and claws, the
+  // belt, the plates of his son's birth (LASANA, 06-09-2024, 07h31: the photo where all three read), the contrast of the materials.
+  // The stills come from its film in 4K (scripts/messages-yoni-media.mjs).
+  "losene-keita-black-panther": [
+    { photo: "panther", texts: [{ detail: 0 }] },
+    { photo: "p07", texts: [{ detail: 1 }] },
+    { photo: "fangs-claws", texts: [{ detail: 2 }] },
+    { photo: "belt", texts: [{ detail: 3 }] },
+    { photo: "tribute", texts: [{ detail: 4 }] },
+    { photo: "contrast", texts: [{ detail: 5 }] },
+  ],
   // The back of the cross and its BRT mark.
   // MT — NEXUS CROSS (Yoni, 28/11/2026): each detail beside its close-up (the bezel mosaic, the MT signature, the emerald-cut
   // frame, the halo, the infinity chain, the bail).
@@ -135,9 +150,13 @@ export const EXPLAIN: Record<string, Explain[]> = {
 
   // The polished letters among the roses and their marquise diamonds.
   // Its professional photos (28/11/2026): the ribbed edge like a coin, the roses and their marquise diamonds.
+  // FAM 1 (Yoni, Y copie 28, 07/12/2026): the six marquise diamonds among the leaves (IMG_4123 framed on them: the whole photo
+  // is in Every Angle), the letters FAM above the diamonds, the fluted border, the reverse with its clasp beside it.
   "tanguy-nianzou-fam-medallion": [
-    { photo: "edge", texts: [{ story: 0, sentences: [0] }] },
-    { photo: "roses", texts: [{ story: 0, sentences: [1] }] },
+    { photo: "marquises", texts: [{ detail: 0 }] },
+    { photo: "letters", texts: [{ detail: 1 }] },
+    { photo: "edge", texts: [{ detail: 2 }] },
+    { photo: "back", texts: [{ detail: 3 }], inset: "clasp" },
   ],
   // The back: the BRT mark and the word Faith.
   "lois-openda-script-pendant": [{ photo: "p12", texts: [{ story: 0, sentences: [1] }] }],
@@ -148,7 +167,19 @@ export const EXPLAIN: Record<string, Explain[]> = {
     { photo: "p06", texts: [{ story: 3, sentences: [0] }] },
   ],
   // The engraved back and its BRT mark.
-  "michy-batshuayi-butterfly-pendant": [{ photo: "p69", texts: [{ story: 0, sentences: [1] }] }],
+  // SKP — The Butterfly Effect (Yoni, Y copie 32, 07/12/2026): the globe and the face, the Phantom wings, the face and its
+  // sunglasses, the purple stones, the pear diamond, the bail, the reverse (a dedicated feature: larger, with the original SKP
+  // logo beside it), the Butterfly Chain.
+  "skp-the-butterfly-effect": [
+    { photo: "p62", texts: [{ detail: 0 }] },
+    { photo: "p72", texts: [{ detail: 1 }] },
+    { photo: "p63", texts: [{ detail: 2 }] },
+    { photo: "p75", texts: [{ detail: 3 }] },
+    { photo: "p74", texts: [{ detail: 4 }] },
+    { photo: "p71", texts: [{ detail: 5 }] },
+    { photo: "p69", texts: [{ detail: 6 }], big: true, inset: "skp-logo" },
+    { photo: "michy-batshuayi-butterfly-chain/p55", texts: [{ detail: 7 }] },
+  ],
   // The clasp, a flower of marquise diamonds around the BRT mark; the story of the chain stays at the top.
   // The four details of the brief « The Safe Link » (Yoni, 2/12/2026), each beside a real photo: the back of its links (how they
   // join), a flower up close (its halos), its clasp (the removable connection), its side (rose gold and diamonds).
@@ -167,7 +198,17 @@ export const EXPLAIN: Record<string, Explain[]> = {
   // The carved back and its BRT mark in white gold.
   "crown-of-thorns-jesus-piece": [{ photo: "p17", texts: [{ story: 0, sentences: [2] }] }],
   // The bail crowned with a marquise flower, over the border of marquise diamonds.
-  "celestial-initial-medallion": [{ photo: "p06", texts: [{ story: 0, sentences: [1] }] }],
+  // N°14 — Astralis (Yoni, Y copie 30, 07/12/2026): the constellation, the N and the 14, Aquarius over the flames, the border of
+  // marquises, the mosaic-set side (a still of its film in 4K), the bail, the engraved reverse (its names never explained).
+  "celestial-initial-medallion": [
+    { photo: "p03", texts: [{ detail: 0 }] },
+    { photo: "p08", texts: [{ detail: 1 }] },
+    { photo: "p04", texts: [{ detail: 2 }] },
+    { photo: "p02", texts: [{ detail: 3 }] },
+    { photo: "side", texts: [{ detail: 4 }] },
+    { photo: "p06", texts: [{ detail: 5 }] },
+    { photo: "p17", texts: [{ detail: 6 }] },
+  ],
   // The back carved with stars, the BRT mark at its centre.
   "jesus-piece-red-flowers": [{ photo: "p05", texts: [{ story: 0, sentences: [1] }] }],
   // A flower of round diamonds and its marquise leaves on the twisted links, the clasp around the BRT mark.
@@ -220,8 +261,14 @@ export const OVERVIEW: Record<string, string[]> = {
   "marcus-thuram-thorned-t-pendant": ["cover", "angle", "close", "on-chain"],
   // Samuel Ballet's Jesus Piece: whole from the front, three-quarters (its relief), its crown, its face.
   "samuel-ballet-jesus-piece": ["front", "threequarter", "crown", "face"],
-  // The FAM medallion (28/11/2026): its front, three-quarters, its centre, its back.
-  "tanguy-nianzou-fam-medallion": ["front", "three-quarter", "centre", "back"],
+  // FAM 1 (Yoni, Y copie 28): IMG_4067 the whole front, IMG_4147 three-quarters, IMG_4900 with its chain, IMG_4123 the macro.
+  "tanguy-nianzou-fam-medallion": ["front", "three-quarter", "angle-chain", "roses"],
+  // SKP — The Butterfly Effect (Y copie 32): the pendant on its chain, the pendant alone, three-quarters, its depth.
+  "skp-the-butterfly-effect": ["p54", "p68", "p70", "p52"],
+  // N°14 — Astralis (Y copie 30): four balanced photos, the whole front first.
+  "celestial-initial-medallion": ["p07", "p16", "p05", "p15"],
+  // Losene Keita — Black Panther (Y copie 29): the panther and its whole belt from the front first.
+  "losene-keita-black-panther": ["p10", "p08", "p05", "p04"],
   // The oval eternity band: upright from the front, lying on its side, three-quarters (its BRT mark inside, beside its detail).
   "oval-eternity-band": ["p02", "p01", "p03"],
   // The Bosnia ring (28/11/2026: four really different views): its top face on, its side with a name and a number, its back
@@ -229,8 +276,9 @@ export const OVERVIEW: Record<string, string[]> = {
   "bosnia-and-herzegovina-world-cup-2026-ring": ["b04512", "b04506", "b04487", "b04504"],
   // (27/11/2026: its bust p01, all black in a small frame, gives its place to the N and its pears.)
   "noah-okafor-octagon-pendant": ["p09", "p10", "p05", "p07"],
-  // Its front, three-quarters for the relief, its back, the macro of its scales and its ruby.
-  "marcus-thuram-t-serpent-pendant": ["p08", "p17", "p04", "p01"],
+  // Y copie 22 (Malik, 07/12/2026), in this exact order: 1 the front, whole; 2 three-quarters; 3 the back; 4 the macro of its
+  // diamonds and its eye. The four the same size (Grid of MagazineGallery).
+  "marcus-thuram-t-serpent-pendant": ["p08", "p17", "p10", "p04"],
 };
 
 /** The sentences of a paragraph (as the browser cuts them in the language of the page). */
@@ -246,7 +294,7 @@ const paragraphsOf = (story: string) => storyBlocks(story).filter((b) => b.kind 
 /** The views of a photo that show the piece whole (src/data/views.ts). */
 const WHOLE = new Set(["front", "whole", "angle", "side", "back", "bust"]);
 
-export type MagazineBlock = { item: MediaItem; texts: { title?: string; text: string }[]; big?: boolean };
+export type MagazineBlock = { item: MediaItem; texts: { title?: string; text: string }[]; big?: boolean; inset?: MediaItem };
 
 export type Magazine = {
   /** The four photos of the whole piece. */
@@ -330,7 +378,8 @@ export function magazineOf(
         texts.push({ text: p });
       }
     }
-    if (texts.length > 0) blocks.push({ item: byFile.get(e.photo)!, texts, ...(e.big ? { big: true } : {}) });
+    const inset = e.inset ? byFile.get(e.inset) : undefined;
+    if (texts.length > 0) blocks.push({ item: byFile.get(e.photo)!, texts, ...(e.big ? { big: true } : {}), ...(inset ? { inset } : {}) });
   }
   // A paragraph given whole beside one photo, and some of its sentences beside another: the whole wins, the other goes.
   for (const b of blocks) b.texts = b.texts.filter((t, i, all) => all.findIndex((x) => x.text === t.text) === i);
@@ -357,7 +406,7 @@ export function magazineOf(
 
   // The photos of the whole: in the order of the admin when Yoni gave one; else its main photo, then its front, its profile,
   // its back, then the next photos of the whole piece (never two photos of the same view).
-  const inBlocks = new Set(blocks.map((b) => b.item.src));
+  const inBlocks = new Set(blocks.flatMap((b) => [b.item.src, ...(b.inset ? [b.inset.src] : [])]));
   const pool = items.filter((m) => !inBlocks.has(m.src));
   const photos = pool.filter((m) => m.type !== "video");
   const viewOf = new Map<string, number>();

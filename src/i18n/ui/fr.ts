@@ -394,9 +394,10 @@ export const fr: Messages = {
   atelier: {
     heroAlt: "Un atelier de haute joaillerie dans la pénombre : un établi en bois éclairé par une lampe en laiton, ses outils et un plateau de pierres ; deux artisans au travail au fond",
     philosophy: {
-      eyebrow: "Notre philosophie",
-      title: "Aucune vision trop audacieuse, aucun détail sans raison d’être.",
-      text: ["Berete travaille avec des équipes d’artisans spécialisés.", "Ensemble, ils explorent de nouveaux sertissages, de nouvelles constructions et de nouveaux mécanismes, et repoussent les limites de la joaillerie."],
+      eyebrow: "Au-delà de l’attendu",
+      title: "Aucune vision trop audacieuse. Aucun détail sans raison d’être.",
+      text: ["Berete travaille avec des équipes d’artisans spécialisés, explore de nouvelles possibilités de sertissage, de construction et de mécanismes, et cherche constamment à dépasser les limites conventionnelles de la joaillerie."],
+      signature: "Nous ne partons pas de ce qui a déjà été fait. Nous partons de ce qui pourrait être.",
     },
     engineering: {
       eyebrow: "Mécanismes",

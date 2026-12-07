@@ -75,8 +75,8 @@ export function anglePhotos(piece: Pick<Piece, "cover" | "gallery">, openingIsPh
  * studio films. A film added in the admin keeps its place.
  */
 export const AMATEUR_FILMS = new Set([
-  // The panther in a gloved hand, a phone film (23/11/2026: it came second).
-  "/media/hd/panther-champion-pendant/v03.mp4",
+  // (07/12/2026, Yoni's written messages) The panther in a gloved hand and the two films of SKP — The Butterfly Effect go behind See
+  // More, never among the photos where it is worn; the film of N°14 in a bare hand is gone from the site.
   "/media/stories/kevin-schade/22.mp4",
   "/media/stories/noah-okafor-ii/03.mp4",
   // (28/11/2026, evening: the story of the Thorned T, the T turning on velvet, is no longer one of them: never worn, it showed
@@ -87,14 +87,11 @@ export const AMATEUR_FILMS = new Set([
   "/media/stories/nz/05.mp4",
   "/media/stories/eljero-elia/02.mp4",
   "/media/stories/collectors/54.mp4",
-  "/media/hd/michy-batshuayi-butterfly-chain/v15.mp4",
-  "/media/hd/michy-batshuayi-butterfly-chain/v09.mp4",
   "/media/hd/michy-batshuayi-butterfly-chain/v03.mp4",
   "/media/stories/thuram/13.mp4",
   "/media/stories/kevin-schade/14.mp4",
   "/media/hd/ampersand-initials-pendant/v02.mp4",
   "/media/hd/panther-champion-pendant/08-v08.mp4",
-  "/media/hd/celestial-initial-medallion/v07.mp4",
 ]);
 
 /** How many photos "Every Angle" shows before "See N more": all of them up to ANGLES_MANY, else the first ANGLES_FIRST. */

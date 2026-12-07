@@ -16,7 +16,7 @@ import PageIntro from "@/components/PageIntro";
 import Reveal from "@/components/Reveal";
 import TrunkReveal, { type TrunkPiece } from "@/components/TrunkReveal";
 import { filmTime, resolveAtelier, upNextOrder, type ResolvedAtelier } from "@/data/atelier";
-import { ART_OF_SETTING } from "@/data/artOfSetting";
+import { SettingsGallery } from "@/pages/ArtOfSetting";
 import { completeMakingOf, makingSteps } from "@/data/making";
 import { BOXES, FEATURED_BOX } from "@/data/pieces";
 import { wholeView } from "@/data/showcase";
@@ -70,7 +70,7 @@ export default function Atelier() {
       {/* The dark atelier of the house (Yoni, 29/11/2026): a decor, nothing to click; the films open below and from the pieces. */}
       <AtelierHero />
 
-      {/* The philosophy of the house (Yoni, 23/11/2026). */}
+      {/* BEYOND THE EXPECTED: the philosophy of the house (Yoni, 23/11/2026; his words of Y copie 2, 07/12/2026). */}
       <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 border-t border-white/10 bg-ink">
         <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:gap-14  lg:py-20">
           <Reveal className="lg:col-span-6">
@@ -82,6 +82,8 @@ export default function Atelier() {
             {t.atelier.philosophy.text.map((p) => (
               <p key={p} className="mt-5 text-base leading-relaxed text-bone first:mt-0">{p}</p>
             ))}
+            {/* The sentence of the house (Yoni, Y copie 2: « Phrase signature »). */}
+            <p data-philosophy-signature className="piece-lead mt-8 border-t border-white/12 pt-6">{t.atelier.philosophy.signature}</p>
           </Reveal>
         </div>
       </section>
@@ -91,8 +93,8 @@ export default function Atelier() {
 
       <Mechanisms />
 
-      {/* The Art of Setting: hidden until Yoni sends his list of techniques (src/data/artOfSetting.ts). */}
-      <ArtOfSetting />
+      {/* The Art of Setting (Yoni, Y copie 31, 07/12/2026): the twelve techniques, each leading to its page and its creations. */}
+      <SettingsGallery />
 
       <AtelierFilms films={films} onOpen={setOpenSlug} asked={asked} />
 
@@ -142,26 +144,6 @@ function atelierFilms(pieces: Piece[]): AtelierFilm[] {
   });
 }
 
-/** The Art of Setting (Yoni, 28/11/2026): the techniques of setting of the house, shown once his list is here. */
-function ArtOfSetting() {
-  if (ART_OF_SETTING.techniques.length === 0) return null;
-  return (
-    <section aria-labelledby="art-of-setting-title" data-art-of-setting className="relative z-20 border-t border-white/10 bg-ink">
-      <div className="wrap py-16 lg:py-20">
-        <h2 id="art-of-setting-title" className="title-caps t-title tracking-[0.12em]">{ART_OF_SETTING.title}</h2>
-        <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {ART_OF_SETTING.techniques.map((x) => (
-            <li key={x.name} data-setting-technique={x.name}>
-              {x.image ? <MediaView item={x.image} alt={x.name} fit="cover" sizes="(max-width: 1023px) 46vw, 30vw" /> : null}
-              <h3 className="title-caps mt-4 text-xl tracking-[0.1em] text-white">{x.name}</h3>
-              <p className="piece-text mt-2">{x.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 /* ---------- The making-of of every piece ---------- */
 

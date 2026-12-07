@@ -83,7 +83,7 @@ test("2. each great section tells more of its piece: real photos, a sentence of 
   // One way in per section: The Bespoke Journey; the photo of the piece leads into its world.
   await expect(house.locator("[data-cta]")).toHaveCount(1);
   await expect(house.locator("a[href='/process'][data-cta]")).toHaveCount(1);
-  await expect(house.locator("a[data-hero-piece]")).toHaveAttribute("href", "/pieces/michy-batshuayi-butterfly-pendant");
+  await expect(house.locator("a[data-hero-piece]")).toHaveAttribute("href", "/pieces/skp-the-butterfly-effect");
   // A photo of the thread opens full screen, among the others.
   await thread.nth(0).click();
   await expect(page.locator("[role='dialog']")).toBeVisible();

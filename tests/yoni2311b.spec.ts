@@ -51,7 +51,7 @@ test("profiles: one model, the known data everywhere, nothing generic, nothing e
   await page.screenshot({ path: shotPath(info, "yoni2311b-profil-stiller") });
   // The panther pendant on the page of Losene Keita.
   await open(page, "/players/keita-losene");
-  await expect(page.locator('[data-player-piece="panther-champion-pendant"]')).toBeVisible();
+  await expect(page.locator('[data-player-piece="losene-keita-black-panther"]')).toBeVisible();
 });
 
 // (24/11/2026: the logo and the name as sharp vector images, src/components/Logo.tsx; the name smaller, in the middle.)
@@ -94,7 +94,7 @@ test("the heroes asked by Yoni, and the covers", async ({ page }, info) => {
     if (large) await expect(page.locator("[data-showcase]")).toHaveAttribute("data-showcase-large", "");
     else await expect(page.locator("[data-showcase]")).not.toHaveAttribute("data-showcase-large", "");
   };
-  await hero("michy-batshuayi-butterfly-pendant", "p54");
+  await hero("skp-the-butterfly-effect", "p54");
   // Every Angle never shows again the photo of the opening (24/11/2026: each photo once on the page).
   await expect(page.locator("[data-every-angle] img[src*='michy-batshuayi-butterfly-chain/p54.']")).toHaveCount(0);
   await hero("marcus-thuram-ruby-t-necklace", "p01");
@@ -162,7 +162,7 @@ test("the Inter pendant, JL in its real photos, every gallery on black with its 
   await expect(page.locator("[data-worn-by]")).toBeVisible();
   // Worn photos are out of "Every Angle", in "Worn by".
   // (Samuel Ballet's Jesus Piece: Yoni's order of 28/11/2026 ends with his circle, no section of the photos where it is worn.)
-  for (const slug of ["kenan-yildiz-celebration-pendant", "eljero-elia-clover-medallion", "tajon-buchanan-iced-watch", "kevin-schade-twisted-chain", "michy-batshuayi-butterfly-pendant"]) {
+  for (const slug of ["kenan-yildiz-celebration-pendant", "eljero-elia-clover-medallion", "tajon-buchanan-iced-watch", "kevin-schade-twisted-chain", "skp-the-butterfly-effect"]) {
     await open(page, "/pieces/" + slug);
     await expect(page.locator("[data-worn-by]"), slug).toBeVisible();
     // (Leave each page once its own scripts have loaded: Safari reports an import cut short by leaving as an error.)

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CodeSceneKind } from "@/data/themes";
 import { SignatureStudyStage } from "./AsSignature";
+import { FamilyBondNear, FamilyBondStage } from "./FamilyBond";
 import { OctagonGalleryStage } from "./OctagonGallery";
 import { SafeLinkStage } from "./SafeLinkWorld";
 import { TrophyRoomNear, TrophyRoomStage } from "./TrophyRoom";
@@ -67,6 +68,59 @@ function visibleOf(img: HTMLImageElement | null): Bounds | null {
   return bounds;
 }
 
+type Disc = { cx: number; cy: number; r: number };
+/** The round medallion of a pendant (the world of the FAM, FamilyBond.tsx: its circles share its centre): shares of the image. */
+const DISCS = new Map<string, Disc | null>();
+
+/**
+ * The medallion in the photo of a pendant: under its chain, the widest rows of its opaque pixels are the diameter of its disc
+ * (a circle is widest across its centre); their middle is its centre, half their width its radius. Measured once per image.
+ */
+function discOf(img: HTMLImageElement | null): Disc | null {
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const src = img.currentSrc || img.src;
+  if (DISCS.has(src)) return DISCS.get(src)!;
+  let disc: Disc | null = null;
+  try {
+    const w = 200;
+    const h = Math.max(1, Math.round((w * img.naturalHeight) / img.naturalWidth));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (ctx) {
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const rows: { y: number; l: number; r: number }[] = [];
+      for (let y = 0; y < h; y++) {
+        let l = -1;
+        let r = -1;
+        for (let x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3]! < 40) continue;
+          if (l < 0) l = x;
+          r = x;
+        }
+        if (l >= 0) rows.push({ y, l, r });
+      }
+      if (rows.length > 4) {
+        // The lower part of the jewel only (its chain, above, may be wider than the medallion).
+        const top = rows[0]!.y;
+        const bottom = rows[rows.length - 1]!.y;
+        const low = rows.filter((row) => row.y >= top + (bottom - top) * 0.42);
+        const widest = Math.max(...low.map((row) => row.r - row.l + 1));
+        const band = low.filter((row) => row.r - row.l + 1 >= widest * 0.97);
+        const cy = band.reduce((sum, row) => sum + row.y, 0) / band.length;
+        const cx = band.reduce((sum, row) => sum + (row.l + row.r + 1) / 2, 0) / band.length;
+        disc = { cx: cx / w, cy: (cy + 0.5) / h, r: widest / 2 / w };
+      }
+    }
+  } catch {
+    /* an image of another origin: no medallion found */
+  }
+  DISCS.set(src, disc);
+  return disc;
+}
+
 /** The main view of the jewel shown now: its frame (the image fills it, drawn whole inside) and its image. */
 function mainView(cover: HTMLElement): { frame: DOMRect; img: HTMLImageElement | null } | null {
   for (const el of cover.querySelectorAll<HTMLElement>('[data-place="0"] .sv-float, [data-showcase-slide="0"] .sv-float')) {
@@ -82,7 +136,7 @@ function mainView(cover: HTMLElement): { frame: DOMRect; img: HTMLImageElement |
 }
 
 /** Places the world under the jewel; returns its cleanup. */
-function placeUnder(universe: HTMLElement, cover: HTMLElement): () => void {
+function placeUnder(universe: HTMLElement, cover: HTMLElement, kind: CodeSceneKind): () => void {
   const stage = universe.querySelector<HTMLElement>(".universe-stage");
   const beam = universe.querySelector<HTMLElement>(".s-beam");
   const place = () => {
@@ -101,6 +155,10 @@ function placeUnder(universe: HTMLElement, cover: HTMLElement): () => void {
     let foot = box.y1 - bh * 0.06;
     let jw = (box.x1 - box.x0) * 0.6;
     let jh = bh * 0.8;
+    // The medallion of a pendant (the world of the FAM): without its image yet, the lower part of the box.
+    let mx = jx;
+    let my = box.y0 + bh * 0.64;
+    let mr = bh * 0.24;
     const view = mainView(cover);
     if (view) {
       const { frame, img } = view;
@@ -117,12 +175,28 @@ function placeUnder(universe: HTMLElement, cover: HTMLElement): () => void {
       foot = top + ch * v.y1;
       jw = cw * (v.x1 - v.x0);
       jh = ch * (v.y1 - v.y0);
+      const d = kind === "family-bond" ? discOf(img) : null;
+      if (d) {
+        mx = left + cw * d.cx;
+        my = top + ch * d.cy;
+        mr = cw * d.r;
+      } else {
+        mx = jx;
+        my = top + ch * (v.y1 - (v.y1 - v.y0) * 0.3);
+        mr = Math.min(jw, jh) * 0.3;
+      }
     }
     const pw = Math.min(bh * 0.95, Math.max(bh * 0.38, jw * 1.1));
     universe.style.setProperty("--s-x", jx.toFixed(1) + "px");
     universe.style.setProperty("--s-y", jy.toFixed(1) + "px");
     universe.style.setProperty("--s-u", (bh / 100).toFixed(3) + "px");
     universe.style.setProperty("--s-j", (jh / 100).toFixed(3) + "px");
+    // The centre and the radius of the medallion (the world of the FAM is drawn around it).
+    if (kind === "family-bond") {
+      universe.style.setProperty("--s-mx", mx.toFixed(1) + "px");
+      universe.style.setProperty("--s-my", my.toFixed(1) + "px");
+      universe.style.setProperty("--s-mr", mr.toFixed(2) + "px");
+    }
     // The plinth: its top face (9 % of its width) under the foot of the jewel, the jewel standing on its middle.
     universe.style.setProperty("--s-top", (foot - pw * 0.05).toFixed(1) + "px");
     universe.style.setProperty("--s-pw", pw.toFixed(1) + "px");
@@ -154,7 +228,7 @@ function placeUnder(universe: HTMLElement, cover: HTMLElement): () => void {
     mo.disconnect();
     cover.removeEventListener("load", place, true);
     universe.removeAttribute("data-scene-placed");
-    for (const name of ["--s-x", "--s-y", "--s-u", "--s-j", "--s-top", "--s-pw", "--u-at-x", "--u-at-y"]) universe.style.removeProperty(name);
+    for (const name of ["--s-x", "--s-y", "--s-u", "--s-j", "--s-top", "--s-pw", "--s-mx", "--s-my", "--s-mr", "--u-at-x", "--u-at-y"]) universe.style.removeProperty(name);
   };
 }
 
@@ -217,7 +291,7 @@ export function SceneStage({ kind, still }: { kind: CodeSceneKind; still: boolea
     const universe = ref.current?.closest<HTMLElement>(".universe");
     const cover = universe?.closest("article")?.querySelector<HTMLElement>("[data-piece-cover]");
     if (still || !universe || !cover) return undefined;
-    return placeUnder(universe, cover);
+    return placeUnder(universe, cover, kind);
   }, [still, kind]);
 
   useEffect(() => {
@@ -240,17 +314,27 @@ export function SceneStage({ kind, still }: { kind: CodeSceneKind; still: boolea
 
   return (
     <div ref={ref} className="u-scene" data-scene={kind}>
-      {kind === "trophy-room" ? <TrophyRoomStage /> : kind === "as-signature" ? <SignatureStudyStage /> : kind === "safe-link" ? <SafeLinkStage /> : <OctagonGalleryStage />}
+      {kind === "trophy-room" ? (
+        <TrophyRoomStage />
+      ) : kind === "as-signature" ? (
+        <SignatureStudyStage />
+      ) : kind === "safe-link" ? (
+        <SafeLinkStage />
+      ) : kind === "family-bond" ? (
+        <FamilyBondStage />
+      ) : (
+        <OctagonGalleryStage />
+      )}
     </div>
   );
 }
 
-/** What belongs to the piece in its world (the plinth and its light): out of the stage, it scrolls with the piece. */
+/** What belongs to the piece in its world (the plinth and its light, the bond of the family): out of the stage, it scrolls with the piece. */
 export function SceneNear({ kind }: { kind: CodeSceneKind }) {
-  if (kind !== "trophy-room") return null;
+  if (kind !== "trophy-room" && kind !== "family-bond") return null;
   return (
     <div className="u-scene-near" data-scene={kind}>
-      <TrophyRoomNear />
+      {kind === "trophy-room" ? <TrophyRoomNear /> : <FamilyBondNear />}
     </div>
   );
 }

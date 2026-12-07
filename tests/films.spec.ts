@@ -50,7 +50,7 @@ const CAPSULES = [
   "campione-d-italia-2023-2024", // Inter Milan
   "vfb-stuttgart-dfb-pokal-2025",
   "marcus-thuram-ruby-t-necklace",
-  "panther-champion-pendant", // Losene Keita
+  "losene-keita-black-panther", // Losene Keita
   "thorns-and-roses-crucifix", // Jesus Cross
   "sirius",
 ];

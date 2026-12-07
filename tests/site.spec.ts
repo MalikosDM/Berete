@@ -133,7 +133,7 @@ async function checkPieceStructure(page: Page, cat: Catalogue, piece: Piece) {
 }
 
 /** Three pieces get full screenshots, desktop and phone. */
-const SHOWCASE = ["kevin-schade-dragon-ball-pendant", "vfb-stuttgart-dfb-pokal-2025", "michy-batshuayi-butterfly-pendant"];
+const SHOWCASE = ["kevin-schade-dragon-ball-pendant", "vfb-stuttgart-dfb-pokal-2025", "skp-the-butterfly-effect"];
 const CHUNK = 8;
 
 // The published pieces (the others have no page: tests/identity.spec.ts checks their redirects).
@@ -299,11 +299,11 @@ test("piece -> player and stories, story -> piece", async ({ page }) => {
   await expect(page).toHaveURL(/\/players\/kevin-schade$/);
   await expect(page.locator('a[href="/pieces/kevin-schade-dragon-ball-pendant"]').first()).toBeVisible();
   // Story -> piece (no bubbles any more, 23/11/2026: its stories open from the piece), then the click opens the piece.
-  await page.goto("/players/michy-batshuayi?story=michy-batshuayi&piece=michy-batshuayi-butterfly-pendant");
+  await page.goto("/players/michy-batshuayi?story=michy-batshuayi&piece=skp-the-butterfly-effect");
   const link = page.locator('[role="dialog"] [data-see-piece]');
-  await expect(link).toHaveAttribute("href", "/pieces/michy-batshuayi-butterfly-pendant");
+  await expect(link).toHaveAttribute("href", "/pieces/skp-the-butterfly-effect");
   await link.click();
-  await expect(page).toHaveURL(/\/pieces\/michy-batshuayi-butterfly-pendant$/);
+  await expect(page).toHaveURL(/\/pieces\/skp-the-butterfly-effect$/);
   await expect(page.locator("h1#piece-title")).toContainText("Butterfly");
   // From a piece to a similar one, then to its collection and another one, without reloading.
   const similar = page.locator("[data-similar] [data-piece-card]").first();

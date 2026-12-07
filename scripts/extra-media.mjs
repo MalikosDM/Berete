@@ -167,7 +167,7 @@ const PIECES = {
   "players/keita-losene": [["boutique", wa("16.50.18")]],
   // The setting of the wings of the Butterfly pendant (« Sertissage papillon »), the film of its step "setting": whole,
   // silent, its first frame as its poster.
-  "michy-batshuayi-butterfly-pendant": [["setting", waVideo("16.32.56"), "video"]],
+  "skp-the-butterfly-effect": [["setting", waVideo("16.32.56"), "video"]],
   // The studio images sent the evening of 23/11/2026 (Pieces sans photo pro (IA)), whole: the first photo of their gallery
   // (their cutout, scripts/cutouts.mjs, opens their page).
   "kevin-schade-twisted-chain": [["studio", join(STUDIO, "kevin-schade-twisted-chain-studio-ia.jpg")]],

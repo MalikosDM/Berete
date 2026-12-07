@@ -17,8 +17,9 @@
 @media (min-width: 64rem) {
   .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
     --s-x: 70.8cqw;
-    --s-y: calc(7rem + (min(100cqh, 60rem) - 10rem) / 2);
-    --s-u: calc((min(100cqh, 60rem) - 10rem) / 100);
+    /* (7/12/2026) The room of the jewel in the unit of the opening (--o of src/index.css): a whole screen high, on every computer. */
+    --s-y: calc(7 * var(--o, 1rem) + (100cqh - 10 * var(--o, 1rem)) / 2);
+    --s-u: calc((100cqh - 10 * var(--o, 1rem)) / 100);
   }
   [dir="rtl"] .universe:is([data-backdrop="trophy-room"], [data-backdrop="octagon-gallery"], [data-backdrop="as-signature"], [data-backdrop="safe-link"]) {
     --s-x: 29.2cqw;
@@ -149,9 +150,10 @@
   }
 }
 /* The lines of the pitch fade out under the plinth: never behind the texts that come below the opening on a tall screen. */
+/* (7/12/2026) At the scale of the jewel on a large screen (--s-u: 7.5 px at 1440 × 900), never shorter than on a phone. */
 .u-scene .s-plane[data-plane="floor"] {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--s-top) + 40px), transparent calc(var(--s-top) + 210px));
-  mask-image: linear-gradient(to bottom, #000 calc(var(--s-top) + 40px), transparent calc(var(--s-top) + 210px));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--s-top) + max(40px, var(--s-u) * 5.33)), transparent calc(var(--s-top) + max(210px, var(--s-u) * 28)));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--s-top) + max(40px, var(--s-u) * 5.33)), transparent calc(var(--s-top) + max(210px, var(--s-u) * 28)));
 }
 @media (max-width: 1023px) {
   .u-scene .s-ray:not([data-phone]) {
@@ -165,7 +167,8 @@
   position: absolute;
   top: 6%;
   bottom: 10%;
-  width: min(10vw, 140px);
+  /* (7/12/2026) Wider with the jewel on a large screen (--s-u), as at 1440 × 900. */
+  width: min(10vw, max(140px, var(--s-u) * 18.7));
   pointer-events: none;
 }
 .u-scene[data-scene="trophy-room"]::before {

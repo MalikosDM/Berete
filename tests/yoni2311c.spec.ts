@@ -40,7 +40,7 @@ test("Butterfly: the film of the setting of its wings in its making-of; its trun
   const problems = watch(page);
   for (const lang of ["", "/fr"]) {
     // Its making-of in The Atelier since 24/11/2026: its film opens at once; closed, its steps are there.
-    await open(page, lang + "/atelier?piece=michy-batshuayi-butterfly-pendant");
+    await open(page, lang + "/atelier?piece=skp-the-butterfly-effect");
     const room = page.locator("[data-atelier-room]");
     await expect(room).toBeVisible();
     // (Again until it is gone: the page may still be settling when it opens.)
@@ -48,11 +48,11 @@ test("Butterfly: the film of the setting of its wings in its making-of; its trun
       if (await room.count()) await page.keyboard.press("Escape");
       await expect(room).toHaveCount(0, { timeout: 2_000 });
     }).toPass({ timeout: 20_000 });
-    const step = page.locator("[data-atelier-piece='michy-batshuayi-butterfly-pendant'] [data-making-step='setting']");
+    const step = page.locator("[data-atelier-piece='skp-the-butterfly-effect'] [data-making-step='setting']");
     await step.scrollIntoViewIfNeeded();
-    await expect(step.locator("[data-making-open] video")).toHaveAttribute("src", EXTRA["michy-batshuayi-butterfly-pendant"]!.setting!.src);
+    await expect(step.locator("[data-making-open] video")).toHaveAttribute("src", EXTRA["skp-the-butterfly-effect"]!.setting!.src);
     await expect(step.locator("[data-making-more]")).toHaveCount(1);
-    await open(page, lang + "/pieces/michy-batshuayi-butterfly-pendant");
+    await open(page, lang + "/pieces/skp-the-butterfly-effect");
     // Its trunk section: all its photos, whole, the trunk open from the front first; the way to it on the page of the trunks.
     const trunk = page.locator("[data-custom-box='butterfly-trunk']");
     await trunk.scrollIntoViewIfNeeded();
@@ -75,7 +75,7 @@ test("Butterfly: the film of the setting of its wings in its making-of; its trun
 
 test("the trunks of Keita and of Malik Tillman: on the panther and on their profiles, not yet on the page of the trunks", async ({ page }, info) => {
   const problems = watch(page);
-  expect(BOXES.find((b) => b.slug === "keita-trunk")!.pieceSlug).toBe("panther-champion-pendant");
+  expect(BOXES.find((b) => b.slug === "keita-trunk")!.pieceSlug).toBe("losene-keita-black-panther");
   expect(BOXES.find((b) => b.slug === "tillman-trunk")!.pieceSlug).toBeNull();
   for (const lang of ["", "/fr"]) {
     await open(page, lang + "/boxes");
@@ -84,7 +84,7 @@ test("the trunks of Keita and of Malik Tillman: on the panther and on their prof
     expect(await page.locator("main").innerText()).not.toMatch(/Keita|Tillman/);
 
     // The panther: its trunk (3 photos, no way to the page of the trunks yet) and Keita at the boutique in "Worn by".
-    await open(page, lang + "/pieces/panther-champion-pendant");
+    await open(page, lang + "/pieces/losene-keita-black-panther");
     const worn = page.locator("[data-worn-by]");
     await worn.scrollIntoViewIfNeeded();
     await expect(worn.locator("img").first()).toHaveAttribute("src", /\/media\/extra\/players\/keita-losene\/boutique\./);

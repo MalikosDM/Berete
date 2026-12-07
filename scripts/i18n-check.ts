@@ -12,6 +12,7 @@ import { publicCatalogue } from "../src/data/relations.js";
 import seo from "../src/extensions/seo/seo.json" with { type: "json" };
 import { catalogueTexts } from "../src/i18n/content.js";
 import { SECTION_TEXTS } from "../src/data/yoni2711.js";
+import { SETTING_TEXTS } from "../src/data/artOfSetting.js";
 import ar from "../src/i18n/content/ar.js";
 import de from "../src/i18n/content/de.js";
 import es from "../src/i18n/content/es.js";
@@ -28,8 +29,9 @@ const OWN_SCRIPT = new Set(["ar"]);
 
 // The texts the visitors see (published pieces) must be translated; the translations of an unpublished piece are kept
 // (it may be published again) without being required.
-// The sections of Yoni's pages that are not in a piece (src/data/yoni2711.ts) are texts of the catalogue too.
-const withSections = (c: { text: string[]; name: string[] }) => ({ ...c, text: [...new Set([...c.text, ...SECTION_TEXTS])] });
+// The sections of Yoni's pages that are not in a piece (src/data/yoni2711.ts) and the pages of The Art of Setting
+// (src/data/artOfSetting.ts: its names stay in English, the official names of the house) are texts of the catalogue too.
+const withSections = (c: { text: string[]; name: string[] }) => ({ ...c, text: [...new Set([...c.text, ...SECTION_TEXTS, ...SETTING_TEXTS])] });
 const texts = withSections(catalogueTexts(publicCatalogue(defaultCatalogue)));
 const allTexts = withSections(catalogueTexts(defaultCatalogue));
 const pages = Object.entries((seo as { pages: Record<string, { title?: string; description?: string; robots?: string }> }).pages)

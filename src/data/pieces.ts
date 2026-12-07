@@ -70,7 +70,7 @@ export const REMOVED_PIECES = [
 
 /** Pieces worn together (22/11/2026): a pendant and the chain it is worn on. The page of each leads to the other. */
 export const WORN_TOGETHER: [pendant: string, chain: string][] = [
-  ["michy-batshuayi-butterfly-pendant", "butterfly-chain"],
+  ["skp-the-butterfly-effect", "butterfly-chain"],
   // Sirius is a nameplate worn on BRT Flowers (24/11/2026): each page leads to the other.
   ["sirius", "brt-flower-chain"],
   // The OKA of Noah Okafor is worn on the Baguette Cuban chain (folder 30: the same links on its photos p05 and p17, the text
@@ -126,9 +126,11 @@ export const RENAMED_PIECES: Record<string, string> = {
   "t-serpent": "marcus-thuram-t-serpent-pendant",
   "the-jersey": "noah-okafor-jersey-pendant",
   rs: "angelo-stiller-as-pendant",
-  butterfly: "michy-batshuayi-butterfly-pendant",
+  butterfly: "skp-the-butterfly-effect",
   // The Butterfly of Michy Batshuayi is two pieces since 22/11/2026 (Yoni): its old address is the pendant's.
-  "michy-batshuayi-butterfly-chain": "michy-batshuayi-butterfly-pendant",
+  "michy-batshuayi-butterfly-chain": "skp-the-butterfly-effect",
+  // Its official name since 07/12/2026 (Yoni, « SKP — The Butterfly Effect »): its former address leads to its new page.
+  "michy-batshuayi-butterfly-pendant": "skp-the-butterfly-effect",
   // BRT Flowers is one chain in two widths (Yoni, 24/11/2026): the twisted chain of Kevin Schade is this sheet.
   "kevin-schade-twisted-chain": "brt-flower-chain",
   // The top of the Inter ring is on the page of the ring since 24/11/2026: its address leads to "Worn as a Pendant".
@@ -143,6 +145,8 @@ export const RENAMED_PIECES: Record<string, string> = {
   "cross-infinity-chain": "lois-openda-script-pendant#its-chain",
   // "Bouzou — Pendant" (folder 14) is the pendant of Loïs Openda (Yoni, 21/11/2026): one piece, at his address.
   "script-nameplate-pendant": "lois-openda-script-pendant",
+  // Its official name since 07/12/2026 (Yoni, « LOSENE KEITA — BLACK PANTHER »): its former address leads to its new page.
+  "panther-champion-pendant": "losene-keita-black-panther",
 };
 
 type Maybe = MediaItem | null | undefined;
@@ -601,7 +605,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "noah-okafor-octagon-pendant",
-    title: "Noah Okafor — Octagon Pendant",
+    title: "Noah Okafor — NO Octagon Pendant",
     type: "pendant",
     // Yoni's definitive texts (27/11/2026): its vision, its composition, four details beside their close-ups (the O, the N, the
     // two golds, the tennis chains: a photo of the chain).
@@ -686,7 +690,9 @@ const SITE_PIECES: Piece[] = [
     line: "A T in diamonds, wound with rose gold thorns.",
     story: "A dripping T paved with white diamonds, wound with branches of rose gold thorns from top to bottom.",
     people: ["marcus-thuram"],
-    theme: { preset: "roses", tint: "#2a1216", font: "gothique", mark: "T" },
+    // Its roses gone (Yoni, 07/12/2026: « Remove the decorative rose backgrounds from all other creation universes »): the gothic
+    // world of his T, black arches and wrought iron, no flower.
+    theme: { preset: "gothique", font: "gothique", mark: "T" },
     // Its real photo only (26/11/2026: its studio image, made by AI, no longer shown).
     cover: still("pieces/marcus-thuram-thorned-t-pendant/cover", { ...at("Marcus Thuram's T pendant wound with rose gold thorns"), onBlack: false }),
     // (28/11/2026) Four more real views, taken from the two stories that show it (scripts/yoni-2811-media.mjs, thorned-t).
@@ -893,23 +899,21 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "tanguy-nianzou-fam-medallion",
-    title: "Tanguy Nianzou — FAM Medallion",
+    // Its official name and Yoni's texts word for word (Y copie 28, 07/12/2026: src/data/yoni2711.ts).
+    title: "FAM 1",
     type: "pendant",
-    line: "Family first, among the roses.",
-    story:
-      "A round medallion paved with diamonds, its edge ribbed like a coin. The word FAM stands out in polished letters among rose gold roses, and marquise-cut diamonds are set in the flowers, one for each member of the family. It hangs from a diamond-set Cuban chain.",
+    line: YONI["tanguy-nianzou-fam-medallion"]!.story[0]!,
+    ...yoniTexts("tanguy-nianzou-fam-medallion"),
     people: ["tanguy-nianzou"],
-    theme: { preset: "roses", mark: "FAM" },
+    // A world of its own (Yoni, 07/12/2026: family, unity, legacy; never a rose): src/components/universe/FamilyBond.tsx.
+    theme: { preset: "fam-family" },
     // Its twelve professional photos (Yoni, 28/11/2026, scripts/yoni-2811-media.mjs): the whole medallion on its bust first, its
     // close-ups, its back, its clasp, and the two photos where it is worn (in « Worn by »). The capture of a story (« You won
     // bro ») and the older, softer photos are gone.
+    // (07/12/2026, Yoni: « avoid several nearly identical frontal photographs »: the front on its chain and the second worn photo,
+    // the same moment with a hand, are left out.)
     cover: famPhotos[0]!,
-    gallery: famPhotos.slice(1),
-    specs: [
-      ["Type", "Medallion pendant on a Cuban chain"],
-      ["Motif", "The word FAM among roses"],
-    ],
-    boxSlug: "nz-travel-case",
+    gallery: famPhotos.slice(1).filter((m) => !/\/(front-chain|worn-hand)\./.test(m.src)),
   }),
   piece({
     slug: "tanguy-nianzou-nz-pendant",
@@ -1119,12 +1123,12 @@ const SITE_PIECES: Piece[] = [
    * its making-of and its trunk stay with the pendant. The old address of the chain leads here (RENAMED_PIECES).
    */
   piece({
-    slug: "michy-batshuayi-butterfly-pendant",
-    title: "Michy Batshuayi — Butterfly Pendant",
+    slug: "skp-the-butterfly-effect",
+    // Its official name and Yoni's texts word for word (Y copie 32, 07/12/2026: src/data/yoni2711.ts).
+    title: "SKP — The Butterfly Effect",
     type: "pendant",
-    line: "A face with butterfly wings, worn on the Butterfly Chain.",
-    story:
-      "A face with baguette-cut glasses and butterfly wings, with a large pear-shaped diamond. The back of the pendant is engraved in rose gold with the BRT mark.\n\nIt is worn on the Butterfly Chain.",
+    line: YONI["skp-the-butterfly-effect"]!.story[0]!,
+    ...yoniTexts("skp-the-butterfly-effect"),
     people: ["michy-batshuayi"],
     // The hand of Yoni draws it on its chain: its sketch keeps the name of its old address.
     sketch: "michy-batshuayi-butterfly-chain",
@@ -1139,21 +1143,17 @@ const SITE_PIECES: Piece[] = [
         yoni(BUTTERFLY, "p74", at("The pear diamond at the heart of the butterfly", "The centre stone")),
         yoni(BUTTERFLY, "p69", BACK()),
       ],
-      // The pendant on its chain first (Yoni, 23/11/2026: the hero, the first photo and the cover of its gallery).
-      ["p54", "p68", "v15", "v09", "p63", "p73", "p74", "p62", "p70", "p75", "p72", "p71", "p52", "p69", "p20", "p48", "p22", "p17", "p41", "v03"],
+      // (07/12/2026, Y copie 32) Every Angle (the pendant on its chain, alone, three-quarters, its depth), the close-ups of its eight
+      // details, See More, then the photos where Michy Batshuayi wears it (The Berete Circle). The chain alone: p55, p60, p56 (its
+      // detail and « An Artwork Beyond the Pendant », from the page of the chain); p59, p66 in See More.
+      ["p54", "p68", "p70", "p52", "p62", "p72", "p63", "p75", "p74", "p71", "p69", "p73", "p66", "p59", "v15", "v09", "p48", "p17", "p22", "p41", "p20"],
     ),
     handover: [yoni(BUTTERFLY, "p17", { ...at("Michy Batshuayi wearing his Butterfly Pendant"), onBlack: false })],
-    specs: [
-      ["Type", "Pendant"],
-      ["Motif", "A face with butterfly wings"],
-      ["Signature", "BRT mark on the back of the pendant"],
-    ],
-    seen: "Rose gold, white gold details · round diamonds in pavé, baguettes, marquises, a large pear-shaped diamond, purple pear-shaped and round stones",
     boxSlug: "butterfly-trunk",
     making: {
       raw: raw(BUTTERFLY, "p77"),
       // The setting of its wings, filmed at the bench (Yoni, 23/11/2026: « Sertissage papillon »), then its moment of the story.
-      setting: extra("michy-batshuayi-butterfly-pendant", "setting", { ...at("Film: the wings of the butterfly set by hand", "In the setting"), onBlack: false }) ?? undefined,
+      setting: extra("skp-the-butterfly-effect", "setting", { ...at("Film: the wings of the butterfly set by hand", "In the setting"), onBlack: false }) ?? undefined,
       setting2: still("pieces/michy-batshuayi-butterfly-chain/setting", SET()),
       delivery: yoni(BUTTERFLY, "v01-4_8s", IN_TRUNK()),
     },
@@ -1417,14 +1417,10 @@ export const NEW_PIECES = [
   "thorns-and-roses-crucifix",
   "baguette-cross-pendant",
   "crown-of-thorns-jesus-piece",
-  "panther-champion-pendant",
+  "losene-keita-black-panther",
   "celestial-initial-medallion",
   "oval-eternity-band",
 ];
-
-/** The night of the celebration of Losene Keita, as the press told it (5 September 2026, Paris). */
-const KEITA_NIGHT =
-  "Paris, 5 September 2026: a knockout in the first round. Then the fighter known as the “Black Panther” walked out of the cage, sat down in the front row and applauded himself, a celebration that went viral. Behind his pendant, this page tells that night: the knockout, the open cage, the celebration.";
 
 const COLLECTED: Piece[] = [
   /* Pendants */
@@ -1452,7 +1448,8 @@ const COLLECTED: Piece[] = [
     line: "A Christ in rose gold, wound with thorns and roses.",
     story:
       "A cross paved with baguette diamonds carries a Christ sculpted in rose gold, wound with a thorny vine and sculpted roses. The back is carved with a star pattern and the BRT mark in rose gold.",
-    theme: { preset: "roses", font: "sacre" },
+    // Its roses gone (Yoni, 07/12/2026): the sacred light of the cathedral, as the other Jesus pieces.
+    theme: { preset: "sacre" },
     specs: [
       ["Type", "Pendant"],
       ["Motif", "A Christ, thorns and roses"],
@@ -1492,51 +1489,48 @@ const COLLECTED: Piece[] = [
     seen: "Rose gold · round diamonds in pavé, baguettes, red pear-shaped stones",
   }),
   collected({
-    slug: "panther-champion-pendant",
-    title: "Losene Keita — Panther Pendant",
+    slug: "losene-keita-black-panther",
+    // Its official name (Yoni, Y copie 29, 07/12/2026: « LOSENE KEITA — BLACK PANTHER ») and his texts word for word.
+    title: "Losene Keita — Black Panther",
     type: "pendant",
     client: "Losene Keita",
     // The fighter on its photos, with his belts, is the person of the circle « Losene Keita » (Malik, 23/11/2026; which name is
     // right is to be confirmed: nothing renamed).
     people: ["keita-losene"],
-    line: "A panther holding a champion's belt.",
-    // Its second paragraph: the celebration that the universe of its page tells (feedback of Yoni, 21/11/2026, from the
-    // press: nothing beyond what it said).
-    story:
-      "A panther paved with diamonds, its jaws open and its claws polished black, holds a champion's belt in yellow and rose gold.\n\n" + KEITA_NIGHT,
+    line: YONI["losene-keita-black-panther"]!.story[0]!,
+    // (07/12/2026) Yoni's texts replace the old ones (« claws polished black », « belt in yellow and rose gold », the night of
+    // 5 September): « Polished white-gold fangs and claws », « White & Yellow Gold », « Black Enamel ».
+    ...yoniTexts("losene-keita-black-panther"),
+    // Its universe kept exactly as it is (Yoni: « I like the existing atmosphere »).
     theme: { preset: "keita" },
-    specs: [
-      ["Type", "Pendant"],
-      ["Motif", "A panther and a champion's belt"],
-      ["Signature", "BRT mark on the back"],
-    ],
-    seen: "White gold panther, yellow gold belt · round diamonds in pavé",
+    // Every Angle (the panther and its whole belt from the front, three-quarters, its depth, its side), its details, See More (its
+    // back, the film in a gloved hand).
+    only: ["p10", "p08", "p05", "p04", "p07", "p06", "p09", "v03"],
     // His trunk (Yoni, 23/11/2026: « celle de Keita »); him at the boutique of the house with it, in "Worn by".
     boxSlug: "keita-trunk",
     handover: list(extra("players/keita-losene", "boutique", { ...at("Keita at the Berete boutique, with his trunk"), onBlack: false })),
     making: {
-      raw: raw("panther-champion-pendant", "v01-5s"),
-      setting: yoni("panther-champion-pendant", "v08", { ...SETTING_FILM(), onBlack: false }),
+      raw: raw("losene-keita-black-panther", "v01-5s"),
+      setting: yoni("losene-keita-black-panther", "v08", { ...SETTING_FILM(), onBlack: false }),
       // Confirmed by Yoni (21/11/2026): the LASANA plates of its belt (08/p01), then the panther set before its plates (08/v08).
-      parts: yoni("panther-champion-pendant", "08-p01", { ...at("The LASANA plates of the belt, before the assembly", "Before the assembly"), onBlack: false }),
-      assembly: yoni("panther-champion-pendant", "08-v08-1s", { ...at("The panther set with its stones, before the plates of its belt", "Before the belt plates"), onBlack: false }),
-      polishing: yoni("panther-champion-pendant", "v01-21s", POLISH()),
-      delivery: yoni("panther-champion-pendant", "v02-1s", IN_TRUNK()),
+      parts: yoni("losene-keita-black-panther", "08-p01", { ...at("The LASANA plates of the belt, before the assembly", "Before the assembly"), onBlack: false }),
+      assembly: yoni("losene-keita-black-panther", "08-v08-1s", { ...at("The panther set with its stones, before the plates of its belt", "Before the belt plates"), onBlack: false }),
+      polishing: yoni("losene-keita-black-panther", "v01-21s", POLISH()),
+      delivery: yoni("losene-keita-black-panther", "v02-1s", IN_TRUNK()),
     },
   }),
   collected({
     slug: "celestial-initial-medallion",
-    title: "N14 Medallion",
+    // Its official name and Yoni's texts word for word (Y copie 30, 07/12/2026: src/data/yoni2711.ts); never the name of the
+    // collector, nor his names and dates explained.
+    title: "N°14 — Astralis",
     type: "pendant",
-    line: "An initial and a number, under a web of stars.",
-    story:
-      "A large round medallion in rose gold: an initial and a number woven in baguettes, an openwork web of stars set with round diamonds, and a sculpted figure pouring waves of diamonds. A border of marquise-cut diamonds frames it, under a bail crowned with a marquise flower.",
+    line: YONI["celestial-initial-medallion"]!.story[0]!,
+    ...yoniTexts("celestial-initial-medallion"),
     theme: { preset: "n14" },
-    specs: [
-      ["Type", "Medallion pendant"],
-      ["Motif", "An initial, a number and a web of stars"],
-    ],
-    seen: "Rose gold · baguettes, round diamonds, marquise-cut diamonds",
+    // Every Angle, its details, See More. Its film in a bare hand (v07) is gone from the site (Yoni: « Remove the video
+    // completely »).
+    only: ["p07", "p16", "p05", "p15", "p03", "p08", "p04", "p02", "p06", "p17", "p01", "p09", "p10"],
     making: { delivery: yoni("celestial-initial-medallion", "v03-44_8s", CHECKED()) },
   }),
 
@@ -1593,7 +1587,8 @@ const COLLECTED: Piece[] = [
       "BRT Flowers is the signature chain of Berete Jewellers. Along twisted links in rose gold, paved with diamonds, run flowers of round diamonds with leaves of marquise-cut diamonds. Its rectangular clasp is paved with diamonds around the BRT mark; seen from the back, it is polished smooth.\n\n" +
       "It is made in two widths, 12 mm and 16 mm. It is the chain of the Sirius piece, and the one Kevin Schade wears.",
     people: ["kevin-schade"],
-    theme: { preset: "roses" },
+    // Its roses gone (Yoni, 07/12/2026): « The Flower Link » lives in the world of the links of the house (arches in marquise).
+    theme: { preset: "safe-link" },
     ...(() => {
       const own = sorted("brt-flower-chain", []);
       return {
@@ -2001,7 +1996,7 @@ export const BOXES: Box[] = ([
       extra("boxes/butterfly-trunk", "lid", { ...at("The emblem in rose gold in its lid, above the chain"), onBlack: false }),
       still("boxes/butterfly-trunk/01", at("Michy Batshuayi opening the black trunk of his chain")),
     ),
-    pieceSlug: "michy-batshuayi-butterfly-pendant",
+    pieceSlug: "skp-the-butterfly-effect",
   },
   {
     // Its real photos (Yoni, 23/11/2026: « celle de Keita »). Not on the page of the trunks while it has no film of its
@@ -2014,7 +2009,7 @@ export const BOXES: Box[] = ([
       extra("boxes/keita-trunk", "brt", { ...at("Its other face, the BRT mark and Berete Jewellers"), onBlack: false }),
       extra("boxes/keita-trunk", "brt-above", { ...at("The BRT face of the trunk, from above"), onBlack: false }),
     ),
-    pieceSlug: "panther-champion-pendant",
+    pieceSlug: "losene-keita-black-panther",
   },
   {
     // Its real photos (Yoni, 23/11/2026: « Malik tilman »); its piece is not known yet (Malik says which). Shown on the

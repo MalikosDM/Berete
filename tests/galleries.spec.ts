@@ -38,7 +38,7 @@ test("Créations: every published piece is there, each card with its photo", asy
 });
 
 /** Eight new pieces (the most photos, films, the albums of Yoni), and the four pieces of the site with the most photos. */
-const NEW_PAGES = ["thorns-and-roses-crucifix", "crown-of-thorns-jesus-piece", "panther-champion-pendant", "ampersand-initials-pendant", "rose-iced-cuban-chain", "white-iced-cuban-chain", "brt-flower-chain", "jesus-piece-red-flowers"];
+const NEW_PAGES = ["thorns-and-roses-crucifix", "crown-of-thorns-jesus-piece", "losene-keita-black-panther", "ampersand-initials-pendant", "rose-iced-cuban-chain", "white-iced-cuban-chain", "brt-flower-chain", "jesus-piece-red-flowers"];
 const PAGES = [
   ...NEW_PAGES,
   ...PUBLISHED.filter((p) => !NEW_PIECES.includes(p.slug))
@@ -53,7 +53,7 @@ test("the pages chosen: eight new pieces and four of the site", () => {
 });
 
 /** The new pieces with a film of the finished piece: since 24/11/2026 in its own section right after the opening, silent, in a loop (src/components/FeatureFilm.tsx). */
-const NEW_FILMS = ["ampersand-initials-pendant", "thorns-and-roses-crucifix", "lois-openda-script-pendant", "panther-champion-pendant", "jesus-piece-red-flowers", "brt-flower-chain", "baguette-cuban-chain"];
+const NEW_FILMS = ["ampersand-initials-pendant", "thorns-and-roses-crucifix", "lois-openda-script-pendant", "losene-keita-black-panther", "jesus-piece-red-flowers", "brt-flower-chain", "baguette-cuban-chain"];
 for (const slug of NEW_FILMS) {
   test(slug + ": the piece first, its film in its section", async ({ page }, info) => {
     const problems = watch(page);

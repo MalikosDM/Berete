@@ -6,7 +6,8 @@ import { BACKDROPS, resolveTheme } from "@/data/themes";
 import type { Piece } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
-import { useMusee } from "@/lib/homeTexts";
+import { OPENING_BUTTON, OPENING_LINE, OPENING_TITLE, type HomeLang } from "@/data/homeTexts";
+import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
 
 /*
  * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
@@ -55,7 +56,8 @@ function universeOf(piece: Piece): { src: string; at?: string } {
 type Bubble = { slug: string; x: number; y: number; side: "above" | "right" | "left"; touch: boolean };
 
 export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const texts = useHomeTexts();
   const cat = useCatalogue();
   const setting = useMusee();
   const [params] = useSearchParams();
@@ -294,14 +296,21 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
             </span>
           </Link>
         ) : null}
-        {/* On the floor of the room, small, under the busts. */}
-        <div className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
+        {/* On the floor of the room, small, under the busts (Yoni, « Y copie 2 »: his title, his short sentence, EXPLORE THE CREATIONS;
+            the three written in the admin, « Textes de l'accueil », else his words). */}
+        <div className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center bg-[radial-gradient(ellipse_46%_92%_at_50%_100%,rgba(10,10,10,0.82)_0%,rgba(10,10,10,0.55)_55%,transparent_100%)] px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center max-sm:bg-[radial-gradient(ellipse_90%_92%_at_50%_100%,rgba(10,10,10,0.85)_0%,rgba(10,10,10,0.55)_60%,transparent_100%)]">
           <p data-home-tagline className="font-display text-base font-light uppercase tracking-[0.16em] text-balance text-bone sm:whitespace-nowrap sm:text-[0.9375rem] sm:tracking-[0.32em]">
-            {t.site.tagline}
+            {homeText(texts, "opening-title", locale, OPENING_TITLE[locale as HomeLang] ?? OPENING_TITLE.en)}
           </p>
-          <button type="button" onClick={onDiscover} data-home-discover data-cta className="btn-secondary pointer-events-auto mt-1 text-mist">
-            {t.home.discoverMore}
-            <ArrowDown className="size-3.5" aria-hidden="true" />
+          <p data-home-opening-line className="mt-1 font-display text-[0.9375rem] italic leading-snug text-balance text-mist sm:text-base">
+            {homeText(texts, "opening-line", locale, OPENING_LINE[locale as HomeLang] ?? OPENING_LINE.en)}
+          </p>
+          <Link to="/creations" data-home-explore data-cta className="btn-secondary pointer-events-auto mt-1 text-rose-light">
+            {homeText(texts, "opening-button", locale, OPENING_BUTTON[locale as HomeLang] ?? OPENING_BUTTON.en)}
+            <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
+          <button type="button" onClick={onDiscover} data-home-discover aria-label={t.home.discoverMore} title={t.home.discoverMore} className="pointer-events-auto -mb-1 inline-flex size-12 items-center justify-center text-mist transition-colors hover:text-white">
+            <ArrowDown className="size-4" aria-hidden="true" />
           </button>
         </div>
       </div>

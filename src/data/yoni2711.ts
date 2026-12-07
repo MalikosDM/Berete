@@ -115,7 +115,7 @@ export const YONI: Record<string, Texts> = {
     specs: [
       ["TOTAL GOLD WEIGHT", "628.09 g"],
       ["TOTAL DIAMOND WEIGHT", "132.444 ct"],
-      ["OKA PENDANT", "Gold Weight: 196.53 g\nDiamonds: 69.267 ct\nRound · Emerald Cuts\nPavé · Invisible Settings\nDimensions: 110.10 mm wide × 47.67 mm high (excluding bail)"],
+      ["OKA PENDANT", "Gold Weight: 196.53 g\nDiamonds: 69.267 ct\nRound · Emerald Cuts\nPavé · Phantom Settings\nDimensions: 110.10 mm wide × 47.67 mm high (excluding bail)"],
       ["TWO-TONE CUBAN CHAIN", "Gold Weight: 431.56 g\nDiamonds: 63.177 ct\nRound · Baguette Cuts\nChannel-set Baguette Diamonds\nWidth: 20 mm\nLength: 55 cm"],
       ["SPECIAL MECHANISM", "Rotating football integrated between the OKA initials."],
     ],
@@ -123,7 +123,7 @@ export const YONI: Record<string, Texts> = {
       ["01 — CAMOUFLAGE, REIMAGINED", "Inspired by Swiss military service, polished rose-gold camouflage patterns are layered over the diamond-set initials, creating depth and contrast."],
       ["02 — TWO HIDDEN COUNTRIES", "Concealed within the camouflage are two maps: Nigeria inside the O and Switzerland inside the K. A subtle tribute to Noah's heritage."],
       ["03 — THE ROTATING FOOTBALL", "Positioned between the O and K, a miniature football rotates, representing Noah's passion and career."],
-      ["04 — THE ART OF SETTING", "Invisible-set emerald-cut diamonds define the O and A, while round pavé diamonds shape the K. Rose-gold frames and larger diamonds along the borders complete the composition."],
+      ["04 — THE ART OF SETTING", "Phantom-set emerald-cut diamonds define the O and A, while round pavé diamonds shape the K. Rose-gold frames and larger diamonds along the borders complete the composition."],
       ["05 — THE TWO-TONE CUBAN", "A bespoke 20 mm-wide, 55 cm-long Cuban chain combining white and rose gold, with baguette diamonds arranged in channel settings across every link."],
     ],
   },
@@ -143,15 +143,10 @@ export const YONI: Record<string, Texts> = {
       ["COLORED GEMSTONES", "24.114 ct\nRubies · Tsavorites"],
       ["DIMENSIONS", "131.61 × 108.57 mm"],
       ["CONSTRUCTION", "Detachable XXL pendant with convertible Safi Link chain."],
-      ["Motif", "Noah Okafor's signature celebration, reimagined as a jersey pendant with crossed arms."],
-      ["Structure", "Oversized pendant with detachable chain system."],
-      ["Chain", "Removable Safi Link, designed to be worn with or without the pendant."],
-      ["Setting Techniques", "Pavé, invisible, mosaic, channel and hexagon pattern setting."],
-      ["Construction", "White-gold jersey, rose-gold arms, articulated for scale, presence and transformation."],
     ],
     details: [
       ["THE SIGNATURE CELEBRATION", "Noah's crossed-arms goal celebration recreated in jewellery."],
-      ["TWO FLAGS, ONE IDENTITY", "Swiss emblem and Nigerian flag, both featuring invisible-set baguette stones."],
+      ["TWO FLAGS, ONE IDENTITY", "Swiss emblem and Nigerian flag, both featuring Phantom-set baguette stones."],
       ["THE NIGERIAN STRIPES", "Green, white and green shoulder stripes."],
       ["OKA 4", "The personalized name and number forming a play on \"Okafor.\""],
       ["THE CROWN", "A symbol of legacy and his four siblings."],
@@ -165,18 +160,18 @@ export const YONI: Record<string, Texts> = {
       "Two letters. One identity.",
       "Following his first OKA creation, Noah Okafor returned to BERETE with a new vision: something more compact, yet equally personal.",
       "This time, the design centred around his initials, N and O, brought together in a sculptural octagonal composition.",
-      "White and rose gold create a deliberate contrast, while invisible-set baguettes, prong-set emerald cuts and bezel-set pear diamonds introduce different dimensions of light.",
+      "White and rose gold create a deliberate contrast, while Phantom-set baguettes, claw-set emerald cuts and bezel-set pear diamonds introduce different dimensions of light.",
       "Paired with diamond tennis chains, the creation reflects the same individuality as his first commission, expressed through a more refined silhouette.",
       "A signature made personal. An identity expressed in diamonds.",
     ],
     specs: [
       ["GOLD WEIGHT", "47.50 g"],
       ["VVS DIAMONDS", "21.434 ct\nRound · Emerald · Baguette · Pear Cuts"],
-      ["SETTING TECHNIQUES", "Invisible · Prong · Bezel · Mosaic"],
+      ["SETTING TECHNIQUES", "Phantom · Claw · Bezel · Mosaic"],
       ["ACCOMPANYING TENNIS CHAINS", "Double-row tennis chains featuring 0.50 ct round diamonds per stone, presented in white and rose gold versions."],
     ],
     details: [
-      ["01 — THE LETTER O", "Crafted in white gold, the O features invisible-set baguette diamonds, with prong-set emerald-cut diamonds adding depth to the composition."],
+      ["01 — THE LETTER O", "Crafted in white gold, the O features Phantom-set baguette diamonds, with claw-set emerald-cut diamonds adding depth to the composition."],
       ["02 — THE LETTER N", "Sculpted in rose gold, the N combines a mosaic-set foundation with pear-shaped diamonds in bezel settings."],
       ["03 — TWO METALS, ONE IDENTITY", "The contrast between white and rose gold brings Noah's two initials together in a distinctive octagonal composition."],
       ["04 — THE TENNIS CHAINS", "Double-row tennis chains featuring 0.50 ct round diamonds per stone, presented in white and rose gold versions."],
@@ -281,7 +276,7 @@ export const YONI: Record<string, Texts> = {
       ["BAGUETTE DIAMONDS", "10.554 ct"],
       ["EMERALD-CUT DIAMONDS", "36.639 ct"],
       ["CHAIN LENGTH", "52 cm"],
-      ["SETTING TECHNIQUES", "Bezel Setting · Mosaic Composition · Invisible Setting · Halo Setting · Pavé Setting"],
+      ["SETTING TECHNIQUES", "Bezel Setting · Mosaic Composition · Phantom Setting · Halo Setting · Pavé Setting"],
     ],
     details: [
       ["01 — THE BEZEL MOSAIC", "At the heart of the cross, round diamonds of varying sizes are individually bezel-set and arranged into an intricate mosaic. The combination of different proportions creates a composition of depth and contrast."],
@@ -289,7 +284,7 @@ export const YONI: Record<string, Texts> = {
       ["03 — THE EMERALD-CUT ARCHITECTURE", "Emerald-cut diamonds form a geometric border around the central mosaic, introducing clean lines and a structured architectural contrast to the round stones."],
       ["04 — THE DIAMOND HALO", "The outer silhouette is surrounded by larger round diamonds, each framed by a halo of smaller stones.\nThis continuous arrangement gives the cross its distinctive outline and striking visual presence."],
       ["05 — THE INFINITY CHAIN", "The custom chain is composed of infinity-shaped links, each incorporating a cross motif set with baguette diamonds.\nBetween the infinity links, additional crosses featuring emerald-cut diamonds connect the entire necklace, creating a continuous pattern of interconnected symbols."],
-      ["06 — THE SCULPTURAL BAIL", "The pendant is suspended from a custom, diamond-shaped bail, designed as a rotated square with softly rounded corners.\nIts interior features an intricate geometric composition of invisible-set baguette diamonds, with a cross motif in baguette setting at the centre.\nThe bail is designed as an integral decorative element rather than a conventional pendant attachment."],
+      ["06 — THE SCULPTURAL BAIL", "The pendant is suspended from a custom, diamond-shaped bail, designed as a rotated square with softly rounded corners.\nIts interior features an intricate geometric composition of Phantom-set baguette diamonds, with a cross motif in baguette setting at the centre.\nThe bail is designed as an integral decorative element rather than a conventional pendant attachment."],
     ],
   },
   "angelo-stiller-as-pendant": {
@@ -298,7 +293,7 @@ export const YONI: Record<string, Texts> = {
       "Our journey with Angelo Stiller began with the championship rings created for VfB Stuttgart's historic DFB-Pokal triumph.",
       "What started as a celebration of the team became a personal connection. When Angelo decided to commission his first bespoke jewellery creation, he returned to BERETE.",
       "His vision was simple: a clean, distinctive pendant built around his initials.",
-      "We translated the letters AS into a sculptural composition, combining geometrically arranged, invisible-set baguette diamonds with the brilliance of round VVS diamonds.",
+      "We translated the letters AS into a sculptural composition, combining baguette diamonds geometrically arranged in Phantom Weave Setting with the brilliance of round VVS diamonds.",
       "A creation defined not by excess, but by precision, balance and individuality.",
       "Two initials. One personal signature.",
     ],
@@ -307,7 +302,7 @@ export const YONI: Record<string, Texts> = {
       ["GOLD WEIGHT", "32.50 g"],
       ["VVS DIAMONDS", "16.370 ct"],
       ["DIAMOND CUTS", "Round · Baguette"],
-      ["SETTING TECHNIQUES", "Invisible Setting · Pavé"],
+      ["SETTING TECHNIQUES", "Phantom Weave Setting · Pavé"],
       ["GOLD COMPOSITION", "White Gold"],
       ["ACCOMPANYING TENNIS CHAIN", ""],
       ["GOLD WEIGHT", "37.22 g"],
@@ -315,9 +310,142 @@ export const YONI: Record<string, Texts> = {
       ["LENGTH", "53 cm"],
     ],
     details: [
-      ["01 — THE INVISIBLE DIAMOND COMPOSITION", "Invisible-set baguette diamonds form an intricate geometric pattern across the pendant, creating an interwoven composition with minimal visible metal and exceptional precision."],
+      ["01 — THE PHANTOM WEAVE COMPOSITION", "Baguette diamonds in Phantom Weave Setting form an intricate geometric pattern across the pendant, creating an interwoven composition with minimal visible metal and exceptional precision."],
       ["02 — THE AS MONOGRAM", "Angelo's initials emerge from the diamond composition, outlined with round diamonds that contrast with the angular baguette pattern."],
       ["03 — THE ARCHITECTURAL SILHOUETTE", "A distinctive pointed silhouette frames the monogram, combining strong geometry with carefully balanced proportions."],
+    ],
+  },
+  // Yoni's written messages (Y copie 28 to 32, 07/12/2026), word for word: SKP — The Butterfly Effect (Michy Batshuayi), N°14 —
+  // Astralis (a private collector), Losene Keita — Black Panther, FAM 1. The names of the settings are the house names of
+  // « The Art of Setting » (src/data/artOfSetting.ts): « Phantom Setting » where the classic name was « Invisible Setting », the
+  // connected bezels of N°14 « Stellar Network Setting » (Y copie 31).
+  "skp-the-butterfly-effect": {
+    story: [
+      "The Art of Standing Apart.",
+      "When Michy Batshuayi approached BERETE, he gave us the creative freedom to imagine something entirely from scratch, inspired by his SKP brand.",
+      "Known for his unconventional fashion sense, love of purple and fascination with butterflies, Michy inspired us to create something as distinctive as his personality.",
+      "We brought together the two symbols of his SKP universe — a globe and an eccentric cartoon face — transforming them into a sculptural creation surrounded by butterfly wings.",
+      "Purple accents brought his signature aesthetic into the design. To complete the vision, we created a matching chain where polished rose gold intertwines with diamonds, incorporating two sculpted butterflies.",
+      "A world of its own. An expression of individuality without compromise.",
+    ],
+    specs: [
+      ["SKP BUTTERFLY PENDANT", ""],
+      ["GOLD COMPOSITION", "White & Rose Gold"],
+      ["GOLD WEIGHT", "153.50 g"],
+      ["TOTAL DIAMONDS", "38.391 ct"],
+      ["ROUND DIAMONDS", "23.494 ct"],
+      ["MARQUISE DIAMONDS", "0.230 ct"],
+      ["PEAR-SHAPED DIAMONDS", "1.080 ct"],
+      ["BAGUETTE DIAMONDS", "13.587 ct"],
+      ["PURPLE AMETHYSTS", "2.774 ct"],
+      ["SETTING TECHNIQUES", "Phantom Setting · Pavé Setting · Mosaic Setting · Bezel Setting · Claw Setting"],
+      ["REVERSE CRAFTSMANSHIP", "CNC-Engraved SKP Cartoon Motifs"],
+      ["BUTTERFLY CHAIN", ""],
+      ["GOLD COMPOSITION", "Rose Gold"],
+      ["GOLD WEIGHT", "268.40 g"],
+      ["LENGTH", "55 cm"],
+      ["TOTAL DIAMONDS", "38.377 ct"],
+      ["ROUND DIAMONDS", "33.038 ct"],
+      ["MARQUISE DIAMONDS", "5.339 ct"],
+      ["PURPLE AMETHYSTS", "2.060 ct"],
+      ["SIGNATURE DETAILS", "Two Butterfly Motifs · Intertwining Polished Rose Gold"],
+    ],
+    details: [
+      ["01 — THE SKP WORLD", "Two symbols from Michy's original SKP identity — the globe and the eccentric cartoon face — are brought together in a three-dimensional jewellery composition.\nThe white-gold globe features an intricate diamond mosaic, while sculpted rose-gold elements give the character its distinctive expression.\nSetting: Mosaic Setting"],
+      ["02 — THE PHANTOM WINGS", "The butterfly wings incorporate baguette diamonds arranged in Phantom Setting, creating geometric surfaces where the metalwork appears to disappear beneath the stones.\nSculpted rose gold and purple gemstones bring additional depth and contrast to the design.\nSetting: Phantom Setting"],
+      ["03 — THE SKP EXPRESSION", "The playful cartoon face is sculpted in rose gold and covered in pavé-set round diamonds.\nIts white-gold sunglasses feature baguette diamonds arranged in Phantom Setting, a technique also used to create the character's diamond-set teeth.\nThe contrast between the white-gold sunglasses, the rose-gold face and the different diamond arrangements creates the character's distinctive expression.\nSettings: Pavé Setting · Phantom Setting"],
+      ["04 — THE PURPLE SIGNATURE", "Purple gemstones appear throughout the creation, reflecting Michy's personal aesthetic.\nRound and pear-shaped amethysts are individually secured in Bezel Setting, creating a striking contrast against the surrounding diamonds and rose gold.\nSetting: Bezel Setting"],
+      ["05 — THE CENTRAL DIAMOND", "A prominent pear-shaped diamond forms a striking focal point within the composition.\nIt is secured through Claw Setting, allowing the diamond's distinctive silhouette to stand out against the surrounding stonework.\nSetting: Claw Setting"],
+      ["06 — THE SCULPTURAL BAIL", "The bail is designed as an extension of the artwork rather than a conventional attachment.\nIts diamond composition uses Mosaic Setting, creating a visual transition between the matching chain and the sculpted SKP pendant.\nSetting: Mosaic Setting"],
+      ["07 — THE CARTOON UNIVERSE — THE REVERSE", "The reverse reveals another dimension of the SKP identity.\nInspired by the wild, expressive character of Michy's original cartoon logo, BERETE transformed the back into a playful composition of repeated SKP faces.\nThe characters are CNC-engraved directly into the rose-gold surface, creating an intricate pattern of cartoon expressions.\nDifferent orientations and overlapping arrangements give the reverse its own energy, contrasting with the diamond-covered front.\nAt the center sits the BERETE house signature.\nAn unexpected artwork, even where the diamonds end."],
+      ["08 — THE BUTTERFLY CHAIN", "The chain was conceived specifically to complement the pendant.\nPolished rose gold twists and intertwines with diamond-set elements, creating a continuous contrast between smooth metal and diamond brilliance.\nTwo sculpted butterfly motifs echo the identity of the pendant, bringing the entire necklace into one cohesive artistic composition."],
+    ],
+  },
+  "celestial-initial-medallion": {
+    story: [
+      "An identity written in the stars.",
+      "When a private collector approached BERETE, his wish was simple: to create a pendant that represented him as completely as possible.",
+      "Rather than beginning with a design, we began by discovering his story.",
+      "The initial N, the 14th day of his birth and Aquarius, his zodiac sign, became the foundations of Astralis.",
+      "A sculpted Aquarius pours water onto fire — a reflection of his ambition, and the importance of never allowing that fire to consume him.",
+      "Around these personal symbols, diamonds become stars, connected through delicate rose-gold lines to form an intricate constellation imagined by BERETE.",
+      "Even the bail carries a symbol inspired by his hometown, while the reverse brings the people closest to him into his own universe.",
+      "Not simply a pendant. An identity translated into art.",
+    ],
+    specs: [
+      ["CREATION", "N°14 — Astralis Pendant"],
+      ["CREATED FOR", "Private Collector"],
+      ["GOLD COMPOSITION", "White & Rose Gold"],
+      ["GOLD WEIGHT", "148.85 g"],
+      ["TOTAL VVS DIAMONDS", "37.251 ct"],
+      ["ROUND DIAMONDS", "22.759 ct"],
+      ["MARQUISE DIAMONDS", "3.616 ct"],
+      ["PEAR-SHAPED DIAMONDS", "2.296 ct"],
+      ["BAGUETTE DIAMONDS", "8.580 ct"],
+      ["PENDANT DIAMETER", "6 cm"],
+      ["SETTING TECHNIQUES", "Stellar Network Setting · Phantom Setting · Bezel Setting · Mosaic Setting · Pavé Setting"],
+      ["SIGNATURE FEATURE", "Constellation-inspired diamond connections in rose gold"],
+    ],
+    details: [
+      ["01 — THE CONSTELLATION OF DIAMONDS", "Individual round diamonds are secured in bezel settings and connected through delicate rose-gold lines, recreating the appearance of a constellation.\nThis distinctive interpretation was developed within the BERETE house, transforming individual diamond settings into a network of connected stars."],
+      ["02 — THE N°14 SIGNATURE", "The central letter N features an intricate composition of Phantom-set baguette diamonds, arranged in a geometric pattern.\nThe number 14 incorporates bezel-set baguette diamonds, introducing another setting technique into the central composition.\nTogether, they form the collector's personal signature."],
+      ["03 — THE AQUARIUS SCULPTURE", "A three-dimensional rose-gold sculpture represents Aquarius, the Water Bearer.\nThe figure pours water onto flames crafted in plain rose gold.\nThis composition carries a meaning specific to the collector: the fire represents his ambition and motivation, while the water symbolizes the balance required to keep that ambition from consuming him."],
+      ["04 — THE CELESTIAL BORDER", "Marquise-shaped diamonds individually framed in rose-gold bezels follow the circular perimeter of the pendant.\nTheir repeated forms create a continuous border around the central composition."],
+      ["05 — THE MOSAIC-SET SIDES", "The sides feature a mosaic setting of round diamonds in varying sizes, creating texture and depth beyond the main front-facing composition."],
+      ["06 — THE HOMETOWN SIGNATURE — THE BAIL", "The bail carries a design inspired by a symbol from the collector's hometown.\nThis is another personal element incorporated into the creation, representing where he comes from.\nBeyond its symbolism, the bail features a sculptural composition of diamonds, including marquise-shaped stones and a geometric arrangement of baguettes."],
+      ["07 — THE CELESTIAL REVERSE", "The reverse features an engraved universe of stars, planets and flowing celestial patterns.\nWithin this composition are the names of people who hold an important place in the collector's life, including a commemorative engraving.\nRather than leaving the reverse plain, BERETE transformed it into another meaningful part of his personal universe."],
+    ],
+  },
+  "losene-keita-black-panther": {
+    story: [
+      "The strength of a champion. The love of a father.",
+      "When professional MMA fighter Losene Keita, known as the Black Panther, approached BERETE, he wanted a creation that represented who he was.",
+      "But beyond his identity as a fighter, there was something even more personal: the birth of his son, Lasana.",
+      "We brought these two worlds together in one creation.",
+      "A diamond-covered black panther rises above a miniature interpretation of his championship belt, with his son's name proudly displayed at its center.",
+      "A symbol of everything he has fought for, and everything that matters beyond the fight.",
+      "A champion's identity. A father's legacy.",
+    ],
+    specs: [
+      ["GOLD COMPOSITION", "White & Yellow Gold"],
+      ["GOLD WEIGHT", "73.08 g"],
+      ["TOTAL DIAMONDS", "9.910 ct"],
+      ["ROUND DIAMONDS", "9.542 ct"],
+      ["MARQUISE DIAMONDS", "0.368 ct"],
+      ["SETTING TECHNIQUES", "Pavé Setting · Bezel Setting"],
+      ["ADDITIONAL MATERIAL", "Black Enamel"],
+      ["SIGNATURE ELEMENTS", "Sculpted Panther · Miniature Championship Belt · Personal Engravings"],
+    ],
+    details: [
+      ["01 — THE BLACK PANTHER", "A three-dimensional interpretation of Losene Keita's fighting identity, sculpted in white gold and covered in pavé-set diamonds."],
+      ["02 — THE MARQUISE EYES", "Marquise-shaped diamonds set in polished bezels give the panther its distinctive feline expression."],
+      ["03 — THE SCULPTURAL DETAILS", "Polished white-gold fangs and claws contrast with the diamond-covered body, bringing depth and character to the sculpture."],
+      ["04 — THE CHAMPIONSHIP BELT", "A miniature interpretation of the OKTAGON MMA championship belt, recreated with intricate yellow-gold details, diamond accents and black enamel."],
+      ["05 — A FATHER'S TRIBUTE", "The name LASANA is displayed on the central championship plate.\nTwo smaller plates commemorate his son's birth:\n06-09-2024 — Date of birth\n07h31 — Time of birth"],
+      ["06 — THE CONTRAST OF MATERIALS", "The white-gold panther, black-enamel belt and engraved yellow-gold plates create a strong contrast between sculptural craftsmanship and championship symbolism."],
+    ],
+  },
+  "tanguy-nianzou-fam-medallion": {
+    story: [
+      "Family first. Always.",
+      "FAM 1 was created around a belief that needs no explanation: family comes before everything.",
+      "At its center, the letters FAM stand in sculpted rose gold, surrounded by delicate roses and a brilliant composition of diamonds.",
+      "Hidden among the leaves, six marquise-shaped diamonds each represent a family member — six individual lives, united in one creation.",
+      "Six lives. One bond. Family first.",
+    ],
+    specs: [
+      ["CREATION", "Bespoke Pendant & Two-Tone Chain"],
+      ["GOLD COMPOSITION", "White & Rose Gold"],
+      ["DIAMOND CUTS", "Round · Marquise"],
+      ["SIGNATURE DETAIL", "Six marquise-shaped diamonds, each representing a family member"],
+      ["DISTINCTIVE ELEMENTS", "Sculpted Gold Roses · Fluted Border · Rose-Gold Lettering"],
+      ["CHAIN", "Custom Two-Tone Diamond-Set Chain"],
+    ],
+    details: [
+      ["01 — SIX STONES. SIX FAMILY MEMBERS.", "Among the sculpted leaves, six marquise-shaped diamonds each represent a family member.\nA subtle detail carrying the deepest meaning of the creation."],
+      ["02 — THE SCULPTED ROSES & FAM SIGNATURE", "Polished rose-gold lettering rises above a diamond-set surface, framed by sculpted gold roses and delicate leaves.\nThe contrast between the smooth gold and the brilliance of the diamonds creates the pendant's distinctive character."],
+      ["03 — THE FLUTED BORDER", "A sculpted fluted border frames the circular pendant, inspired by the iconic geometry of fluted watch bezels.\nThe alternating polished ridges create an architectural contrast with the organic floral details."],
+      ["04 — THE FINISHING DETAILS", "The reverse features an intricate openwork construction surrounding the BERETE signature.\nThe accompanying two-tone chain includes a diamond-set clasp carrying the BERETE emblem."],
     ],
   },
 };
@@ -348,6 +476,13 @@ export const JERSEY_REVEAL = {
 /** The evolution of Marcus Thuram's T (Yoni, 27/11/2026): each step linked to its piece only when it is sure. */
 export const T_EVOLUTION = {
   "title": "THE EVOLUTION OF A SIGNATURE",
+  /**
+   * The five T pendants of Marcus Thuram (Yoni, Y copie 22, 07/12/2026: not steps of making, his five creations), each with the photo
+   * of its pendant when the house has one, and its page when it is published: 2 the T-Monster (its white-gold hand: its page is
+   * retired, its photo stays), 4 the Thorned T (its rose-gold hand and its thorns), 5 the T9 (this page). 1 and 3: no photo on the
+   * site (to ask Yoni).
+   */
+  "pieces": [null, { "photo": "/media/pieces/marcus-thuram-t-monster-pendant/cover.webp", "page": "marcus-thuram-t-monster-pendant" }, null, { "photo": "/media/pieces/marcus-thuram-thorned-t-pendant/cover.webp", "page": "marcus-thuram-thorned-t-pendant" }, { "photo": "", "page": "marcus-thuram-t-serpent-pendant" }] as ({ photo: string; page: string } | null)[],
   "intro": "From a simple initial to increasingly elaborate interpretations, Marcus Thuram's T has evolved through several bespoke BERETE creations.",
   "steps": [
     "The Original T",
@@ -382,7 +517,14 @@ export type PageSection =
   | "trunk"
   | "presentation"
   | "atelier"
-  | "press";
+  | "press"
+  // Yoni's written messages (07/12/2026): the Butterfly Chain beside the SKP pendant, « Created exclusively for a private collector »,
+  // the custom box of Losene Keita, his moment of handover, FAM 1 worn.
+  | "beyond-pendant"
+  | "attribution"
+  | "custom-box"
+  | "celebration"
+  | "real-life";
 
 /** The order of every page (the house, 24/11/2026): its vision beside its film, its photos, its composition, for whom, its trunk… */
 export const DEFAULT_ORDER: PageSection[] = ["vision", "angles", "details", "model3d", "part", "composition", "created-for", "trunk", "atelier", "press"];
@@ -401,9 +543,9 @@ export const PAGE_ORDER: Record<string, PageSection[]> = {
   "kevin-schade-dragon-ball-pendant": ["vision", "angles", "composition", "details", "model3d", "created-for", "trunk", "atelier", "press"],
   "campione-d-italia-2023-2024": ["vision", "angles", "composition", "details", "model3d", "story-ring", "champions", "presentation", "atelier", "press"],
   // (27/11/2026, Yoni: on every page, without exception, the universe, then « The Vision Behind the Creation », then Every Angle.)
-  "noah-okafor-oka-pendant": ["vision", "angles", "composition", "details", "model3d", "worn-with", "created-for", "atelier", "press"],
-  "noah-okafor-jersey-pendant": ["vision", "angles", "composition", "details", "model3d", "worn-with", "reveal", "created-for", "atelier", "press"],
-  "noah-okafor-octagon-pendant": ["vision", "angles", "composition", "details", "model3d", "part", "circle", "trunk", "atelier", "press"],
+  "noah-okafor-oka-pendant": ["vision", "angles", "composition", "details", "model3d", "worn-with", "atelier", "press"],
+  "noah-okafor-jersey-pendant": ["vision", "angles", "composition", "details", "model3d", "worn-with", "reveal", "atelier", "press"],
+  "noah-okafor-octagon-pendant": ["vision", "angles", "composition", "details", "model3d", "part", "circle", "atelier", "press"],
   "marcus-thuram-t-serpent-pendant": ["vision", "angles", "composition", "details", "model3d", "evolution", "circle", "atelier", "press"],
   // The AngeL Pendant and the AS Pendant (Yoni, 27/11/2026).
   "deniz-undav-l-pendant": ["vision", "angles", "composition", "details", "model3d", "circle", "atelier", "press"],
@@ -414,6 +556,13 @@ export const PAGE_ORDER: Record<string, PageSection[]> = {
   // Every Angle, its composition, its four details, The Language of Links, A Signature in Motion; then the jersey of Noah Okafor
   // it is also worn with; its call to action closes the page (src/pages/PiecePage.tsx).
   "the-safi-link": ["vision", "angles", "composition", "details", "model3d", "language", "motion", "worn-with", "atelier", "press"],
+  // Yoni's written messages (07/12/2026), each in the « FINAL PAGE STRUCTURE » of its document: SKP — The Butterfly Effect (Y copie
+  // 32), N°14 — Astralis (Y copie 30: its attribution, no circle), Losene Keita — Black Panther (Y copie 29: his box, his circle, the
+  // Atelier, his handover last), FAM 1 (Y copie 28: no Atelier, no circle without the client's permission).
+  "skp-the-butterfly-effect": ["vision", "angles", "composition", "details", "model3d", "beyond-pendant", "circle", "atelier", "press"],
+  "celestial-initial-medallion": ["vision", "angles", "composition", "details", "model3d", "attribution", "atelier", "press"],
+  "losene-keita-black-panther": ["vision", "angles", "composition", "details", "model3d", "custom-box", "circle", "atelier", "celebration", "press"],
+  "tanguy-nianzou-fam-medallion": ["vision", "angles", "composition", "details", "model3d", "real-life", "press"],
 };
 
 /** The four photos of the Inter case shown first in « The Art of Presentation »: its lid, open, the ring in it, its card. */
@@ -428,23 +577,65 @@ export const PRESENTATION_FIRST: Record<string, string[]> = {
 export const CHAIN_PHOTOS: Record<string, string[]> = { "angelo-stiller-as-pendant": ["p03", "p02", "p04"] };
 
 /** The pieces whose Berete Circle says « Created Exclusively for … » (the AngeL Pendant, 27/11/2026). */
-export const CIRCLE_MADE_FOR = new Set(["deniz-undav-l-pendant", "samuel-ballet-jesus-piece", "malik-tillman-cross-pendant"]);
+export const CIRCLE_MADE_FOR = new Set(["deniz-undav-l-pendant", "samuel-ballet-jesus-piece", "malik-tillman-cross-pendant", "skp-the-butterfly-effect", "losene-keita-black-panther"]);
 
 /** From a piece to the one that came before it for the same client (the MT — NEXUS CROSS → his first pendant, the TM). */
 export const CIRCLE_EARLIER: Record<string, string> = { "malik-tillman-cross-pendant": "malik-tillman-tm-pendant" };
 export const EARLIER_LABEL = "His first BERETE pendant";
 
 /** The words under the title of a piece in its universe (Yoni's mock-up for the Genki Dama, 27/11/2026). */
-export const HERO_LINES: Record<string, { tagline: string; dedication: string }> = {
+export const HERO_LINES: Record<string, { tagline: string; dedication?: string; technical?: string }> = {
   "kevin-schade-dragon-ball-pendant": { tagline: "The Energy of All", dedication: "A one-of-one creation for Kevin Schade" },
   // MT — NEXUS CROSS (Yoni, 28/11/2026).
   "malik-tillman-cross-pendant": { tagline: "A Symbol of Connection", dedication: "Created exclusively for Malik Tillman" },
+  // Yoni's written messages (07/12/2026): the artistic subtitle, for whom, the technical description (none named: « Created
+  // exclusively for a private collector », the line of the house, in its language).
+  "skp-the-butterfly-effect": { tagline: "The Art of Standing Apart", dedication: "Created exclusively for Michy Batshuayi", technical: "Bespoke SKP Butterfly Pendant & Matching Butterfly Chain" },
+  "celestial-initial-medallion": { tagline: "An Identity Written in the Stars", technical: "Bespoke Celestial Pendant" },
+  "tanguy-nianzou-fam-medallion": { tagline: "Family First", technical: "Bespoke Pendant & Two-Tone Chain" },
 };
+
+/** The closing words of a vision, set apart as a quote (the Dragon Ball pendant: its last line in both versions of Yoni's text). */
+export const VISION_QUOTE: Record<string, string> = {
+  "kevin-schade-dragon-ball-pendant": "Not power taken, but power entrusted.",
+};
+
+/** SKP — The Butterfly Effect (Yoni, Y copie 32): the matching chain, presented as part of the creation. */
+export const SKP_BEYOND = {
+  title: "AN ARTWORK BEYOND THE PENDANT",
+  paragraphs: [
+    "The vision extended beyond the pendant itself.",
+    "To accompany the SKP Butterfly, BERETE created a matching chain where sculpted rose gold intertwines with diamonds, and two butterflies echo the identity of the pendant.",
+    "Every detail was imagined as part of the same creation.",
+  ],
+  closing: "Two elements. One complete vision.",
+  /** The chain whole, then its sculptural links up close (folder 23: p60, p56), never shown elsewhere on the page. */
+  photos: ["p60", "p56"],
+} as const;
+
+/** Losene Keita — Black Panther (Yoni, Y copie 29): his custom box, his handover. */
+export const CUSTOM_BOX = {
+  title: "BEYOND THE CREATION",
+  subtitle: "THE CUSTOM PRESENTATION BOX",
+  text: "A custom box was developed featuring Keita with his son and the championship belts he has won in the background.",
+} as const;
+export const CELEBRATION_TITLE = "FROM CREATION TO CELEBRATION";
+
+/** FAM 1 (Yoni, Y copie 28): the photo where it is worn, discreet, toward the bottom of the page. */
+export const REAL_LIFE_TITLE = "THE CREATION IN REAL LIFE";
+
+/** The photo beside the vision of a piece without a film of its own (FAM 1: « a beautiful, carefully framed photograph »). */
+export const VISION_PHOTO: Record<string, string> = { "tanguy-nianzou-fam-medallion": "front-bust" };
 
 /** The photo of The Berete Circle on a page (the octagon: Noah Okafor at the counter with its trunk); else his portrait. */
 export const CIRCLE_PHOTO: Record<string, string> = {
   "noah-okafor-octagon-pendant": "/media/stories/noah-okafor-ii/05.webp",
+  // Michy Batshuayi wearing it, in his SKP T-shirt (folder 23); his other photos with it beside (CIRCLE_MORE).
+  "skp-the-butterfly-effect": "p48",
 };
+
+/** More photos of the client wearing it, small, in The Berete Circle (Yoni: « may be included »), by file. */
+export const CIRCLE_MORE: Record<string, string[]> = { "skp-the-butterfly-effect": ["p17", "p22", "p41", "p20"] };
 
 /** The name of the chain a pendant is worn on, as Yoni writes it (« Worn on / The Two-Tone Baguette Cuban »). */
 export const WORN_ON_NAME: Record<string, string> = {
@@ -502,7 +693,16 @@ export const SECTION_TEXTS: string[] = [
   ...Object.values(WORN_ON_NAME),
   AS_VICTORY.title,
   AS_VICTORY.text,
-  ...Object.values(HERO_LINES).flatMap((h) => [h.tagline, h.dedication]),
+  ...Object.values(HERO_LINES).flatMap((h) => [h.tagline, h.dedication ?? "", h.technical ?? ""]).filter(Boolean),
+  ...Object.values(VISION_QUOTE),
+  SKP_BEYOND.title,
+  ...SKP_BEYOND.paragraphs,
+  SKP_BEYOND.closing,
+  CUSTOM_BOX.title,
+  CUSTOM_BOX.subtitle,
+  CUSTOM_BOX.text,
+  CELEBRATION_TITLE,
+  REAL_LIFE_TITLE,
   JL_CUBAN_CAPTION,
   EARLIER_LABEL,
   PRIVATE_ATELIER.title,

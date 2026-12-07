@@ -163,9 +163,10 @@ test("the AS Pendant: its universe, words, composition of the pendant and of its
   await expect(page.locator("[data-as-victory-link]")).toHaveAttribute("href", /\/pieces\/vfb-stuttgart-dfb-pokal-2025$/);
   await expect(page.locator("[data-as-victory-link]")).toHaveText(/Discover the Stuttgart Championship Ring/i);
   await expect(page.locator("[data-circle-link]")).toHaveAttribute("href", /\/players\/angelo-stiller$/);
-  // Its baguettes are invisible-set, written so on the whole page.
+  // Its baguettes in Phantom Weave Setting (the house name of its herringbone, Yoni 07/12/2026), written so on the whole page.
   const body = (await page.locator("article").textContent()) ?? "";
-  expect(body).toContain("Invisible Setting");
+  expect(body).toContain("Phantom Weave Setting");
+  expect(body).not.toMatch(/invisible/i);
   expect(body).not.toMatch(/herringbone|channel/i);
 });
 

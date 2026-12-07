@@ -1,6 +1,7 @@
 @import "tailwindcss";
 /* The worlds of the pieces drawn in code (src/components/universe/CodeScene.tsx). */
 @import "./components/universe/scenes.css";
+@import "./components/universe/family-bond.css";
 
 /* Build outputs are not sources: never scan them for classes. */
 @source not "../dist";
@@ -4038,6 +4039,27 @@ html[lang="ar"] [data-piece] [data-u-title] {
   }
 }
 
+/* The opening of a piece on a computer, the same composition on every screen (7/12/2026, Malik: on a large screen the jewel
+   shrank, the Genki Dama to a fifth of the height at 2560 × 1440: the opening stopped at 60rem and its margins were fixed). It is
+   drawn in one unit, --o: 1rem up to a screen 900 px high (the approved composition of 1440 × 900, unchanged there and at
+   1280 × 800), then a sixtieth of the height of the screen. The opening is a whole screen high (lg:h-svh of src/pages/PiecePage.tsx);
+   its margins (7 units above for the menu, 3 below, 4 at the sides: --ox, never wider than a 96th of the screen) and the room of the
+   jewel grow with the screen; that room is never wider than at 1440 × 900 (56 units: 840 × 750 there), so a wide jewel (a chain, a
+   ring) keeps its share of a 16:9 screen too. Its universe is placed on the piece (src/components/Universe.tsx, CodeScene.tsx): the
+   whole composition, bigger. Phones unchanged. */
+@media (min-width: 1024px) {
+  [data-piece] {
+    --o: max(1rem, 100svh / 60);
+    --ox: max(1rem, min(100svh / 60, 100vw / 96));
+  }
+  [data-piece-cover] {
+    padding: calc(7 * var(--o)) max(calc(4 * var(--ox)), calc((100% - 56 * var(--o)) / 2)) calc(3 * var(--o));
+  }
+  /* The effect of its world on a photo (the layer over it in the opening) lies on the same room. */
+  [data-piece-cover] > span.absolute.inset-0[aria-hidden="true"] {
+    padding: inherit;
+  }
+}
 /* Room above the piece for what its world holds there (the sphere of the Genkidama v2, 25/11/2026): the jewel stands lower in
    the opening, right under the sphere. */
 [data-piece-cover][data-below] {
@@ -4045,15 +4067,16 @@ html[lang="ar"] [data-piece] [data-u-title] {
 }
 @media (min-width: 1024px) {
   [data-piece-cover][data-below] {
-    padding-top: max(7rem, calc(var(--u-below, 0.3) * min(100svh, 60rem)));
+    padding-top: max(calc(7 * var(--o)), calc(var(--u-below, 0.3) * 100svh));
   }
 }
 /* A crowned universe (the Genki Dama, 28/11/2026, Yoni: the sphere seen whole and breathing, the piece whole under it): the room of
    the piece starts under the menu plus the whole sphere and a little more (1/12/2026: 1.08 times its size) (its diameter: 2 x its radius, a share of the width of the image,
    drawn as wide as the screen or as 1.792 times its height; on a phone its portrait at 0.72 of the screen, 9:16):
-   src/components/Universe.tsx (CROWN_OVERLAP, CROWN_PHONE). */
+   src/components/Universe.tsx (CROWN_OVERLAP, CROWN_PHONE). The room under the menu in the unit of the opening (--o, 7/12/2026): the
+   sphere and the piece in the same proportions on every computer. */
 [data-piece-cover][data-crown] {
-  padding-top: calc(8.25rem + 2.16 * var(--crown-r) * max(100vw, 100svh * var(--crown-ratio)));
+  padding-top: calc(8.25 * var(--o, 1rem) + 2.16 * var(--crown-r) * max(100vw, 100svh * var(--crown-ratio)));
 }
 @media (max-aspect-ratio: 4/5) {
   [data-piece-cover][data-crown] {

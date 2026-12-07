@@ -412,7 +412,7 @@ test("9. its page has no sketch (Malik, 2/12/2026): no steps section, no image o
     expect(found, lang).toEqual([]);
   }
   // The other pieces keep their sketch (the Butterfly: the hand of Yoni, then the metal).
-  await visit(page, "/pieces/michy-batshuayi-butterfly-pendant");
+  await visit(page, "/pieces/skp-the-butterfly-effect");
   await expect(page.locator("[data-making-step='sketch']").first()).toBeAttached();
 });
 

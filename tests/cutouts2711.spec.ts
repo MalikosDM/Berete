@@ -104,7 +104,7 @@ test("every cut-out is clean on light grey, mid grey and its universe: no fringe
  */
 const CUT_AT_LAST = [
   "deniz-undav-l-pendant",
-  "panther-champion-pendant",
+  "losene-keita-black-panther",
   "marcus-thuram-jesus-piece",
   "jesus-piece-red-flowers",
   "oval-eternity-band",
@@ -120,7 +120,7 @@ const CUT_AT_LAST = [
   "cross-infinity-chain",
 ];
 /** Those whose folder has two clean photos of the whole jewel or more. */
-const TWO_VIEWS = new Set(["deniz-undav-l-pendant", "panther-champion-pendant", "jesus-piece-red-flowers", "marcus-thuram-jesus-piece", "oval-eternity-band", "eljero-elia-clover-medallion", "baguette-cuban-chain", "rose-iced-cuban-chain", "wide-rose-iced-cuban-chain"]);
+const TWO_VIEWS = new Set(["deniz-undav-l-pendant", "losene-keita-black-panther", "jesus-piece-red-flowers", "marcus-thuram-jesus-piece", "oval-eternity-band", "eljero-elia-clover-medallion", "baguette-cuban-chain", "rose-iced-cuban-chain", "wide-rose-iced-cuban-chain"]);
 
 // The openings of the pieces and the home page (1440 x 900, iPhone WebKit): the jewel cut out (never the rectangle of its photo)
 // wherever a clean cut-out of a real photo exists; screenshots in verification/cutouts2711/<project>/ to look at.

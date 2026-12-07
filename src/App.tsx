@@ -7,6 +7,7 @@ import { PRIVATE_ONLY } from "@/lib/private";
 import { DEFAULT_LOCALE, LOCALES, Navigate } from "@/i18n";
 import About from "@/pages/About";
 import Atelier, { Boxes } from "@/pages/Atelier";
+import ArtOfSettingPage from "@/pages/ArtOfSetting";
 import Contact from "@/pages/Contact";
 import { CreationsParam, CreationsSubParam } from "@/pages/Collection";
 import Creations from "@/pages/Creations";
@@ -59,6 +60,8 @@ function pages(prefix: string) {
       <Route path="players" element={<Players />} />
       <Route path="players/:slug" element={<OnePerAddress><PlayerPage /></OnePerAddress>} />
       <Route path="atelier" element={<Atelier />} />
+      <Route path="atelier/art-of-setting" element={<ArtOfSettingPage />} />
+      <Route path="atelier/art-of-setting/:setting" element={<ArtOfSettingPage />} />
       <Route path="boxes" element={<Boxes />} />
       {/* The boxes have no page of their own: an old address (a box removed by Yoni) leads to the page of the trunks. */}
       <Route path="boxes/:slug" element={<Navigate to="/boxes" replace />} />

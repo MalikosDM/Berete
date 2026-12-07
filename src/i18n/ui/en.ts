@@ -403,10 +403,12 @@ export const en = {
 
   atelier: {
     heroAlt: "A dark high jewellery atelier: a wooden bench lit by a brass lamp, its tools and a tray of stones; two craftsmen at work in the back",
+    // BEYOND THE EXPECTED (Yoni, Y copie 2): his philosophy, the work of the artisans, the sentence of the house.
     philosophy: {
-      eyebrow: "Our Philosophy",
-      title: "No vision too bold, no detail without purpose.",
-      text: ["Berete works with teams of specialised artisans.", "Together they explore new settings, new constructions and new mechanisms, and push the limits of high jewellery."],
+      eyebrow: "Beyond the Expected",
+      title: "No vision too bold. No detail without purpose.",
+      text: ["Berete works with teams of specialised artisans, exploring new possibilities in setting, construction and mechanisms, and constantly seeking to go beyond the conventional limits of jewellery."],
+      signature: "We don't begin with what has been done. We begin with what could be.",
     },
     engineering: {
       eyebrow: "Mechanisms",

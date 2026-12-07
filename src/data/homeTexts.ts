@@ -18,7 +18,7 @@ export type HomeLang = (typeof HOME_LANGS)[number];
 export type HomeTexts = Record<string, Partial<Record<HomeLang, string>>>;
 
 /** The piece of the house (the Butterfly pendant on its chain, on the black bust) and the piece of The Mechanism. */
-export const HOUSE_PIECE = "michy-batshuayi-butterfly-pendant";
+export const HOUSE_PIECE = "skp-the-butterfly-effect";
 export const MECHANISM_PIECE = "kevin-schade-dragon-ball-pendant";
 
 export type HomeBlock = {
@@ -32,10 +32,49 @@ export type HomeBlock = {
   max?: number;
   /** Its name in the admin (French, as the admin). */
   label: string;
+  /** The height of its field in the admin (lines). */
+  rows?: number;
+  /** The words of the button that empties it, in the admin. */
+  reset?: string;
+};
+
+/*
+ * The words of the opening (Yoni, « Y copie 2 », 1. Hero principal: « Conserver le titre : THE ART OF INDIVIDUALITY. Ajouter
+ * éventuellement une phrase courte : Where Diamond Heritage Meets Contemporary Culture. Bouton principal : EXPLORE THE CREATIONS. »):
+ * small, on the floor of the museum. His English as he wrote it; the other languages translate it (the title and the button: the
+ * words the site already had for them).
+ */
+export const OPENING_TITLE: Partial<Record<HomeLang, string>> = {
+  en: "The Art of Individuality",
+  fr: "L’Art de la singularité",
+  es: "El arte de la singularidad",
+  de: "Die Kunst der Individualität",
+  nl: "De kunst van individualiteit",
+  ar: "فنّ التفرّد",
+};
+export const OPENING_LINE: Partial<Record<HomeLang, string>> = {
+  en: "Where Diamond Heritage Meets Contemporary Culture",
+  fr: "Là où l’héritage du diamant rencontre la culture contemporaine",
+  es: "Donde el legado del diamante se encuentra con la cultura contemporánea",
+  de: "Wo das Erbe des Diamanten auf die zeitgenössische Kultur trifft",
+  nl: "Waar het erfgoed van de diamant de hedendaagse cultuur ontmoet",
+  ar: "حيث يلتقي إرث الألماس بالثقافة المعاصرة",
+};
+export const OPENING_BUTTON: Partial<Record<HomeLang, string>> = {
+  en: "Explore the Creations",
+  fr: "Explorer les créations",
+  es: "Explorar las creaciones",
+  de: "Die Kreationen entdecken",
+  nl: "Verken de creaties",
+  ar: "استكشفوا الإبداعات",
 };
 
 /** The blocks of the home page with one piece, in their order on the page. */
 export const HOME_BLOCKS: HomeBlock[] = [
+  // (07/12/2026) The words on the floor of the museum (Yoni, « Y copie 2 »).
+  { id: "opening-title", defaults: OPENING_TITLE, max: 60, rows: 1, reset: "Revenir au titre de Yoni", label: "Ouverture : le titre (THE ART OF INDIVIDUALITY)" },
+  { id: "opening-line", defaults: OPENING_LINE, max: 140, rows: 1, reset: "Revenir à la phrase de Yoni", label: "Ouverture : la phrase sous le titre" },
+  { id: "opening-button", defaults: OPENING_BUTTON, max: 40, rows: 1, reset: "Revenir au bouton de Yoni", label: "Ouverture : le bouton (vers The Creations)" },
   { id: "house", piece: HOUSE_PIECE, label: "La Maison (en haut de la page)" },
   { id: "mechanism", piece: MECHANISM_PIECE, label: "Le mécanisme" },
   ...SPECIAL_PROJECT.map((r, i) => ({ id: "ring-" + r.slug, piece: r.slug, label: "Grande commande " + (i + 1) })),

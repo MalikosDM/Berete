@@ -20,7 +20,7 @@ export const COMPLETE_MAKING_OF = new Set<string>([
   "thorns-and-roses-crucifix", // 05/v02 (= 08/v13)
   "kevin-schade-dragon-ball-pendant", // 13/v01 (= 08/v01)
   "noah-okafor-octagon-pendant", // 17/v02
-  "panther-champion-pendant", // 19/v01 (= 08/v06, "LASANA吊坠")
+  "losene-keita-black-panther", // 19/v01 (= 08/v06, "LASANA吊坠")
   "jesus-piece-red-flowers", // 20/v01
   "malik-tillman-cross-pendant", // 21/v02 (= 08/v12, 08/v17)
   "campione-d-italia-2023-2024", // 25/v02 (= 08/v22)
@@ -36,7 +36,7 @@ export const COMPLETE_MAKING_OF = new Set<string>([
 /** A complete making-of found in the stories only (story, number of its file): the piece has no atelier of its own. */
 const STORY_MAKING_OF: Record<string, [string, number]> = {
   // The Butterfly: its raw pendant, its setting, its back, the finished chain (story 07/10); on the page of the pendant.
-  "michy-batshuayi-butterfly-pendant": ["michy-batshuayi", 10],
+  "skp-the-butterfly-effect": ["michy-batshuayi", 10],
 };
 
 /** A film of the stories as a film of the atelier (played full screen by src/components/AtelierRoom.tsx). */
