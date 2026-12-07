@@ -1422,6 +1422,24 @@ html.lenis body {
     linear-gradient(to bottom, color-mix(in oklab, var(--u-base) 55%, transparent) 0%, transparent 16%, transparent 60%, color-mix(in oklab, var(--u-base) 75%, transparent) 100%),
     radial-gradient(130% 100% at var(--u-at-x) 45%, transparent 55%, color-mix(in oklab, var(--u-base) 60%, transparent) 100%);
 }
+/* The night stadium of the jersey pendant of Noah Okafor (07/12/2026): the glow of Nigeria on the left must stay seen (Y copie 19,
+   Switzerland on the right): the column of the texts lighter, the dark kept behind its words, at the bottom left only. */
+@media (min-width: 64rem) {
+  .universe[data-backdrop="okafor-stade"] .u-veil {
+    background:
+      radial-gradient(40% 36% at 0% 100%, color-mix(in oklab, var(--u-base) 90%, transparent) 0%, color-mix(in oklab, var(--u-base) 72%, transparent) 50%, transparent 100%),
+      linear-gradient(90deg, color-mix(in oklab, var(--u-base) 45%, transparent) 0%, color-mix(in oklab, var(--u-base) 25%, transparent) 24%, transparent 44%),
+      linear-gradient(to bottom, color-mix(in oklab, var(--u-base) 55%, transparent) 0%, transparent 16%, transparent 62%, color-mix(in oklab, var(--u-base) 75%, transparent) 100%),
+      radial-gradient(130% 100% at var(--u-at-x) 45%, transparent 55%, color-mix(in oklab, var(--u-base) 60%, transparent) 100%);
+  }
+  [dir="rtl"] .universe[data-backdrop="okafor-stade"] .u-veil {
+    background:
+      radial-gradient(40% 36% at 100% 100%, color-mix(in oklab, var(--u-base) 90%, transparent) 0%, color-mix(in oklab, var(--u-base) 72%, transparent) 50%, transparent 100%),
+      linear-gradient(270deg, color-mix(in oklab, var(--u-base) 45%, transparent) 0%, color-mix(in oklab, var(--u-base) 25%, transparent) 24%, transparent 44%),
+      linear-gradient(to bottom, color-mix(in oklab, var(--u-base) 55%, transparent) 0%, transparent 16%, transparent 62%, color-mix(in oklab, var(--u-base) 75%, transparent) 100%),
+      radial-gradient(130% 100% at var(--u-at-x) 45%, transparent 55%, color-mix(in oklab, var(--u-base) 60%, transparent) 100%);
+  }
+}
 @media (max-width: 1023px) {
   .universe[data-backdrop] .u-veil,
   [dir="rtl"] .universe[data-backdrop] .u-veil {

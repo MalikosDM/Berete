@@ -127,12 +127,13 @@ export default function MagazineGallery({
                 const ratio = b.item.width && b.item.height ? b.item.width / b.item.height : 0;
                 const wide = ratio >= 1.45 && !b.inset && !b.sequence && !loops[fileBase(b.item.src)];
                 const big = b.big || wide;
-                // A gesture told in several photos (the Safi Link, 07/12/2026): side by side, in the wider column.
-                const photoCols = big || b.sequence ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
+                // A gesture told in several photos (the Safi Link, 07/12/2026): side by side, whole, in a wider column still (two
+                // thirds of the row on a computer), its words beside them.
+                const photoCols = b.sequence ? "sm:col-span-7 lg:col-span-8 " : big ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
                 return (
                   <li key={b.item.src} data-magazine-block={i + 1} data-big={big ? "" : undefined} data-wide={wide ? "" : undefined} data-angle={mag.overview.length + i + 1} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-12">
                     {b.sequence ? (
-                    <div data-detail-sequence className={"w-full " + photoCols + (flip ? "sm:order-2 sm:col-start-6" : "sm:order-1 sm:col-start-1")}>
+                    <div data-detail-sequence className={"w-full " + photoCols + (flip ? "sm:order-2 sm:col-start-6 lg:col-start-5" : "sm:order-1 sm:col-start-1")}>
                       {/* On a phone the photos slide (each large enough to read); from a tablet on, the three side by side. */}
                       <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 lg:gap-4 [&::-webkit-scrollbar]:hidden">
                         {b.sequence.map((m, k) => (
@@ -142,11 +143,11 @@ export default function MagazineGallery({
                               onClick={(e) => show(m, e)}
                               data-sequence-step={k + 1}
                               data-sequence-photo={fileBase(m.src)}
-                              className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-ink"
+                              className="group relative block aspect-[2/3] w-full cursor-zoom-in overflow-hidden bg-ink"
                               aria-label={t.gallery.open(nameOf(m))}
                             >
                               <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-                                <MediaView item={m} alt={nameOf(m)} fit="cover" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 18vw, 16rem" frame={4 / 5} />
+                                <MediaView item={m} alt={nameOf(m)} fit="contain" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 18vw, 22rem" frame={2 / 3} />
                               </span>
                             </button>
                             <span aria-hidden="true" className="mt-2 block text-center text-xs tracking-[0.2em] text-rose-light/80">{String(k + 1).padStart(2, "0")}</span>
@@ -190,7 +191,7 @@ export default function MagazineGallery({
                     ) : null}
                     </div>
                     )}
-                    <div data-magazine-text className={"self-center " + (big || b.sequence ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big || b.sequence ? "" : "lg:col-start-2") : "sm:order-2 " + (big || b.sequence ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8"))}>
+                    <div data-magazine-text className={"self-center " + (b.sequence ? "sm:col-span-5 lg:col-span-4 " + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end" : "sm:order-2 sm:col-start-8 lg:col-start-9") : (big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big ? "" : "lg:col-start-2") : "sm:order-2 " + (big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8")))}>
                       {b.texts.map((x, k) => (
                         <div key={k} className={k > 0 ? "mt-6" : ""}>
                           {x.title ? <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{x.title}</h3> : null}
