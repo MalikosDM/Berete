@@ -201,6 +201,9 @@ test("5. the loops of The Mechanism: silent, loaded only on screen, still with Â
   const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 }, baseURL: info.project.use.baseURL });
   await silence(context);
   if (process.env.ACCESS_PASSWORD) await context.request.post(new URL("/api/access", info.project.use.baseURL!).href, { form: { password: process.env.ACCESS_PASSWORD, next: "/" }, maxRedirects: 0 });
+  // (The short test pass, tests/fixtures.ts: this second window too passes the door of the site in construction.)
+  const base = info.project.use.baseURL!;
+  if (process.env.ACCESS_TEST_TOKEN) await context.addCookies([{ name: "bj_test", value: process.env.ACCESS_TEST_TOKEN, url: new URL("/", base).href, httpOnly: true, secure: base.startsWith("https"), sameSite: "Lax" }]);
   const still = await context.newPage();
   await home(still);
   await still.locator("[data-mechanisms]").scrollIntoViewIfNeeded();

@@ -189,9 +189,17 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       monte jusque sous le menu (10 px cachés dessous) : un pendentif qui remplit la hauteur de son cadre grandit depuis son pied (le maillot
       reste sur son socle), une chaîne seule grandit jusqu'à la largeur de l'ouverture puis monte ; plus de fondu ; mesuré à chaque taille.
       Pas sous une sphère (`[data-crown]`, `[data-below]` : le Genki Dama). Sur iPhone, le glissement des vues monte sous le menu
-      (`-mt-24 pt-24`) pour ne pas couper la chaîne. `data-showcase-cut="top"` : les tests savent que la coupe est cachée sous le menu.
+      (`-mt-24 pt-24`) pour ne pas couper la chaîne. `data-showcase-cut="top"` (posé seulement sur la vue qui monte) : les tests savent que
+      la coupe est cachée sous le menu. La place de la photo est lue dans sa mise en page, jamais pendant son entrée animée.
+- **Piège** : le `sizes` des bustes est en vw (`plinth.bust` × largeur de la salle × 100) ; écrit 100 fois trop petit, le navigateur prenait
+      le plus petit fichier (flou) et WebKit ne marquait pas les bustes chargés.
+- Vérifié en ligne (commit 0869b49, pass de test) : `appel2811`, `yoni0212` (le musée, les pièces entières), `corrections2811`, `atelier2711`,
+      `audit2411`, `accueil2811` réussis (ordinateur, iPhone) ; mesures des 10 pièces dont la chaîne monte : le haut de la chaîne à 10 px sous
+      le menu en 1440 et sur iPhone. Le film Dragon Ball (`yoni2311d`) ne démarre pas seul dans le navigateur de test iPhone (l'Inter non plus) :
+      sans lien avec ce passage.
 - Registre : BUS-01, BUS-02, ATE-16 à 18, JER-08 en fin de `docs/demandes-yoni.md`. Captures : `~/Downloads/_verif-0712-accueil-atelier/`
-      (`avant/`, `apres/`, `planches/` ; `.local/scripts/shots-accueil-atelier.mjs`).
+      (`avant/`, `apres/`, `planches/` : accueil avant / après, Atelier avant / après, `chaines-1440.jpg`, `chaines-iphone.jpg` ;
+      `.local/scripts/shots-accueil-atelier.mjs`, `shots-chaines.mjs`, `planche-accueil-atelier.py`).
 - [ ] Yoni : le nouveau buste du maillot d'Okafor ; une vidéo du couvercle d'une bague qui se lève (Inter ou VfB).
 
 ## Passe « les deux montres : image refaite en IA » (décision de Malik, 07/12 après-midi) — état au 07/12/2026
