@@ -121,10 +121,15 @@ export default function MagazineGallery({
                 // The close-ups a little larger, the words larger, more air between them (Yoni, 26/11/2026); the strongest moment
                 // (the mechanism of the Inter ring) larger still.
                 // (27/11/2026: the close-ups larger again, the words centred on their height, less air between the blocks.)
-                const photoCols = b.big ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
+                // A wide close-up (the belt of the Black Panther, its three plates side by side; Malik, 07/12/2026: small in a tall black
+                // frame, a claw cut) in a frame of its own proportions, which it fills whole, wider.
+                const ratio = b.item.width && b.item.height ? b.item.width / b.item.height : 0;
+                const wide = ratio >= 1.45 && !b.inset && !loops[fileBase(b.item.src)];
+                const big = b.big || wide;
+                const photoCols = big ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
                 return (
-                  <li key={b.item.src} data-magazine-block={i + 1} data-big={b.big ? "" : undefined} data-angle={mag.overview.length + i + 1} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-12">
-                    <div className={"relative aspect-[4/5] sm:w-full " + (b.big ? "w-full " : "w-3/4 ") + photoCols + (flip ? "justify-self-end sm:order-2 " + (b.big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}>
+                  <li key={b.item.src} data-magazine-block={i + 1} data-big={big ? "" : undefined} data-wide={wide ? "" : undefined} data-angle={mag.overview.length + i + 1} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-12">
+                    <div style={wide ? { aspectRatio: b.item.width + " / " + b.item.height } : undefined} className={"relative sm:w-full " + (wide ? "" : "aspect-[4/5] ") + (big ? "w-full " : "w-3/4 ") + photoCols + (flip ? "justify-self-end sm:order-2 " + (big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}>
                     <button
                       type="button"
                       onClick={(e) => show(b.item, e)}
@@ -133,7 +138,7 @@ export default function MagazineGallery({
                       aria-label={t.gallery.open(nameOf(b.item))}
                     >
                       <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-                        <MediaView item={b.item} alt={nameOf(b.item)} fit={b.item.onBlack !== false ? "contain" : "cover"} sizes={b.big ? "(max-width: 639px) 92vw, (max-width: 1023px) 56vw, 44rem" : "(max-width: 639px) 75vw, (max-width: 1023px) 48vw, 38rem"} frame={4 / 5} />
+                        <MediaView item={b.item} alt={nameOf(b.item)} fit={wide ? "cover" : b.item.onBlack !== false ? "contain" : "cover"} sizes={big ? "(max-width: 639px) 92vw, (max-width: 1023px) 56vw, 44rem" : "(max-width: 639px) 75vw, (max-width: 1023px) 48vw, 38rem"} frame={wide ? ratio : 4 / 5} />
                       </span>
                       {loops[fileBase(b.item.src)] ? (
                         <span data-detail-loop className="absolute start-3 bottom-3 block aspect-square w-[38%] overflow-hidden rounded-full border border-rose-light/40 bg-ink shadow-[0_0_24px_rgba(0,0,0,0.6)]">
@@ -158,7 +163,7 @@ export default function MagazineGallery({
                       </button>
                     ) : null}
                     </div>
-                    <div data-magazine-text className={"self-center " + (b.big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (b.big ? "" : "lg:col-start-2") : "sm:order-2 " + (b.big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8"))}>
+                    <div data-magazine-text className={"self-center " + (big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big ? "" : "lg:col-start-2") : "sm:order-2 " + (big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8"))}>
                       {b.texts.map((x, k) => (
                         <div key={k} className={k > 0 ? "mt-6" : ""}>
                           {x.title ? <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{x.title}</h3> : null}

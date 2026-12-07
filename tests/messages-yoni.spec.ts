@@ -30,8 +30,13 @@ test("The Art of Setting: in the Atelier, the 12 techniques, each card a real ma
   await expect(gallery.locator("[data-setting-card]")).toHaveCount(12);
   const names = await gallery.locator("[data-setting-card]").allTextContents();
   for (const s of SETTINGS) expect(names.join(" | ").toUpperCase()).toContain(s.name.toUpperCase());
-  // Never the old names (Yoni renamed them): Invisible, Prong.
-  const all = await gallery.innerText();
+  // Never the old names (Yoni renamed them): Invisible, Prong. (His technical subtitles say what the technique is called elsewhere,
+  // « Herringbone Invisible Setting »: on its page and on its card since 07/12/2026, left out here.)
+  const all = await gallery.evaluate((e) => {
+    const c = e.cloneNode(true) as HTMLElement;
+    c.querySelectorAll("[data-setting-conventional]").forEach((x) => x.remove());
+    return c.textContent ?? "";
+  });
   expect(all).not.toMatch(/\bInvisible Setting\b|\bProng\b/i);
   // One page per technique, at its own address: its macro, its name, its sentence, the creations that carry it.
   for (const s of SETTINGS) {
@@ -120,11 +125,13 @@ test("Dragon Ball: « Not power taken, but power entrusted. » closes The Vision
   }
 });
 
-test("T9: The Evolution of a Signature shows the 5 T pendants of Marcus, in a gallery, each linked to its page when it has one", async ({ page }, info) => {
+test("T9: The Evolution of a Signature shows the T pendants of Marcus with their photo, in a gallery, each linked to its page when it has one", async ({ page }, info) => {
   await open(page, "/pieces/marcus-thuram-t-serpent-pendant");
   const steps = page.locator("[data-evolution-step]");
-  await expect(steps).toHaveCount(5);
-  expect(await page.locator("[data-evolution-step][data-has-photo]").count()).toBeGreaterThanOrEqual(3);
+  // (Malik, 07/12/2026: never an empty frame; the first card a photo, on the iPhone too.)
+  await expect(steps).toHaveCount(4);
+  await expect(page.locator("[data-evolution-step][data-has-photo]")).toHaveCount(4);
+  await expect(steps.first().locator("img")).toBeVisible();
   await expect(page.locator("[data-evolution-link]")).not.toHaveCount(0);
   if (!phone(info.project.name)) {
     // One row on a computer: the five frames at the same height.

@@ -297,6 +297,7 @@ export const de: Messages = {
     behindCreation: "Hinter der Kreation",
     discoverMakingOf: "Die Entstehung im Atelier entdecken",
     watchMakingOf: "Die Entstehung ansehen",
+    discoverTheMakingOf: "Die Entstehung entdecken",
     accompanyingChains: "Die begleitenden Ketten",
     accompanyingTennisChain: "Die begleitende Tenniskette",
     discoverStuttgartRing: "Den Stuttgarter Meisterring entdecken",

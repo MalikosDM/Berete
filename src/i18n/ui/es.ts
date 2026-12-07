@@ -287,6 +287,7 @@ export const es: Messages = {
     behindCreation: "Detrás de la creación",
     discoverMakingOf: "Descubrir la fabricación en el Atelier",
     watchMakingOf: "Ver la fabricación",
+    discoverTheMakingOf: "Descubrir la fabricación",
     accompanyingChains: "Las cadenas que la acompañan",
     accompanyingTennisChain: "La cadena tenis que la acompaña",
     discoverStuttgartRing: "Descubrir el anillo de campeón de Stuttgart",

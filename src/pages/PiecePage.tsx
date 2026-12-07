@@ -65,18 +65,19 @@ const SMALL_WORN = new Set(["kenan-yildiz-celebration-pendant"]);
 /**
  * The openings of the watches only ever filmed on the wrist (6/12/2026, Malik: the photo was pasted as a rectangle in the middle
  * of the gears, the only piece of the site not cut out). No clean cut-out was possible (macOS lifts Radja's sleeve and the red
- * cloth beside him, Tajon's forearm as a block): the photo on the wrist itself, melting into the decor around the outline of the
- * watch, the watch in its own light, the wrist darkening away from it (scripts/wrist-openings.py). The watch itself untouched,
- * never larger than its file.
+ * cloth beside him, Tajon's forearm as a block): the photo of the wrist in full frame, its own colours, melting into the decor on
+ * its edges (scripts/wrist-openings.py, 7/12/2026: no more halo of skin around the watch). The watch itself untouched. As high
+ * as its place, like every other piece (Malik, 7/12/2026: Radja's watch shrank to a third of the screen at 2560 px, held at the
+ * size of its file): the same share of the screen at every size.
  */
 type WristOpening = { src: string; width: number; height: number };
 const WRIST_OPENINGS = wristOpenings as Record<string, WristOpening>;
 
-/** A watch on the wrist in its world: whole, centred, as high as its place allows and never larger than its file. */
+/** A watch on the wrist in its world: whole, centred, as high as its place allows. */
 function WristOpeningView({ opening, alt }: { opening: WristOpening; alt: string }) {
   return (
     <span className="flex h-full w-full items-center justify-center">
-      <span data-opening-wrist className="relative block max-w-full" style={{ aspectRatio: opening.width + " / " + opening.height, height: "min(100%, " + opening.height + "px)" }}>
+      <span data-opening-wrist className="relative block max-w-full" style={{ aspectRatio: opening.width + " / " + opening.height, height: "100%" }}>
         {/* A soft pool of dark behind it: the gears calm down around the watch, its light is the light of the page. */}
         <span aria-hidden="true" className="opening-halo" />
         <img
@@ -206,6 +207,9 @@ export default function PiecePage() {
   // Its making-of film in The Atelier, and the real steps of its making shown at the foot of its page (28/11/2026, Yoni: « in each
   // piece we had the steps, and we lost that »).
   const hasFilm = Boolean(atelier || completeMakingOf(piece.slug, piece.atelier));
+  // The way to its making-of: « DISCOVER THE MAKING OF » on the page of SKP — The Butterfly Effect (Yoni, Y copie 32; Malik, 07/12/2026),
+  // « Watch the Making Of » everywhere else.
+  const makingLabel = piece.slug === "skp-the-butterfly-effect" ? t.piece.discoverTheMakingOf : t.piece.watchMakingOf;
   // The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026): its own sections (src/components/SafeLink.tsx).
   const safeLink = piece.slug === SAFE_LINK_SLUG;
   // Its steps never show its sketch (brief of Yoni, 2/12/2026: « Do not refer to the original sketches; they were specific to the
@@ -352,7 +356,7 @@ export default function PiecePage() {
     // by piece: never a figure made up).
     // (28/11/2026: a composition that says almost nothing, « Type: Pendant », waits for its figures: Yoni's composition, or at
     // least the weight of its gold or the carats of its diamonds written in the admin.)
-    composition: specs.length > 0 && (specs.some((s) => isCaps(s.row ?? s.label)) || specs.some((s) => s.value.trim() !== "" && (/^(gold weight|total diamond weight|diamond weight|carats?)$/i.test((s.row ?? s.label).trim()) || /\d\s*(ct|carats?)\b/i.test(s.value)))) ? <Composition rows={compositionRows} hideClosing={hideClosing} even={safeLink} /> : null,
+    composition: specs.length > 0 && (specs.some((s) => isCaps(s.row ?? s.label)) || specs.some((s) => s.value.trim() !== "" && (/^(gold weight|total diamond weight|diamond weight|carats?)$/i.test((s.row ?? s.label).trim()) || /\d\s*(ct|carats?)\b/i.test(s.value)))) ? <Composition rows={compositionRows} hideClosing={hideClosing} even={safeLink || EVEN_COMPOSITION.has(piece.slug)} /> : null,
     // 6. Created exclusively for…: one section (24/11/2026) for whom it was made and the photos where it is worn; a chain of the
     // house is "A Berete Signature". Shown only when it has someone or something to show (25/11/2026).
     "created-for":
@@ -476,7 +480,7 @@ export default function PiecePage() {
                 />
               ) : null}
               <span className="btn-secondary">
-                {t.piece.watchMakingOf} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                {makingLabel} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
               </span>
             </Link>
           ) : null}
@@ -567,7 +571,7 @@ export default function PiecePage() {
         {hasFilm ? (
           <div className="relative z-10 -mt-3 flex justify-center px-5 lg:hidden">
             <Link to={"/atelier?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary min-h-12 border border-white/25 bg-black/55 px-5 backdrop-blur-sm">
-              <Play className="size-3.5 fill-current" aria-hidden="true" /> {t.piece.watchMakingOf}
+              <Play className="size-3.5 fill-current" aria-hidden="true" /> {makingLabel}
             </Link>
           </div>
         ) : null}
@@ -614,7 +618,7 @@ export default function PiecePage() {
               {/* (Yoni, 29/11/2026) Its making-of, from its opening: its film opens at once in The Atelier, over the dark atelier. */}
               {hasFilm ? (
                 <Link to={"/atelier?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary hidden min-h-11 border border-white/30 bg-black/40 px-5 backdrop-blur-sm transition-colors hover:border-rose-light/70 lg:inline-flex">
-                  <Play className="size-3.5 fill-current" aria-hidden="true" /> {t.piece.watchMakingOf}
+                  <Play className="size-3.5 fill-current" aria-hidden="true" /> {makingLabel}
                 </Link>
               ) : null}
             </div>
@@ -768,17 +772,19 @@ function StoryText({ blocks, lead = "", closing = false }: { blocks: StoryBlock[
 }
 
 /** The piece worn with this one (the Butterfly pendant and its chain): a card that leads to it. */
-function WornWith({ slug, name }: { slug: string; name?: string }) {
+function WornWith({ slug, name, avoid = [] }: { slug: string; name?: string; avoid?: readonly string[] }) {
   const { t } = useI18n();
   const tc = useContentText();
   const cat = useCatalogue();
   const pair = wornWith(slug);
   const other = pair ? cat.pieces.find((p) => p.slug === pair.slug) : undefined;
   if (!pair || !other) return null;
+  // Its photo: its cover, or the first of its photos not already shown beside it (never the same photo twice on a page).
+  const photo = [other.cover, ...other.gallery].find((m) => m.type === "image" && !avoid.includes(fileBase(m.src))) ?? other.cover;
   return (
     <Link to={"/pieces/" + other.slug} data-worn-with={other.slug} className={"group flex max-w-xl " + (name ? "" : "mt-10 ") + " items-center gap-5 border border-white/15 bg-ink/60 p-4 transition-colors duration-500 hover:border-rose-light"}>
       <span className="relative block aspect-[4/5] w-24 shrink-0 overflow-hidden bg-ink sm:w-28">
-        <MediaView item={other.cover} alt={other.cover.alt ?? other.title} fit="contain" sizes="112px" />
+        <MediaView item={photo} alt={photo.alt ?? other.title} fit="contain" sizes="112px" />
       </span>
       <span className="min-w-0">
         <span className="eyebrow block">{pair.is === "chain" ? t.piece.wornOn : t.piece.itsPendant}</span>
@@ -840,6 +846,12 @@ function PeopleRow({ people }: { people: Person[] }) {
   );
 }
 
+/**
+ * The compositions shown line by line in the exact order of Yoni's document, every line the same size (N°14 — Astralis, Y copie 30;
+ * Malik, 07/12/2026: its figures went first in large and broke its order), as the Safi Link.
+ */
+const EVEN_COMPOSITION = new Set(["celestial-initial-medallion"]);
+
 /** A label written in capitals (Yoni's composition, src/data/yoni2711.ts). */
 const isCaps = (label: string) => /[A-Z]/.test(label) && label === label.toUpperCase();
 /** A value whose first line is a figure (a weight, a carat, a size). */
@@ -856,22 +868,29 @@ function Composition({ rows, hideClosing, even }: { rows: (Spec & { en: string }
   // The signature chain (brief « The Safe Link », 2/12/2026: « Present the technical information in the established BERETE format »,
   // its six lines in the order of the brief): one regular grid, three by two on a computer, two by three on a phone, every line the
   // same size, nothing larger than the others, no gap.
-  if (even)
+  if (even) {
+    const cells = rows.filter((r) => r.en !== "" && r.value.trim() !== "");
+    // Its sentences without a label (« All diamonds used in the creation are VVS clarity. », N°14), after its lines, as in the text.
+    const free = rows.filter((r, i) => r.en === "" && r.value.trim() !== "" && r.value.trim() !== "⸻" && !(hideClosing && i === rows.length - 1));
+    // One size for every line: large when all of them are short (the Safi Link), a step smaller when one is a sentence (N°14).
+    const long = cells.some((r) => r.value.length > 40);
     return (
       <section aria-labelledby="sheet-title" data-composition data-composition-even data-piece-section="composition" className="wrap border-t border-white/10 py-16 lg:py-24">
         <h2 id="sheet-title" className="title-caps tracking-[0.12em] t-title ">{t.piece.sheet}</h2>
         <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12">
-          {rows
-            .filter((r) => r.en !== "" && r.value.trim() !== "")
-            .map((r) => (
-              <div key={r.en} data-composition-cell className="border-t pt-5" style={{ borderColor: "color-mix(in srgb, var(--u-glow, #e8b4a0) 45%, transparent)" }}>
-                <dt className="text-[0.75rem] font-medium uppercase tracking-[0.22em] text-mist max-md:text-base max-md:tracking-[0.12em]">{r.label}</dt>
-                <dd className="mt-3 font-display text-[1.5rem] leading-tight font-normal tracking-[0.01em] text-white lg:text-[1.875rem]"><SettingText text={r.value} label={r.en} /></dd>
-              </div>
-            ))}
+          {cells.map((r) => (
+            <div key={r.en} data-composition-cell className="border-t pt-5" style={{ borderColor: "color-mix(in srgb, var(--u-glow, #e8b4a0) 45%, transparent)" }}>
+              <dt className="text-[0.75rem] font-medium uppercase tracking-[0.22em] text-mist max-md:text-base max-md:tracking-[0.12em]">{r.label}</dt>
+              <dd className={"mt-3 font-display leading-tight font-normal tracking-[0.01em] text-white " + (long ? "text-[1.25rem] lg:text-[1.375rem]" : "text-[1.5rem] lg:text-[1.875rem]")}><SettingText text={r.value} label={r.en} /></dd>
+            </div>
+          ))}
         </dl>
+        {free.map((r) => (
+          <p key={r.value} data-composition-closing className="piece-text mt-12 max-w-3xl border-t border-white/12 pt-6 text-white">{r.value}</p>
+        ))}
       </section>
     );
+  }
   if (!rich)
     return (
       <section aria-labelledby="sheet-title" data-composition data-piece-section="composition" className="wrap border-t border-white/10 py-14 lg:py-16">
@@ -1192,10 +1211,14 @@ function MomentOfReveal({ title }: { title: string }) {
 }
 
 /**
- * The evolution of Marcus Thuram's T (Yoni, Y copie 22; Malik, 07/12/2026): his five T pendants, from The Original T to the T9, in a
- * restrained horizontal gallery: each with the photo of its pendant when the house has one, leading to its page when it is
- * published (the Thorned T); the T9 is this page. A pendant without its photo keeps its name alone (never a photo of another).
+ * The evolution of Marcus Thuram's T (Yoni, Y copie 22; Malik, 07/12/2026): his T pendants, from the first to the T9, in a restrained
+ * horizontal gallery: each with the photo of its pendant, leading to its page when it is published (the Thorned T); the T9 is this
+ * page. A pendant whose photo the house does not have is not shown until it comes (Malik, 07/12/2026: never an empty frame, never
+ * a photo of another).
  */
+const EVOLUTION_STILLS = ((messagesMedia as Record<string, Record<string, MediaItem>>)["marcus-thuram-evolution"] ?? {}) as Record<string, MediaItem>;
+const EVOLUTION_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
+
 function Evolution({ piece }: { piece: Piece }) {
   const { t } = useI18n();
   const tc = useContentText();
@@ -1204,37 +1227,34 @@ function Evolution({ piece }: { piece: Piece }) {
   // The T9 by another photo of it whole on black than the first of Every Angle (never the same photo twice on the page).
   const t9 = piece.gallery.find((m) => fileBase(m.src) === "p18") ?? piece.cover;
   const last = T_EVOLUTION.steps.length - 1;
-  const cards = T_EVOLUTION.steps.map((step, i) => {
-    const ref = T_EVOLUTION.pieces[i];
-    const photo: MediaItem | null = i === last ? t9 : ref?.photo ? { type: "image", src: ref.photo, alt: step, onBlack: false } : null;
-    const page = ref && i !== last ? cat.pieces.find((p) => p.slug === ref.page && p.published !== false) : undefined;
-    return { step, photo, page };
-  });
-  const photos = cards.flatMap((c) => (c.photo ? [c.photo] : []));
+  const cards = T_EVOLUTION.steps
+    .map((step, i) => {
+      const ref = T_EVOLUTION.pieces[i];
+      const photo: MediaItem | null = i === last ? t9 : ref?.still ? (EVOLUTION_STILLS[ref.still] ?? null) : ref?.photo ? { type: "image", src: ref.photo, alt: step, onBlack: false } : null;
+      const page = ref?.page && i !== last ? cat.pieces.find((p) => p.slug === ref.page && p.published !== false) : undefined;
+      return { step, photo, page, i };
+    })
+    .filter((c): c is typeof c & { photo: MediaItem } => c.photo !== null);
+  const photos = cards.map((c) => c.photo);
   return (
     <section aria-labelledby="evolution-title" data-evolution data-piece-section="evolution" className="wrap border-t border-white/10 py-16 lg:py-20">
       <h2 id="evolution-title" className="title-caps tracking-[0.12em] t-title">{tc(T_EVOLUTION.title)}</h2>
       <p className="piece-text mt-5 max-w-2xl">{tc(T_EVOLUTION.intro)}</p>
-      <ol data-evolution-gallery className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible">
-        {cards.map((c, i) => (
-          <li key={c.step} data-evolution-step={i + 1} data-current={i === last ? "" : undefined} data-has-photo={c.photo ? "" : undefined} className="w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
-            {c.photo ? (
-              <button type="button" onClick={() => setOpen(photos.indexOf(c.photo!))} className={"group block aspect-[4/5] w-full cursor-zoom-in overflow-hidden border bg-ink " + (i === last ? "border-rose-light/70" : "border-white/12 hover:border-rose-light/60")} aria-label={t.gallery.open(tc(c.step))}>
-                <MediaView item={c.photo} alt={tc(c.step)} fit={i === last ? "contain" : "cover"} sizes="(max-width: 639px) 44vw, (max-width: 1023px) 30vw, 15rem" frame={4 / 5} />
-              </button>
-            ) : (
-              <span aria-hidden="true" data-evolution-empty className="flex aspect-[4/5] w-full items-end border border-white/10 p-4">
-                <span className="font-display text-[2.5rem] leading-none font-light text-rose-light/50">{String(i + 1).padStart(2, "0")}</span>
-              </span>
-            )}
+      <ol data-evolution-gallery className={"mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:gap-6 lg:overflow-visible " + (EVOLUTION_COLS[cards.length] ?? "lg:grid-cols-5")}>
+        {cards.map(({ step, photo, page, i }) => (
+          <li key={step} data-evolution-step={i + 1} data-current={i === last ? "" : undefined} data-has-photo="" className="w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
+            <button type="button" onClick={() => setOpen(photos.indexOf(photo))} className={"group block aspect-[4/5] w-full cursor-zoom-in overflow-hidden border bg-ink " + (i === last ? "border-rose-light/70" : "border-white/12 hover:border-rose-light/60")} aria-label={t.gallery.open(tc(step))}>
+              <MediaView item={photo} alt={tc(step)} fit={i === last ? "contain" : "cover"} sizes="(max-width: 639px) 44vw, (max-width: 1023px) 30vw, 20rem" frame={4 / 5} />
+            </button>
             <p className="piece-text mt-4">
+              {/* Its number in Yoni's text (Y copie 22): the place of the pendant in the evolution of the T. */}
               <span className="text-rose-light">{i + 1}.</span>{" "}
-              {c.page ? (
-                <Link to={"/pieces/" + c.page.slug} data-evolution-link={c.page.slug} className="text-white underline decoration-rose-light/50 underline-offset-4 transition-colors hover:text-rose-light">
-                  {tc(c.step)}
+              {page ? (
+                <Link to={"/pieces/" + page.slug} data-evolution-link={page.slug} className="text-white underline decoration-rose-light/50 underline-offset-4 transition-colors hover:text-rose-light">
+                  {tc(step)}
                 </Link>
               ) : (
-                <span className={i === last ? "text-white" : undefined}>{tc(c.step)}</span>
+                <span className={i === last ? "text-white" : undefined}>{tc(step)}</span>
               )}
             </p>
           </li>
@@ -1263,7 +1283,8 @@ function BeyondPendant({ piece }: { piece: Piece }) {
             <p key={x} className="piece-text mt-5">{tc(x)}</p>
           ))}
           <p data-beyond-closing className="piece-lead mt-8 border-t border-white/12 pt-6">{tc(SKP_BEYOND.closing)}</p>
-          <WornWith slug={piece.slug} />
+          {/* (Its card never shows again a photo of the chain already on the page: the two beside it, p55 in its details.) */}
+          <WornWith slug={piece.slug} avoid={[...SKP_BEYOND.photos, "p55"]} />
         </div>
         <div className="lg:col-span-7">
           <PhotoRow first={photos} more={[]} moreLabel="" name={piece.title} swipe />

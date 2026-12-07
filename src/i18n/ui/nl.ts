@@ -285,6 +285,7 @@ export const nl: Messages = {
     behindCreation: "Achter de creatie",
     discoverMakingOf: "Ontdek hoe het ontstaat in het Atelier",
     watchMakingOf: "Bekijk het maakproces",
+    discoverTheMakingOf: "Ontdek het maakproces",
     accompanyingChains: "De bijbehorende kettingen",
     accompanyingTennisChain: "De bijbehorende tennisketting",
     discoverStuttgartRing: "Ontdek de kampioensring van Stuttgart",

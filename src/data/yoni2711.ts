@@ -385,6 +385,8 @@ export const YONI: Record<string, Texts> = {
       ["PENDANT DIAMETER", "6 cm"],
       ["SETTING TECHNIQUES", "Stellar Network Setting · Phantom Setting · Bezel Setting · Mosaic Setting · Pavé Setting"],
       ["SIGNATURE FEATURE", "Constellation-inspired diamond connections in rose gold"],
+      // (Y copie 30, after its lines; Malik, 07/12/2026: it was missing.)
+      ["", "All diamonds used in the creation are VVS clarity."],
     ],
     details: [
       ["01 — THE CONSTELLATION OF DIAMONDS", "Individual round diamonds are secured in bezel settings and connected through delicate rose-gold lines, recreating the appearance of a constellation.\nThis distinctive interpretation was developed within the BERETE house, transforming individual diamond settings into a network of connected stars."],
@@ -479,10 +481,11 @@ export const T_EVOLUTION = {
   /**
    * The five T pendants of Marcus Thuram (Yoni, Y copie 22, 07/12/2026: not steps of making, his five creations), each with the photo
    * of its pendant when the house has one, and its page when it is published: 2 the T-Monster (its white-gold hand: its page is
-   * retired, its photo stays), 4 the Thorned T (its rose-gold hand and its thorns), 5 the T9 (this page). 1 and 3: no photo on the
-   * site (to ask Yoni).
+   * retired, its photo stays), 3 the T with a rose-gold hand (a frame of his story marcus-thuram/06 held up in the showroom, `still`:
+   * scripts/messages-yoni-media.mjs, 07/12/2026), 4 the Thorned T (its rose-gold hand and its thorns), 5 the T9 (this page). 1: no
+   * photo anywhere (asked to Yoni): not shown until it comes, never an empty frame (Malik, 07/12/2026).
    */
-  "pieces": [null, { "photo": "/media/pieces/marcus-thuram-t-monster-pendant/cover.webp", "page": "marcus-thuram-t-monster-pendant" }, null, { "photo": "/media/pieces/marcus-thuram-thorned-t-pendant/cover.webp", "page": "marcus-thuram-thorned-t-pendant" }, { "photo": "", "page": "marcus-thuram-t-serpent-pendant" }] as ({ photo: string; page: string } | null)[],
+  "pieces": [null, { "photo": "/media/pieces/marcus-thuram-t-monster-pendant/cover.webp", "page": "marcus-thuram-t-monster-pendant" }, { "still": "rose-gold-hand" }, { "photo": "/media/pieces/marcus-thuram-thorned-t-pendant/cover.webp", "page": "marcus-thuram-thorned-t-pendant" }, { "photo": "", "page": "marcus-thuram-t-serpent-pendant" }] as ({ photo?: string; still?: string; page?: string } | null)[],
   "intro": "From a simple initial to increasingly elaborate interpretations, Marcus Thuram's T has evolved through several bespoke BERETE creations.",
   "steps": [
     "The Original T",

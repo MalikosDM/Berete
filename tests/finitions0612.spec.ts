@@ -68,7 +68,7 @@ for (const lang of LANGS) {
 const WATCHES = wristOpenings as Record<string, { src: string; width: number; height: number; watch: number[] }>;
 
 for (const slug of ["tajon-buchanan-iced-watch", "radja-nainggolan-iced-watch"]) {
-  test("2. " + slug + ": the photo on the wrist melting into its world, never a rectangle; the watch whole, never enlarged", async ({ page }) => {
+  test("2. " + slug + ": the photo on the wrist melting into its world, never a rectangle; the watch whole, as high as its place", async ({ page }) => {
     const opening = WATCHES[slug]!;
     await open(page, "/pieces/" + slug);
     await expect(page.locator("[data-opening-framed]")).toHaveCount(0);
@@ -119,8 +119,8 @@ for (const slug of ["tajon-buchanan-iced-watch", "radja-nainggolan-iced-watch"])
     expect(r.shadow).toBe("none");
     expect(r.edge, "alpha on its edges").toBeLessThanOrEqual(2);
     expect(r.inner, "alpha on the watch").toBe(255);
-    // Never larger than its file (a frame of the film of the story).
-    expect(r.drawnH).toBeLessThanOrEqual(opening.height + 0.5);
+    // As high as its place, like every other piece (7/12/2026: no longer held at the size of its file).
+    expect(r.drawnH, "its height on the screen").toBeGreaterThan(r.vh * 0.35);
     // The watch whole in the first screen, under the menu.
     expect(r.watchTop).toBeGreaterThanOrEqual(r.header - 1);
     expect(r.watchBottom).toBeLessThanOrEqual(r.vh);

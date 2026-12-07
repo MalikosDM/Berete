@@ -303,6 +303,8 @@ export const en = {
     behindCreation: "Behind the Creation",
     discoverMakingOf: "Discover the making of in The Atelier",
     watchMakingOf: "Watch the Making Of",
+    /** SKP — The Butterfly Effect (Yoni, Y copie 32: « DISCOVER THE MAKING OF »), on its page only. */
+    discoverTheMakingOf: "Discover the Making Of",
     accompanyingChains: "The Accompanying Chains",
     accompanyingTennisChain: "The Accompanying Tennis Chain",
     discoverStuttgartRing: "Discover the Stuttgart Championship Ring",

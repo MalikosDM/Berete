@@ -1256,6 +1256,7 @@ const content: Record<string, string> = {
   "Stellar Network Setting · Phantom Setting · Bezel Setting · Mosaic Setting · Pavé Setting": "Stellar Network Setting · Phantom Setting · Bezel Setting · Mosaic Setting · Pavé Setting",
   "SIGNATURE FEATURE": "SIGNATUR-MERKMAL",
   "Constellation-inspired diamond connections in rose gold": "Von Sternbildern inspirierte Diamantverbindungen in Roségold",
+  "All diamonds used in the creation are VVS clarity.": "Alle in der Kreation verwendeten Diamanten haben die Reinheit VVS.",
   "01 — THE CONSTELLATION OF DIAMONDS": "01 — DIE KONSTELLATION AUS DIAMANTEN",
   "Individual round diamonds are secured in bezel settings and connected through delicate rose-gold lines, recreating the appearance of a constellation.\nThis distinctive interpretation was developed within the BERETE house, transforming individual diamond settings into a network of connected stars.": "Einzelne runde Diamanten sind in Zargenfassungen gehalten und durch zarte Linien aus Roségold verbunden, die das Bild einer Konstellation nachbilden.\nDiese unverwechselbare Interpretation wurde im Hause BERETE entwickelt und verwandelt einzelne Diamantfassungen in ein Netz verbundener Sterne.",
   "02 — THE N°14 SIGNATURE": "02 — DIE SIGNATUR N°14",

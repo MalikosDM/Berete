@@ -280,6 +280,7 @@ export const ar: Messages = {
     behindCreation: "وراء الإبداع",
     discoverMakingOf: "اكتشفوا الصناعة في الأتيليه",
     watchMakingOf: "شاهد مراحل الصنع",
+    discoverTheMakingOf: "اكتشف مراحل الصنع",
     accompanyingChains: "السلاسل المرافقة",
     accompanyingTennisChain: "سلسلة التنس المرافقة",
     discoverStuttgartRing: "اكتشف خاتم بطولة شتوتغارت",

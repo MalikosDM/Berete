@@ -22,8 +22,17 @@ type P = [number, number];
 const n = (v: number) => String(Math.round(v * 100) / 100);
 const pt = (r: number, deg: number): P => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
 
-/** The box of every drawing (scenes.css places its point 0, 0 on the centre of the medallion). */
-const VIEW = { x: -700, y: -700, w: 1400, h: 1400 };
+/**
+ * The box of each drawing (family-bond.css places its point 0, 0 on the centre of the medallion), never larger than what it shows
+ * (Malik, 07/12/2026: at 2560 × 1440 the medallion vanished, the world in front of it: two boxes of fourteen radii, 3 400 px a side
+ * with their masks and their glow, took the memory of the graphics card and the browser stopped drawing the jewel). The legacy:
+ * its last ring (486) whole at the top and the sides, nothing left of it below 460 (its light from above is gone there); the bond:
+ * its circle and its glow (172 + 18).
+ */
+type Box = { x: number; y: number; w: number; h: number };
+const LEGACY_VIEW: Box = { x: -500, y: -500, w: 1000, h: 960 };
+const BOND_VIEW: Box = { x: -215, y: -215, w: 430, h: 430 };
+const viewBoxOf = (b: Box) => b.x + " " + b.y + " " + b.w + " " + b.h;
 
 /** The bond: its radius, and the six lives on it (none hidden behind the bail at the top, none under it at the bottom). */
 const BOND = 172;
@@ -71,8 +80,8 @@ function Legacy({ id }: { id: string }) {
           <stop offset="0.78" stopColor="#fff" stopOpacity="0.12" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
-        <mask id={id + "-light"} maskUnits="userSpaceOnUse" x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h}>
-          <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill={"url(#" + id + "-lit)"} />
+        <mask id={id + "-light"} maskUnits="userSpaceOnUse" x={LEGACY_VIEW.x} y={LEGACY_VIEW.y} width={LEGACY_VIEW.w} height={LEGACY_VIEW.h}>
+          <rect x={LEGACY_VIEW.x} y={LEGACY_VIEW.y} width={LEGACY_VIEW.w} height={LEGACY_VIEW.h} fill={"url(#" + id + "-lit)"} />
         </mask>
         <radialGradient id={id + "-stone"} cx="0" cy="0" r={BAND_OUT} gradientUnits="userSpaceOnUse">
           <stop offset={BAND_IN / BAND_OUT - 0.02} stopColor="rgb(36 24 20)" stopOpacity="0" />
@@ -119,8 +128,8 @@ function Bond({ id }: { id: string }) {
           <stop offset="0.5" stopColor="#fff" stopOpacity="0.85" />
           <stop offset="1" stopColor="#fff" stopOpacity="0.42" />
         </linearGradient>
-        <mask id={id + "-light"} maskUnits="userSpaceOnUse" x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h}>
-          <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill={"url(#" + id + "-lit)"} />
+        <mask id={id + "-light"} maskUnits="userSpaceOnUse" x={BOND_VIEW.x} y={BOND_VIEW.y} width={BOND_VIEW.w} height={BOND_VIEW.h}>
+          <rect x={BOND_VIEW.x} y={BOND_VIEW.y} width={BOND_VIEW.w} height={BOND_VIEW.h} fill={"url(#" + id + "-lit)"} />
         </mask>
       </defs>
       <g mask={"url(#" + id + "-light)"}>
@@ -136,20 +145,20 @@ function Bond({ id }: { id: string }) {
   );
 }
 
-/** The room (in the stage, behind the whole page): the legacy, far, and the haze nearer; each answers the mouse its own way. */
-const PLANES = [
-  { name: "far", par: "-3,-2", drift: "3" },
-  { name: "near", par: "-9,-6", drift: "8" },
-] as const;
+/**
+ * The room (in the stage, behind the whole page): one plane, the legacy and the haze together, drifting slowly and answering the
+ * mouse. (7/12/2026: one layer for the graphics card instead of a second plane and three drifting veils of their own, each as large
+ * as a good part of the screen: on a screen of 2560 or 3840 px the card ran out of room and left out the medallion.)
+ */
+const PLANES = [{ name: "far", par: "-3,-2", drift: "3" }] as const;
 
 /** The haze: soft veils of warm light in the dark air (place and size in radii of the medallion). */
 const HAZE = [
-  { x: -2.3, y: -1.6, w: 4.6, h: 2.6, a: 0.05, t: 34 },
-  { x: 1.9, y: 0.9, w: 4.2, h: 2.4, a: 0.04, t: 41 },
-  { x: -0.4, y: 2.6, w: 5.4, h: 2.2, a: 0.03, t: 47 },
+  { x: -2.3, y: -1.6, w: 4.6, h: 2.6, a: 0.05 },
+  { x: 1.9, y: 0.9, w: 4.2, h: 2.4, a: 0.04 },
+  { x: -0.4, y: 2.6, w: 5.4, h: 2.2, a: 0.03 },
 ];
 
-const viewBox = VIEW.x + " " + VIEW.y + " " + VIEW.w + " " + VIEW.h;
 
 /** The room of the family, in the stage of the universe: it stays while the page goes on, and fades into the dark. */
 export function FamilyBondStage() {
@@ -158,12 +167,10 @@ export function FamilyBondStage() {
     <>
       {PLANES.map((plane) => (
         <div key={plane.name} className="s-plane" data-plane={plane.name} data-par={plane.par} style={{ "--drift": plane.drift } as CSSProperties}>
-          {plane.name === "far" ? (
-            <svg className="s-art" viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-              <Legacy id={"fam" + uid} />
-            </svg>
-          ) : (
-            HAZE.map((h, i) => (
+          <svg className="s-art" viewBox={viewBoxOf(LEGACY_VIEW)} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+            <Legacy id={"fam" + uid} />
+          </svg>
+          {HAZE.map((h, i) => (
               <i
                 key={i}
                 className="fb-haze"
@@ -174,13 +181,10 @@ export function FamilyBondStage() {
                     "--hw": h.w,
                     "--hh": h.h,
                     "--a": h.a,
-                    "--t": h.t + "s",
-                    "--i": i,
                   } as CSSProperties
                 }
               />
-            ))
-          )}
+          ))}
         </div>
       ))}
       <i className="s-focus" data-scene-focus="" />
@@ -193,7 +197,7 @@ export function FamilyBondNear() {
   const id = "fb" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <div className="s-near" data-par="7,5" data-family-bond="">
-      <svg className="fb-art" viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <svg className="fb-art" viewBox={viewBoxOf(BOND_VIEW)} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
         <Bond id={id} />
       </svg>
       {/* The six lives: soft lights of their own (their breath an opacity, never a new drawing of the whole circle). */}

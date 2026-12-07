@@ -20,9 +20,9 @@
  "losene-keita-black-panther": {
   "tribute": {
    "type": "image",
-   "src": "/media/messages-yoni/losene-keita-black-panther/tribute.837cb3c583.webp",
-   "width": 1760,
-   "height": 940,
+   "src": "/media/messages-yoni/losene-keita-black-panther/tribute.176cd48e9b.webp",
+   "width": 1900,
+   "height": 980,
    "alt": "The miniature championship belt: the name LASANA on the central plate, 06-09-2024 and 07h31 on the two smaller plates",
    "onBlack": true
   },
@@ -77,6 +77,16 @@
    "height": 1620,
    "alt": "The side of N°14 — Astralis: rows of round diamonds of varying sizes set along its edge",
    "onBlack": true
+  }
+ },
+ "marcus-thuram-evolution": {
+  "rose-gold-hand": {
+   "type": "image",
+   "src": "/media/messages-yoni/marcus-thuram-evolution/rose-gold-hand.c70dea7dd1.webp",
+   "width": 720,
+   "height": 900,
+   "alt": "The T with a Rose-Gold Hand: Marcus Thuram's diamond-set T pendant, a sculpted rose-gold hand gripping its stem",
+   "onBlack": false
   }
  }
 }

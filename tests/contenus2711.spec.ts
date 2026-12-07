@@ -175,13 +175,17 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
     await open(page, PIECES.t9);
     await expect(page.locator("#piece-title")).toHaveText("Marcus Thuram — T9 Pendant");
     const srcs = await page.locator("[data-every-angle] > ol > li img").evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
-    expect(srcs.map((s) => /\/(p\d+)\./.exec(s)?.[1])).toEqual(["p08", "p17", "p10", "p04"]);
+    expect(srcs.map((s) => /\/(p\d+)\./.exec(s)?.[1])).toEqual(["p08", "p17", "p10", "p09"]);
     await vision(page, "t9-vision");
     await composition(page, "t9-composition");
     await details(page, "t9-details");
     const ev = groups(Y["t9-evolution"]!);
     await expect(page.locator("#evolution-title")).toHaveText(new RegExp("^" + ev[0]![0] + "$", "i"));
-    expect(await texts(page, "[data-evolution-step] p")).toEqual(ev[2]!.map(norm));
+    // Only the T pendants the house has a photo of (Malik, 07/12/2026: never an empty frame; 1 The Original T awaits Yoni).
+    const shown = await page.locator("[data-evolution-step]").evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-evolution-step"))));
+    expect(shown).toEqual([2, 3, 4, 5]);
+    expect(await texts(page, "[data-evolution-step] p")).toEqual(shown.map((n) => norm(ev[2]![n - 1]!)));
+    await expect(page.locator("[data-evolution-empty]")).toHaveCount(0);
     await expect(page.locator("[data-circle-link]")).toHaveAttribute("href", /\/players\/marcus-thuram$/);
     expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "evolution", "circle", "atelier", "end"]);
   });

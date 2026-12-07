@@ -277,8 +277,9 @@ export const OVERVIEW: Record<string, string[]> = {
   // (27/11/2026: its bust p01, all black in a small frame, gives its place to the N and its pears.)
   "noah-okafor-octagon-pendant": ["p09", "p10", "p05", "p07"],
   // Y copie 22 (Malik, 07/12/2026), in this exact order: 1 the front, whole; 2 three-quarters; 3 the back; 4 the macro of its
-  // diamonds and its eye. The four the same size (Grid of MagazineGallery).
-  "marcus-thuram-t-serpent-pendant": ["p08", "p17", "p10", "p04"],
+  // diamonds and its eye (p09: the pear eye of the serpent among its diamonds; Malik, 07/12/2026: p04 was the macro of the bail).
+  // The four the same size (Grid of MagazineGallery).
+  "marcus-thuram-t-serpent-pendant": ["p08", "p17", "p10", "p09"],
 };
 
 /** The sentences of a paragraph (as the browser cuts them in the language of the page). */

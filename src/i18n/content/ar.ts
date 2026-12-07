@@ -1263,6 +1263,7 @@ const content: Record<string, string> = {
   "Stellar Network Setting · Phantom Setting · Bezel Setting · Mosaic Setting · Pavé Setting": "Stellar Network Setting · Phantom Setting · Bezel Setting · Mosaic Setting · Pavé Setting",
   "SIGNATURE FEATURE": "السمة المميزة",
   "Constellation-inspired diamond connections in rose gold": "روابط من الذهب الوردي بين الألماس، مستوحاة من الكوكبات",
+  "All diamonds used in the creation are VVS clarity.": "جميع الألماسات المستخدمة في هذه القطعة من نقاء VVS.",
   "01 — THE CONSTELLATION OF DIAMONDS": "01 — كوكبة الألماس",
   "Individual round diamonds are secured in bezel settings and connected through delicate rose-gold lines, recreating the appearance of a constellation.\nThis distinctive interpretation was developed within the BERETE house, transforming individual diamond settings into a network of connected stars.": "ثُبّتت ألماسات دائرية، كلٌّ على حدة، بالترصيع بالإطار، ووُصلت بخطوط رقيقة من الذهب الوردي، فتعيد مظهر كوكبة.\nطُوّر هذا التفسير المميز داخل دار BERETE، فحوّل ترصيعات الألماس المنفردة إلى شبكة من النجوم المتصلة.",
   "02 — THE N°14 SIGNATURE": "02 — توقيع N°14",

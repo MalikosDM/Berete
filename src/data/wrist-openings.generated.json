@@ -1,26 +1,26 @@
 {
  "tajon-buchanan-iced-watch": {
-  "src": "/media/pieces/tajon-buchanan-iced-watch/opening.e98aae7eb8.webp",
-  "width": 635,
-  "height": 882,
+  "src": "/media/pieces/tajon-buchanan-iced-watch/opening.8f7ff53000.webp",
+  "width": 672,
+  "height": 833,
   "source": "/media/stories/tajon-buchanan/02.mp4@6.75",
   "watch": [
-   0.1764,
-   0.1599,
-   0.8236,
-   0.8401
+   0.1949,
+   0.1477,
+   0.8125,
+   0.8727
   ]
  },
  "radja-nainggolan-iced-watch": {
-  "src": "/media/pieces/radja-nainggolan-iced-watch/opening.7caad49a2f.webp",
-  "width": 439,
-  "height": 452,
+  "src": "/media/pieces/radja-nainggolan-iced-watch/opening.6ceb222c2c.webp",
+  "width": 553,
+  "height": 689,
   "source": "/media/stories/radja-nainggolan/01.mp4@4.4",
   "watch": [
-   0.2027,
-   0.1969,
-   0.7973,
-   0.8031
+   0.3617,
+   0.2946,
+   0.8336,
+   0.6923
   ]
  }
 }

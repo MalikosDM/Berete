@@ -53,19 +53,21 @@
   opacity: calc(1 - var(--u-scroll) * 0.8);
 }
 /* The drawings: their point 0, 0 on the centre of the medallion, 100 units its radius (a plane of the room is 32 px larger than
-   the screen on every side; the bond, out of the stage, is not). */
+   the screen on every side; the bond, out of the stage, is not). Each box only as large as what it draws (FamilyBond.tsx:
+   LEGACY_VIEW, x and y from -500, 1000 × 960; BOND_VIEW, from -215, 430 × 430): never a layer of thousands of pixels a side
+   that the graphics card of a large screen cannot hold (7/12/2026, the medallion vanished at 2560 × 1440). */
 .u-scene[data-scene="family-bond"] .s-art {
-  left: calc(var(--s-mx) + 32px - var(--s-mr) * var(--fb-k) * 7);
-  top: calc(var(--s-my) + 32px - var(--s-mr) * var(--fb-k) * 7);
-  width: calc(var(--s-mr) * var(--fb-k) * 14);
-  height: calc(var(--s-mr) * var(--fb-k) * 14);
+  left: calc(var(--s-mx) + 32px - var(--s-mr) * var(--fb-k) * 5);
+  top: calc(var(--s-my) + 32px - var(--s-mr) * var(--fb-k) * 5);
+  width: calc(var(--s-mr) * var(--fb-k) * 10);
+  height: calc(var(--s-mr) * var(--fb-k) * 9.6);
 }
 .u-scene-near[data-scene="family-bond"] .fb-art {
   position: absolute;
-  left: calc(var(--s-mx) - var(--s-mr) * var(--fb-k) * 7);
-  top: calc(var(--s-my) - var(--s-mr) * var(--fb-k) * 7);
-  width: calc(var(--s-mr) * var(--fb-k) * 14);
-  height: calc(var(--s-mr) * var(--fb-k) * 14);
+  left: calc(var(--s-mx) - var(--s-mr) * var(--fb-k) * 2.15);
+  top: calc(var(--s-my) - var(--s-mr) * var(--fb-k) * 2.15);
+  width: calc(var(--s-mr) * var(--fb-k) * 4.3);
+  height: calc(var(--s-mr) * var(--fb-k) * 4.3);
   max-width: none;
 }
 /* The heart of the world, for the checks: the centre of the medallion. */
@@ -120,7 +122,7 @@
   }
 }
 
-/* The haze: soft veils of warm light in the dark air, drifting. */
+/* The haze: soft veils of warm light in the dark air, drifting with the room (painted in its plane: no layer of their own). */
 .u-scene .fb-haze {
   left: calc(var(--s-mx) + 32px + var(--s-mr) * (var(--hx) - var(--hw) / 2));
   top: calc(var(--s-my) + 32px + var(--s-mr) * (var(--hy) - var(--hh) / 2));
@@ -128,16 +130,6 @@
   height: calc(var(--s-mr) * var(--hh));
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(236 186 160 / var(--a)), rgb(236 186 160 / calc(var(--a) * 0.4)) 55%, transparent);
-  animation: fb-haze var(--t) ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -13s);
-}
-@keyframes fb-haze {
-  from {
-    transform: translate3d(-5%, 2%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(5%, -3%, 0) scale(1.08);
-  }
 }
 
 /* The entrance (the first visit): the six lives come on one by one, and the circle closes from each to the next. */

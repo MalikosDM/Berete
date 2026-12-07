@@ -22,7 +22,7 @@ function useMacro() {
   return (s: Setting) => macroOf(s, [...cat.pieces, ...defaultCatalogue.pieces]);
 }
 
-/** The twelve as a curated gallery: one macro each, its name, its sentence; each opens its page. */
+/** The twelve as a curated gallery: one macro each, its name, its technical name when it has one, its sentence; each opens its page. */
 export function SettingsGallery({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   const tc = useContentText();
   const macro = useMacro();
@@ -44,6 +44,8 @@ export function SettingsGallery({ heading = "h2" }: { heading?: "h1" | "h2" }) {
                     </span>
                     <span className="mt-4 block text-[0.75rem] font-medium tracking-[0.22em] text-rose-light max-md:text-base">{String(i + 1).padStart(2, "0")}</span>
                     <span className="title-caps mt-1 block text-[1.0625rem] leading-snug tracking-[0.1em] text-white transition-colors group-hover:text-rose-light lg:text-lg">{s.name}</span>
+                    {/* Its technical name, as on its page (Malik, 07/12/2026: « Connected Bezel Setting », « Invisible Diamond Setting »). */}
+                    {s.conventional ? <span data-setting-conventional className="mt-1 block font-display text-[1.125rem] leading-snug font-normal italic text-bone lg:text-[1.1875rem]">{tc(s.conventional)}</span> : null}
                     <span className="mt-2 block text-base leading-relaxed text-bone">{tc(s.text)}</span>
                   </Link>
                 </Reveal>

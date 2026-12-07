@@ -35,9 +35,19 @@ const CROPS = [
   ["tanguy-nianzou-fam-medallion", "marquises", "public/media/yoni-2811/fam/roses.c2eba2d91e.loupe.webp", { left: 300, top: 150, width: 1600, height: 2000 }, "FAM 1 up close: marquise-shaped diamonds among the sculpted leaves and rose-gold roses"],
   ["tanguy-nianzou-fam-medallion", "letters", "public/media/yoni-2811/fam/centre.c2eba2d91e.loupe.webp", { left: 280, top: 1100, width: 1560, height: 1950 }, "The letters FAM in polished rose gold above the diamond-set surface, framed by sculpted roses"],
   // Losene Keita — Black Panther, 05 « A Father's Tribute » (Malik, 07/12/2026: LASANA, 06-09-2024 and 07h31 must all read): the
-  // belt of its front photo (p10), its three plates whole, on its black.
-  ["losene-keita-black-panther", "tribute", "public/media/hd/panther-champion-pendant/p10.loupe.c5a9fa410c.webp", { left: 200, top: 1500, width: 1760, height: 940 }, "The miniature championship belt: the name LASANA on the central plate, 06-09-2024 and 07h31 on the two smaller plates", true],
+  // belt of its front photo (p10), its three plates whole and both claws, on its black (Malik, 07/12/2026: the left claw was cut).
+  ["losene-keita-black-panther", "tribute", "public/media/hd/panther-champion-pendant/p10.loupe.c5a9fa410c.webp", { left: 100, top: 1470, width: 1900, height: 980 }, "The miniature championship belt: the name LASANA on the central plate, 06-09-2024 and 07h31 on the two smaller plates", true],
   ["skp-the-butterfly-effect", "skp-logo", "public/media/hd/michy-batshuayi-butterfly-chain/p20.loupe.70119d3153.webp", { left: 1792, top: 2075, width: 560, height: 560 }, "The original SKP logo: the eccentric cartoon face with its sunglasses and its teeth, as Michy Batshuayi wears it"],
+];
+
+/**
+ * [key, name, film (in public/media), second, crop, alt]: one frame of a film of a story, cropped, never retouched. The T of Marcus
+ * Thuram with its rose-gold hand (« The Evolution of a Signature », Malik, 07/12/2026: its card was empty), held up in the showroom
+ * of the house: the whole T, above the name of the account written on the story. Under its own key (not the page of a piece: it is
+ * a photo of the evolution, never one of its details).
+ */
+const FRAMES = [
+  ["marcus-thuram-evolution", "rose-gold-hand", "media/stories/marcus-thuram/06.mp4", 8.0, { left: 0, top: 172, width: 720, height: 900 }, "The T with a Rose-Gold Hand: Marcus Thuram's diamond-set T pendant, a sculpted rose-gold hand gripping its stem"],
 ];
 
 /** One image written in its three sizes, its version in its name. */
@@ -71,6 +81,12 @@ for (const [piece, name, film, at, top, alt] of STILLS) {
   const cropped = await sharp(frame).extract({ left: 0, top: y, width: w, height: h }).png().toBuffer();
   await save(piece, name, cropped, alt, true);
   console.log("  " + piece + "/" + name + " (" + film + " à " + at + " s) " + w + "×" + h);
+}
+for (const [key, name, film, at, box, alt] of FRAMES) {
+  const frame = execFileSync("ffmpeg", ["-v", "error", "-ss", String(at), "-i", join(ROOT, "public", film), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], { maxBuffer: 64 << 20 });
+  const cropped = await sharp(frame).extract(box).png().toBuffer();
+  await save(key, name, cropped, alt, false);
+  console.log("  " + key + "/" + name + " (" + film + " à " + at + " s) " + box.width + "×" + box.height);
 }
 writeFileSync(DATA, JSON.stringify(data, null, 1) + "\n");
 console.log("  = src/data/messages-yoni.generated.json");

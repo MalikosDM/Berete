@@ -29,7 +29,7 @@ async function visit(page: Page, slug: string) {
   await page.waitForTimeout(350);
 }
 
-type Measure = { top: number; bottom: number; left: number; right: number; hb: number; vw: number; vh: number; cut: boolean; atFileSize: boolean; text: { top: number; bottom: number; left: number; right: number } | null };
+type Measure = { top: number; bottom: number; left: number; right: number; hb: number; vw: number; vh: number; cut: boolean; text: { top: number; bottom: number; left: number; right: number } | null };
 
 /** The jewel of the opening: its opaque pixels (a cut-out) or its photo; the bottom of the menu; the box of its words. */
 function measure(page: Page): Promise<Measure | null> {
@@ -69,14 +69,10 @@ function measure(page: Page): Promise<Measure | null> {
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3]! > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       box = { x0: x0 / W, y0: y0 / H, x1: (x1 + 1) / W, y1: (y1 + 1) / H };
     }
-    // A photo never drawn larger than its file (the two watches at the wrist, 6/12/2026): held at its own size.
-    const wrist = img.closest("[data-opening-wrist]");
-    const atFileSize = !!wrist && dh >= Number(img.getAttribute("height")) - 1;
     const t = document.querySelector("[data-piece-text]")?.getBoundingClientRect();
     return {
       hb,
       cut,
-      atFileSize,
       vw: innerWidth,
       vh: innerHeight,
       top: b.top + dy + box.y0 * dh,
@@ -97,7 +93,6 @@ for (let k = 0; k < CHUNKS; k++) {
     const table: string[] = [];
     for (const slug of mine) {
       const shares: (number | null)[] = [];
-      const held: boolean[] = [];
       for (const size of SIZES) {
         const where = slug + " @" + size.width + "x" + size.height;
         await page.setViewportSize(size);
@@ -109,11 +104,9 @@ for (let k = 0; k < CHUNKS; k++) {
           });
         if (!m) {
           shares.push(null);
-          held.push(false);
           continue;
         }
         shares.push((m.bottom - m.top) / m.vh);
-        held.push(m.atFileSize);
         // Whole: on the screen at the sides and at the bottom, its top under the menu (a chain cut by its photo hides its cut above).
         if (m.left < -2 || m.right > m.vw + 2 || m.bottom > m.vh + 2) wrong.push(where + ": cut by the screen " + JSON.stringify({ l: Math.round(m.left), r: Math.round(m.right), b: Math.round(m.bottom) }));
         else if (m.cut ? m.top > m.hb + 2 : m.top < m.hb - 2) wrong.push(where + ": under the menu (" + Math.round(m.top) + " < " + Math.round(m.hb) + ")");
@@ -125,8 +118,6 @@ for (let k = 0; k < CHUNKS; k++) {
       if (ref == null) continue;
       shares.forEach((s, i) => {
         if (s === null || i === REF) return;
-        // (A photo held at the size of its file, never enlarged beyond its pixels: the size of its file rules, not the screen.)
-        if (held[i] || held[REF]) return;
         if (Math.abs(s / ref - 1) > TOLERANCE) wrong.push(slug + " @" + SIZES[i]!.width + "x" + SIZES[i]!.height + ": " + (s * 100).toFixed(1) + " % of the height against " + (ref * 100).toFixed(1) + " % at 1440 × 900");
       });
     }
