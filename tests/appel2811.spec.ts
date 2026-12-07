@@ -155,12 +155,16 @@ test("3. every piece whole in its universe, under the menu, never hanging from t
           right = left + w;
           bottom = top + h;
         }
-        return { header, top, bottom, left, right, vw: innerWidth, vh: innerHeight, cut: !!document.querySelector("[data-cut-top], [data-showcase-cut]") };
+        // (07/12/2026, Malik: « la chaîne doit sortir proprement par le haut du cadre ») A view whose chain leaves its photo goes up
+        // under the menu (`data-exit`): its cut hidden there, its pendant whole (its bail: tests/corrections2811.spec.ts).
+        const exit = img.closest("[data-showcase-cut='top']");
+        return { header, top, bottom, left, right, vw: innerWidth, vh: innerHeight, exit: !!exit && exit.hasAttribute("data-exit") };
       });
       const where = (size ? size.width : "iphone") + " " + slug;
       if (!m) continue;
-      if (m.cut) wrong.push(where + ": a piece still drawn from the top of the screen");
-      if (m.top < m.header - 1) wrong.push(where + ": its top under the menu (" + Math.round(m.top) + " < " + Math.round(m.header) + ")");
+      if (m.exit) {
+        if (m.top > m.header + 1) wrong.push(where + ": its chain stops in the decor (" + Math.round(m.top) + " > " + Math.round(m.header) + ")");
+      } else if (m.top < m.header - 1) wrong.push(where + ": its top under the menu (" + Math.round(m.top) + " < " + Math.round(m.header) + ")");
       if (m.bottom > m.vh + 1) wrong.push(where + ": its bottom below the screen");
       if (m.left < -1 || m.right > m.vw + 1) wrong.push(where + ": cut at a side");
     }

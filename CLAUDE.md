@@ -170,6 +170,30 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « accueil (les bustes), Atelier sur ordinateur, chaînes qui montent » (demande de Malik, 07/12 au soir) — état au 07/12/2026
+- [x] **Bustes de l'accueil refaits en IA à partir des photos de Yoni, validés par Malik le 07/12** (`.local/hero-bustes-0712/` : 8
+      détourages 1529 × 2048 et leurs versions 4K sur fond blanc, jamais dans Git). `scripts/musee-busts.py` (appelé par
+      `node scripts/scene-media.mjs --only=busts`, ou `--only=musee` qui refait aussi la salle) : bord recalculé contre la version sur
+      blanc (plus de liseré), le velours seul éclairé du dessus et assombri vers le bas (le bijou jamais touché), pied du buste en bas du
+      fichier, 320 à 1 280 px. Taille de chaque buste d'après la lampe au-dessus de son socle (`LAMP`, `BUST_RATIO`), centre = 1,45 fois
+      ceux de devant (`LARGER`) ; ombre de contact à la largeur du pied (`footW`, `.musee-shadow`) ; le rai de lumière CSS (`.musee-beam`,
+      les rectangles clairs) retiré ; profondeur = luminosité seule. **Maillot d'Okafor retiré des bustes** (son nouveau buste n'est pas
+      prêt) : `MUSEE_BUSTS` en a 8 ; un choix de l'admin qui le contenait reprend la pièce par défaut (`cleanMusee`).
+- [x] **Atelier sur ordinateur** (iPhone et iPad inchangés) : cadre large `wrap-wide` (`src/index.css` : `wrap` jusqu'à 1 279 px, 1 600 px
+      dès 1 280, 1 760 dès 1 920) pour l'ouverture, Beyond the Expected, les chapitres, les mécanismes, The Art of Setting et les films.
+      « The Art of Craftsmanship » (`AtelierChapters.tsx`) : deux rangées de deux, texte à côté de la photo dès 1 440 px. « Engineering
+      the Extraordinary » (`Mechanisms.tsx`) : deux grands carrés (8 colonnes sur 12) + le texte ; la croix : son film en carré + la croix
+      (`data-cross-piece`). Aucune vidéo du couvercle qui se lève (films Inter et VfB regardés image par image le 07/12) : photos fermée /
+      ouverte gardées.
+- [x] **Chaînes qui montent** (`Showcase.tsx`, `data-cut-top`, `data-exit`) : dans l'ouverture, une vue dont la chaîne sort de sa photo
+      monte jusque sous le menu (10 px cachés dessous) : un pendentif qui remplit la hauteur de son cadre grandit depuis son pied (le maillot
+      reste sur son socle), une chaîne seule grandit jusqu'à la largeur de l'ouverture puis monte ; plus de fondu ; mesuré à chaque taille.
+      Pas sous une sphère (`[data-crown]`, `[data-below]` : le Genki Dama). Sur iPhone, le glissement des vues monte sous le menu
+      (`-mt-24 pt-24`) pour ne pas couper la chaîne. `data-showcase-cut="top"` : les tests savent que la coupe est cachée sous le menu.
+- Registre : BUS-01, BUS-02, ATE-16 à 18, JER-08 en fin de `docs/demandes-yoni.md`. Captures : `~/Downloads/_verif-0712-accueil-atelier/`
+      (`avant/`, `apres/`, `planches/` ; `.local/scripts/shots-accueil-atelier.mjs`).
+- [ ] Yoni : le nouveau buste du maillot d'Okafor ; une vidéo du couvercle d'une bague qui se lève (Inter ou VfB).
+
 ## Passe « les deux montres : image refaite en IA » (décision de Malik, 07/12 après-midi) — état au 07/12/2026
 - [x] **Montres de Radja Nainggolan et de Tajon Buchanan** : Malik refuse la photo au poignet fondue dans le décor (bras tatoué, manche,
       poignet poilu) et **lève pour ces deux montres seulement la règle « pas d'image IA »**. Ses images, refaites en IA à partir des photos

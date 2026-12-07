@@ -72,7 +72,7 @@ export default function Atelier() {
 
       {/* BEYOND THE EXPECTED: the philosophy of the house (Yoni, 23/11/2026; his words of Y copie 2, 07/12/2026). */}
       <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 border-t border-white/10 bg-ink">
-        <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:gap-14  lg:py-20">
+        <div className="wrap-wide grid gap-8 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
           <Reveal className="lg:col-span-6">
             {/* One style for every title of section (25/11/2026); the sentence of the house is a quote, in italics, not a title. */}
             <h2 id="philosophy-title" className="title-caps tracking-[0.12em] t-title">{t.atelier.philosophy.eyebrow}</h2>
@@ -169,7 +169,7 @@ function AtelierFilms({ films, onOpen, asked }: { films: AtelierFilm[]; onOpen: 
         <div data-atelier-piece={askedPiece.slug}>
           <MakingSteps piece={askedPiece} boxImage={askedBox?.images[0]} title={askedPiece.title} id="atelier-piece-title" />
           {askedFilm ? (
-            <div className="wrap pt-8">
+            <div className="wrap-wide pt-8">
               <button type="button" onClick={() => onOpen(askedFilm.piece.slug)} className="inline-flex min-h-12 items-center gap-3 border border-rose-light/70 px-6 text-base font-normal uppercase tracking-[0.14em] text-white transition-colors hover:bg-rose-light hover:text-ink lg:min-h-11 lg:text-[0.75rem]">
                 <Play className="size-4 fill-current" aria-hidden="true" /> {t.films.open(askedPiece.title)}
               </button>
@@ -177,7 +177,7 @@ function AtelierFilms({ films, onOpen, asked }: { films: AtelierFilm[]; onOpen: 
           ) : null}
         </div>
       ) : null}
-      <div className="wrap py-16 lg:py-20">
+      <div className="wrap-wide py-16 lg:py-20">
         <Reveal>
           <p className="eyebrow">{t.films.sectionEyebrow}</p>
           <h2 id="atelier-films-title" className="title-caps tracking-[0.12em] mt-4 max-w-4xl t-title leading-[1.1] text-white [text-wrap:balance]">

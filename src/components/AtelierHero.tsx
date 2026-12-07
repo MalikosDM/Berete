@@ -51,7 +51,7 @@ export default function AtelierHero() {
           </picture>
         </div>
       ) : null}
-      <div className="wrap pt-8 pb-14 lg:pt-10 lg:pb-16">
+      <div className="wrap-wide pt-8 pb-14 lg:pt-10 lg:pb-16">
         <h1 id="atelier-title" className="title-caps tracking-[0.12em] t-hero text-white">{t.atelier.title}</h1>
         <p className="mt-4 max-w-xl text-base text-bone">{t.atelier.lead}</p>
       </div>

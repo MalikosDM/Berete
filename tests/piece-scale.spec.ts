@@ -36,7 +36,6 @@ function measure(page: Page): Promise<Measure | null> {
   return page.evaluate(async () => {
     const hb = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
     const cover = document.querySelector("[data-piece-cover]")!;
-    const cut = !!cover.querySelector("[data-showcase-cut='top']");
     const imgs = [...cover.querySelectorAll("img")].filter((i) => {
       const b = i.getBoundingClientRect();
       return b.width > 40 && b.height > 40 && b.right > 0 && b.left < innerWidth && i.offsetParent !== null && !i.src.startsWith("data:") && !i.closest(".u-jewel, .u-jewel-halo");
@@ -44,6 +43,8 @@ function measure(page: Page): Promise<Measure | null> {
     const area = (i: Element) => i.getBoundingClientRect().width * i.getBoundingClientRect().height;
     const img = imgs.sort((a, b) => area(b) - area(a))[0];
     if (!img) return null;
+    // (07/12/2026) The view measured: its chain goes up under the menu, its cut hidden there (Showcase.tsx, data-exit).
+    const cut = !!img.closest("[data-showcase-cut='top']");
     await img.decode().catch(() => undefined);
     const b = img.getBoundingClientRect();
     let dx = 0, dy = 0, dw = b.width, dh = b.height;

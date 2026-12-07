@@ -977,3 +977,47 @@ iPhone 390 ; test `tests/montres0712.spec.ts` réussi en ligne (ordinateur, iPho
   `~/Downloads/_verif-0712-montres/apres/montres-creations-iphone.jpg`, `~/Downloads/_verif-0712-montres/apres/radja-apercu-lien.jpg`,
   `~/Downloads/_verif-0712-montres/apres/tajon-apercu-lien.jpg`
 - **MON-02** — une photo studio réelle de chaque montre seule — **ATTEND YONI** — elle remplacera l'image IA dès qu'il l'envoie
+
+## L'accueil (les bustes) et l'Atelier sur ordinateur, 07/12 au soir (demande de Malik) — hors compte
+
+Vérifié **en ligne** (pass de test) en 1440 × 900, 2560 × 1440, iPad 820 et iPhone 390 (l'accueil aussi en 1280, 1920 et 3840).
+Captures : `~/Downloads/_verif-0712-accueil-atelier/apres/` (avant : `~/Downloads/_verif-0712-accueil-atelier/avant/`), planche avant /
+après de l'accueil : `~/Downloads/_verif-0712-accueil-atelier/planches/accueil-avant-apres.jpg`.
+
+- **BUS-01** — accueil, les bustes : plus de bustes découpés au bord de la photo, plus de liseré noir, plus de rectangles plus clairs,
+  plus de flou sur un grand écran — **FAIT** — **bustes refaits en IA à partir des photos de Yoni, validés par Malik le 07/12**
+  (`.local/hero-bustes-0712/`, pris tels quels, le bijou jamais retouché) : chaque buste entier, posé sur le haut de son socle, ombre de
+  contact douce, lumière du spot au-dessus (le haut du buste et le bijou éclairés, le bas qui s'assombrit), ceux du fond un peu plus
+  sombres, chacun un peu plus large que son socle sans toucher son voisin, la Safi Link au centre la plus grande ; bords nets
+  (`scripts/musee-busts.py`), fichiers jusqu'à 1 280 px ; versions A et B, 1280 à 3840, iPad et iPhone ; le décor, les textes, les liens,
+  les bulles et le choix de l'admin inchangés ; `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-a-1440.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-a-2560.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-a-ipad.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-a-iphone.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-1440.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-2560.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-ipad.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-iphone.jpg`
+- **BUS-02** — le buste du pendentif maillot de Noah Okafor — **ATTEND** son nouveau buste (pas encore dans le dossier) : retiré des
+  bustes que l'admin peut choisir (8 bustes au lieu de 9) ; il reviendra dès que son image sera dans `.local/hero-bustes-0712/`
+  (`MUSEE_BUSTS` de `scripts/scene-media.mjs`, puis `node scripts/scene-media.mjs --only=busts`)
+- **ATE-16** — Atelier sur ordinateur, « The Art of Craftsmanship » : plus de petites photos en zigzag ni de vides noirs — **FAIT** — les
+  4 chapitres sur deux rangées de deux, photo grande et texte juste à côté (dès 1 440 px ; dessous entre 1 024 et 1 439), dans un cadre
+  plus large (1 600 px, 1 760 dès 1 920) ; textes mot pour mot ; iPhone et iPad inchangés ;
+  `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-craft-1440.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-craft-2560.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-craft-ipad.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-craft-iphone.jpg`
+- **ATE-17** — Atelier sur ordinateur, « Engineering the Extraordinary » : une image grande et lisible par mécanisme, avec son texte ;
+  « The Turning Cross » n'est plus une photo haute isolée — **FAIT** — chaque mécanisme : deux grands carrés (les deux tiers de la
+  largeur) et son texte à côté ; la sphère : le film de l'établi (la seule vidéo de sa rotation) et la pièce ; la croix : son film et la
+  croix ; les bagues : fermée puis ouverte (survol, toucher). **Aucune vidéo du couvercle qui se lève** (les films Inter et VfB passent de
+  la bague fermée à la bague ouverte sans le geste, regardés image par image) : à demander à Yoni ; textes et liens « ENTER THE WORLD »
+  inchangés, iPhone inchangé ; `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-engineering-1440.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-engineering-2560.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-engineering-ipad.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-engineering-iphone.jpg`
+- **ATE-18** — Atelier en 2560 : l'ouverture et « Beyond the Expected » — **FAIT** — le titre, la phrase et les deux colonnes dans le même
+  cadre large que le reste de la page (plus perdus au milieu du noir) ; `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-ouverture-2560.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-beyond-2560.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/atelier-page-2560.jpg`
+- **JER-08** — Noah Okafor — Jersey Pendant : les deux brins de chaîne s'arrêtaient sur une coupe droite au milieu du décor — **FAIT** — la
+  chaîne monte jusque sous le menu et sort par le haut du cadre (plus de fondu), le maillot toujours debout sur son socle ; de même pour
+  toutes les pièces dont la chaîne monte (SKP, FAM 1, The Safi Link, les chaînes seules : Baguette Cuban, White Iced, Rose 14 et 20 mm,
+  BRT Flowers…), ordinateur, iPad et iPhone ; le Genki Dama garde sa chaîne qui monte dans la lumière de sa sphère ;
+  `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-1440.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-2560.jpg`,
+  `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-ipad.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-iphone.jpg`,
+  planches `~/Downloads/_verif-0712-accueil-atelier/planches/chaines-1440.jpg`, `~/Downloads/_verif-0712-accueil-atelier/planches/chaines-iphone.jpg`

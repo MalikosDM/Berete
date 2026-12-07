@@ -29,7 +29,7 @@ export function SettingsGallery({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   const Title = heading;
   return (
     <section id="art-of-setting" aria-labelledby="art-of-setting-title" data-art-of-setting className="relative z-20 scroll-mt-24 border-t border-white/10 bg-ink">
-      <div className="wrap py-16 lg:py-20">
+      <div className="wrap-wide py-16 lg:py-20">
         <Title id="art-of-setting-title" className="title-caps t-title tracking-[0.12em]">{tc(ART_OF_SETTING_TITLE)}</Title>
         <p className="eyebrow mt-4 text-mist">{tc(SELECT_SETTING)}</p>
         <ul data-settings-gallery className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
@@ -40,7 +40,7 @@ export function SettingsGallery({ heading = "h2" }: { heading?: "h1" | "h2" }) {
                 <Reveal soft>
                   <Link to={settingHref(s)} data-cta data-setting-open={s.slug} className="group block">
                     <span className="relative block aspect-[4/5] overflow-hidden border border-white/10 bg-ink transition-colors duration-500 group-hover:border-rose-light/60">
-                      {m ? <MediaView item={m} alt={s.name} fit="cover" sizes="(max-width: 1023px) 46vw, 18rem" frame={4 / 5} /> : null}
+                      {m ? <MediaView item={m} alt={s.name} fit="cover" sizes="(max-width: 1023px) 46vw, (max-width: 1919px) 24vw, 420px" frame={4 / 5} /> : null}
                     </span>
                     <span className="mt-4 block text-[0.75rem] font-medium tracking-[0.22em] text-rose-light max-md:text-base">{String(i + 1).padStart(2, "0")}</span>
                     <span className="title-caps mt-1 block text-[1.0625rem] leading-snug tracking-[0.1em] text-white transition-colors group-hover:text-rose-light lg:text-lg">{s.name}</span>

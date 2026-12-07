@@ -274,7 +274,7 @@ test("trunks: the box stays open while its photos are looked at, the magnifying 
 test("atelier, journey, house, press", async ({ page }, info) => {
   const problems = watch(page);
   await open(page, "/atelier");
-  await expect(page.locator("[data-philosophy]")).toContainText("No vision too bold, no detail without purpose.");
+  await expect(page.locator("[data-philosophy]")).toContainText("No vision too bold. No detail without purpose."); // (Yoni, Y copie 2, 07/12/2026: two sentences)
   const eng = page.locator("[data-engineering]");
   await eng.scrollIntoViewIfNeeded();
   // The sphere, the top that lifts off, the cross that turns (23/11/2026).

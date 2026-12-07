@@ -107,6 +107,74 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
     return () => io.disconnect();
   }, []);
 
+  // A view whose chain leaves its photo at the top (07/12/2026, Malik: « les deux brins de chaîne s'arrêtent sur une coupe droite
+  // au milieu du décor … la chaîne doit sortir proprement par le haut du cadre, jamais s'arrêter dans le vide »): in the opening
+  // its chain goes on up to the menu and leaves under it. A pendant whose image fills the height of its frame grows a little from
+  // its foot (it stays where it stands, on its plinth); a chain alone, narrower than its frame, first grows to the width of the
+  // opening, then goes up as it is. Measured again at every size of the window and when another view comes to the middle. Not
+  // under a sphere (the Genki Dama: its chain rises into the light of its sphere, src/data/showcase.ts).
+  const cutTop = views.some((v) => fadeTop(slug, v) > 0);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !cutTop || root.closest("[data-crown], [data-below]")) return undefined;
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      const hb = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+      const target = hb - 10; // its cut hidden under the menu (opaque), with a margin
+      const rootBox = root.getBoundingClientRect();
+      for (const box of root.querySelectorAll<HTMLElement>("[data-cut-top]")) {
+        box.style.removeProperty("transform");
+        box.removeAttribute("data-exit");
+        box.removeAttribute("data-showcase-cut");
+        const place = box.closest("[data-place]");
+        const img = box.querySelector("img");
+        if (!img || box.getClientRects().length === 0 || (place && place.getAttribute("data-place") !== "0")) continue;
+        const b = box.getBoundingClientRect();
+        if (!b.height || !box.offsetHeight || !img.offsetHeight) continue;
+        const s = b.height / box.offsetHeight; // screen pixels for one pixel of the box (the place of the view scales it)
+        // Where the photo stands in its box, centred (its own entrance moves it for half a second: never measured on it).
+        const ih = img.offsetHeight * s;
+        const iw = img.offsetWidth * s;
+        const it = b.top + ((box.offsetHeight - img.offsetHeight) / 2) * s;
+        const r = { top: it, bottom: it + ih, height: ih, width: iw };
+        const top = r.top + window.scrollY; // the opening is at the top of the page
+        // (Its cut already under the menu: only its fade goes.) `data-showcase-cut`: the tests know its cut is hidden by the menu.
+        const out = () => {
+          box.setAttribute("data-exit", "");
+          box.setAttribute("data-showcase-cut", "top");
+        };
+        if (top <= target) {
+          out();
+          continue;
+        }
+        const grow = Math.max(1, Math.min((r.bottom + window.scrollY - target) / r.height, (rootBox.width * 0.98) / r.width, 1.3));
+        const lift = Math.max(0, r.bottom + window.scrollY - r.height * grow - target);
+        box.style.transformOrigin = "50% " + ((r.bottom - b.top) / s).toFixed(1) + "px";
+        box.style.transform = "translateY(" + (-lift / s).toFixed(1) + "px) scale(" + grow.toFixed(4) + ")";
+        out();
+      }
+    };
+    const later = () => {
+      if (!frame) frame = window.requestAnimationFrame(fit);
+    };
+    later();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(later);
+    ro?.observe(root);
+    const imgs = [...root.querySelectorAll("img")];
+    imgs.forEach((i) => i.addEventListener("load", later));
+    window.addEventListener("resize", later);
+    // A view brought to the middle moves there in a transition: measured again once it stands.
+    root.addEventListener("transitionend", later);
+    return () => {
+      ro?.disconnect();
+      imgs.forEach((i) => i.removeEventListener("load", later));
+      window.removeEventListener("resize", later);
+      root.removeEventListener("transitionend", later);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [cutTop, places]);
+
   // Phone: the dot follows the swipe.
   const onScroll = () => {
     const track = trackRef.current;
@@ -166,6 +234,7 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
     return (
       <span
         data-fade-top={fade ? "" : undefined}
+        data-cut-top={fade ? "" : undefined}
         style={fade ? ({ "--fade": fade * 100 + "%", "--r": v.width / v.height } as CSSProperties) : undefined}
         className={"sv-float block h-full w-full" + (jewel ? " relative isolate" : "")}
       >
@@ -223,7 +292,9 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
           onScroll={multi ? onScroll : undefined}
           data-showcase-track
           aria-label={multi ? t.piece.viewsLabel : undefined}
-          className={"flex h-full w-full " + (multi ? "snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "")}
+          // A chain that leaves through the top (07/12/2026): the swipe, which clips what passes its edges, reaches up under the menu;
+          // its views stay where they were (the same room added above them).
+          className={"flex w-full " + (cutTop ? "-mt-24 h-[calc(100%+6rem)] pt-24 " : "h-full ") + (multi ? "snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "")}
         >
           {views.map((v, i) => (
             <div key={v.id} data-showcase-slide={i} className={"h-full w-full shrink-0 snap-center " + (multi ? "pb-12" : "")} style={{ "--i": i } as CSSProperties}>

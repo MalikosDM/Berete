@@ -330,6 +330,29 @@ input[type="radio"] {
     padding-inline: 3rem;
   }
 }
+/*
+ * The wide frame of the page The Atelier (07/12/2026, Malik: « une vraie mise en page éditoriale qui occupe l'écran »): the
+ * same as `wrap` on a phone, a tablet and a small computer; from 1 280 px the width of the menu and of the foot of the page
+ * (1 600 px), so its photos are large; from 1 920 px a little wider still (1 760 px: nothing small, lost in the black, at 2 560).
+ */
+@utility wrap-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 3rem;
+  }
+  @media (min-width: 1280px) {
+    max-width: 1600px;
+  }
+  @media (min-width: 1920px) {
+    max-width: 1760px;
+  }
+}
 
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -869,6 +892,13 @@ html.lenis body {
   aspect-ratio: var(--r);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
   mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
+}
+/* (07/12/2026, Malik: « la chaîne doit sortir proprement par le haut du cadre ») In the opening its chain now goes on up under the
+   menu (Showcase.tsx, data-exit): no fade any more, the cut of the photo is hidden by the menu. */
+[data-fade-top][data-exit] > img,
+[data-fade-top][data-exit] > picture > img {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .u-mark {
   inset: auto;
@@ -3474,35 +3504,25 @@ html[lang="ar"] [data-piece] [data-u-title] {
   opacity: 1;
 }
 .musee-bust[data-depth="1"] {
-  filter: brightness(0.86) blur(0.35px);
+  filter: brightness(0.86);
 }
 .musee-bust[data-depth="2"] {
-  filter: brightness(0.74) blur(0.6px);
+  filter: brightness(0.74);
 }
 .musee-bust:is(:hover, :focus-visible) {
   filter: brightness(1.12);
   outline: none;
 }
-/* Its contact shadow on the lit top of its plinth. */
+/* Its contact shadow on the lit top of its plinth: as wide as its foot and a little more, soft (07/12/2026: the haze of the spot
+   that was drawn over each bust is gone, its box made a lighter rectangle; the light of the spot is in the bust itself). */
 .musee-shadow {
   position: absolute;
-  left: -14%;
-  right: -14%;
-  bottom: -2.5%;
-  height: 7%;
+  left: calc((1 - var(--foot, 0.5) * 1.3) * 50%);
+  right: calc((1 - var(--foot, 0.5) * 1.3) * 50%);
+  bottom: -1.2%;
+  height: 3.2%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 60%, transparent);
-}
-/* The haze of its spot passing in front of it (the beams of the room go on over the bust). */
-.musee-beam {
-  position: absolute;
-  left: -18%;
-  right: -18%;
-  top: -40%;
-  bottom: 35%;
-  pointer-events: none;
-  background: radial-gradient(60% 100% at 50% 0%, rgb(255 226 205 / 0.09), transparent 72%);
-  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.3) 60%, transparent);
 }
 /* The bubble over a bust: the image of its universe and its name. */
 .musee-bubble {

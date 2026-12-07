@@ -11,8 +11,9 @@ import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
 
 /*
  * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
- * black plinths going back into the depth in a V, a spot over each; on them, the real black busts of Yoni's photos wearing his
- * pieces (src/data/musee.ts, scripts/musee-compose.py: slimmed by their outline only, never the jewel; one light, soft shadows).
+ * black plinths going back into the depth in a V, a spot over each; on them, black busts wearing his pieces (07/12/2026: remade
+ * by AI from the real photos of Yoni, validated by Malik; whole, their foot on the top of their plinth, the head just under the
+ * lamp, lit from above, a soft contact shadow; src/data/musee.ts, scripts/musee-busts.py).
  * Two versions, chosen in the admin (« Textes de l'accueil »), /?musee=a and /?musee=b to compare without changing the choice:
  *   A  no trunk: the Safi Link on its bust on the central plinth, in front, lit, the six busts of the admin around it;
  *   B  the room all black, the real Sirius trunk (the photo of Anthony, cut out) on the floor in the middle, at the size of a real
@@ -28,6 +29,13 @@ import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
 
 /** The part of the room that is always seen (shares of the decor): every bust whole, the trunk, the floor for the signature. */
 const STAGE = { x: 0.27, y: 0.125, w: 0.46, h: 0.65 };
+/**
+ * How wide the whole room is drawn, in widths of the screen (for the size of the files of the busts): on a computer the stage
+ * contained under the menu (about 1.9 screens wide for the room); upright, the stage at most 1.36 widths of the screen high
+ * (the room 0.65 of it, 2.245 times as wide as high: about 4.7 screens wide).
+ */
+const WORLD_WIDE = 1.95;
+const WORLD_UPRIGHT = 4.7;
 /** The depth of the mouse, in pixels, by the depth of the plinth (the central one, front, middle, back). */
 const DEPTH_PX: Record<number, number> = { [-1]: 8, 0: 7, 1: 4.5, 2: 2.5 };
 
@@ -219,14 +227,15 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
               {stands.map(({ plinth, piece }, i) => {
                 const bust: MuseeBust | undefined = piece ? scene.busts[piece.slug] : undefined;
                 if (!piece || !bust) return null;
-                // A bust as wide as the shoulders of its plinth times its own width in shoulders (scripts/musee-compose.py).
-                const w = plinth.w * (bust.scale || 1);
+                // (07/12/2026) A bust as wide as its plinth says (its head just under its lamp), its foot on the top of the plinth.
+                const w = plinth.bust;
                 const style = {
                   left: (plinth.x - w / 2) * 100 + "%",
                   bottom: (1 - plinth.y) * 100 + "%",
                   width: w * 100 + "%",
                   aspectRatio: 1 / bust.ratio,
                   "--d": DEPTH_PX[plinth.depth] + "px",
+                  "--foot": bust.footW,
                   zIndex: 3 - plinth.depth,
                 } as CSSProperties;
                 return (
@@ -258,10 +267,10 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                     <img
                       src={bust.src}
                       srcSet={srcset(bust.webp)}
-                      sizes={"(max-aspect-ratio: 1/1) " + Math.round(w * 400 * (scene.width / scene.height) * 10) / 10 + "svh, " + Math.round(w * 180) + "vw"}
+                      sizes={"(max-aspect-ratio: 1/1) " + Math.round(w * WORLD_UPRIGHT * 100) + "vw, " + Math.round(w * WORLD_WIDE * 100) + "vw"}
                       alt=""
-                      width={640}
-                      height={Math.round(640 * bust.ratio)}
+                      width={1280}
+                      height={Math.round(1280 * bust.ratio)}
                       decoding="async"
                       fetchPriority="low"
                       draggable={false}
@@ -271,7 +280,6 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                       }}
                       className="musee-bust-img"
                     />
-                    <span aria-hidden="true" className="musee-beam" />
                   </Link>
                 );
               })}

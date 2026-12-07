@@ -9,19 +9,15 @@ his pieces. Two versions, Yoni chooses (the admin, « Textes de l'accueil »):
      reflection on the floor; the six plinths around it.
 
 Everything must look photographed together, in the same room: the same light from above, the same blacks (#0a0a0a: the black of
-the page), the same grain. The busts are made thinner than in the photos (29/11/2026, Yoni: « un peu trop larges en bas », his
-photo of the MT cross: narrow shoulders, the bust narrowing down to its base): only the velvet is cut, along a slim outline that
-narrows down to the width of the top of its plinth; the jewel is found by its light and is never cut.
+the page), the same grain. The busts are made apart since 07/12/2026 (scripts/musee-busts.py: remade by AI from the real photos
+of Yoni, validated by Malik, whole, their foot on the top of their plinth).
 
 What it makes (masters, in <out>/; scripts/scene-media.mjs turns them into the files of the site):
   decor-a.png, decor-b.png   the two rooms, their blacks brought to the black of the page, their sides and floor prolonged;
-  bust-<slug>.png            each bust with its piece, cut out along its slim outline, lit from above, transparent around it;
-  musee.json                 the size of the decor, the six plinths and the central one (centre, top, width of the bust,
-                             depth), the trunk of version B, each bust's proportions.
+  musee.json                 the size of the decor, the six plinths and the central one (centre, top, depth), the trunk of
+                             version B.
 
-    python3 -I scripts/musee-compose.py <decor.jpg> <trunk.png> <trunk-mask.png> <out-dir> <slug>=<photo>:<mask> ...
-
-No pixel of a jewel is changed but for the light of the room laid evenly over the whole bust.
+    python3 -I scripts/musee-compose.py <decor.jpg> <trunk.png> <trunk-mask.png> <out-dir>
 """
 import json
 import sys
@@ -32,7 +28,6 @@ from PIL import Image
 from scipy import ndimage
 
 DECOR, TRUNK, TRUNK_MASK, OUT = sys.argv[1:5]
-BUSTS = [a.split("=", 1) for a in sys.argv[5:]]
 PAGE = 10.0
 rng = np.random.default_rng(29)
 
@@ -47,11 +42,9 @@ PLINTHS = [
     (0.7211, 0.4944, 0.0398, 0.2381, 0),
 ]
 CENTRE = (0.5, 0.4844, 0.0382, 0.3646)
-# The size of a bust is set by its neck (the photos are framed closer or wider): its shoulders are SHOULDER necks wide on each
-# side of its axis, its base BASE; its shoulders are BUST_K times as wide as its column is high (the central column, taller and
-# thinner, BUST_K_CENTRE): all the busts of the same size in the room, the one in the middle a little larger.
+# (w of each plinth in musee.json: BUST_K times the height of its column, the measure of its depth; the size of the busts on it
+# is set by scripts/scene-media.mjs from the lamp over it.)
 BUST_K, BUST_K_CENTRE = 0.6, 0.55
-SHOULDER, BASE = 1.55, 0.68
 # Version B: the trunk on the floor, in the middle (its width, share of the original width; the floor under it). On the floor of
 # the room, just in front of the front plinths (their base at 0.732), at the size of a real case seen there (2/12/2026, Malik:
 # « la taille d'une vraie malle vue à quelques mètres »): a bust's shoulders, 40 cm, are 0.040 of the width at the front plinths;
@@ -199,88 +192,6 @@ save(roomB, "decor-b.png", sd)
 del roomB
 
 
-# ---------- The busts ----------
-def bust(photo, mask):
-    p = np.asarray(Image.open(photo).convert("RGB")).astype(np.float32)
-    h, w, _ = p.shape
-    vm = np.asarray(Image.open(mask).convert("L").resize((w, h))).astype(np.float32) / 255
-    lum = blur(p.mean(2), w / 500)
-    bg = np.percentile(lum[: h // 12, : w // 12], 60)
-    m = (lum > bg + 3.2) | (vm > 0.5)
-    lab, n = ndimage.label(m)
-    if n > 1:
-        sizes = ndimage.sum(m, lab, range(1, n + 1))
-        m = lab == (1 + int(np.argmax(sizes)))
-    m = ndimage.binary_fill_holes(m)
-    m = blur(m.astype(np.float32), w / 260) > 0.5
-    m = ndimage.binary_fill_holes(m)
-    # The jewel: what is much lighter than the velvet of the bust (diamonds, gold), its links joined, a margin around it; only
-    # its large parts (a light on the velvet or behind the bust is not a jewel).
-    velvet = np.percentile(lum[m], 45)
-    jewel = (p.mean(2) > max(48.0, velvet * 2.2)) & m
-    jewel = ndimage.binary_closing(jewel, np.ones((5, 5)), iterations=max(2, w // 260))
-    lab, n = ndimage.label(jewel)
-    if n > 1:
-        sizes = ndimage.sum(jewel, lab, range(1, n + 1))
-        jewel = np.isin(lab, 1 + np.nonzero(sizes > max(w * w * 0.0004, sizes.max() * 0.03))[0])
-    jewel = ndimage.binary_fill_holes(jewel)
-    jsafe = ndimage.binary_dilation(jewel, iterations=max(4, w // 90))
-    rows = np.nonzero(m.any(1))[0]
-    y0 = max(0, rows.min() - h // 80)
-    p, m, jewel, jsafe = p[y0:], m[y0:], jewel[y0:], jsafe[y0:]
-    h = p.shape[0]
-    # Its neck: the width of the velvet a tenth of the way down from its top to its shoulders; its axis, the middle of it.
-    width = m.sum(1)
-    top = int(np.nonzero(width)[0].min())
-    broad = np.nonzero(width >= 0.6 * w)[0]
-    shoulder0 = int(broad.min()) if len(broad) else h // 3
-    ny = top + max(3, (shoulder0 - top) // 4)
-    cols = np.nonzero(m[ny])[0]
-    neck = float(cols.max() - cols.min() + 1)
-    axis = float((cols.max() + cols.min()) / 2)
-    # The slim outline: the photo's own outline (its neck, the slope of its shoulders) inside a body that keeps the shoulders
-    # narrow and narrows down to its base; its corners rounded; the jewel and its margin always inside it.
-    sh = SHOULDER * neck
-    wide = np.nonzero(width >= 2 * sh * 0.98)[0]
-    shoulder = int(wide.min()) if len(wide) else shoulder0
-    v = np.clip((np.arange(h) - shoulder) / max(1, h - shoulder), 0, 1)
-    half = sh - (sh - BASE * neck) * (v ** 1.25)
-    X = np.arange(w)[None, :]
-    body = (m & (np.abs(X - axis) <= half[:, None])).astype(np.uint8)
-    r = max(3, int(neck * 0.22))
-    body = cv2.morphologyEx(body, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
-    slim = body.astype(bool) | jsafe
-    slim = blur(slim.astype(np.float32), w / 150) > 0.5
-    slim = ndimage.binary_fill_holes(slim) | jsafe
-    al = blur(slim.astype(np.float32), w / 1000)
-    al = np.maximum(al, jewel.astype(np.float32))
-    # The light of the room: warm, from above; the lower bust in the shadow, its new edges turning away into the dark.
-    vv = np.arange(h) / h
-    fall = (1.0 - 0.55 * smooth((vv - 0.4) / 0.6))[:, None]
-    edge = ndimage.distance_transform_edt(slim)
-    turn = 1.0 - 0.55 * (1 - smooth(edge / (w * 0.07)))
-    jw = np.clip(blur(jewel.astype(np.float32), 3) * 1.5, 0, 1)
-    shade = fall * turn
-    shade = shade * (1 - jw) + (1 - (1 - fall) * 0.25) * jw
-    p = p * shade[..., None] * np.array([1.04, 1.0, 0.93], np.float32)
-    rgba = np.dstack([np.clip(p, 0, 255), np.clip(al * 255, 0, 255)]).astype(np.uint8)
-    # Trimmed to the bust (its width around its axis), so that its middle is the middle of the image.
-    cols = np.nonzero(al.max(0) > 0.02)[0]
-    reach = max(axis - cols.min(), cols.max() - axis) + 2
-    l0, l1 = int(max(0, axis - reach)), int(min(w, axis + reach + 1))
-    im = Image.fromarray(rgba[:, l0:l1], "RGBA")
-    # Its width in shoulders (2 × SHOULDER necks): the site draws it at the width of the shoulders of its plinth times this.
-    return im, (l1 - l0) / (2 * sh)
-
-
-busts = {}
-for slug, spec in BUSTS:
-    photo, mask = spec.split(":", 1)
-    im, kept = bust(photo, mask)
-    im.save(OUT + "/bust-" + slug + ".png", compress_level=1)
-    busts[slug] = {"ratio": round(im.height / im.width, 4), "scale": round(kept, 4)}
-
-
 def plinth(x, y, colh, depth, k=BUST_K):
     # w: the width of the shoulders of a bust on this plinth, share of the decor (a bust is drawn w × its scale wide).
     return {"x": round((E + x * W) / ww, 5), "y": round(y * H / hh, 5), "w": round(k * colh * H / ww, 5), "depth": depth}
@@ -293,8 +204,7 @@ meta = {
     "plinths": [plinth(x, y, colh, d) for x, y, _, colh, d in PLINTHS],
     "centre": plinth(cx, ctop, ch, -1, BUST_K_CENTRE),
     "trunk": {"x": round(fx / ww, 5), "y": round(fy / hh, 5), "w": round(tw / ww, 5), "h": round(th / hh, 5)},
-    "busts": busts,
 }
 with open(OUT + "/musee.json", "w") as f:
     json.dump(meta, f, indent=1)
-print(ww, hh, len(busts))
+print(ww, hh)

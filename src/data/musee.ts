@@ -10,13 +10,19 @@
 import scenes from "./scenes.generated.json" with { type: "json" };
 
 type Files = { webp: { w: number; src: string }[]; avif: { w: number; src: string }[] };
-/** A bust: its proportions (height / width), its width in shoulders (scale), its files. */
-export type MuseeBust = { ratio: number; scale: number; webp: { w: number; src: string }[]; src: string; photo: string };
-/** A plinth: x (centre) and y (its top) as shares of the decor, w: the width of the shoulders of a bust on it, depth: -1 the
+/**
+ * A bust (07/12/2026: remade by AI from the real photos of Yoni, validated by Malik; scripts/musee-busts.py): its proportions
+ * (height / width), the width of its foot (share of its width), its files.
+ */
+export type MuseeBust = { ratio: number; footW: number; webp: { w: number; src: string }[]; src: string };
+/** A plinth: x (centre) and y (its top) as shares of the decor, w: a measure of its depth (scripts/musee-compose.py), bust: the
+ * width of a bust on it (share of the width of the decor: its head just under the lamp, scripts/scene-media.mjs), depth: -1 the
  * central plinth, 0 front, 1 middle, 2 back. */
-export type MuseePlinth = { x: number; y: number; w: number; depth: number };
+export type MuseePlinth = { x: number; y: number; w: number; bust: number; depth: number };
 export type MuseeScene = {
   version: string;
+  /** The version of the files of the busts (made apart from the room). */
+  bustVersion?: string;
   width: number;
   height: number;
   decor: { a: Files; b: Files };

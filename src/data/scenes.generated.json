@@ -1,6 +1,6 @@
 {
  "musee": {
-  "version": "21782117db",
+  "version": "720c48a350",
   "width": 7602,
   "height": 3386,
   "decor": {
@@ -8,37 +8,37 @@
     "webp": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-a-1280.21782117db.webp"
+      "src": "/media/pages/musee/decor-a-1280.720c48a350.webp"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-a-1920.21782117db.webp"
+      "src": "/media/pages/musee/decor-a-1920.720c48a350.webp"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-a-2560.21782117db.webp"
+      "src": "/media/pages/musee/decor-a-2560.720c48a350.webp"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-a-3200.21782117db.webp"
+      "src": "/media/pages/musee/decor-a-3200.720c48a350.webp"
      }
     ],
     "avif": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-a-1280.21782117db.avif"
+      "src": "/media/pages/musee/decor-a-1280.720c48a350.avif"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-a-1920.21782117db.avif"
+      "src": "/media/pages/musee/decor-a-1920.720c48a350.avif"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-a-2560.21782117db.avif"
+      "src": "/media/pages/musee/decor-a-2560.720c48a350.avif"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-a-3200.21782117db.avif"
+      "src": "/media/pages/musee/decor-a-3200.720c48a350.avif"
      }
     ]
    },
@@ -46,37 +46,37 @@
     "webp": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-b-1280.21782117db.webp"
+      "src": "/media/pages/musee/decor-b-1280.720c48a350.webp"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-b-1920.21782117db.webp"
+      "src": "/media/pages/musee/decor-b-1920.720c48a350.webp"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-b-2560.21782117db.webp"
+      "src": "/media/pages/musee/decor-b-2560.720c48a350.webp"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-b-3200.21782117db.webp"
+      "src": "/media/pages/musee/decor-b-3200.720c48a350.webp"
      }
     ],
     "avif": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-b-1280.21782117db.avif"
+      "src": "/media/pages/musee/decor-b-1280.720c48a350.avif"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-b-1920.21782117db.avif"
+      "src": "/media/pages/musee/decor-b-1920.720c48a350.avif"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-b-2560.21782117db.avif"
+      "src": "/media/pages/musee/decor-b-2560.720c48a350.avif"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-b-3200.21782117db.avif"
+      "src": "/media/pages/musee/decor-b-3200.720c48a350.avif"
      }
     ]
    }
@@ -86,44 +86,51 @@
     "x": 0.31572,
     "y": 0.39248,
     "w": 0.05043,
-    "depth": 0
+    "depth": 0,
+    "bust": 0.04884
    },
    {
     "x": 0.37656,
     "y": 0.39606,
     "w": 0.03844,
-    "depth": 1
+    "depth": 1,
+    "bust": 0.03597
    },
    {
     "x": 0.42199,
     "y": 0.39844,
     "w": 0.03042,
-    "depth": 2
+    "depth": 2,
+    "bust": 0.02868
    },
    {
     "x": 0.57801,
     "y": 0.39844,
     "w": 0.03042,
-    "depth": 2
+    "depth": 2,
+    "bust": 0.02868
    },
    {
     "x": 0.62352,
     "y": 0.39637,
     "w": 0.03842,
-    "depth": 1
+    "depth": 1,
+    "bust": 0.03605
    },
    {
     "x": 0.68428,
     "y": 0.39248,
     "w": 0.05051,
-    "depth": 0
+    "depth": 0,
+    "bust": 0.04866
    }
   ],
   "centre": {
    "x": 0.5,
    "y": 0.38454,
    "w": 0.07091,
-   "depth": -1
+   "depth": -1,
+   "bust": 0.07082
   },
   "trunk": {
    "x": 0.5,
@@ -133,150 +140,191 @@
   },
   "busts": {
    "kevin-schade-dragon-ball-pendant": {
-    "ratio": 1.4748,
-    "scale": 0.7184,
+    "ratio": 1.4287,
+    "footW": 0.5252,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-640.21782117db.webp",
-    "photo": "kevin-schade-dragon-ball-pendant/p20"
+    "src": "/media/pages/musee/bust-kevin-schade-dragon-ball-pendant-1280.6f8e1745a9.webp"
    },
    "skp-the-butterfly-effect": {
-    "ratio": 1.4897,
-    "scale": 0.6912,
+    "ratio": 1.4606,
+    "footW": 0.5709,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-michy-batshuayi-butterfly-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-skp-the-butterfly-effect-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-michy-batshuayi-butterfly-pendant-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-skp-the-butterfly-effect-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-skp-the-butterfly-effect-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-skp-the-butterfly-effect-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-michy-batshuayi-butterfly-pendant-640.21782117db.webp",
-    "photo": "michy-batshuayi-butterfly-chain/p54"
+    "src": "/media/pages/musee/bust-skp-the-butterfly-effect-1280.6f8e1745a9.webp"
    },
    "the-safi-link": {
-    "ratio": 1.2737,
-    "scale": 0.623,
+    "ratio": 1.4094,
+    "footW": 0.5242,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-the-safi-link-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-the-safi-link-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-the-safi-link-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-the-safi-link-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-the-safi-link-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-the-safi-link-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-the-safi-link-640.21782117db.webp",
-    "photo": "the-safi-link/p07"
+    "src": "/media/pages/musee/bust-the-safi-link-1280.6f8e1745a9.webp"
    },
    "malik-tillman-cross-pendant": {
-    "ratio": 1.4995,
-    "scale": 0.7193,
+    "ratio": 1.4406,
+    "footW": 0.551,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-640.21782117db.webp",
-    "photo": "malik-tillman-cross-pendant/p06"
+    "src": "/media/pages/musee/bust-malik-tillman-cross-pendant-1280.6f8e1745a9.webp"
    },
    "baguette-cuban-chain": {
-    "ratio": 1.3393,
-    "scale": 0.777,
+    "ratio": 1.4075,
+    "footW": 0.5085,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-baguette-cuban-chain-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-baguette-cuban-chain-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-baguette-cuban-chain-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-baguette-cuban-chain-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-baguette-cuban-chain-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-baguette-cuban-chain-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-baguette-cuban-chain-640.21782117db.webp",
-    "photo": "baguette-cuban-chain/p05"
+    "src": "/media/pages/musee/bust-baguette-cuban-chain-1280.6f8e1745a9.webp"
    },
    "angelo-stiller-as-pendant": {
-    "ratio": 1.4995,
-    "scale": 0.421,
+    "ratio": 1.5356,
+    "footW": 0.5041,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-640.21782117db.webp",
-    "photo": "angelo-stiller-as-pendant/p03"
+    "src": "/media/pages/musee/bust-angelo-stiller-as-pendant-1280.6f8e1745a9.webp"
    },
    "noah-okafor-octagon-pendant": {
-    "ratio": 1.455,
-    "scale": 0.7032,
+    "ratio": 1.5169,
+    "footW": 0.5126,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-640.21782117db.webp"
+      "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-640.6f8e1745a9.webp"
+     },
+     {
+      "w": 960,
+      "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-640.21782117db.webp",
-    "photo": "noah-okafor-octagon-pendant/p01"
+    "src": "/media/pages/musee/bust-noah-okafor-octagon-pendant-1280.6f8e1745a9.webp"
    },
    "lois-openda-script-pendant": {
-    "ratio": 1.4386,
-    "scale": 0.6749,
+    "ratio": 1.4994,
+    "footW": 0.5677,
     "webp": [
      {
       "w": 320,
-      "src": "/media/pages/musee/bust-lois-openda-script-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-lois-openda-script-pendant-320.6f8e1745a9.webp"
      },
      {
       "w": 640,
-      "src": "/media/pages/musee/bust-lois-openda-script-pendant-640.21782117db.webp"
-     }
-    ],
-    "src": "/media/pages/musee/bust-lois-openda-script-pendant-640.21782117db.webp",
-    "photo": "lois-openda-script-pendant/p03"
-   },
-   "noah-okafor-jersey-pendant": {
-    "ratio": 1.5984,
-    "scale": 0.8322,
-    "webp": [
-     {
-      "w": 320,
-      "src": "/media/pages/musee/bust-noah-okafor-jersey-pendant-320.21782117db.webp"
+      "src": "/media/pages/musee/bust-lois-openda-script-pendant-640.6f8e1745a9.webp"
      },
      {
-      "w": 640,
-      "src": "/media/pages/musee/bust-noah-okafor-jersey-pendant-640.21782117db.webp"
+      "w": 960,
+      "src": "/media/pages/musee/bust-lois-openda-script-pendant-960.6f8e1745a9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/musee/bust-lois-openda-script-pendant-1280.6f8e1745a9.webp"
      }
     ],
-    "src": "/media/pages/musee/bust-noah-okafor-jersey-pendant-640.21782117db.webp",
-    "photo": "noah-okafor-jersey-pendant/p02"
+    "src": "/media/pages/musee/bust-lois-openda-script-pendant-1280.6f8e1745a9.webp"
    }
-  }
+  },
+  "bustVersion": "6f8e1745a9"
  },
  "atelier": {
   "version": "8cf338833d",
