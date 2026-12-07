@@ -49,8 +49,10 @@ async function opening(page: Page) {
     const img = imgs.sort((a, b) => area(b) - area(a))[0];
     if (!img) return null;
     // (07/12/2026) The view measured: its chain goes up under the menu, its cut hidden there (Showcase.tsx, data-exit).
-    const cut = !!img.closest("[data-showcase-cut='top']");
     await img.decode().catch(() => undefined);
+    // (Read once its photo is there and the opening has placed it: a larger file at 1920 px arrives after the page.)
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const cut = !!img.closest("[data-showcase-cut='top']");
     const b = img.getBoundingClientRect();
     let dx = 0, dy = 0, dw = b.width, dh = b.height;
     if (getComputedStyle(img).objectFit === "contain" && img.naturalWidth) {
