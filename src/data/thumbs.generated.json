@@ -212,15 +212,15 @@
  },
  "eljero-elia-clover-medallion": {
   "kind": "cutout",
-  "src": "/media/cutouts/eljero-elia-clover-medallion/s04-791.6111d4bb90.webp",
-  "srcSet": "/media/cutouts/eljero-elia-clover-medallion/s04-480.6111d4bb90.webp 480w, /media/cutouts/eljero-elia-clover-medallion/s04-791.6111d4bb90.webp 791w",
-  "width": 791,
-  "height": 2297,
+  "src": "/media/cutouts/eljero-elia-clover-medallion/front-1288.c696037e15.webp",
+  "srcSet": "/media/cutouts/eljero-elia-clover-medallion/front-480.c696037e15.webp 480w, /media/cutouts/eljero-elia-clover-medallion/front-960.c696037e15.webp 960w, /media/cutouts/eljero-elia-clover-medallion/front-1288.c696037e15.webp 1288w",
+  "width": 1288,
+  "height": 1714,
   "box": [
-   0.1327,
-   0.0453,
-   0.7358,
-   0.909
+   0.0615,
+   0.0469,
+   0.8771,
+   0.9061
   ]
  },
  "lois-openda-script-pendant": {

@@ -5,6 +5,7 @@ import App from "./App";
 import Extensions from "./extensions";
 import { loadLocale, localeOfPath } from "./i18n";
 import { CatalogueProvider } from "./lib/catalogue";
+import { retryBrokenImages } from "./lib/imageRetry";
 // The fonts are served by the site itself (no wait for another server). Each file holds one
 // alphabet: a page downloads only the ones it shows.
 import "@fontsource/cormorant-garamond/300.css";
@@ -25,6 +26,8 @@ import "@fontsource/ibm-plex-sans-arabic/500.css";
 import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "./index.css";
+
+retryBrokenImages();
 
 const root = document.getElementById("root")!;
 const app = (

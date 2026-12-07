@@ -45,8 +45,7 @@ const TOOL = join(ROOT, ".local", "bin", "cutout-mask");
 /**
  * The busts that can stand on the plinths (the admin chooses among them): the page of the piece → its bust, remade by AI from the
  * real photos of Yoni and validated by Malik (07/12/2026): <BUSTS_DIR>/bustes-detoures/<slug>.png and
- * <BUSTS_DIR>/bustes-fond-blanc-4k/<slug>.jpg. The jersey of Noah Okafor waits for its bust (its old cut piece of photo is gone):
- * not among the busts until its files are there.
+ * <BUSTS_DIR>/bustes-fond-blanc-4k/<slug>.jpg. The jersey of Noah Okafor back among them with its new bust (07/12/2026 evening).
  */
 export const MUSEE_BUSTS = [
   "kevin-schade-dragon-ball-pendant",
@@ -57,6 +56,7 @@ export const MUSEE_BUSTS = [
   "angelo-stiller-as-pendant",
   "noah-okafor-octagon-pendant",
   "lois-openda-script-pendant",
+  "noah-okafor-jersey-pendant",
 ];
 const BUSTS_DIR = process.env.BUSTS_DIR ?? join(ROOT, ".local", "hero-bustes-0712");
 const DECOR_WIDTHS = [1280, 1920, 2560, 3200];

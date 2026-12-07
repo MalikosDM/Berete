@@ -64,6 +64,19 @@ export default function Atelier() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the film opens once the page is in the browser
     setOpenSlug(askedOk);
   }, [askedOk]);
+  // A piece without a film of its making (« WATCH THE MAKING OF » of Noah Okafor's jersey, Yoni, Y copie 19): the steps of its
+  // making, at the top of « Every Piece, Its Making-of », come into view.
+  useEffect(() => {
+    if (!asked || askedOk) return undefined;
+    const id = window.setTimeout(() => {
+      const el = document.querySelector<HTMLElement>("[data-atelier-piece]");
+      if (!el) return;
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(el, { offset: -110, immediate: true, force: true });
+      else el.scrollIntoView({ block: "start" });
+    }, 120);
+    return () => window.clearTimeout(id);
+  }, [asked, askedOk]);
 
   return (
     <div ref={root}>

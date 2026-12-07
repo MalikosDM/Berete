@@ -60,6 +60,9 @@ const shadow = "[text-shadow:0_2px_30px_rgba(0,0,0,0.8)]";
 /** The pages whose only photo where the piece is worn is a selfie of a phone (Kenan Yıldız, 28/11/2026): kept, small, until a
  *  better one comes. */
 const SMALL_WORN = new Set(["kenan-yildiz-celebration-pendant"]);
+// The pieces whose « WATCH THE MAKING OF » leads to the steps of their making in The Atelier, without a film there yet (Yoni,
+// Y copie 19, 07/12/2026).
+const MAKING_LINK_ONLY = new Set(["noah-okafor-jersey-pendant"]);
 
 function unbroken(title: string): ReactNode {
   // The long dash « — » in the letters of the house (28/11/2026: the font of the watches, Michroma, drew it as a short « - »).
@@ -184,6 +187,9 @@ export default function PiecePage() {
   const stepPiece = safeLink ? { ...piece, making: { ...piece.making, sketch: undefined, sketch2: undefined } } : piece;
   const hasSteps = makingSteps(stepPiece, box?.images[0]).length > 0;
   const inAtelier = hasFilm || hasSteps;
+  // Noah Okafor's jersey (Yoni, Y copie 19, « THE ATELIER — Keep a discreet link to the full making-of content »): no film of its
+  // making yet, its steps wait in The Atelier; the way there all the same.
+  const makingLink = hasFilm || (hasSteps && MAKING_LINK_ONLY.has(piece.slug));
   // Its real photo beside its vision (never again in Every Angle nor in See More).
   // (FAM 1, Yoni 07/12/2026: no film; « a beautiful, carefully framed photograph » beside its vision.)
   const visionFile = safeLink ? SAFE_LINK_VISION_PHOTO : VISION_PHOTO[piece.slug];
@@ -207,9 +213,10 @@ export default function PiecePage() {
   // Photos it may still show beside a detail or first in Every Angle: the photos of its opening, a photo of its chain kept in the
   // folder of the chain (src/data/magazine.ts).
   const foreign = (EXPLAIN[piece.slug] ?? [])
-    .filter((e) => e.photo.includes("/"))
-    .map((e) => {
-      const [folder, file] = e.photo.split("/");
+    .flatMap((e) => [e.photo, ...(e.sequence ?? [])])
+    .filter((name) => name.includes("/"))
+    .map((name) => {
+      const [folder, file] = name.split("/");
       // In the language of the page when it is published (or the part shown on this page), else as the catalogue has it.
       for (const other of [...(partPiece ? [partPiece] : []), ...cat.pieces, ...defaultCatalogue.pieces]) {
         const m = [other.cover, ...other.gallery].find((x) => x.src.includes("/" + folder + "/") && fileBase(x.src) === file);
@@ -227,7 +234,7 @@ export default function PiecePage() {
   // The story at the top, beside its film: without the sentences told beside the photos of its details (src/data/magazine.ts).
   const mag = magazineOf(piece, own, galleryItems, { lang: locale, ordered, sameViews: sameViewsOf(piece.slug), extra });
   const topStory = mag.story;
-  const detailSrcs = new Set(mag.blocks.map((b) => b.item.src));
+  const detailSrcs = new Set(mag.blocks.flatMap((b) => [b.item.src, ...(b.sequence ?? []).map((m) => m.src)]));
   // Its sentence under the title, unless its story already says it (the last words of the Dragon Ball pendant): once.
   const storyTexts = storyBlocks(piece.story).map((b) => b.text.trim());
   const line = piece.line && !storyTexts.some((x) => x.includes(piece.line.trim().replace(/[.!]+$/, ""))) ? piece.line : "";
@@ -422,7 +429,7 @@ export default function PiecePage() {
         {hasSteps ? <MakingSteps piece={stepPiece} boxImage={box?.images[0]} compact id="piece-making-title" exclude={shownElsewhere} /> : null}
         {/* (1/12/2026, Yoni: a title « The Atelier » with nothing to follow it) The way to The Atelier only with a film of its making
             there; the Inter ring keeps its « Behind the Creation » and its sentence. */}
-        {hasFilm || piece.slug === "campione-d-italia-2023-2024" ? (
+        {makingLink || piece.slug === "campione-d-italia-2023-2024" ? (
         <div className={"wrap flex flex-col items-start gap-5 py-10 sm:flex-row sm:items-center sm:justify-between lg:py-12" + (hasSteps ? " border-t border-white/10" : "")}>
           <div className="max-w-xl">
             <h2 id="atelier-title" className={piece.slug === "campione-d-italia-2023-2024" ? "title-caps tracking-[0.12em] t-title" : "eyebrow"}>
@@ -430,7 +437,7 @@ export default function PiecePage() {
             </h2>
             {piece.slug === "campione-d-italia-2023-2024" ? <p data-atelier-text className="piece-text mt-4">{tc(INTER_BEHIND)}</p> : null}
           </div>
-          {hasFilm ? (
+          {makingLink ? (
             <Link to={"/atelier?piece=" + piece.slug} data-cta data-enter-atelier-link className="group flex shrink-0 items-center gap-4">
               {ATELIER_SCENE ? (
                 <img

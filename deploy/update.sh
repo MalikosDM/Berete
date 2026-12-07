@@ -38,7 +38,15 @@ if [ "$FORCE" != "--force" ]; then
 fi
 
 log "Nouvelle version ${NEXT:0:7} : construction"
+# The photos and films are lent to the running site from this very folder (docker-compose.yml): the pages of the current
+# version keep asking for their files while the new one is built. The files the new version drops come back as links
+# (no space taken) until it is online, then they go (7/12/2026: a photo of the current version missing for a few minutes).
+KEEP="$DATA/media-keep"
+rm -rf "$DATA/media-keep"
+cp -al public/media "$KEEP"
 git reset --quiet --hard "$NEXT"
+cp -aln "$KEEP/." public/media/ 2>/dev/null || true
+rm -rf "$DATA/media-keep"
 docker image tag berete-app:latest berete-app:previous 2>/dev/null || true
 if ! docker compose build app >> "$LOG" 2>&1; then
   log "La construction a échoué : le site en ligne ne change pas."
@@ -74,6 +82,8 @@ fi
 
 echo "$NEXT" > "$DATA/deployed-commit"
 rm -f "$DATA/failed-commit"
+# The files of the previous version, kept during the build, are no longer asked for.
+git clean -fdq -- public/media || true
 # Old images and build steps older than 3 days: the disk stays free.
 docker image prune -f >> "$LOG" 2>&1 || true
 docker builder prune -f --filter until=72h >> "$LOG" 2>&1 || true

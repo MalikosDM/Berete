@@ -50,7 +50,8 @@ export default function MagazineGallery({
   const [expanded, setExpanded] = useState(false);
   const items = ordered ? given : strongestFirst(given);
   const mag = magazineOf(piece, english, items, { lang: locale, ordered, sameViews, extra });
-  const all = [...mag.overview, ...mag.blocks.flatMap((b) => (b.inset ? [b.item, b.inset] : [b.item])), ...mag.rest];
+  const blockItems = (b: (typeof mag.blocks)[number]) => b.sequence ?? (b.inset ? [b.item, b.inset] : [b.item]);
+  const all = [...mag.overview, ...mag.blocks.flatMap(blockItems), ...mag.rest];
   if (all.length === 0) return null;
   // Only the captions Yoni wrote in the admin are shown (under the photo and full screen); the others stay in the alt texts.
   const captionShown = (item: MediaItem) => (ownCaption(english, item.src) ? (angleOf(piece, item.src)?.title.trim() ?? "") : "");
@@ -71,7 +72,7 @@ export default function MagazineGallery({
   const more = mag.rest.length > 0 ? (
     <div className="mt-10 lg:mt-12">
       {expanded ? (
-        <Grid items={mag.rest} first={mag.overview.length + mag.blocks.reduce((n, b) => n + (b.inset ? 2 : 1), 0) + 1} onOpen={show} nameOf={nameOf} captionOf={captionShown} rest />
+        <Grid items={mag.rest} first={mag.overview.length + mag.blocks.reduce((n, b) => n + blockItems(b).length, 0) + 1} onOpen={show} nameOf={nameOf} captionOf={captionShown} rest />
       ) : (
         <div className="flex justify-center">
           <button type="button" onClick={() => setExpanded(true)} data-angle-more data-cta className="btn-primary">
@@ -124,11 +125,36 @@ export default function MagazineGallery({
                 // A wide close-up (the belt of the Black Panther, its three plates side by side; Malik, 07/12/2026: small in a tall black
                 // frame, a claw cut) in a frame of its own proportions, which it fills whole, wider.
                 const ratio = b.item.width && b.item.height ? b.item.width / b.item.height : 0;
-                const wide = ratio >= 1.45 && !b.inset && !loops[fileBase(b.item.src)];
+                const wide = ratio >= 1.45 && !b.inset && !b.sequence && !loops[fileBase(b.item.src)];
                 const big = b.big || wide;
-                const photoCols = big ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
+                // A gesture told in several photos (the Safi Link, 07/12/2026): side by side, in the wider column.
+                const photoCols = big || b.sequence ? "sm:col-span-7 lg:col-span-7 " : "sm:col-span-6 lg:col-span-6 ";
                 return (
                   <li key={b.item.src} data-magazine-block={i + 1} data-big={big ? "" : undefined} data-wide={wide ? "" : undefined} data-angle={mag.overview.length + i + 1} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-12">
+                    {b.sequence ? (
+                    <div data-detail-sequence className={"w-full " + photoCols + (flip ? "sm:order-2 sm:col-start-6" : "sm:order-1 sm:col-start-1")}>
+                      {/* On a phone the photos slide (each large enough to read); from a tablet on, the three side by side. */}
+                      <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 lg:gap-4 [&::-webkit-scrollbar]:hidden">
+                        {b.sequence.map((m, k) => (
+                          <li key={m.src} className="w-[64%] shrink-0 snap-center sm:w-auto">
+                            <button
+                              type="button"
+                              onClick={(e) => show(m, e)}
+                              data-sequence-step={k + 1}
+                              data-sequence-photo={fileBase(m.src)}
+                              className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-ink"
+                              aria-label={t.gallery.open(nameOf(m))}
+                            >
+                              <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
+                                <MediaView item={m} alt={nameOf(m)} fit="cover" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 18vw, 16rem" frame={4 / 5} />
+                              </span>
+                            </button>
+                            <span aria-hidden="true" className="mt-2 block text-center text-xs tracking-[0.2em] text-rose-light/80">{String(k + 1).padStart(2, "0")}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    ) : (
                     <div style={wide ? { aspectRatio: b.item.width + " / " + b.item.height } : undefined} className={"relative sm:w-full " + (wide ? "" : "aspect-[4/5] ") + (big ? "w-full " : "w-3/4 ") + photoCols + (flip ? "justify-self-end sm:order-2 " + (big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}>
                     <button
                       type="button"
@@ -163,7 +189,8 @@ export default function MagazineGallery({
                       </button>
                     ) : null}
                     </div>
-                    <div data-magazine-text className={"self-center " + (big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big ? "" : "lg:col-start-2") : "sm:order-2 " + (big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8"))}>
+                    )}
+                    <div data-magazine-text className={"self-center " + (big || b.sequence ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big || b.sequence ? "" : "lg:col-start-2") : "sm:order-2 " + (big || b.sequence ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8"))}>
                       {b.texts.map((x, k) => (
                         <div key={k} className={k > 0 ? "mt-6" : ""}>
                           {x.title ? <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{x.title}</h3> : null}

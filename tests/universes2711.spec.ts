@@ -17,10 +17,9 @@ import { skipIntro } from "./helpers";
 const DIR = "verification/universes2711";
 mkdirSync(DIR, { recursive: true });
 
-const WORLDS = [
-  { slug: "noah-okafor-jersey-pendant", preset: "trophy-room", plinth: true },
-  { slug: "noah-okafor-octagon-pendant", preset: "octagon-gallery", plinth: false },
-] as const;
+// (The jersey pendant left The Trophy Room on 07/12/2026 in the evening for its night stadium, an image of Malik's
+// (Y copie 19): tests/soir0712.spec.ts. The Trophy Room stays among the worlds of the admin.)
+const WORLDS = [{ slug: "noah-okafor-octagon-pendant", preset: "octagon-gallery", plinth: false }] as const satisfies readonly { slug: string; preset: string; plinth: boolean }[];
 
 async function enter(ctx: BrowserContext, baseURL: string | undefined) {
   await silence(ctx);

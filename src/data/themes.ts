@@ -294,6 +294,12 @@ export const THEME_PRESETS: Record<string, Preset> = {
     name: "Projecteurs aux couleurs du Nigeria et de la Suisse (Noah Okafor, pendentif maillot)",
     theme: { base: "#040404", tint: "#10140f", glow: "#f4f2ef", texture: "grain", light: "spotlight", font: "stade", backdrop: "okafor-jersey", entrance: "spotlight", effects: ["dust", "glints", "jewel-sparkle"], mark: "" },
   },
+  // 07/12/2026 (Yoni, Y copie 19): the night stadium seen from the pitch, Nigeria on the left, Switzerland on the right, the piece on
+  // its circle of light. Calm: the dust in the floodlights, the piece sparkling; the decor never above the piece.
+  "okafor-stade": {
+    name: "Stade de nuit vu depuis la pelouse, Nigeria à gauche, Suisse à droite (Noah Okafor, pendentif maillot)",
+    theme: { base: "#050607", tint: "#0d1210", glow: "#f4f2ef", texture: "grain", light: "halo", font: "stade", backdrop: "okafor-stade", entrance: "spotlight", effects: ["dust", "jewel-sparkle"], mark: "" },
+  },
   "okafor-oka": {
     name: "Camouflage or rose, cartes de la Suisse et du Nigeria (Noah Okafor, pendentif OKA)",
     theme: { base: "#050605", tint: "#16201b", glow: "#e8b4a0", texture: "grain", light: "halo", font: "stade", backdrop: "okafor-oka", entrance: "glint", effects: ["dust", "jewel-sheen"], mark: "" },

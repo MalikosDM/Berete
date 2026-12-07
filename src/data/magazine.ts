@@ -21,6 +21,13 @@ import { YONI } from "./yoni2711.js";
 /** A sentence of the house: a paragraph of the story (counted among the paragraphs, from 0), or some of its sentences; or a detail. */
 export type TextRef = { story: number; sentences?: number[] } | { detail: number };
 
+/**
+ * The removable link of The Safi Link in three real photos (Malik, 07/12/2026): the link alone (hd/the-safi-link/p02, on the
+ * deep black of the site: its copy in extra/the-safi-link/clasp), the chain clipped on the jersey pendant of Noah Okafor
+ * (hd/noah-okafor-jersey-pendant/p06), the necklace closed and worn (hd/the-safi-link/p01). Shown on both pages.
+ */
+export const SAFI_SEQUENCE = ["the-safi-link/clasp", "noah-okafor-jersey-pendant/p06", "the-safi-link/p01"];
+
 /** A photo of a detail (its file in the folder of the piece: "p09") and the words beside it. */
 export type Explain = {
   /** Its file in the folder of the piece ("p09"), or in the folder of another piece ("baguette-cuban-chain/p06": its chain). */
@@ -33,6 +40,12 @@ export type Explain = {
    * layout allows »; the original SKP logo beside the reverse it inspired). Found like `photo`; it opens large on its own.
    */
   inset?: string;
+  /**
+   * Several real photos side by side instead of one, in their order (a gesture told in steps: the Safi Link alone, the chain
+   * clipped on the jersey pendant, the necklace closed and worn; Yoni, 07/12/2026). Each found like `photo` (the first is
+   * `photo`); each opens large on its own. A real film of the gesture, when it comes, goes first.
+   */
+  sequence?: string[];
 };
 
 /** At most five photos with their paragraph: no endless page (25/11/2026). */
@@ -69,7 +82,8 @@ export const EXPLAIN: Record<string, Explain[]> = {
     { photo: "p09", texts: [{ detail: 3 }] },
     { photo: "p04", texts: [{ detail: 4 }] },
     { photo: "p11", texts: [{ detail: 5 }] },
-    { photo: "p03", texts: [{ detail: 6 }] },
+    // The Safi Link (07/12/2026, Y copie 19): its link alone, the chain clipped on this pendant, the necklace closed and worn.
+    { photo: "the-safi-link/clasp", sequence: SAFI_SEQUENCE, texts: [{ detail: 6 }] },
     { photo: "p02", texts: [{ detail: 7 }] },
   ],
   // The camouflage on the O, the two maps, the football, the settings of the O and the K, the links of its two-tone Cuban.
@@ -186,7 +200,8 @@ export const EXPLAIN: Record<string, Explain[]> = {
   "the-safi-link": [
     { photo: "links", texts: [{ detail: 0 }] },
     { photo: "halo", texts: [{ detail: 1 }] },
-    { photo: "clasp", texts: [{ detail: 2 }] },
+    // 03 — The Interchangeable Connection (07/12/2026): the same three real photos, in the same order.
+    { photo: "the-safi-link/clasp", sequence: SAFI_SEQUENCE, texts: [{ detail: 2 }] },
     { photo: "contrast", texts: [{ detail: 3 }] },
   ],
   // Chain and plate in their trunk, on its red lining.
@@ -246,7 +261,8 @@ export const OVERVIEW: Record<string, string[]> = {
   "kenan-yildiz-celebration-pendant": ["p07", "p06", "p02", "p03"],
   "noah-okafor-oka-pendant": ["p05", "p08", "p07", "p14"],
   // (27/11/2026, Yoni: Every Angle on every page, right after the vision: the jersey whole, its back, its collar, its base.)
-  "noah-okafor-jersey-pendant": ["p20", "p06", "p10", "p12"],
+  // (07/12/2026: its back with the chain, p06, is now the second photo of the Safi Link beside its detail: its Swiss emblem instead.)
+  "noah-okafor-jersey-pendant": ["p20", "p18", "p10", "p12"],
   // (2/12/2026, brief « The Safe Link »: the complete chain, its front composition, three quarters, the macro of a flower; its
   // three quarters up close, the whole necklace at three quarters being its card in The Language of Links.)
   "the-safi-link": ["front", "composition", "depth", "flower"],
@@ -295,7 +311,7 @@ const paragraphsOf = (story: string) => storyBlocks(story).filter((b) => b.kind 
 /** The views of a photo that show the piece whole (src/data/views.ts). */
 const WHOLE = new Set(["front", "whole", "angle", "side", "back", "bust"]);
 
-export type MagazineBlock = { item: MediaItem; texts: { title?: string; text: string }[]; big?: boolean; inset?: MediaItem };
+export type MagazineBlock = { item: MediaItem; texts: { title?: string; text: string }[]; big?: boolean; inset?: MediaItem; sequence?: MediaItem[] };
 
 export type Magazine = {
   /** The four photos of the whole piece. */
@@ -380,7 +396,9 @@ export function magazineOf(
       }
     }
     const inset = e.inset ? byFile.get(e.inset) : undefined;
-    if (texts.length > 0) blocks.push({ item: byFile.get(e.photo)!, texts, ...(e.big ? { big: true } : {}), ...(inset ? { inset } : {}) });
+    const sequence = (e.sequence ?? []).map((name) => byFile.get(name)).filter((m): m is MediaItem => Boolean(m));
+    const item = sequence[0] ?? byFile.get(e.photo)!;
+    if (texts.length > 0) blocks.push({ item, texts, ...(e.big ? { big: true } : {}), ...(inset ? { inset } : {}), ...(sequence.length > 1 ? { sequence } : {}) });
   }
   // A paragraph given whole beside one photo, and some of its sentences beside another: the whole wins, the other goes.
   for (const b of blocks) b.texts = b.texts.filter((t, i, all) => all.findIndex((x) => x.text === t.text) === i);
@@ -407,7 +425,7 @@ export function magazineOf(
 
   // The photos of the whole: in the order of the admin when Yoni gave one; else its main photo, then its front, its profile,
   // its back, then the next photos of the whole piece (never two photos of the same view).
-  const inBlocks = new Set(blocks.flatMap((b) => [b.item.src, ...(b.inset ? [b.inset.src] : [])]));
+  const inBlocks = new Set(blocks.flatMap((b) => [b.item.src, ...(b.inset ? [b.inset.src] : []), ...(b.sequence ?? []).map((m) => m.src)]));
   const pool = items.filter((m) => !inBlocks.has(m.src));
   const photos = pool.filter((m) => m.type !== "video");
   const viewOf = new Map<string, number>();

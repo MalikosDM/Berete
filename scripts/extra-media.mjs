@@ -177,6 +177,8 @@ const PIECES = {
   // cards, the link previews) and the large copy of their opening; their cut-out (scripts/cutouts.mjs) is the same picture.
   "radja-nainggolan-iced-watch": [["alone", "local:.local/montres-ia-0712/radja-nainggolan-montre-fond-noir-4k.jpg", "frame"]],
   "tajon-buchanan-iced-watch": [["alone", "local:.local/montres-ia-0712/tajon-buchanan-montre-fond-noir-4k.jpg", "frame"]],
+  // The clover of Eljero Elia seen from the front (07/12/2026 evening, the same decision): its cover, its card, its link preview.
+  "eljero-elia-clover-medallion": [["front", "local:.local/corrections-0712-soir/eljero-elia-medaillon-face-fond-noir-4k.jpg", "frame"]],
   "marcus-thuram-skeleton-watch": [["studio", join(STUDIO, "marcus-thuram-skeleton-watch-studio-ia.jpg")]],
   "tanguy-nianzou-fam-medallion": [["studio", join(STUDIO, "tanguy-nianzou-fam-medallion-studio-ia.jpg")]],
   // The L of Deniz Undav: no image made by AI any more (Yoni, 25/11/2026: it added metal and hid the flat L): its real photos.

@@ -1589,34 +1589,21 @@
   ],
   "eljero-elia-clover-medallion": [
    {
-    "id": "s04",
+    "id": "front",
     "kind": "face",
-    "width": 791,
-    "height": 2297,
+    "width": 1288,
+    "height": 1714,
     "widths": [
      480,
-     791
+     960,
+     1288
     ],
-    "version": "6111d4bb90",
+    "version": "c696037e15",
     "cut": null,
     "clean": true,
-    "source": "Stories/26 Eljero Elia/26 Eljero Elia - 04.jpg",
-    "note": ""
-   },
-   {
-    "id": "s05",
-    "kind": "profile",
-    "width": 559,
-    "height": 2156,
-    "widths": [
-     480,
-     559
-    ],
-    "version": "1515042921",
-    "cut": null,
-    "clean": true,
-    "source": "Stories/26 Eljero Elia/26 Eljero Elia - 05.jpg",
-    "note": ""
+    "source": ".local/corrections-0712-soir/eljero-elia-medaillon-face-detoure.png",
+    "note": "",
+    "same": "/media/extra/eljero-elia-clover-medallion/front"
    }
   ],
   "baguette-cuban-chain": [

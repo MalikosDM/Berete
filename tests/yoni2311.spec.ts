@@ -188,8 +188,9 @@ test("capsules: worlds, watermark, Ruby T all black, Dragon Ball, studio photos,
   expect(await page.locator(".universe").getAttribute("aria-hidden")).toBe("true");
   // Noah Okafor: two new worlds.
   await open(page, "/pieces/noah-okafor-jersey-pendant");
-  // (Its jersey in The Trophy Room since 27/11/2026, a universe drawn in code: tests/universes2711.spec.ts.)
-  await expect(page.locator(".universe")).toHaveAttribute("data-backdrop", "trophy-room");
+  // (Its jersey in The Trophy Room from 27/11/2026; in its night stadium, Nigeria on the left, Switzerland on the right, since
+  // 07/12/2026 in the evening: tests/soir0712.spec.ts.)
+  await expect(page.locator(".universe")).toHaveAttribute("data-backdrop", "okafor-stade");
   await expect(page.locator('[data-worn-with="the-safi-link"]')).toBeVisible();
   // (Yoni's own words since 26/11/2026: « OKA 4 ».)
   await expect(page.locator("main")).toContainText("OKA 4");

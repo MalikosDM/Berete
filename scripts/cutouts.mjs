@@ -419,11 +419,11 @@ const VIEWS = {
     { id: "cover", kind: "face", from: "/media/pieces/tanguy-nianzou-fam-medallion/cover.webp", solo: true, cut: { top: 0.25 } },
     { id: "studio", kind: "face", from: "yoni:Pieces sans photo pro (IA)/tanguy-nianzou-fam-medallion-studio-ia.jpg" },
   ],
-  // The clover of Eljero Elia (stories 04 and 05, 27/11/2026): the front and the side.
-  "eljero-elia-clover-medallion": [
-    { id: "s04", kind: "face", from: "story:26/4", solo: true },
-    { id: "s05", kind: "profile", from: "story:26/5", solo: true },
-  ],
+  // The clover of Eljero Elia (07/12/2026 evening, decision of Malik): its only real photos show it from the side (stories 04 and 05);
+  // its image seen from the front made again by AI from its real photos and films, compared with them and validated by Malik,
+  // already cut out (.local/corrections-0712-soir/, never in Git): kept as it is, never touched, alone in its opening. Its version on
+  // black (extra-media "front") is the same picture (same). Its real photos stay in Every Angle.
+  "eljero-elia-clover-medallion": [{ id: "front", kind: "face", from: "cut:.local/corrections-0712-soir/eljero-elia-medaillon-face-detoure.png", same: "/media/extra/eljero-elia-clover-medallion/front" }],
   // Its HD photos (folder 37, 20/11/2026): the plate alone first (asked by Yoni, 23/11/2026: the piece alone in hero; p28
   // is its only photo of the whole plate face on), the chain and its plate on the bust (by its light).
   // 24/11/2026 (Yoni): the plate straightened (it leaned to the left by 1.1°), its back no more (the page stays on Sirius).

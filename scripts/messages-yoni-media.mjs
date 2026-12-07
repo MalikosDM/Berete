@@ -10,6 +10,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { makeSizes } from "./media-sizes.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(ROOT, "public/media/messages-yoni");
@@ -90,4 +91,6 @@ for (const [key, name, film, at, box, alt] of FRAMES) {
 }
 writeFileSync(DATA, JSON.stringify(data, null, 1) + "\n");
 console.log("  = src/data/messages-yoni.generated.json");
+// (07/12/2026: the page asked for their copies of 1080 px, never made: three photos broken online on the iPhone.)
+await makeSizes();
 

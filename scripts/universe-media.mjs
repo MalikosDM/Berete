@@ -59,6 +59,21 @@ const BACKDROPS = [
   // (scripts/universe-calm.py), made from the files of "vfb" on the site; the phone image of the VfB ring (vfb-victoire-v2).
   { id: "vfb-calme", calmOf: "vfb", keep: 0.4, name: "Stade de nuit, le rouge en touches (VfB Stuttgart, téléphone)", focus: [0.6, 0.48], mobile: [0.5, 0.5] },
   { id: "tunnel", file: "Noah Okafor - tunnel vestiaire.png", name: "Tunnel du vestiaire (Noah Okafor)", focus: [0.5, 0.55], mobile: [0.5, 0.5] },
+  // 07/12/2026 (Yoni, « THE HERO / LANDING PAGE — NEW CREATIVE DIRECTION », Y copie 19; the image made by Malik): the night stadium
+  // seen from the pitch, the green and white of Nigeria on the left, the red and white of Switzerland on the right, a circle of
+  // light on the grass for the piece. 21:9: made taller with its night sky (scripts/universe-tall.py) so that both glows stay on a
+  // 16:10 screen; the piece stands on the circle (anchor: its centre, measured at 1440 × 900). Phones: a 9:16 crop around the
+  // circle (mobileRect: left, top, width, height as shares of the taller image), the circle under the piece.
+  {
+    id: "okafor-stade",
+    src: join(ROOT, ".local", "corrections-0712-soir", "noah-okafor-jersey-univers-stade-21x9.jpg"),
+    tall: 1.6,
+    name: "Stade de nuit vu depuis la pelouse, Nigeria à gauche, Suisse à droite (Noah Okafor, pendentif maillot)",
+    focus: [0.667, 0.552],
+    mobile: [0.67, 0.6],
+    mobileRect: [0.599, 0.595, 0.142, 0.404],
+    mobileAnchor: [0.5, 0.546],
+  },
   // 25/11/2026 (Yoni): the Genkidama v2, the burning canyon and the blue lightning of his reference, the sphere of energy kept at
   // the top (cut by the top of the image). core: the centre and the radius of the sphere (share of the width), for its glow and
   // the particles that rise to it (src/components/Universe.tsx, "genkidama"); anchor: where the piece hangs, right under the
@@ -356,6 +371,19 @@ async function master(b) {
   return file;
 }
 
+/** The taller copy of a very wide image (b.tall: its ratio), its night sky going on above it: made once, kept with the masters. */
+async function taller(b) {
+  const src = b.src ?? join(SOURCE, b.file);
+  if (!existsSync(src)) throw new Error("AI background not found: " + src);
+  const file = join(MASTERS, b.id + "-tall.png");
+  if (existsSync(file)) return file;
+  await mkdir(MASTERS, { recursive: true });
+  const py = existsSync(join(ROOT, ".local", "venv-cutout", "bin", "python")) ? join(ROOT, ".local", "venv-cutout", "bin", "python") : "python3";
+  const r = spawnSync(py, ["-I", join(ROOT, "scripts", "universe-tall.py"), src, file, String(b.tall)], { stdio: "inherit" });
+  if (r.status !== 0) throw new Error("making it taller failed: " + src);
+  return file;
+}
+
 /** The computer image without the sails of its windmills (b.sails): a copy made once, kept with the masters. */
 async function withoutSails(b) {
   const src = join(SOURCE, b.file);
@@ -436,9 +464,19 @@ async function calmFiles(b) {
 
 async function backdropFiles(b) {
   if (b.calmOf) return calmFiles(b);
-  const file = b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : await master(b);
+  const file = b.tall ? await taller(b) : b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : await master(b);
   const { width, height } = await sharp(file).metadata();
-  for (const w of WIDTHS) await write(sharp(file).resize({ width: w }), join(OUT, b.id + "-" + w));
+  for (const w of WIDTHS) await write(sharp(file).resize({ width: w, kernel: "lanczos3" }), join(OUT, b.id + "-" + w));
+  if (b.mobileRect) {
+    // Its phone portrait: a given part of the image (shares of it), made 9:16.
+    const [l, t, rw, rh] = b.mobileRect;
+    const box = { left: Math.round(l * width), top: Math.round(t * height), width: Math.round(rw * width), height: Math.round(rh * height) };
+    box.width = Math.min(box.width, width - box.left);
+    box.height = Math.min(box.height, height - box.top);
+    for (const mw of MOBILE_WIDTHS) await write(sharp(file).extract(box).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
+    console.log("  + " + b.id + " (" + width + " x " + height + ", portrait from " + box.width + " x " + box.height + ")");
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, spots: b.spots, regions: b.regions };
+  }
   if (b.mobileCrop) {
     // Its phone portrait cropped from the computer image (9:16 of its full height), around a point (share of the width).
     const w = Math.round((height * 9) / 16);

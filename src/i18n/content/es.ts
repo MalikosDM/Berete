@@ -277,6 +277,7 @@ const content: Record<string, string> = {
   "A clover at the heart of a medallion.": "Un trébol en el corazón de un medallón.",
   "A round medallion in yellow gold, with a raised border of diamonds and a four-leaf clover paved at its centre. In the film, the centre turns under the finger.": "Un medallón redondo en oro amarillo, con un borde de diamantes en relieve y un trébol de cuatro hojas en pavé en su centro. En el vídeo, el centro gira bajo el dedo.",
   "Eljero Elia's clover medallion on black": "El medallón trébol de Eljero Elia sobre fondo negro",
+  "Eljero Elia's clover medallion seen from the front": "El medallón trébol de Eljero Elia visto de frente",
   "Close-up of the diamond border": "Primer plano del borde de diamantes",
   "The border": "El borde",
   "The medallion in profile": "El medallón de perfil",

@@ -3769,7 +3769,7 @@ html[lang="ar"] [data-piece] [data-u-title] {
 }
 /* The two watches of 07/12/2026 (their image made again by AI from the real photos, validated by Malik; scripts/cutouts.mjs
    "alone"): cut out in the world of the gears, a soft shadow under them, the light of the page; the other pieces unchanged. */
-:is([data-piece="radja-nainggolan-iced-watch"], [data-piece="tajon-buchanan-iced-watch"]) [data-piece-cover] .sv-float img {
+:is([data-piece="radja-nainggolan-iced-watch"], [data-piece="tajon-buchanan-iced-watch"], [data-piece="eljero-elia-clover-medallion"]) [data-piece-cover] .sv-float img {
   filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.6)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
 }
 

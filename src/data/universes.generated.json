@@ -172,6 +172,35 @@
     "m": "b14a128d2f"
    }
   },
+  "okafor-stade": {
+   "name": "Stade de nuit vu depuis la pelouse, Nigeria à gauche, Suisse à droite (Noah Okafor, pendentif maillot)",
+   "ratio": 1.6,
+   "focusX": 0.667,
+   "focusY": 0.552,
+   "anchor": [
+    0.667,
+    0.552
+   ],
+   "mobileAnchor": [
+    0.5,
+    0.546
+   ],
+   "widths": [
+    960,
+    1600,
+    2560
+   ],
+   "mobileWidths": [
+    720,
+    1080
+   ],
+   "portrait": true,
+   "version": "0462dc34cd",
+   "depth": {
+    "d": "461ddc9415",
+    "m": "e23eb650ed"
+   }
+  },
   "genkidama": {
    "name": "Genkidama v2 : canyon en feu, éclairs bleus, la sphère en haut (Dragon Ball)",
    "ratio": 1.792,

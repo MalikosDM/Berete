@@ -557,7 +557,8 @@ const SITE_PIECES: Piece[] = [
     ...yoniTexts("noah-okafor-jersey-pendant", ["p16", "p17", "p15", "p09", "p04", "p11", "p03", "p02"].map((f) => yoni("noah-okafor-jersey-pendant", f))),
     people: ["noah-okafor"],
     // Its own world since 23/11/2026 (Yoni): spotlights in the colours of Nigeria and Switzerland.
-    theme: { preset: "trophy-room" },
+    // 07/12/2026 (Yoni, Y copie 19): the night stadium seen from the pitch (The Trophy Room, kept, can be chosen in the admin).
+    theme: { preset: "okafor-stade" },
     // The jersey with its chain as the hero (Yoni, 23/11/2026).
     showcase: { size: "large", views: ["p20", "p06", "p02"] },
     ...sorted("noah-okafor-jersey-pendant", [
@@ -939,8 +940,12 @@ const SITE_PIECES: Piece[] = [
       "A round medallion in yellow gold, with a raised border of diamonds and a four-leaf clover paved at its centre. In the film, the centre turns under the finger.",
     people: ["eljero-elia"],
     theme: { preset: "emeraude" },
-    cover: st("eljero-elia", 4, at("Eljero Elia's clover medallion on black")),
+    // Seen from the front (07/12/2026 evening, decision of Malik): its image made again by AI from its real photos and films,
+    // validated by Malik (scripts/extra-media.mjs "front"; its cut-out opens the page, scripts/cutouts.mjs): its cover, its card, its
+    // link preview. Its real photos (from the side) first in Every Angle.
+    cover: extra("eljero-elia-clover-medallion", "front", at("Eljero Elia's clover medallion seen from the front")),
     gallery: [
+      st("eljero-elia", 4, at("Eljero Elia's clover medallion on black")),
       st("eljero-elia", 5, at("The medallion in profile", "In profile")),
       st("eljero-elia", 6, at("Film of the clover medallion")),
       st("eljero-elia", 2, at("Film: the centre of the medallion turns under the finger")),
