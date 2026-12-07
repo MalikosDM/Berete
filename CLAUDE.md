@@ -179,6 +179,9 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       (`extra-media` « alone », palier loupe 3200 px) ; `same` d'une vue = la photo du site qui est la même image (jamais deux fois sur la
       page, `openingSources`). `WristOpeningView`, `scripts/wrist-openings.py` et leurs fichiers supprimés. Les photos de Tajon chez Berete
       et de la remise restent. `npx tsx scripts/thumbs.ts` remarche (il importait `isCutTop`, retiré le 28/11).
+- Vérifié en ligne (commit e3b02d8, pass de test) : `montres0712` et la montre de `corrections2811` réussis (ordinateur, iPhone) ; captures
+      regardées en 1280, 1440, 1920, 2560, 3840, iPad 820 et iPhone 390. `cutouts2711` : le liseré des deux montres mesuré sur leur univers
+      seulement (`DARK_ONLY` : le pixel de bord garde le noir d'origine, invisible sur les rouages et sous l'ombre douce, regardé à 4 fois).
 - Tests : `tests/montres0712.spec.ts` (ordinateur, iPhone ; 1280 à 3840 et iPad) ; `corrections0712`, `finitions0612`, `corrections2811`,
       `yoni2311b`, `yoni2311d` mis à jour. Captures en ligne : `~/Downloads/_verif-0712-montres/` (`avant/`, `apres/`, `planches/` avec la
       photo réelle à côté de la nouvelle image ; `.local/scripts/shots-montres.mjs`, `.local/scripts/planche-montres.py`).

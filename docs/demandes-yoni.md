@@ -967,7 +967,7 @@ iPhone 390 ; test `tests/montres0712.spec.ts` réussi en ligne (ordinateur, iPho
 - **MON-01** — montres de Radja Nainggolan (Iced Watch) et de Tajon Buchanan (Iced Square Watch) : la montre seule, détourée, posée dans
   l'univers des rouages comme toutes les pièces ; aucune main, aucun poignet, aucune peau, aucune manche — **FAIT** — **image refaite en
   IA à partir des photos réelles, validée par Malik le 07/12**, prise telle quelle (la montre jamais retouchée) ; ouverture, carte des
-  Créations, cartes en bas des pages, image de partage, 6 langues ; ombre douce ; même part de l'écran de 1280 à 3840 et sur iPad (test) ;
+  Créations, cartes en bas des pages, image de partage, 6 langues ; ombre douce ; même part de l'écran de 1280 à 3840 et sur iPad (test, vérifié en ligne sur ordinateur et iPhone) ;
   les photos de Tajon chez Berete et de la remise restent dans l'histoire ; `~/Downloads/_verif-0712-montres/apres/radja-ouverture-1440.jpg`,
   `~/Downloads/_verif-0712-montres/apres/radja-ouverture-2560.jpg`, `~/Downloads/_verif-0712-montres/apres/radja-ouverture-ipad.jpg`,
   `~/Downloads/_verif-0712-montres/apres/radja-ouverture-iphone.jpg`, `~/Downloads/_verif-0712-montres/apres/tajon-ouverture-1440.jpg`,
