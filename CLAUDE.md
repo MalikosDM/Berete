@@ -170,14 +170,27 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « les deux montres : image refaite en IA » (décision de Malik, 07/12 après-midi) — état au 07/12/2026
+- [x] **Montres de Radja Nainggolan et de Tajon Buchanan** : Malik refuse la photo au poignet fondue dans le décor (bras tatoué, manche,
+      poignet poilu) et **lève pour ces deux montres seulement la règle « pas d'image IA »**. Ses images, refaites en IA à partir des photos
+      réelles et comparées par lui : `.local/montres-ia-0712/` (jamais dans Git ; détourées 1529 × 2048, et en 4K sur fond noir), prises
+      telles quelles, la montre jamais retouchée. Ouverture = leur détourage dans l'univers des rouages comme toute pièce (`cut:` de
+      `scripts/cutouts.mjs`, vue `alone`, ombre douce dans `src/index.css`) ; couverture, cartes, image de partage = la même image sur noir
+      (`extra-media` « alone », palier loupe 3200 px) ; `same` d'une vue = la photo du site qui est la même image (jamais deux fois sur la
+      page, `openingSources`). `WristOpeningView`, `scripts/wrist-openings.py` et leurs fichiers supprimés. Les photos de Tajon chez Berete
+      et de la remise restent. `npx tsx scripts/thumbs.ts` remarche (il importait `isCutTop`, retiré le 28/11).
+- Tests : `tests/montres0712.spec.ts` (ordinateur, iPhone ; 1280 à 3840 et iPad) ; `corrections0712`, `finitions0612`, `corrections2811`,
+      `yoni2311b`, `yoni2311d` mis à jour. Captures en ligne : `~/Downloads/_verif-0712-montres/` (`avant/`, `apres/`, `planches/` avec la
+      photo réelle à côté de la nouvelle image ; `.local/scripts/shots-montres.mjs`, `.local/scripts/planche-montres.py`).
+- [ ] Yoni : une photo studio réelle de chaque montre seule (elle remplacera l'image IA : la mettre dans `cutouts.mjs` et `extra-media.mjs`).
+
 ## Passe « corrections du 07/12 au matin » (audit de Malik : 16 pages × 8 tailles, `~/Downloads/_audit-0712/`) — état au 07/12/2026
 - [x] **FAM 1 en 2560 et 4K** : l'univers « fam-family » (`FamilyBond.tsx`, `family-bond.css`) dépassait la mémoire de la carte graphique (un
       SVG de 3416 px de côté dans un calque animé) et la pièce ne se dessinait plus : dessin resserré (cadres `LEGACY_VIEW` / `BOND_VIEW`), un
       seul plan pour le dessin et la brume. Les 43 pièces publiées contrôlées en 2560 et 3840 (`tests/corrections0712.spec.ts` : la pièce
       vue avec et sans son univers, mêmes pixels).
-- [x] **Montres de Radja et de Tajon** : la photo au poignet en plein cadre, fondue dans le décor (`scripts/wrist-openings.py`, transparence
-      seulement, couleurs jamais touchées), plus de halo de peau ; même part de l'écran de 1280 à 3840 et sur iPad (`WristOpeningView` :
-      hauteur 100 %, proportions du fichier).
+- [x] **Montres de Radja et de Tajon** : la photo au poignet fondue dans le décor, refusée par Malik l'après-midi même : voir « les deux
+      montres : image refaite en IA ».
 - [x] **T9** : l'évolution sans cadre vide (une étape sans photo est cachée ; « The T with a Rose-Gold Hand » = image de la story
       `marcus-thuram/06` à 8 s, `FRAMES` de `scripts/messages-yoni-media.mjs` ; « The Original T » attend Yoni) ; Every Angle p08, p17, p10, p09.
 - [x] **N°14** : composition dans l'ordre de Yoni + la phrase VVS (6 langues), grille régulière (`EVEN_COMPOSITION` de `PiecePage.tsx`).

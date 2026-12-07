@@ -343,27 +343,29 @@
   ]
  },
  "tajon-buchanan-iced-watch": {
-  "kind": "photo",
-  "src": "/media/pieces/tajon-buchanan-iced-watch/cover.webp",
-  "width": 662,
-  "height": 844,
+  "kind": "cutout",
+  "src": "/media/cutouts/tajon-buchanan-iced-watch/alone-1083.8ce2a8d407.webp",
+  "srcSet": "/media/cutouts/tajon-buchanan-iced-watch/alone-480.8ce2a8d407.webp 480w, /media/cutouts/tajon-buchanan-iced-watch/alone-960.8ce2a8d407.webp 960w, /media/cutouts/tajon-buchanan-iced-watch/alone-1083.8ce2a8d407.webp 1083w",
+  "width": 1083,
+  "height": 1535,
   "box": [
-   0,
-   0,
-   1,
-   1
+   0.0656,
+   0.0463,
+   0.8688,
+   0.9074
   ]
  },
  "radja-nainggolan-iced-watch": {
-  "kind": "photo",
-  "src": "/media/pieces/radja-nainggolan-iced-watch/cover.webp",
-  "width": 504,
-  "height": 460,
+  "kind": "cutout",
+  "src": "/media/cutouts/radja-nainggolan-iced-watch/alone-1452.b20246a117.webp",
+  "srcSet": "/media/cutouts/radja-nainggolan-iced-watch/alone-480.b20246a117.webp 480w, /media/cutouts/radja-nainggolan-iced-watch/alone-960.b20246a117.webp 960w, /media/cutouts/radja-nainggolan-iced-watch/alone-1452.b20246a117.webp 1452w",
+  "width": 1452,
+  "height": 1764,
   "box": [
-   0,
-   0,
-   1,
-   1
+   0.0552,
+   0.0455,
+   0.8885,
+   0.9091
   ]
  },
  "ampersand-initials-pendant": {

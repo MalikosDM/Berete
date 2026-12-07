@@ -168,8 +168,9 @@ test("the Inter pendant, JL in its real photos, every gallery on black with its 
     // (Leave each page once its own scripts have loaded: Safari reports an import cut short by leaving as an error.)
     await page.waitForTimeout(1200);
   }
-  // The two watches: since 26/11/2026 their real photo opens their page (their cut-out was of an image made by AI).
-  for (const slug of ["marcus-thuram-skeleton-watch", "tajon-buchanan-iced-watch"]) {
+  // The watch of Marcus Thuram: since 26/11/2026 its real photo opens its page (its cut-out was of an image made by AI). (Tajon
+  // Buchanan's, since 07/12/2026: the image made again by AI from its real photos, validated by Malik: tests/montres0712.spec.ts.)
+  for (const slug of ["marcus-thuram-skeleton-watch"]) {
     await open(page, "/pieces/" + slug);
     await expect(page.locator("[data-piece-cover] img[src*='studio']"), slug).toHaveCount(0);
     await page.waitForTimeout(1200);

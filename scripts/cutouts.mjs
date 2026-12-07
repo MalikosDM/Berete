@@ -59,8 +59,8 @@ const PREVIEW = previewArg ? previewArg.slice(10) : null;
  * The views of each piece, the main one first: "hd:<folder>/<photo>" (an HD photo of Yoni), "yoni:<path>" (a file of
  * "00 Contexte Yoni"), "wa:<file>" (a photo sent on WhatsApp), "story:<folder>/<n>" (a story of "Berete - Stories", its
  * image; "story:25/02@6.75": the image of its film at 6.75 s), "png:<path>" (a file of "00 Contexte Yoni" already cut
- * out by hand, transparent: kept as it is, no mask), "local:<path>" (a file of the repository, an original kept in .local/
- * that never goes in Git), or a photo of the site ("/media/…"; a film of the site: "/media/…/05.mp4@8.33", its image at
+ * out by hand, transparent: kept as it is, no mask), "cut:<path>" (the same, a transparent PNG kept in .local/ of the
+ * repository, never in Git), "local:<path>" (a file of the repository, an original kept in .local/ that never goes in Git), or a photo of the site ("/media/…"; a film of the site: "/media/…/05.mp4@8.33", its image at
  * 8.33 s; a loupe copy "….loupe.<v>.webp" is the largest copy of a photo the site has). kind: face, profile, back,
  * detail, worn. A photo sent on WhatsApp, a story, a local file or a photo of the site is never enlarged.
  * - mode "luma": a jewel on a dark bust (only its light is kept). solo: one object only (a reflection on a mirror under
@@ -473,16 +473,20 @@ const VIEWS = {
   "sidney-eweka-999-pendant": [{ id: "cover", kind: "face", from: "/media/pieces/sidney-eweka-999-pendant/cover.webp", solo: true, clean: false, keepEdge: ["left", "right", "bottom"], note: "le 999 sort de la photo à gauche, à droite et en bas" }],
   "jack-nameplate-pendant": [{ id: "cover", kind: "face", from: "/media/pieces/jack-nameplate-pendant/cover.webp", solo: true, cut: { top: 0.43 }, clean: false, note: "photo floue de 634 px (story) : le bord sombre de la banderole reste en liseré, jamais montré" }],
   "flaneur-medallion": [{ id: "cover", kind: "face", from: "/media/pieces/flaneur-medallion/cover.webp", solo: true, cut: { top: 0.1 } }],
-  // The studio images sent by Yoni the evening of 23/11/2026 (00 Contexte Yoni/Pieces sans photo pro (IA)/), made by AI: never
-  // shown as the piece, kept for the admin only.
-  "tajon-buchanan-iced-watch": [{ id: "studio", kind: "face", from: "yoni:Pieces sans photo pro (IA)/tajon-buchanan-iced-watch-studio-ia.jpg", level: 0.12, fadeAt: [[0.87, 0.31, 0.07], [0.715, 0.775, 0.06]] }],
+  // The two watches only ever filmed on the wrist (07/12/2026, decision of Malik): the watch alone, its image made again by AI from
+  // the real photos (the same case, dial, links; the violet baguette at 6 o'clock of Radja's, the Roman numerals and the black
+  // screws of Tajon's), compared with them and validated by Malik, already cut out (.local/montres-ia-0712/, never in Git): kept
+  // as it is, never touched. Its version on black (extra-media "alone") is the same picture: never shown again in Every Angle
+  // (same). A studio photo of the real watch from Yoni replaces it when he sends one. The photo on the wrist melting into the
+  // decor (scripts/wrist-openings.py, 6–7/12/2026) is gone.
+  "tajon-buchanan-iced-watch": [{ id: "alone", kind: "face", from: "cut:.local/montres-ia-0712/tajon-buchanan-montre-detouree.png", same: "/media/extra/tajon-buchanan-iced-watch/alone" }],
   // 28/11/2026: its real photo (its cover: on a black cushion, its Cuban chain and a bangle beside it): the watch alone (seed), its
   // bracelet down to where it goes round the cushion; its studio image made by AI kept for the admin only.
   "marcus-thuram-skeleton-watch": [
     { id: "cover", kind: "face", from: "/media/pieces/marcus-thuram-skeleton-watch/cover.webp", crop: [0.12, 0.17, 0.78, 0.97], solo: true, holes: 0.02, edge: 20 },
     { id: "studio", kind: "face", from: "yoni:Pieces sans photo pro (IA)/marcus-thuram-skeleton-watch-studio-ia.jpg" },
   ],
-  "radja-nainggolan-iced-watch": [{ id: "studio", kind: "face", from: "yoni:Pieces sans photo pro (IA)/radja-nainggolan-iced-watch-studio-ia.jpg" }],
+  "radja-nainggolan-iced-watch": [{ id: "alone", kind: "face", from: "cut:.local/montres-ia-0712/radja-nainggolan-montre-detouree.png", same: "/media/extra/radja-nainggolan-iced-watch/alone" }],
   "kevin-schade-twisted-chain": [{ id: "studio", kind: "face", from: "yoni:Pieces sans photo pro (IA)/kevin-schade-twisted-chain-studio-ia.jpg", clear: 0.06 }],
   // BRT Flower (folder 36): its chain leaves the photo on three sides and its ends come out torn: it opens on its photo.
 };
@@ -598,6 +602,13 @@ async function prepare(slug, view, old) {
     if (!existsSync(file)) throw new Error("File of 00 Contexte Yoni not found: " + view.from);
     source = "Dossiers icloud/00 Contexte Yoni/" + view.from.slice(5);
     if (FORCE || !existsSync(work)) await workPhoto(file, work, view.crop);
+  } else if (view.from.startsWith("cut:")) {
+    // Already cut out, kept in .local/ (never in Git): no mask, kept as it is (3600 px at most, never enlarged).
+    const file = join(ROOT, view.from.slice(4));
+    if (!existsSync(file)) throw new Error("File not found: " + view.from.slice(4));
+    const png = join(dir, view.id + ".png");
+    if (FORCE || !existsSync(png)) await sharp(file).resize({ width: 3600, height: 3600, fit: "inside", withoutEnlargement: true, kernel: "lanczos3" }).png().toFile(png);
+    return { work: png, mask: null, out: join(dir, view.id + ".cut.png"), mode: "png", source: view.from.slice(4) };
   } else if (view.from.startsWith("png:")) {
     // Already cut out by hand (a transparent PNG of "00 Contexte Yoni"): no mask, kept as it is (3600 px at most).
     const file = join(YONI_DIR, view.from.slice(4));
@@ -768,6 +779,8 @@ for (const [slug, views] of Object.entries(VIEWS)) {
       clean: r.onEdge.length === 0 && r.haze <= 0.35 && !refused && !cutRing && job.view.clean !== false,
       source: job.source,
       note: notes.join(" ; "),
+      // The photo of the site that is the same picture (its version on black): never shown again beside the opening.
+      ...(job.view.same ? { same: job.view.same } : {}),
     });
     console.log("  " + job.view.id + " " + r.width + "x" + r.height + (r.cut.length ? " cut " + r.cut.join(",") : "") + (r.onEdge.length ? " ON EDGE " + r.onEdge.join(",") : "") + " haze " + r.haze + (r.dark ? "" : " (light background)"));
   }

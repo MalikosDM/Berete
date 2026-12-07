@@ -218,7 +218,7 @@ def as_is(work):
     a = out[..., 3]
     obj = (a > 0.02).sum()
     haze = float(((a > 0.05) & (a < 0.5)).sum() / max(obj, 1))
-    return out, {"width": int(out.shape[1]), "height": int(out.shape[0]), "fade": [], "onEdge": [], "haze": round(haze, 3), "dark": True, "bg": 0}
+    return out, {"width": int(out.shape[1]), "height": int(out.shape[0]), "cut": [], "onEdge": [], "haze": round(haze, 3), "dark": True, "bg": 0}
 
 
 def polygon_mask(areas, h, w):

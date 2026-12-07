@@ -3747,6 +3747,11 @@ html[lang="ar"] [data-piece] [data-u-title] {
 .thumb-cutout {
   filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.55));
 }
+/* The two watches of 07/12/2026 (their image made again by AI from the real photos, validated by Malik; scripts/cutouts.mjs
+   "alone"): cut out in the world of the gears, a soft shadow under them, the light of the page; the other pieces unchanged. */
+:is([data-piece="radja-nainggolan-iced-watch"], [data-piece="tajon-buchanan-iced-watch"]) [data-piece-cover] .sv-float img {
+  filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.6)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
+}
 
 /* « Enter the World → » of the cards (src/components/PieceGrid.tsx, EnterWorld, 25/11/2026): the look of the secondary button,
    its words in one piece so that its arrow stays held to its last word; on a phone 16 px (the rule of the house) in plain

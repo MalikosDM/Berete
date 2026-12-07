@@ -1,7 +1,7 @@
 // Corrections of 07/12/2026 in the morning (Malik's audit of 16 pages at 8 sizes after the pass of Yoni's written messages):
 // 1. FAM 1 at 2560 and 3840 px: the piece always drawn over its world (the SVG of « family-bond » was so large that the browser ran
 //    out of room for the layers and left out the piece); the worlds drawn in code too. 2. The watches of Radja Nainggolan and Tajon
-//    Buchanan: no halo of skin, the same share of the screen at every size. 3. The evolution of the T: never an empty frame. 4. T9
+//    Buchanan: since the afternoon, tests/montres0712.spec.ts. 3. The evolution of the T: never an empty frame. 4. T9
 //    Every Angle ends on the macro of its diamonds and its eye. 5. N°14 — Astralis: its composition in the order of Yoni's text and
 //    « All diamonds used in the creation are VVS clarity. », 6 languages. 6. SKP — « DISCOVER THE MAKING OF ». 7. The Art of Setting:
 //    each card with its technical name. 8. Losene Keita, « A Father's Tribute »: the belt filling its frame. Silent (./fixtures).
@@ -104,39 +104,8 @@ test("1. FAM 1 and the worlds drawn in code: the piece always over its world at 
   expect(wrong, wrong.join("\n")).toEqual([]);
 });
 
-const WATCHES = ["tajon-buchanan-iced-watch", "radja-nainggolan-iced-watch"];
-
-test("2. The two watches: the photo of the wrist in full frame, the same share of the screen from 1280 to 3840 px and on the iPad", async ({ page }, info) => {
-  test.skip(phone(info.project.name), "computers and tablet: the viewport is set here");
-  test.setTimeout(4 * 60_000);
-  for (const slug of WATCHES) {
-    const shares: number[] = [];
-    for (const size of [
-      { width: 1440, height: 900 },
-      { width: 1280, height: 800 },
-      { width: 1920, height: 1080 },
-      { width: 2560, height: 1440 },
-      { width: 3840, height: 2160 },
-    ]) {
-      await page.setViewportSize(size);
-      await open(page, "/pieces/" + slug);
-      const h = await page.locator("[data-opening-wrist] img").evaluate((e) => e.getBoundingClientRect().height / innerHeight);
-      shares.push(h);
-    }
-    for (const s of shares.slice(1)) expect(Math.abs(s / shares[0]! - 1), slug + " " + shares.map((x) => (x * 100).toFixed(1)).join(" / ")).toBeLessThanOrEqual(0.12);
-    expect(shares[0]!, slug + " at 1440").toBeGreaterThan(0.6);
-    // The iPad: whole on the screen, large.
-    await page.setViewportSize({ width: 820, height: 1180 });
-    await open(page, "/pieces/" + slug);
-    const b = await page.locator("[data-opening-wrist] img").evaluate((e) => {
-      const r = e.getBoundingClientRect();
-      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, h: r.height, vh: innerHeight, vw: innerWidth };
-    });
-    expect(b.left).toBeGreaterThanOrEqual(-1);
-    expect(b.right).toBeLessThanOrEqual(b.vw + 1);
-    expect(b.h / b.vh, slug + " on the iPad").toBeGreaterThan(0.3);
-  }
-});
+// 2. The two watches: the photo of the wrist melting into the decor was refused by Malik the same afternoon (07/12/2026): the watch
+// alone, image made again by AI from the real photos and validated by him, cut out in its world: tests/montres0712.spec.ts.
 
 test("3-4. T9: the evolution without an empty frame, the first card a photo; Every Angle ends on the macro of its diamonds and its eye", async ({ page }) => {
   await open(page, "/pieces/marcus-thuram-t-serpent-pendant");

@@ -12,7 +12,7 @@
  */
 import sharp from "sharp";
 
-export type CutoutMeasure = { fringe: number; fringeOn: string; ghost: number; background: number; width: number; height: number };
+export type CutoutMeasure = { fringe: number; fringeOn: string; fringes: Record<string, number>; ghost: number; background: number; width: number; height: number };
 
 /** Sums of v over the square of radius r around each pixel (separable running sums). */
 function boxSum(v: Float32Array, w: number, h: number, r: number): Float32Array {
@@ -161,5 +161,6 @@ export async function measureCutout(file: string, backdrop: string | null): Prom
     if (cand[i]) stuck += 1;
   }
   const background = outline ? stuck / outline : 0;
-  return { fringe, fringeOn: grounds[worst]!.name, ghost, background, width: w, height: h };
+  const fringes = Object.fromEntries(grounds.map((g, k) => [g.name, edge ? dark[k]! / edge : 0]));
+  return { fringe, fringeOn: grounds[worst]!.name, fringes, ghost, background, width: w, height: h };
 }

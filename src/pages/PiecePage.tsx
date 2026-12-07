@@ -35,7 +35,6 @@ import { LanguageOfLinks, SignatureInMotion, VisionPhoto } from "@/components/Sa
 import { SAFE_LINK_CLASP_FILM, SAFE_LINK_CTA, SAFE_LINK_HERO, SAFE_LINK_NAME, SAFE_LINK_SLUG, SAFE_LINK_VISION_PHOTO } from "@/data/safeLink";
 import { adminOrdered, magazineOf } from "@/data/magazine";
 import openingMasks from "@/data/opening-masks.generated.json" with { type: "json" };
-import wristOpenings from "@/data/wrist-openings.generated.json" with { type: "json" };
 import { pieceMediaOf, sameViewsOf } from "@/data/pageMedia";
 import { KeepCase } from "@/lib/pieceName";
 import { resolveShowcase } from "@/data/showcase";
@@ -61,38 +60,6 @@ const shadow = "[text-shadow:0_2px_30px_rgba(0,0,0,0.8)]";
 /** The pages whose only photo where the piece is worn is a selfie of a phone (Kenan Yıldız, 28/11/2026): kept, small, until a
  *  better one comes. */
 const SMALL_WORN = new Set(["kenan-yildiz-celebration-pendant"]);
-
-/**
- * The openings of the watches only ever filmed on the wrist (6/12/2026, Malik: the photo was pasted as a rectangle in the middle
- * of the gears, the only piece of the site not cut out). No clean cut-out was possible (macOS lifts Radja's sleeve and the red
- * cloth beside him, Tajon's forearm as a block): the photo of the wrist in full frame, its own colours, melting into the decor on
- * its edges (scripts/wrist-openings.py, 7/12/2026: no more halo of skin around the watch). The watch itself untouched. As high
- * as its place, like every other piece (Malik, 7/12/2026: Radja's watch shrank to a third of the screen at 2560 px, held at the
- * size of its file): the same share of the screen at every size.
- */
-type WristOpening = { src: string; width: number; height: number };
-const WRIST_OPENINGS = wristOpenings as Record<string, WristOpening>;
-
-/** A watch on the wrist in its world: whole, centred, as high as its place allows. */
-function WristOpeningView({ opening, alt }: { opening: WristOpening; alt: string }) {
-  return (
-    <span className="flex h-full w-full items-center justify-center">
-      <span data-opening-wrist className="relative block max-w-full" style={{ aspectRatio: opening.width + " / " + opening.height, height: "100%" }}>
-        {/* A soft pool of dark behind it: the gears calm down around the watch, its light is the light of the page. */}
-        <span aria-hidden="true" className="opening-halo" />
-        <img
-          src={opening.src}
-          width={opening.width}
-          height={opening.height}
-          alt={alt}
-          fetchPriority="high"
-          decoding="async"
-          className="relative block h-full w-full object-contain"
-        />
-      </span>
-    </span>
-  );
-}
 
 function unbroken(title: string): ReactNode {
   // The long dash « — » in the letters of the house (28/11/2026: the font of the watches, Michroma, drew it as a short « - »).
@@ -540,9 +507,7 @@ export default function PiecePage() {
               {/* A photo on black (no clean cut-out of the jewel): whole, its edges faded into the black (25/11/2026). A photo
                   with its soft outline (scripts/opening-masks.mjs, 26/11/2026: the pendant L, whose black showed as a rectangle
                   on the sky): only the jewel and a thin dark edge melting into its world, never the rectangle of the photo. */}
-              {WRIST_OPENINGS[piece.slug] ? (
-                <WristOpeningView opening={WRIST_OPENINGS[piece.slug]!} alt={piece.cover.alt ?? piece.title} />
-              ) : piece.cover.onBlack !== false && piece.cover.width && piece.cover.height ? (
+              {piece.cover.onBlack !== false && piece.cover.width && piece.cover.height ? (
                 <span className="flex h-full w-full items-center justify-center">
                   <span className="relative block h-full max-w-full" style={{ aspectRatio: piece.cover.width + " / " + piece.cover.height }}>
                     {/* A soft pool of dark behind the photo: its black melts into the world around it (a light sky, an arena). */}

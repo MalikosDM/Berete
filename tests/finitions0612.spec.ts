@@ -6,7 +6,6 @@
 import { expect, test, type Page } from "./fixtures";
 import { defaultCatalogue } from "../src/data/catalogue";
 import { HOUSE_CHAPTERS, HOUSE_SITTINGS, housePagePhotos, photoFile } from "../src/data/house";
-import wristOpenings from "../src/data/wrist-openings.generated.json" with { type: "json" };
 
 const LANGS = ["", "/fr", "/es", "/de", "/nl", "/ar"];
 const phone = (name: string) => name.startsWith("iphone");
@@ -65,69 +64,8 @@ for (const lang of LANGS) {
   });
 }
 
-const WATCHES = wristOpenings as Record<string, { src: string; width: number; height: number; watch: number[] }>;
-
-for (const slug of ["tajon-buchanan-iced-watch", "radja-nainggolan-iced-watch"]) {
-  test("2. " + slug + ": the photo on the wrist melting into its world, never a rectangle; the watch whole, as high as its place", async ({ page }) => {
-    const opening = WATCHES[slug]!;
-    await open(page, "/pieces/" + slug);
-    await expect(page.locator("[data-opening-framed]")).toHaveCount(0);
-    const wrist = page.locator("[data-opening-wrist]");
-    await expect(wrist).toBeVisible();
-    const img = wrist.locator("img");
-    await expect(img).toHaveAttribute("src", opening.src);
-    await expect.poll(() => img.evaluate((e) => (e as HTMLImageElement).naturalWidth), { timeout: 15_000 }).toBe(opening.width);
-    const r = await img.evaluate((e, watch) => {
-      const el = e as HTMLImageElement;
-      const s = getComputedStyle(el);
-      const frame = getComputedStyle(el.parentElement!);
-      const b = el.getBoundingClientRect();
-      // Its pixels: transparent all around its edges, fully opaque on the watch.
-      const c = document.createElement("canvas");
-      c.width = el.naturalWidth;
-      c.height = el.naturalHeight;
-      const g = c.getContext("2d")!;
-      g.drawImage(el, 0, 0);
-      const d = g.getImageData(0, 0, c.width, c.height).data;
-      const a = (x: number, y: number) => d[(y * c.width + x) * 4 + 3]!;
-      let edge = 0;
-      for (let x = 0; x < c.width; x++) edge = Math.max(edge, a(x, 0), a(x, c.height - 1));
-      for (let y = 0; y < c.height; y++) edge = Math.max(edge, a(0, y), a(c.width - 1, y));
-      // The middle of the watch (the middle fifth of its box: its outline is not a rectangle).
-      const [x0, y0, x1, y1] = watch as [number, number, number, number];
-      let inner = 255;
-      for (let y = Math.round((y0 + (y1 - y0) * 0.4) * c.height); y < (y1 - (y1 - y0) * 0.4) * c.height; y += 2)
-        for (let x = Math.round((x0 + (x1 - x0) * 0.4) * c.width); x < (x1 - (x1 - x0) * 0.4) * c.width; x += 2) inner = Math.min(inner, a(x, y));
-      const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-      return {
-        border: [s.borderTopWidth, frame.borderTopWidth, s.outlineStyle],
-        shadow: s.filter,
-        edge,
-        inner,
-        drawnH: b.height,
-        watchTop: b.top + y0 * b.height,
-        watchBottom: b.top + y1 * b.height,
-        watchLeft: b.left + x0 * b.width,
-        watchRight: b.left + x1 * b.width,
-        header,
-        vw: innerWidth,
-        vh: innerHeight,
-      };
-    }, opening.watch);
-    // No frame, no line, no shadow drawing a box: its edges are the photo fading away.
-    expect(r.border).toEqual(["0px", "0px", "none"]);
-    expect(r.shadow).toBe("none");
-    expect(r.edge, "alpha on its edges").toBeLessThanOrEqual(2);
-    expect(r.inner, "alpha on the watch").toBe(255);
-    // As high as its place, like every other piece (7/12/2026: no longer held at the size of its file).
-    expect(r.drawnH, "its height on the screen").toBeGreaterThan(r.vh * 0.35);
-    // The watch whole in the first screen, under the menu.
-    expect(r.watchTop).toBeGreaterThanOrEqual(r.header - 1);
-    expect(r.watchBottom).toBeLessThanOrEqual(r.vh);
-    expect(r.watchLeft).toBeGreaterThanOrEqual(0);
-    expect(r.watchRight).toBeLessThanOrEqual(r.vw);
-  });
-}
+// 2. The two watches: since 07/12/2026 (afternoon) the watch alone, image made again by AI from the real photos and validated by
+// Malik, cut out in its world like every other piece; the photo of the wrist is gone: tests/montres0712.spec.ts.
 
 test("3. The Bespoke Journey: a frieze filling the screen of a computer, the three questions on one line; the iPhone unchanged", async ({ page }, info) => {
   const tops = (sel: string) => page.locator(sel).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));

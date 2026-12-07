@@ -1354,13 +1354,11 @@ const SITE_PIECES: Piece[] = [
     story: "A square watch with Roman numerals, its case, dial and bracelet set with diamonds.",
     people: ["tajon-buchanan"],
     theme: { preset: "mecanique" },
-    // Its studio image first (23/11/2026), its photos after it (worn ones in "Worn by").
-    ...withStudio("tajon-buchanan-iced-watch", "Tajon Buchanan's square watch set with diamonds", {
-      cover: still("pieces/tajon-buchanan-iced-watch/cover", at("Tajon Buchanan's square watch set with diamonds, on the wrist")),
-      gallery: [
-      st("tajon-buchanan", 3, at("Tajon Buchanan at the house")),
-    ],
-    }),
+    // Only ever filmed on the wrist (07/12/2026, decision of Malik): the watch alone, its image made again by AI from the real
+    // photos and validated by Malik (scripts/extra-media.mjs "alone"; its cut-out opens the page, scripts/cutouts.mjs): its cover,
+    // its card, its link preview. The photo of the wrist is no longer shown; Tajon at the house and the handover stay.
+    cover: extra("tajon-buchanan-iced-watch", "alone", at("Tajon Buchanan's square watch set with diamonds")),
+    gallery: list(st("tajon-buchanan", 3, at("Tajon Buchanan at the house"))),
     specs: [
       ["Type", "Watch"],
     ],
@@ -1375,11 +1373,9 @@ const SITE_PIECES: Piece[] = [
     story: "A watch with a dial paved with diamonds and a bracelet set link by link.",
     people: ["radja-nainggolan"],
     theme: { preset: "mecanique" },
-    // Its studio image first (23/11/2026), its photos after it (worn ones in "Worn by").
-    ...withStudio("radja-nainggolan-iced-watch", "Radja Nainggolan's iced watch", {
-      cover: still("pieces/radja-nainggolan-iced-watch/cover", at("Radja Nainggolan's iced watch on his wrist")),
-      gallery: [],
-    }),
+    // The same (07/12/2026): the watch alone, image made again by AI from the real photos, validated by Malik.
+    cover: extra("radja-nainggolan-iced-watch", "alone", at("Radja Nainggolan's iced watch")),
+    gallery: [],
     specs: [
       ["Type", "Watch"],
     ],

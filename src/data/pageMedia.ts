@@ -42,11 +42,13 @@ function photoOfView(view: Pick<CutoutView, "id" | "source">): string | null {
 }
 
 /** The photos of the piece its opening already shows (its photo, or the photos its cut-out views were made from). */
-export function openingSources(piece: Pick<Piece, "cover" | "gallery">, opening: { mode: string; views: Pick<CutoutView, "id" | "source">[] }): Set<string> {
+export function openingSources(piece: Pick<Piece, "cover" | "gallery">, opening: { mode: string; views: Pick<CutoutView, "id" | "source" | "same">[] }): Set<string> {
   const all = [piece.cover, ...piece.gallery].filter((m) => m.src && m.type !== "video");
   if (opening.mode === "photo") return new Set(piece.cover.src ? [piece.cover.src] : []);
   const out = new Set<string>();
   for (const view of opening.views) {
+    // A cut-out whose photo on black is the same picture (the two watches, 07/12/2026).
+    if (view.same) for (const m of all) if (mediaKey(m.src) === view.same) out.add(m.src);
     const photo = photoOfView(view);
     if (!photo) continue;
     for (const m of all) if (fileBase(m.src) === photo || SAME_PHOTO[mediaKey(m.src)] === photo) out.add(m.src);
@@ -109,7 +111,7 @@ export function sameViewsOf(slug: string): string[][] {
 
 export function pieceMediaOf(
   piece: Piece,
-  { raw, box, part, opening, ordered = false }: { raw?: Piece; box?: { images: MediaItem[] }; part?: { piece: Piece; photos: string[] | "all" } | null; opening: { mode: string; views: Pick<CutoutView, "id" | "source">[] }; ordered?: boolean },
+  { raw, box, part, opening, ordered = false }: { raw?: Piece; box?: { images: MediaItem[] }; part?: { piece: Piece; photos: string[] | "all" } | null; opening: { mode: string; views: Pick<CutoutView, "id" | "source" | "same">[] }; ordered?: boolean },
 ): { film: { source?: string; files: string[] } | null; partPhotos: MediaItem[]; angles: MediaItem[]; worn: MediaItem[] } {
   const feature = featureFilmOf(piece.slug);
   const reveal = resolveReveal(piece.slug, piece.atelier);

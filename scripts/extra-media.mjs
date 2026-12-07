@@ -18,7 +18,8 @@
  * A photo on black of a whole jewel is framed on it (the black around it trimmed, an even margin kept, 4:5); a close-up
  * that fills its photo, a photo of a box, of a person or of a scene is kept whole (resized only: nothing cut away, never
  * an artwork of a piece or of a box).
- * Read on the external disk and in the WhatsApp folder of the Desktop (never modified), written for the web with their
+ * Read on the external disk, in the WhatsApp folder of the Desktop and in .local/ ("local:<path>": a file kept in the repository,
+ * never in Git) (never modified), written for the web with their
  * version in their name (no cache keeps an older one): public/media/extra/<key>/<name>.<v>.webp (1600 px on the long side)
  * and its copies .w160, .w640, .w1080 (src/lib/responsive.ts), listed in src/data/extra.generated.json. The originals never
  * go in Git.
@@ -171,8 +172,11 @@ const PIECES = {
   // The studio images sent the evening of 23/11/2026 (Pieces sans photo pro (IA)), whole: the first photo of their gallery
   // (their cutout, scripts/cutouts.mjs, opens their page).
   "kevin-schade-twisted-chain": [["studio", join(STUDIO, "kevin-schade-twisted-chain-studio-ia.jpg")]],
-  "radja-nainggolan-iced-watch": [["studio", join(STUDIO, "radja-nainggolan-iced-watch-studio-ia.jpg")]],
-  "tajon-buchanan-iced-watch": [["studio", join(STUDIO, "tajon-buchanan-iced-watch-studio-ia.jpg")]],
+  // The two watches only ever filmed on the wrist (07/12/2026, decision of Malik): the watch alone, its image made again by AI from
+  // the real photos and validated by Malik (.local/montres-ia-0712/, its 4K version on black), framed on it: their cover (the
+  // cards, the link previews) and the large copy of their opening; their cut-out (scripts/cutouts.mjs) is the same picture.
+  "radja-nainggolan-iced-watch": [["alone", "local:.local/montres-ia-0712/radja-nainggolan-montre-fond-noir-4k.jpg", "frame"]],
+  "tajon-buchanan-iced-watch": [["alone", "local:.local/montres-ia-0712/tajon-buchanan-montre-fond-noir-4k.jpg", "frame"]],
   "marcus-thuram-skeleton-watch": [["studio", join(STUDIO, "marcus-thuram-skeleton-watch-studio-ia.jpg")]],
   "tanguy-nianzou-fam-medallion": [["studio", join(STUDIO, "tanguy-nianzou-fam-medallion-studio-ia.jpg")]],
   // The L of Deniz Undav: no image made by AI any more (Yoni, 25/11/2026: it added metal and hid the flat L): its real photos.
@@ -182,7 +186,7 @@ const PIECES = {
 };
 
 const sourceOf = (file) =>
-  file.startsWith("wa:") ? join(WA, file.slice(3)) : file.startsWith("story:") ? join(STORIES, file.slice(6)) : file.startsWith("icloud:") ? join(ICLOUD, file.slice(7)) : join(YONI, file);
+  file.startsWith("local:") ? join(ROOT, file.slice(6)) : file.startsWith("wa:") ? join(WA, file.slice(3)) : file.startsWith("story:") ? join(STORIES, file.slice(6)) : file.startsWith("icloud:") ? join(ICLOUD, file.slice(7)) : join(YONI, file);
 
 /**
  * A photo adjusted (24/11/2026): { rotate } straightens it (degrees, clockwise; the corners filled with black, the photo kept

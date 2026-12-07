@@ -212,7 +212,9 @@ test("the studio photos first, the L cut out cleanly; Marcus Thuram with Kanye W
   const problems = watch(page);
   // Since 26/11/2026 (Yoni: « aucune image IA présentée comme une vraie pièce »): their real photo first, never their studio image
   // made by AI, in their cover, their gallery and their opening.
-  for (const slug of ["radja-nainggolan-iced-watch", "tajon-buchanan-iced-watch", "marcus-thuram-skeleton-watch", "tanguy-nianzou-fam-medallion", "malik-tillman-tm-pendant", "marcus-thuram-thorned-t-pendant"]) {
+  // (The watches of Radja Nainggolan and Tajon Buchanan, 07/12/2026: their image made again by AI from their real photos, validated
+  // by Malik, is the one exception: tests/montres0712.spec.ts.)
+  for (const slug of ["marcus-thuram-skeleton-watch", "tanguy-nianzou-fam-medallion", "malik-tillman-tm-pendant", "marcus-thuram-thorned-t-pendant"]) {
     const piece = cat.pieces.find((p) => p.slug === slug)!;
     expect(piece.cover.src, slug).not.toMatch(/studio/);
     expect(piece.gallery.some((m) => m.src.includes("/studio")), slug).toBe(false);

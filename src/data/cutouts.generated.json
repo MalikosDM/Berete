@@ -1229,20 +1229,21 @@
   ],
   "tajon-buchanan-iced-watch": [
    {
-    "id": "studio",
+    "id": "alone",
     "kind": "face",
-    "width": 1600,
-    "height": 2251,
+    "width": 1083,
+    "height": 1535,
     "widths": [
      480,
      960,
-     1600
+     1083
     ],
-    "version": "e875f8e5ec",
+    "version": "8ce2a8d407",
     "cut": null,
     "clean": true,
-    "source": "Dossiers icloud/00 Contexte Yoni/Pieces sans photo pro (IA)/tajon-buchanan-iced-watch-studio-ia.jpg",
-    "note": ""
+    "source": ".local/montres-ia-0712/tajon-buchanan-montre-detouree.png",
+    "note": "",
+    "same": "/media/extra/tajon-buchanan-iced-watch/alone"
    }
   ],
   "marcus-thuram-skeleton-watch": [
@@ -1284,20 +1285,21 @@
   ],
   "radja-nainggolan-iced-watch": [
    {
-    "id": "studio",
+    "id": "alone",
     "kind": "face",
-    "width": 1600,
-    "height": 2242,
+    "width": 1452,
+    "height": 1764,
     "widths": [
      480,
      960,
-     1600
+     1452
     ],
-    "version": "18e56864ea",
+    "version": "b20246a117",
     "cut": null,
     "clean": true,
-    "source": "Dossiers icloud/00 Contexte Yoni/Pieces sans photo pro (IA)/radja-nainggolan-iced-watch-studio-ia.jpg",
-    "note": ""
+    "source": ".local/montres-ia-0712/radja-nainggolan-montre-detouree.png",
+    "note": "",
+    "same": "/media/extra/radja-nainggolan-iced-watch/alone"
    }
   ],
   "kevin-schade-twisted-chain": [

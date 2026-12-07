@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { defaultCatalogue } from "../src/data/catalogue";
 import { publicCatalogue } from "../src/data/relations";
-import { cutoutSrc, isCutTop, resolveShowcase } from "../src/data/showcase";
+import { cutoutSrc, resolveShowcase } from "../src/data/showcase";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const OUT = join(ROOT, "src", "data", "thumbs.generated.json");
@@ -90,7 +90,7 @@ for (const piece of cat.pieces) {
       // (A cut-out holds its jewel alone: the boxes by hand are for the photos, their reflection and their floor.)
       box: round(await alphaBox(join(ROOT, "public", src))),
       // Its chain cut at the top of the image (27/11/2026): the card puts that border at its own top edge.
-      ...(isCutTop(v) ? { cut: "top" } : {}),
+      ...(v.cut?.includes("top") ? { cut: "top" } : {}),
     };
   } else {
     const c = piece.cover;

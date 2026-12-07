@@ -163,15 +163,15 @@ test("3. the first film of every page: its poster and the image it starts on are
   expect(wrong, info.project.name).toEqual([]);
 });
 
-test("4. the watches: Tajon Buchanan and Radja Nainggolan set in their world (6/12/2026), never a pasted rectangle", async ({ page }) => {
-  // (28/11/2026: a real photo in the fine frame of the page; 6/12/2026, Malik: no rectangle in the middle of the gears — Tajon's
-  // no clean cut-out possible: the photo on the wrist melting into the decor around the watch: tests/finitions0612.spec.ts.)
+test("4. the watches: Tajon Buchanan and Radja Nainggolan set in their world, never a pasted rectangle", async ({ page }) => {
+  // (28/11/2026: a real photo in the fine frame of the page; 6/12/2026, Malik: no rectangle in the middle of the gears; 7/12/2026
+  // afternoon: the watch alone, image made again by AI from the real photos and validated by Malik, cut out like every other piece,
+  // the photo of the wrist gone: tests/montres0712.spec.ts.)
   for (const slug of ["tajon-buchanan-iced-watch", "radja-nainggolan-iced-watch"]) {
     await open(page, slug);
     await expect(page.locator("[data-opening-framed]")).toHaveCount(0);
-    const wrist = page.locator("[data-opening-wrist]");
-    await expect(wrist).toBeVisible();
-    expect(await wrist.evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe("0px");
+    await expect(page.locator("[data-opening-wrist]")).toHaveCount(0);
+    await expect(page.locator("[data-piece-cover] [data-showcase] img").first()).toHaveAttribute("src", new RegExp("/media/cutouts/" + slug + "/alone-"));
   }
 });
 
