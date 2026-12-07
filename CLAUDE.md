@@ -170,6 +170,24 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « corrections du 07/12 au matin » (audit de Malik : 16 pages × 8 tailles, `~/Downloads/_audit-0712/`) — état au 07/12/2026
+- [x] **FAM 1 en 2560 et 4K** : l'univers « fam-family » (`FamilyBond.tsx`, `family-bond.css`) dépassait la mémoire de la carte graphique (un
+      SVG de 3416 px de côté dans un calque animé) et la pièce ne se dessinait plus : dessin resserré (cadres `LEGACY_VIEW` / `BOND_VIEW`), un
+      seul plan pour le dessin et la brume. Les 43 pièces publiées contrôlées en 2560 et 3840 (`tests/corrections0712.spec.ts` : la pièce
+      vue avec et sans son univers, mêmes pixels).
+- [x] **Montres de Radja et de Tajon** : la photo au poignet en plein cadre, fondue dans le décor (`scripts/wrist-openings.py`, transparence
+      seulement, couleurs jamais touchées), plus de halo de peau ; même part de l'écran de 1280 à 3840 et sur iPad (`WristOpeningView` :
+      hauteur 100 %, proportions du fichier).
+- [x] **T9** : l'évolution sans cadre vide (une étape sans photo est cachée ; « The T with a Rose-Gold Hand » = image de la story
+      `marcus-thuram/06` à 8 s, `FRAMES` de `scripts/messages-yoni-media.mjs` ; « The Original T » attend Yoni) ; Every Angle p08, p17, p10, p09.
+- [x] **N°14** : composition dans l'ordre de Yoni + la phrase VVS (6 langues), grille régulière (`EVEN_COMPOSITION` de `PiecePage.tsx`).
+      **SKP** : « DISCOVER THE MAKING OF » sur sa page seulement (`discoverTheMakingOf`), p60 plus jamais deux fois (`WornWith avoid`).
+      **The Art of Setting** : le sous-titre technique (`conventional`) sous le nom sur chaque carte. **Keita 05** : ceinture recadrée
+      (`tribute`), une photo large garde ses proportions dans The Art of Detail (`wide` de `MagazineGallery.tsx`).
+- Vérifié en ligne (commit f422c09) : `corrections0712` (ordinateur, iPhone) ; captures `~/Downloads/_verif-0712/` (1440, 2560, iPhone, iPad,
+      planches `planches/`, `.local/scripts/shots-0712.mjs`). Registre : COR-01 à COR-08 en fin de `docs/demandes-yoni.md`.
+- [ ] Yoni : une photo de « The Original T » ; une photo studio de chaque montre seule.
+
 ## Passe « tous les messages écrits de Yoni (34 documents) » — état au 07/12/2026
 - Sources : `.local/messages-yoni/` (`Y.rtf` à `Y copie 33.rtf`, réunis dans `TOUT-messages-yoni.txt`) et 5 points de Malik du 07/12.
       Registre : partie « Messages écrits de Yoni » en fin de `docs/demandes-yoni.md`. Captures en ligne :
@@ -197,7 +215,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       1280, 1440, 1920, 2560 et 3840 px, même part de l'écran (±12 %), entière, jamais sous le menu ni sous les mots.
 - Tests : `tests/messages-yoni.spec.ts`, `tests/fam-universe.spec.ts`, `tests/piece-scale.spec.ts` (ordinateur, iPhone) ; `contenus2711`,
       `accueil2811`, `capsules`, `coherence2411`, `corrections2711`, `retours2811` mis à jour.
-- [ ] Yoni : vidéo de la remise à Keita ; photos de « The Original T » et « The T with a Rose-Gold Hand » ; accord de Tanguy Nianzou
+- [ ] Yoni : vidéo de la remise à Keita ; photo de « The Original T » ; accord de Tanguy Nianzou
       (Cercle) ; vidéo du ballon de l'OKA qui tourne ; photo trois-quarts de l'AS ; la pièce de « Y copie 17 » ; le studio IA à 49 € (Y
       copie 3) ou non ; chiffres de la Safi Link confirmés ; relire les traductions.
 
