@@ -155,6 +155,10 @@ test("family-bond asked for less motion: nothing moves", async ({ browser, baseU
   });
   await silence(ctx);
   if (process.env.ACCESS_PASSWORD && baseURL) await ctx.request.post(new URL("/api/access", baseURL).href, { form: { password: process.env.ACCESS_PASSWORD, next: "/" }, maxRedirects: 0 });
+  // The short pass of the checks online (as tests/fixtures.ts), the real password never touched.
+  if (process.env.ACCESS_TEST_TOKEN && baseURL) {
+    await ctx.addCookies([{ name: "bj_test", value: process.env.ACCESS_TEST_TOKEN, url: new URL("/", baseURL).href, httpOnly: true, secure: baseURL.startsWith("https"), sameSite: "Lax" }]);
+  }
   const page = await ctx.newPage();
   await open(page);
   const anims = await page.evaluate(() =>
