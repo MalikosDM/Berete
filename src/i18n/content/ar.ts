@@ -278,6 +278,7 @@ const content: Record<string, string> = {
   "A round medallion in yellow gold, with a raised border of diamonds and a four-leaf clover paved at its centre. In the film, the centre turns under the finger.": "ميدالية مستديرة من الذهب الأصفر، بإطار بارز من الألماس، وفي وسطها برسيم رباعي الأوراق مكسو بالألماس. وفي الفيديو، يدور الوسط تحت الإصبع.",
   "Eljero Elia's clover medallion on black": "ميدالية البرسيم لإلييرو إيليا على خلفية سوداء",
   "Eljero Elia's clover medallion seen from the front": "ميدالية البرسيم لإلييرو إيليا من الأمام",
+  "The Safi Link carrying the jersey pendant of Noah Okafor, from the front": "The Safi Link تحمل قلادة القميص الخاصة بنوح أوكافور، من الأمام",
   "Close-up of the diamond border": "لقطة قريبة للإطار الماسي",
   "The border": "الإطار",
   "The medallion in profile": "الميدالية من الجانب",

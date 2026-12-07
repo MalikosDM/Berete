@@ -10,7 +10,7 @@ et son état :
 
 Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-yoni-100/planche-<page>.jpg`.
 
-**Compte** : 251 demandes — 225 FAIT, 8 EN COURS, 17 ATTEND YONI, 1 impossible (le 07/12 après-midi : les deux montres, image refaite en IA à partir des photos réelles, validée par Malik, hors compte, en fin de registre, captures en ligne dans `~/Downloads/_verif-0712-montres/` ; le 07/12 au matin : 8 corrections relevées par Malik, hors compte, en fin de registre, captures en ligne dans `~/Downloads/_verif-0712/` ; le 07/12 : les 34 documents écrits de Yoni et les 5 points de Malik, 45 lignes en fin de registre, captures en ligne dans `~/Downloads/_verif-messages-yoni/captures/`, planches `~/Downloads/_verif-messages-yoni/planche-<document>.jpg` ; ATE-09 fait ; le 06/12 : 3 finitions relevées par Malik, hors compte, en fin de registre ; mis à jour le 02/12 : retours de Yoni du 29/11 et brief « The Safe Link », 27 demandes ; le soir, relecture de Malik : le nom « The Safi Link » confirmé, VFB-05 et GKD-08 refaits ; leurs captures en ligne dans `~/Downloads/_verif-yoni-0212/en-ligne/`, planches `~/Downloads/_verif-yoni-0212/planche-<sujet>.jpg`).
+**Compte** : 251 demandes — 226 FAIT, 8 EN COURS, 16 ATTEND YONI, 1 impossible (le 07/12 au soir : JER-06 fait, et 7 points de Malik, hors compte, en fin de registre, captures en ligne dans `~/Downloads/_verif-0712-soir/` ; le 07/12 après-midi : les deux montres, image refaite en IA à partir des photos réelles, validée par Malik, hors compte, en fin de registre, captures en ligne dans `~/Downloads/_verif-0712-montres/` ; le 07/12 au matin : 8 corrections relevées par Malik, hors compte, en fin de registre, captures en ligne dans `~/Downloads/_verif-0712/` ; le 07/12 : les 34 documents écrits de Yoni et les 5 points de Malik, 45 lignes en fin de registre, captures en ligne dans `~/Downloads/_verif-messages-yoni/captures/`, planches `~/Downloads/_verif-messages-yoni/planche-<document>.jpg` ; ATE-09 fait ; le 06/12 : 3 finitions relevées par Malik, hors compte, en fin de registre ; mis à jour le 02/12 : retours de Yoni du 29/11 et brief « The Safe Link », 27 demandes ; le soir, relecture de Malik : le nom « The Safi Link » confirmé, VFB-05 et GKD-08 refaits ; leurs captures en ligne dans `~/Downloads/_verif-yoni-0212/en-ligne/`, planches `~/Downloads/_verif-yoni-0212/planche-<sujet>.jpg`).
 
 ## Ce qui attend (Yoni ou Malik)
 
@@ -18,7 +18,6 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 - **SAF-08** (ATTEND YONI) : une vraie vidéo du fermoir amovible (on l'ouvre, on accroche un pendentif) pour le détail 03
 - **SAF-11** (ATTEND YONI) : quelles pages pour « The Flower Link » et « The Butterfly Link » (aujourd'hui la BRT Flowers Chain et la Butterfly Chain)
 - **INT-15** (ATTEND YONI) : la « photo 2 » sans filigrane (photo-2-v2.jpeg) n'est jamais arrivée, et il faut l'accord du photographe : la photo actuelle est gardée
-- **JER-06** (ATTEND YONI) : aucun film de fabrication du maillot : pas de lien vers l'Atelier tant qu'il n'y en a pas
 - **T9-05 / T9-10** (ATTEND YONI) : l'évolution montre 4 des 5 T de Marcus ; il manque une photo de « The Original T » (caché tant qu'elle manque)
 - **KEI-05** (ATTEND YONI) : la vraie vidéo de la remise à Losene Keita (« keep the actual handover video at the bottom of the page »)
 - **FAM-13** (ATTEND YONI) : l'accord de Tanguy Nianzou pour mettre le FAM 1 dans The Berete Circle (rien n'y est en attendant)
@@ -436,7 +435,10 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-reveal-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-reveal-iphone.jpg`
 - **JER-06** — *date / source* : 26-27/11 (GENERAL § J.7) — *page* : Jersey, The Atelier
   - *mots de Yoni* : (résumé du prompt) « lien discret « WATCH THE MAKING OF ». »
-  - **État** : **ATTEND YONI** — aucun film de fabrication du maillot : pas de lien vers l'Atelier tant qu'il n'y en a pas
+  - **État** : **FAIT** (07/12 au soir) — « WATCH THE MAKING OF » discret en bas de la page, vers ses 4 étapes dans l'Atelier
+    (`/atelier?piece=noah-okafor-jersey-pendant`, la page s'ouvre sur elles) ; il n'existe toujours aucun film de sa fabrication
+    (32/v02 est le film de la remise) ; capture en ligne : `~/Downloads/_verif-0712-soir/apres/jersey-atelier-lien-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-atelier-lien-iphone.jpg`,
+    `~/Downloads/_verif-0712-soir/apres/atelier-jersey-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/atelier-jersey-iphone.jpg`
 - **JER-07** — *date / source* : 28/11 (R 28-11 § B7 ; album iCloud « Finish piece video T shirt ») — *page* : Jersey, film de « The Vision »
   - *mots de Yoni* : (résumé du prompt) « C'est le nouveau film de « The Vision Behind the Creation » sur la page du maillot d'Okafor … Original en meilleure qualité, avec une image d'attente claire qui montre la pièce. »
   - **État** : **FAIT** ; capture en ligne : `~/Downloads/_verif-yoni-100/captures/jer-vision-1440.jpg`, `~/Downloads/_verif-yoni-100/captures/jer-vision-iphone.jpg`
@@ -995,9 +997,10 @@ après de l'accueil : `~/Downloads/_verif-0712-accueil-atelier/planches/accueil-
   `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-a-iphone.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-1440.jpg`,
   `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-2560.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-ipad.jpg`,
   `~/Downloads/_verif-0712-accueil-atelier/apres/accueil-b-iphone.jpg`
-- **BUS-02** — le buste du pendentif maillot de Noah Okafor — **ATTEND** son nouveau buste (pas encore dans le dossier) : retiré des
-  bustes que l'admin peut choisir (8 bustes au lieu de 9) ; il reviendra dès que son image sera dans `.local/hero-bustes-0712/`
-  (`MUSEE_BUSTS` de `scripts/scene-media.mjs`, puis `node scripts/scene-media.mjs --only=busts`)
+- **BUS-02** — le buste du pendentif maillot de Noah Okafor — **FAIT** (07/12 au soir) — son buste refait
+  (`.local/hero-bustes-0712/bustes-detoures/noah-okafor-jersey-pendant.png`) se choisit de nouveau dans l'admin (9 bustes), fait comme
+  les autres (même détourage, même lumière, mêmes 4 tailles, vérifiées en ligne) ; il n'est pas dans le choix par défaut ; planche
+  `~/Downloads/_verif-0712-soir/planches/bustes-maillot-et-autres.jpg`
 - **ATE-16** — Atelier sur ordinateur, « The Art of Craftsmanship » : plus de petites photos en zigzag ni de vides noirs — **FAIT** — les
   4 chapitres sur deux rangées de deux, photo grande et texte juste à côté (dès 1 440 px ; dessous entre 1 024 et 1 439), dans un cadre
   plus large (1 600 px, 1 760 dès 1 920) ; textes mot pour mot ; iPhone et iPad inchangés ;
@@ -1021,3 +1024,49 @@ après de l'accueil : `~/Downloads/_verif-0712-accueil-atelier/planches/accueil-
   `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-1440.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-2560.jpg`,
   `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-ipad.jpg`, `~/Downloads/_verif-0712-accueil-atelier/apres/jersey-ouverture-iphone.jpg`,
   planches `~/Downloads/_verif-0712-accueil-atelier/planches/chaines-1440.jpg`, `~/Downloads/_verif-0712-accueil-atelier/planches/chaines-iphone.jpg`
+
+## Le 07/12 au soir : ajout de Malik au prompt « accueil bustes + atelier » (hors compte)
+
+Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0712.spec.ts` 12 réussis (ordinateur, iPhone),
+`tests/piece-scale.spec.ts` (les 43 pièces de 1280 à 3840 px), `tests/broken-media.spec.ts` (voir IMG-02). Captures :
+`~/Downloads/_verif-0712-soir/avant/` et `apres/`, planches `~/Downloads/_verif-0712-soir/planches/`.
+
+- **IMG-01** — la pièce invisible de Tulips on Tour (capture de Malik à 17 h 32, 1440) — **FAIT** — les fichiers de la pièce sont
+  intacts en ligne et la panne ne se reproduit pas (aucune mise à jour du site à cette heure-là, accès du site stable) ; deux
+  protections ajoutées : pendant une mise à jour, les photos de la version en ligne restent en place jusqu'à la fin
+  (`deploy/update.sh`), et une photo qui n'arrive pas est redemandée deux fois par la page (`src/lib/imageRetry.ts`)
+- **IMG-02** — passage automatique en ligne, jusqu'en bas de chaque page : les 43 pièces, l'accueil, l'Atelier, les 12 sertis, The
+  House, The Bespoke Journey, les écrins ; anglais et français ; ordinateur et iPhone (`tests/broken-media.spec.ts`) — **FAIT** —
+  trouvé avant correction : les copies 1080 de 3 gros plans n'existaient pas (404) : la ceinture de la Black Panther (tribute), les
+  lettres et les marquises de FAM 1 ; refaites, et leur script les fait maintenant seul ; les aperçus de liens de la Black Panther et
+  de SKP refaits. Après correction (commit 74bf3ee) : 20 lots réussis, plus aucune image ni vidéo cassée (aucune erreur 404, aucune
+  photo vide, aucun film en erreur)
+- **JER-09** — Noah Okafor — Jersey Pendant : un vrai univers (Y copie 19) — **FAIT** — le stade de nuit vu depuis la pelouse
+  (`.local/corrections-0712-soir/noah-okafor-jersey-univers-stade-21x9.jpg`) : le Nigeria en vert à gauche, la Suisse en rouge à
+  droite, le maillot posé sur le rond de lumière, à la même part de l'écran que les autres pièces ; l'image rehaussée par le haut
+  (ciel de nuit prolongé, sans recopier de projecteur : `scripts/universe-tall.py`) pour garder les deux lueurs à toutes les tailles ;
+  profondeur à la souris ; version iPhone recadrée sur le rond ; la chaîne sort proprement par le haut ; voile sombre seulement
+  derrière le titre, en bas à gauche ; `~/Downloads/_verif-0712-soir/apres/jersey-ouverture-1280.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-ouverture-1440.jpg`,
+  `~/Downloads/_verif-0712-soir/apres/jersey-ouverture-1920.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-ouverture-2560.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-ouverture-ipad.jpg`,
+  `~/Downloads/_verif-0712-soir/apres/jersey-ouverture-iphone.jpg`, planche `~/Downloads/_verif-0712-soir/planches/maillot-ouverture.jpg`
+- **JER-10** — la page du maillot relue contre Y copie 19 — **FAIT** — chiffres de la composition identiques (421.30 g, 495.333 ct,
+  24.114 ct, 131.61 × 108.57 mm, les tailles, la construction), les 8 détails, THE MOMENT OF REVEAL (le film entier de 49 s en
+  vertical, jamais lancé seul ni avec le son ; les deux photos côte à côte sur ordinateur, à faire glisser sur iPhone ; See More) ;
+  `~/Downloads/_verif-0712-soir/apres/jersey-composition-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-details-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-reveal-1440.jpg`,
+  `~/Downloads/_verif-0712-soir/apres/jersey-reveal-iphone.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-page-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-page-iphone.jpg`
+- **ELI-01** — Eljero Elia — Clover Medallion vu de face — **FAIT** — l'image refaite en IA à partir des vraies photos et des films,
+  validée par Malik (`.local/corrections-0712-soir/eljero-elia-medaillon-face-*`), prise telle quelle : dans l'ouverture (centrée,
+  même part de l'écran, dans le jardin du trèfle, ombre douce), sur sa carte et dans l'aperçu de lien ; les vraies photos restent
+  dans Every Angle ; `~/Downloads/_verif-0712-soir/apres/eljero-ouverture-1280.jpg`, `~/Downloads/_verif-0712-soir/apres/eljero-ouverture-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/eljero-ouverture-2560.jpg`,
+  `~/Downloads/_verif-0712-soir/apres/eljero-ouverture-iphone.jpg`, `~/Downloads/_verif-0712-soir/apres/eljero-carte-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/eljero-carte-iphone.jpg`,
+  planche `~/Downloads/_verif-0712-soir/planches/eljero.jpg`
+- **SAF-18** — page du maillot, détail « THE SAFI LINK » — **FAIT** — à la place de p03, trois vraies photos dans l'ordre : le lien seul
+  (`hd/the-safi-link/p02`, sur le noir du site), la chaîne accrochée au pendentif (`hd/noah-okafor-jersey-pendant/p06`, retirée
+  d'Every Angle, remplacée par l'écusson suisse p18), le collier fermé et porté (`hd/the-safi-link/p01`) ; côte à côte sur
+  ordinateur, à faire glisser sur iPhone, chacune s'ouvre en grand ; texte de Yoni inchangé ; `~/Downloads/_verif-0712-soir/apres/jersey-safi-1440.jpg`,
+  `~/Downloads/_verif-0712-soir/apres/jersey-safi-2560.jpg`, `~/Downloads/_verif-0712-soir/apres/jersey-safi-iphone.jpg`
+- **SAF-19** — page The Safi Link, « 03 — THE INTERCHANGEABLE CONNECTION » — **FAIT** — les trois mêmes photos dans le même ordre ;
+  aucune photo deux fois sur la page (test) ; **aucun vrai film du geste** dans ses fichiers (SAF-08 l'attend toujours : il passera
+  en premier) ; `~/Downloads/_verif-0712-soir/apres/safi-sequence-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/safi-sequence-2560.jpg`, `~/Downloads/_verif-0712-soir/apres/safi-sequence-iphone.jpg`,
+  planche `~/Downloads/_verif-0712-soir/planches/safi-link-sequence.jpg`
+

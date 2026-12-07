@@ -25,6 +25,9 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   (iPhone/WebKit : volume réel des vidéos à 0) et Chromium tourne avec `--mute-audio`. Tout nouveau test ou script garde ça.
 - Vérifier en local : `SITE_URL=http://localhost:3001 npm run build`, `npm run build:server`, `npm start`, puis
   `npm run verify` (sans `SITE_URL`, les aperçus de liens n'ont pas d'image et leur test échoue).
+- **Depuis le 07/12/2026 (Malik), une vérification ne compte que faite EN LIGNE** (beretejewellers.com avec le pass de test) ; le build
+  local ne sert qu'à essayer. Images et vidéos cassées : `tests/broken-media.spec.ts` en ligne (toutes les pages, EN et FR, ordinateur
+  et iPhone, jusqu'en bas de chaque page).
 
 ## Règles non négociables
 - Couleurs : noir #0A0A0A, blanc #FFFFFF / #F4F2EF, accent unique **or rose métallique** (#9C5B4F → #E8B4A0 → #B76E79)
@@ -170,6 +173,31 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « ajout du 07/12 au soir » (maillot dans son stade, Eljero de face, The Safi Link en trois photos, images cassées) — état au 07/12/2026
+- [x] **Images cassées en ligne** : la pièce invisible de Tulips (capture de Malik, 17 h 32) ne se reproduit pas (fichiers intacts, pas de
+      mise à jour à cette heure). Protections : `deploy/update.sh` garde les photos de la version en ligne pendant la construction
+      (liens durs dans `media-keep`, nettoyés après la bascule) ; `src/lib/imageRetry.ts` redemande deux fois une photo de `/media/` qui
+      n'arrive pas. Trouvé et corrigé : 3 copies 1080 manquantes (ceinture de la Black Panther, lettres et marquises de FAM 1 :
+      `messages-yoni-media.mjs` appelle maintenant `makeSizes()`). **Piège** : tout script qui crée des photos doit refaire leurs copies
+      `.w160/.w640/.w1080` (`npm run media:sizes`), sinon 404 en ligne. Passage complet : `tests/broken-media.spec.ts`.
+- [x] **Maillot d'Okafor, univers `okafor-stade`** (Y copie 19 ; image de Malik `.local/corrections-0712-soir/noah-okafor-jersey-univers-stade-21x9.jpg`) :
+      rehaussée par le haut (`tall: 1.6`, `scripts/universe-tall.py` : ciel de nuit prolongé par colonne, jamais de projecteur recopié),
+      version iPhone = recadrage sur le rond (`mobileRect`), profondeur (`npm run universes:depth -- --only=okafor-stade`) ; voile de
+      gauche plus léger pour cet univers seul (`index.css`) : le vert du Nigeria se voit, l'ombre reste derrière le titre. The Trophy Room
+      reste dans l'admin. « WATCH THE MAKING OF » en bas de sa page vers ses étapes dans l'Atelier (`MAKING_LINK_ONLY` de `PiecePage.tsx` ;
+      l'Atelier défile jusqu'à `[data-atelier-piece]`) : aucun film de sa fabrication. Son buste revient dans les choix de l'admin
+      (`MUSEE_BUSTS`, 9 bustes), pas dans le choix par défaut.
+- [x] **Eljero Elia** : vue de face refaite en IA à partir des vraies photos, validée par Malik (`.local/corrections-0712-soir/`) : détourage
+      `front` (`cut:` de `cutouts.mjs`), couverture, carte et aperçu de lien (`extra-media.mjs` « front ») ; vraies photos dans Every Angle.
+- [x] **The Safi Link, séquence de 3 photos** (`SAFI_SEQUENCE`, `sequence` d'un détail dans `src/data/magazine.ts`, rendu dans
+      `MagazineGallery.tsx`) : le lien seul (extra `clasp` = hd p02 sur le noir du site), la chaîne accrochée (maillot p06), le collier
+      porté (hd p01) ; détail « THE SAFI LINK » du maillot et « 03 — The Interchangeable Connection » de sa page. Every Angle du maillot :
+      p18 remplace p06.
+- Vérifié en ligne (commits e0efd24, 74bf3ee) : `soir0712` 12 réussis (ordinateur, iPhone), `piece-scale` (43 pièces, 1280 à 3840),
+      `broken-media`. Captures `~/Downloads/_verif-0712-soir/{avant,apres,planches}` (`.local/scripts/shots-0712-soir.mjs`,
+      `.local/scripts/planche-0712-soir.py`). Registre : IMG-01, IMG-02, JER-09, JER-10, ELI-01, SAF-18, SAF-19 ; JER-06 et BUS-02 faits.
+- [ ] Yoni : un film de la fabrication du maillot ; le film du fermoir de The Safi Link (il passera en tête de la séquence).
+
 ## Passe « accueil (les bustes), Atelier sur ordinateur, chaînes qui montent » (demande de Malik, 07/12 au soir) — état au 07/12/2026
 - [x] **Bustes de l'accueil refaits en IA à partir des photos de Yoni, validés par Malik le 07/12** (`.local/hero-bustes-0712/` : 8
       détourages 1529 × 2048 et leurs versions 4K sur fond blanc, jamais dans Git). `scripts/musee-busts.py` (appelé par
@@ -177,8 +205,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       blanc (plus de liseré), le velours seul éclairé du dessus et assombri vers le bas (le bijou jamais touché), pied du buste en bas du
       fichier, 320 à 1 280 px. Taille de chaque buste d'après la lampe au-dessus de son socle (`LAMP`, `BUST_RATIO`), centre = 1,45 fois
       ceux de devant (`LARGER`) ; ombre de contact à la largeur du pied (`footW`, `.musee-shadow`) ; le rai de lumière CSS (`.musee-beam`,
-      les rectangles clairs) retiré ; profondeur = luminosité seule. **Maillot d'Okafor retiré des bustes** (son nouveau buste n'est pas
-      prêt) : `MUSEE_BUSTS` en a 8 ; un choix de l'admin qui le contenait reprend la pièce par défaut (`cleanMusee`).
+      les rectangles clairs) retiré ; profondeur = luminosité seule. Maillot d'Okafor retiré des bustes puis **revenu le soir même**
+      (son buste refait : 9 bustes au choix).
 - [x] **Atelier sur ordinateur** (iPhone et iPad inchangés) : cadre large `wrap-wide` (`src/index.css` : `wrap` jusqu'à 1 279 px, 1 600 px
       dès 1 280, 1 760 dès 1 920) pour l'ouverture, Beyond the Expected, les chapitres, les mécanismes, The Art of Setting et les films.
       « The Art of Craftsmanship » (`AtelierChapters.tsx`) : deux rangées de deux, texte à côté de la photo dès 1 440 px. « Engineering
@@ -200,7 +228,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Registre : BUS-01, BUS-02, ATE-16 à 18, JER-08 en fin de `docs/demandes-yoni.md`. Captures : `~/Downloads/_verif-0712-accueil-atelier/`
       (`avant/`, `apres/`, `planches/` : accueil avant / après, Atelier avant / après, `chaines-1440.jpg`, `chaines-iphone.jpg` ;
       `.local/scripts/shots-accueil-atelier.mjs`, `shots-chaines.mjs`, `planche-accueil-atelier.py`).
-- [ ] Yoni : le nouveau buste du maillot d'Okafor ; une vidéo du couvercle d'une bague qui se lève (Inter ou VfB).
+- [ ] Yoni : une vidéo du couvercle d'une bague qui se lève (Inter ou VfB).
 
 ## Passe « les deux montres : image refaite en IA » (décision de Malik, 07/12 après-midi) — état au 07/12/2026
 - [x] **Montres de Radja Nainggolan et de Tajon Buchanan** : Malik refuse la photo au poignet fondue dans le décor (bras tatoué, manche,

@@ -1296,6 +1296,9 @@ const SITE_PIECES: Piece[] = [
       safeLinkCrop("contrast"),
       extra("the-safi-link", "side", at("The Safi Link on a black bust, from the side")),
       yoni("the-safi-link", "p01", { ...at("The Safi Link worn, seen from behind"), onBlack: false }),
+      // (07/12/2026: its worn photo p01 now closes the sequence of its connection, beside detail 03; « SEE MORE » keeps a real photo
+      // not shown elsewhere on its page: the necklace whole, carrying the jersey pendant of Noah Okafor.)
+      yoni("noah-okafor-jersey-pendant", "p20", at("The Safi Link carrying the jersey pendant of Noah Okafor, from the front")),
     ],
   }),
   piece({

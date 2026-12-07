@@ -61,8 +61,13 @@ async function sequenceOf(page: Page) {
   return imgs.evaluateAll((els) => els.map((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src));
 }
 
-/** Every photo of the content of the page ("folder/file"), the menu, the foot and the universe left out. */
+/** Every photo of the content of the page ("folder/file"), See More opened; the menu, the foot and the universe left out. */
 async function pagePhotos(page: Page) {
+  for (const more of await page.locator("[data-angle-more]").all()) {
+    await more.scrollIntoViewIfNeeded();
+    await more.click();
+  }
+  await scrollAll(page);
   const srcs = await page.locator("article[data-piece] img").evaluateAll((els) =>
     els
       .filter((e) => !e.closest(".universe, [data-piece-cover], [data-worn-with], [data-similar], [data-piece-nav]"))
@@ -103,7 +108,8 @@ test("1. the jersey pendant in its night stadium, its Safi Link in three photos,
   const photos = await pagePhotos(page);
   const twice = photos.filter((k, i) => photos.indexOf(k) !== i);
   expect(twice, "photos shown twice: " + twice.join(", ")).toEqual([]);
-  expect(photos).not.toContain(JERSEY + "/p03");
+  const detailPhotos = (await page.locator("[data-magazine-block] img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src))).map(photoKey);
+  expect(detailPhotos).not.toContain(JERSEY + "/p03");
   // « Watch the Making Of »: discreet, toward its steps in The Atelier.
   const making = page.locator("[data-enter-atelier-link]");
   await expect(making).toHaveAttribute("href", "/atelier?piece=" + JERSEY);
@@ -155,7 +161,13 @@ test("3. The Safi Link: « 03 — The Interchangeable Connection » in the same 
   const seq = (await sequenceOf(page)).map(photoKey);
   expect(seq).toEqual(["the-safi-link/clasp", JERSEY + "/p06", "the-safi-link/p01"]);
   await expect(page.locator("[data-detail-sequence]").locator("xpath=ancestor::li[1]")).toContainText(/Interchangeable/i);
+  // « SEE MORE » kept (Yoni's brief): its worn photo moved into the sequence, the necklace carrying the jersey pendant instead.
+  await expect(page.locator("[data-piece-section='angles'] [data-angle-more]")).toBeVisible();
   const photos = await pagePhotos(page);
   const twice = photos.filter((k, i) => photos.indexOf(k) !== i);
   expect(twice, "photos shown twice: " + twice.join(", ")).toEqual([]);
+  expect(photos).toContain(JERSEY + "/p20");
+  // The card toward the jersey pendant never shows a photo of the page again.
+  const card = (await page.locator("[data-worn-with] img").first().evaluate((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src));
+  expect(photos).not.toContain(photoKey(card));
 });

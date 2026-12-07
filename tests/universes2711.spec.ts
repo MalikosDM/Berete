@@ -23,6 +23,8 @@ const WORLDS = [{ slug: "noah-okafor-octagon-pendant", preset: "octagon-gallery"
 
 async function enter(ctx: BrowserContext, baseURL: string | undefined) {
   await silence(ctx);
+  // Online with the short test pass (tests/fixtures.ts does the same for its own pages).
+  if (process.env.ACCESS_TEST_TOKEN && baseURL) await ctx.addCookies([{ name: "bj_test", value: process.env.ACCESS_TEST_TOKEN, url: new URL("/", baseURL).href, httpOnly: true, secure: baseURL.startsWith("https"), sameSite: "Lax" }]);
   if (process.env.ACCESS_PASSWORD && baseURL) await ctx.request.post(new URL("/api/access", baseURL).href, { form: { password: process.env.ACCESS_PASSWORD, next: "/" }, maxRedirects: 0 });
 }
 
@@ -150,14 +152,16 @@ for (const w of WORLDS) {
   });
 }
 
+// (The Trophy Room and its plinth were the world of the jersey pendant until 07/12/2026 in the evening; no published piece has it
+// now: the depth is read on The Octagon Gallery, its far arches the other way, without a plinth.)
 test("the depth: the planes answer the mouse, the far ones the other way, the plinth with the jewel", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "a mouse: computers only");
-  await open(page, "noah-okafor-jersey-pendant");
+  await open(page, "noah-okafor-octagon-pendant");
   await expect(page.locator("article[data-piece]")).toHaveAttribute("data-depth", "scene");
   const read = () =>
     page.evaluate(() => {
       const far = document.querySelector<HTMLElement>('.s-plane[data-plane="far"]')!.style.translate;
-      const near = document.querySelector<HTMLElement>(".s-near")!.style.translate;
+      const near = document.querySelector<HTMLElement>(".s-near")?.style.translate ?? "";
       const cover = new DOMMatrix(getComputedStyle(document.querySelector("[data-piece-cover]")!).transform);
       return { far: parseFloat(far) || 0, near: parseFloat(near) || 0, cover: cover.m41 };
     });
@@ -176,7 +180,7 @@ test("the depth: the planes answer the mouse, the far ones the other way, the pl
   const moved = await read();
   // The pointer at the top left: the jewel and its plinth move to the left together, the room a little to the right.
   expect(moved.cover).toBeLessThan(-4);
-  expect(Math.abs(moved.near - moved.cover)).toBeLessThan(0.5);
+  if (await page.locator(".s-near").count()) expect(Math.abs(moved.near - moved.cover)).toBeLessThan(0.5);
   expect(moved.far).toBeGreaterThan(0);
 });
 

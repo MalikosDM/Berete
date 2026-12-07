@@ -278,6 +278,7 @@ const content: Record<string, string> = {
   "A round medallion in yellow gold, with a raised border of diamonds and a four-leaf clover paved at its centre. In the film, the centre turns under the finger.": "Un médaillon rond en or jaune, bordé de diamants en relief, un trèfle à quatre feuilles pavé en son centre. Dans la vidéo, le centre tourne sous le doigt.",
   "Eljero Elia's clover medallion on black": "Le médaillon trèfle d’Eljero Elia sur fond noir",
   "Eljero Elia's clover medallion seen from the front": "Le médaillon trèfle d’Eljero Elia vu de face",
+  "The Safi Link carrying the jersey pendant of Noah Okafor, from the front": "The Safi Link portant le pendentif maillot de Noah Okafor, de face",
   "Close-up of the diamond border": "Gros plan sur la bordure de diamants",
   "The border": "La bordure",
   "The medallion in profile": "Le médaillon de profil",

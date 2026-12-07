@@ -66,7 +66,8 @@ async function details(page: Page, key: string) {
     const b = shown.nth(i);
     expect(norm((await b.locator("h3").textContent()) ?? "")).toBe(norm(title!));
     expect(norm((await b.locator("[data-magazine-text] p").textContent()) ?? "")).toBe(norm(words.join("\n")));
-    await expect(b.locator("[data-magazine-photo] img, [data-magazine-photo] video").first()).toBeVisible();
+    // (A detail told in several photos, the Safi Link since 07/12/2026: its first photo.)
+    await expect(b.locator("[data-magazine-photo] img, [data-magazine-photo] video, [data-sequence-step] img").first()).toBeVisible();
   }
 }
 
@@ -146,7 +147,7 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
     expect((await order(page)).slice(0, 7)).toEqual(["opening", "film", "angles", "composition", "details", "worn-with", "atelier"]);
   });
 
-  test("The jersey of Noah Okafor: the Trophy Room, its vision, its composition and notes, eight details, the Safi Link, the moment of reveal", async ({ page }) => {
+  test("The jersey of Noah Okafor: its night stadium, its vision, its composition and notes, eight details, the Safi Link, the moment of reveal", async ({ page }) => {
     await open(page, PIECES.jersey);
     await vision(page, "jersey-vision");
     // (7/12/2026) « Keep this section minimal » (Y copie 19): the notes of his earlier list (Y copie 16) are gone.

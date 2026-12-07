@@ -235,6 +235,8 @@ export default function PiecePage() {
   const mag = magazineOf(piece, own, galleryItems, { lang: locale, ordered, sameViews: sameViewsOf(piece.slug), extra });
   const topStory = mag.story;
   const detailSrcs = new Set(mag.blocks.flatMap((b) => [b.item.src, ...(b.sequence ?? []).map((m) => m.src)]));
+  // Every photo of its page (its galleries and the photos beside its details): a card toward another piece never repeats one.
+  const pageSrcs = new Set([...galleryItems.map((m) => m.src), ...detailSrcs, ...mag.blocks.flatMap((b) => (b.inset ? [b.inset.src] : []))]);
   // Its sentence under the title, unless its story already says it (the last words of the Dragon Ball pendant): once.
   const storyTexts = storyBlocks(piece.story).map((b) => b.text.trim());
   const line = piece.line && !storyTexts.some((x) => x.includes(piece.line.trim().replace(/[.!]+$/, ""))) ? piece.line : "";
@@ -295,7 +297,7 @@ export default function PiecePage() {
                 <p className="font-display text-[1.625rem] leading-snug font-light italic text-white [text-wrap:balance] lg:text-[1.875rem]">{tc(VISION_QUOTE[piece.slug]!)}</p>
               </blockquote>
             ) : null}
-            {order.includes("worn-with") || order.includes("beyond-pendant") ? null : <WornWith slug={piece.slug} />}
+            {order.includes("worn-with") || order.includes("beyond-pendant") ? null : <WornWith slug={piece.slug} shown={pageSrcs} />}
           </div>
         </div>
       </section>
@@ -323,7 +325,7 @@ export default function PiecePage() {
     // The chain it is worn on (« Discover the Cuban Chain »: Worn on / The Two-Tone Baguette Cuban / Enter the World).
     "worn-with": wornWith(piece.slug) ? (
       <section aria-label={piece.slug === "noah-okafor-oka-pendant" ? t.piece.cubanSection : t.piece.wornOn} data-piece-section="worn-with" className="wrap border-t border-white/10 py-12 lg:py-14">
-        <WornWith slug={piece.slug} name={WORN_ON_NAME[piece.slug]} />
+        <WornWith slug={piece.slug} name={WORN_ON_NAME[piece.slug]} shown={pageSrcs} />
       </section>
     ) : null,
     // 5. Composition & Craftsmanship: only the lines that are filled (the weight of the gold, the carats... come from Yoni, piece
@@ -744,7 +746,7 @@ function StoryText({ blocks, lead = "", closing = false }: { blocks: StoryBlock[
 }
 
 /** The piece worn with this one (the Butterfly pendant and its chain): a card that leads to it. */
-function WornWith({ slug, name, avoid = [] }: { slug: string; name?: string; avoid?: readonly string[] }) {
+function WornWith({ slug, name, avoid = [], shown }: { slug: string; name?: string; avoid?: readonly string[]; shown?: ReadonlySet<string> }) {
   const { t } = useI18n();
   const tc = useContentText();
   const cat = useCatalogue();
@@ -752,7 +754,8 @@ function WornWith({ slug, name, avoid = [] }: { slug: string; name?: string; avo
   const other = pair ? cat.pieces.find((p) => p.slug === pair.slug) : undefined;
   if (!pair || !other) return null;
   // Its photo: its cover, or the first of its photos not already shown beside it (never the same photo twice on a page).
-  const photo = [other.cover, ...other.gallery].find((m) => m.type === "image" && !avoid.includes(fileBase(m.src))) ?? other.cover;
+  // (`shown`: every photo of the page, by its address: the Safi Link shows the jersey pendant on its chain in its See More.)
+  const photo = [other.cover, ...other.gallery].find((m) => m.type === "image" && !avoid.includes(fileBase(m.src)) && !shown?.has(m.src)) ?? other.cover;
   return (
     <Link to={"/pieces/" + other.slug} data-worn-with={other.slug} className={"group flex max-w-xl " + (name ? "" : "mt-10 ") + " items-center gap-5 border border-white/15 bg-ink/60 p-4 transition-colors duration-500 hover:border-rose-light"}>
       <span className="relative block aspect-[4/5] w-24 shrink-0 overflow-hidden bg-ink sm:w-28">
