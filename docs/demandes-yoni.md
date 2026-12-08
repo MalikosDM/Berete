@@ -1070,3 +1070,11 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
   en premier) ; `~/Downloads/_verif-0712-soir/apres/safi-sequence-1440.jpg`, `~/Downloads/_verif-0712-soir/apres/safi-sequence-2560.jpg`, `~/Downloads/_verif-0712-soir/apres/safi-sequence-iphone.jpg`,
   planche `~/Downloads/_verif-0712-soir/planches/safi-link-sequence.jpg`
 
+## L'accueil : les bustes ne bougent plus avec la souris, 08/12 (demande de Malik) — hors compte
+
+- **BUS-03** — accueil, l'ouverture (le musée) — **FAIT** (08/12) — quand la souris bougeait, chaque buste glissait sur son socle (jusqu'à
+  16 px entre la souris tout à gauche et tout à droite, mesuré en ligne avant le changement) : l'effet de profondeur à la souris est
+  retiré, la salle et les bustes ne bougent plus du tout ; versions A et B, ordinateur, iPad, iPhone ; la bulle au survol, le lien de
+  chaque buste et les deux touchers sur téléphone inchangés. Test `tests/bustes0812.spec.ts` (place de chaque buste souris à gauche puis
+  à droite, écart < 0,5 px ; 1440, 2560, iPad ; iPhone) réussi en ligne ; captures `~/Downloads/_verif-0812/{avant,apres}/<version>-<taille>-souris-{gauche,droite}.jpg`,
+  planches `~/Downloads/_verif-0812/planches/{a,b}-{1440,2560,ipad}.jpg` (les deux captures superposées : dédoublé avant, net après)

@@ -173,6 +173,13 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « les bustes ne bougent plus avec la souris » (demande de Malik, 08/12) — état au 08/12/2026
+- [x] **Accueil** (`MuseumHero.tsx`, `.musee-world` / `.musee-bust` de `src/index.css`) : plus aucun effet de profondeur à la souris (les
+      bustes glissaient sur leurs socles) ; la salle et les bustes sont immobiles, versions A et B, ordinateur, iPad, iPhone ; bulle,
+      liens et deux touchers inchangés. Vérifié en ligne (commit 57c56d4) : `tests/bustes0812.spec.ts` (ordinateur 1440, 2560, iPad ;
+      iPhone) et le musée de `yoni0212`, `appel2811` ; captures et planches `~/Downloads/_verif-0812/` (`.local/scripts/planche-0812.py`).
+      Registre : BUS-03.
+
 ## Passe « ajout du 07/12 au soir » (maillot dans son stade, Eljero de face, The Safi Link en trois photos, images cassées) — état au 07/12/2026
 - [x] **Images cassées en ligne** : la pièce invisible de Tulips (capture de Malik, 17 h 32) ne se reproduit pas (fichiers intacts, pas de
       mise à jour à cette heure). Protections : `deploy/update.sh` garde les photos de la version en ligne pendant la construction
