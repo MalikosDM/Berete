@@ -20,8 +20,8 @@ import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
  *      case in the room (2/12/2026), under its spot, its contact shadow and a discreet reflection, the six busts around it.
  * The server writes the version in the page (server/pages.ts: data-musee-version, its room): it never changes under the eyes.
  * Each bust is a link to its piece: on a computer a small bubble over it on hover (the image of its universe, its name), a click
- * enters its world; on a phone a first touch opens the bubble, a second the piece. A very light depth follows the mouse (the busts
- * in front a little more than those behind); nothing moves with reduced motion.
+ * enters its world; on a phone a first touch opens the bubble, a second the piece. (08/12/2026, Malik) Nothing follows the mouse
+ * any more: the busts slid on their plinths with it; each stays exactly on its plinth, the room still.
  * Computers: the part of the room that matters (the stage: every bust whole, the floor under them for the signature) contained in
  * the screen under the menu, the rest of the room around it. Phones: the room as high as the screen, the middle of the room in the
  * middle (the Safi Link or the trunk, the two busts behind it whole), the others a light swipe away.
@@ -36,8 +36,6 @@ const STAGE = { x: 0.27, y: 0.125, w: 0.46, h: 0.65 };
  */
 const WORLD_WIDE = 1.95;
 const WORLD_UPRIGHT = 4.7;
-/** The depth of the mouse, in pixels, by the depth of the plinth (the central one, front, middle, back). */
-const DEPTH_PX: Record<number, number> = { [-1]: 8, 0: 7, 1: 4.5, 2: 2.5 };
 
 /** The version written by the server in the page (the pre-render: A). */
 function versionInPage(): MuseeVersion | null {
@@ -116,32 +114,6 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
       s.removeEventListener("touchstart", touched);
       s.removeEventListener("wheel", touched);
       window.removeEventListener("load", centre);
-    };
-  }, []);
-
-  // The light depth under the mouse (computers, never with reduced motion), stopped when the opening leaves the screen.
-  useEffect(() => {
-    const frame = frameRef.current;
-    const stage = stageRef.current;
-    if (!frame || !stage || !window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let raf = 0;
-    let mx = 0;
-    let my = 0;
-    const apply = () => {
-      raf = 0;
-      stage.style.setProperty("--mx", mx.toFixed(3));
-      stage.style.setProperty("--my", my.toFixed(3));
-    };
-    const onMove = (e: PointerEvent) => {
-      const r = frame.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      my = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(apply);
-    };
-    frame.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      frame.removeEventListener("pointermove", onMove);
-      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -234,7 +206,6 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                   bottom: (1 - plinth.y) * 100 + "%",
                   width: w * 100 + "%",
                   aspectRatio: 1 / bust.ratio,
-                  "--d": DEPTH_PX[plinth.depth] + "px",
                   "--foot": bust.footW,
                   zIndex: 3 - plinth.depth,
                 } as CSSProperties;

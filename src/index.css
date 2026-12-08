@@ -3474,8 +3474,8 @@ html[lang="ar"] [data-piece] [data-u-title] {
  * The opening of the home page as a museum (src/components/MuseumHero.tsx, call of 28/11/2026): the stage (the part of the room
  * that matters, --sr its proportions) contained in the room under the menu on a computer, the room around it; on a screen held
  * upright, the room as high as the screen, scrolled sideways (the trunk in the middle first). Each bust in its layer: its contact
- * shadow on the plinth, the haze of its spot over it, a very light depth under the mouse (by its depth), the busts behind a little
- * softer and darker, as photographed in the same room.
+ * shadow on the plinth, the busts behind a little softer and darker, as photographed in the same room. (08/12/2026) Nothing follows
+ * the mouse: a bust never leaves its plinth.
  */
 .musee-frame {
   container-type: size;
@@ -3494,7 +3494,6 @@ html[lang="ar"] [data-piece] [data-u-title] {
 }
 .musee-world {
   position: absolute;
-  translate: calc(var(--mx, 0) * -1.5px) calc(var(--my, 0) * -1px);
 }
 .musee-decor {
   position: absolute;
@@ -3506,7 +3505,6 @@ html[lang="ar"] [data-piece] [data-u-title] {
 .musee-bust {
   position: absolute;
   display: block;
-  translate: calc(var(--mx, 0) * var(--d)) calc(var(--my, 0) * var(--d) * 0.4);
   transition: filter 0.5s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -3566,10 +3564,6 @@ html[lang="ar"] [data-piece] [data-u-title] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .musee-bust,
-  .musee-world {
-    translate: none;
-  }
   .musee-bubble {
     animation: none;
   }
