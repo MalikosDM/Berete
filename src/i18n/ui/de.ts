@@ -427,6 +427,13 @@ export const de: Messages = {
     ctaTitle: "Erleben Sie, wie Ihre Kreation zum Leben erwacht.",
     ctaText: "Während der gesamten Entstehung erhalten Sie auf WhatsApp Fotos und Videos vom Fortschritt, Schritt für Schritt.",
     seeProcess: "Der Weg zum Unikat",
+    // The visit of the atelier (08/12/2026): its five stations, each a chapter at its own address.
+    tour: {
+      back: "Zurück zum Atelier",
+      previous: "Vorheriges Kapitel",
+      next: "Nächstes Kapitel",
+      stations: "Die Stationen des Ateliers",
+    },
   },
 
   boxes: {

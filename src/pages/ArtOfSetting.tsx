@@ -58,7 +58,7 @@ export function SettingsGallery({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   );
 }
 
-/** /atelier/art-of-setting and /atelier/art-of-setting/<technique>. */
+/** /atelier/art-of-setting/<technique> (the twelve together: the chapter « The Art of Setting » of the atelier). */
 export default function ArtOfSettingPage() {
   const { setting: slug } = useParams();
   const { t } = useI18n();
@@ -66,13 +66,8 @@ export default function ArtOfSettingPage() {
   const cat = useCatalogue();
   const raw = useRawCatalogue();
   const macro = useMacro();
-  if (!slug) {
-    return (
-      <div className="pt-24 lg:pt-28">
-        <SettingsGallery heading="h1" />
-      </div>
-    );
-  }
+  // (08/12/2026) The twelve are a chapter of the atelier now (/atelier/art-of-setting, src/pages/Atelier.tsx).
+  if (!slug) return <Navigate to="/atelier/art-of-setting" replace />;
   const setting = settingBySlug(slug);
   if (!setting) return <Navigate to="/atelier/art-of-setting" replace />;
   const m = macro(setting);

@@ -1,5 +1,5 @@
 // The step "The Original Vision" of every piece (src/components/MakingSteps.tsx; since 24/11/2026 in The Atelier,
-// /atelier?piece=<slug>, under the making-of of the piece that opens at once): the hand of Yoni drawing the piece
+// /atelier/making-of?piece=<slug>, under the making-of of the piece that opens at once): the hand of Yoni drawing the piece
 // (scripts/import-media.mjs, folder "Croquis main de Yoni (site)"), sharp on a computer and on a phone, never stretched,
 // light, loaded lazily; Dragon Ball keeps its first hand drawing. Screenshots go to verification/sketches/.
 import { mkdirSync } from "node:fs";
@@ -18,7 +18,7 @@ mkdirSync(DIR, { recursive: true });
 
 /** The steps of a piece in The Atelier: its making-of opens at once (when it has one), closed, its steps are there. */
 async function openSteps(page: Page, slug: string, prefix = "") {
-  await page.goto(prefix + "/atelier?piece=" + slug);
+  await page.goto(prefix + "/atelier/making-of?piece=" + slug);
   const piece = defaultCatalogue.pieces.find((p) => p.slug === slug)!;
   if (resolveAtelier(slug, piece.atelier) || completeMakingOf(slug, piece.atelier)) {
     const room = page.locator("[data-atelier-room]");

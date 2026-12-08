@@ -40,7 +40,7 @@ test("Butterfly: the film of the setting of its wings in its making-of; its trun
   const problems = watch(page);
   for (const lang of ["", "/fr"]) {
     // Its making-of in The Atelier since 24/11/2026: its film opens at once; closed, its steps are there.
-    await open(page, lang + "/atelier?piece=skp-the-butterfly-effect");
+    await open(page, lang + "/atelier/making-of?piece=skp-the-butterfly-effect");
     const room = page.locator("[data-atelier-room]");
     await expect(room).toBeVisible();
     // (Again until it is gone: the page may still be settling when it opens.)

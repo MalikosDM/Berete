@@ -60,7 +60,9 @@ function pages(prefix: string) {
       <Route path="players" element={<Players />} />
       <Route path="players/:slug" element={<OnePerAddress><PlayerPage /></OnePerAddress>} />
       <Route path="atelier" element={<Atelier />} />
-      <Route path="atelier/art-of-setting" element={<ArtOfSettingPage />} />
+      {/* (08/12/2026) The five stations of the atelier, each a chapter at its own address (src/data/atelierTour.ts); the twelve
+          techniques of The Art of Setting keep their pages. */}
+      <Route path="atelier/:chapter" element={<Atelier />} />
       <Route path="atelier/art-of-setting/:setting" element={<ArtOfSettingPage />} />
       <Route path="boxes" element={<Boxes />} />
       {/* The boxes have no page of their own: an old address (a box removed by Yoni) leads to the page of the trunks. */}

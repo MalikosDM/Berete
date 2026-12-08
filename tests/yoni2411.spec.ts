@@ -64,12 +64,14 @@ test("home: one photo of the Sirius trunk full screen, its signature in the blac
     // Full screen on a computer; on a screen held upright (27/11/2026) the photo fills the top under the header, the page goes on.
     // (28/11/2026: the museum, as high as the screen on a computer and on a phone.)
     expect(box.height).toBeGreaterThanOrEqual(view.height - 1);
-    // The signature on one line, small, on the floor of the photo, at its foot (24/11/2026: the photo whole under the header).
+    // The signature on the floor of the photo, at its foot (24/11/2026: the photo whole under the header). Bigger since 08/12/2026
+    // (Malik: too discreet): one line on a computer, two at most on a phone (tests/atelier0812.spec.ts).
     const line = (await page.locator("[data-home-tagline]").boundingBox())!;
-    expect(line.height).toBeLessThan(40);
+    expect(line.height).toBeLessThan(view.width < 640 ? 100 : 56);
     const img = (await page.locator("[data-home-photo-frame]").boundingBox())!;
     if (view.width >= view.height || img.height > view.height * 0.6) {
-      expect(line.y).toBeGreaterThan(img.y + img.height * 0.75);
+      // (On a phone the bigger title of 08/12/2026 takes two lines: it starts a little higher on the floor, never over a bust.)
+      expect(line.y).toBeGreaterThan(img.y + img.height * (view.width < 640 ? 0.7 : 0.75));
       expect(line.y + line.height).toBeLessThanOrEqual(img.y + img.height + 1);
     } else {
       // A phone (25/11/2026): the photo of the two cases is wider than high; its signature under it, on the black.
@@ -225,9 +227,9 @@ test("every piece: the same order; its film plays by itself, whole in the screen
   // The way to the making-of: The Atelier opens it at once, in its cinema window.
   await open(page, "/pieces/vfb-stuttgart-dfb-pokal-2025");
   await page.locator("[data-enter-atelier-link]").scrollIntoViewIfNeeded();
-  await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier?piece=vfb-stuttgart-dfb-pokal-2025");
+  await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier/making-of?piece=vfb-stuttgart-dfb-pokal-2025");
   await page.locator("[data-enter-atelier-link]").click();
-  await expect(page).toHaveURL(/\/atelier\?piece=vfb-stuttgart-dfb-pokal-2025/);
+  await expect(page).toHaveURL(/\/atelier\/making-of\?piece=vfb-stuttgart-dfb-pokal-2025/);
   await expect(page.locator("[role='dialog'] video").first()).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: shotPath(info, "yoni2411-atelier-making-of"), type: "jpeg", quality: 70 });

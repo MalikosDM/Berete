@@ -427,6 +427,13 @@ export const fr: Messages = {
     ctaTitle: "Assistez à la naissance de votre création.",
     ctaText: "Des photos et des vidéos de l’avancement vous sont envoyées sur WhatsApp, étape par étape, tout au long de la création.",
     seeProcess: "L’Expérience sur mesure",
+    // The visit of the atelier (08/12/2026): its five stations, each a chapter at its own address.
+    tour: {
+      back: "Retour à l’atelier",
+      previous: "Chapitre précédent",
+      next: "Chapitre suivant",
+      stations: "Les postes de l’atelier",
+    },
   },
 
   boxes: {

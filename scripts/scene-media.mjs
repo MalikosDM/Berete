@@ -275,5 +275,34 @@ if (want("atelier")) {
   console.log("  + public/media/pages/atelier");
 }
 
+/*
+ * The five stations of the atelier (08/12/2026, Malik: « on entre dans l'atelier »): the image of each, cut from the original at
+ * the place and the size where the entry zooms when it opens (src/data/atelier-stations.json): the band at the top of its chapter,
+ * and its small image in the list of a phone. 16:9, as sharp as the original allows.
+ */
+if ((want("atelier") || want("stations")) && existsSync(ATELIER_DECOR) && data.atelier) {
+  const stationsFile = join(ROOT, "src", "data", "atelier-stations.json");
+  const { stations } = JSON.parse(readFileSync(stationsFile, "utf8"));
+  const original = readFileSync(ATELIER_DECOR);
+  const vs = fingerprint(Buffer.concat([original, Buffer.from(JSON.stringify(stations.map((s) => s.zoom)))]));
+  const dir = join(OUT, "atelier");
+  clearOf(dir, "station-");
+  const { width, height } = await sharp(original).metadata();
+  const lifted = await sharp(original).linear(245 / 255, 10).png({ compressionLevel: 1 }).toBuffer();
+  const out = {};
+  for (const s of stations) {
+    const [cx, cy, k] = s.zoom;
+    const w = Math.round(width / k);
+    const h = Math.round((w * 9) / 16);
+    const left = Math.max(0, Math.min(width - w, Math.round(cx * width - w / 2)));
+    const top = Math.max(0, Math.min(height - h, Math.round(cy * height - h / 2)));
+    const cut = await sharp(lifted).extract({ left, top, width: w, height: h }).toBuffer();
+    const files = await encode(cut, dir, "station-" + s.key, [...new Set([480, 1280, Math.min(w, 2400)])].filter((x) => x <= w), vs, { quality: 80 });
+    out[s.key] = { ...files, width: w, height: h };
+    console.log("    station " + s.key + ": " + w + " × " + h);
+  }
+  data.atelier.stations = out;
+}
+
 await writeFile(DATA, JSON.stringify(data, null, 1) + "\n");
 console.log("  = src/data/scenes.generated.json");

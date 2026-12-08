@@ -24,7 +24,7 @@ async function open(page: Page, path: string) {
 const text = (page: Page) => page.locator("body").innerText();
 
 test("The Art of Setting: in the Atelier, the 12 techniques, each card a real macro, its name and its sentence, each with its own page", async ({ page }) => {
-  await open(page, "/atelier");
+  await open(page, "/atelier/art-of-setting");
   const gallery = page.locator("[data-art-of-setting]");
   await expect(gallery).toHaveCount(1);
   await expect(gallery.locator("[data-setting-card]")).toHaveCount(12);
@@ -141,7 +141,7 @@ test("T9: The Evolution of a Signature shows the T pendants of Marcus with their
 });
 
 test("The Atelier: BEYOND THE EXPECTED, his philosophy and the sentence of the house", async ({ page }) => {
-  await open(page, "/atelier");
+  await open(page, "/atelier/beyond-the-expected");
   const section = page.locator("[data-philosophy]");
   await section.scrollIntoViewIfNeeded();
   const main = (await section.textContent()) ?? "";

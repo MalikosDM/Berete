@@ -45,7 +45,7 @@ test.describe("Up next in the atelier", () => {
   test("the other making-of films beside the film, the closest first; one plays in the same room; Escape closes", async ({ page, isMobile }, info) => {
     await skipIntro(page);
     // The ruby T of Marcus Thuram: his T-Serpent first (the same person).
-    await page.goto("/atelier?piece=marcus-thuram-ruby-t-necklace", { waitUntil: "load" });
+    await page.goto("/atelier/making-of?piece=marcus-thuram-ruby-t-necklace", { waitUntil: "load" });
     const room = page.locator("[data-atelier-room]");
     await expect(room).toHaveAttribute("data-atelier-room", "marcus-thuram-ruby-t-necklace");
     const list = room.locator("[data-atelier-upnext]");
@@ -108,13 +108,13 @@ test.describe("Up next in the atelier", () => {
     // Escape closes the room; the page stays The Atelier.
     await page.keyboard.press("Escape");
     await expect(room).toHaveCount(0);
-    expect(new URL(page.url()).pathname).toBe("/atelier");
+    expect(new URL(page.url()).pathname).toBe("/atelier/making-of");
   });
 
   test("at the end of a film: Enter the World (its finished piece) and Next film (the first suggestion)", async ({ page }, info) => {
     await skipIntro(page);
     // The L pendant of Deniz Undav: a making-of without a film of the finished piece (its end comes at the end of the making-of).
-    await page.goto("/atelier?piece=deniz-undav-l-pendant", { waitUntil: "load" });
+    await page.goto("/atelier/making-of?piece=deniz-undav-l-pendant", { waitUntil: "load" });
     const room = page.locator("[data-atelier-room]");
     await expect(room).toHaveAttribute("data-atelier-room", "deniz-undav-l-pendant");
     const first = await room.locator("[data-atelier-upnext] button[data-upnext]").first().getAttribute("data-upnext");

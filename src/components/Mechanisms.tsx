@@ -56,8 +56,10 @@ function LiftingRing({ piece, trophy, closed, open }: { piece: Piece; trophy: st
  * No film shows the top of a ring being lifted (the films of Inter and VfB cut from the closed ring to the open one, looked at
  * frame by frame on 07/12/2026): the two rings keep their photos, closed then open (hover or touch).
  */
-export default function Mechanisms() {
+export default function Mechanisms({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   const { t } = useI18n();
+  // (08/12/2026) Its own chapter of the visit of the atelier (/atelier/engineering): its title is the title of the page.
+  const Title = heading;
   const cat = useCatalogue();
   const sphere = films["dragon-ball-sphere"];
   const dragon = cat.pieces.find((p) => p.slug === "kevin-schade-dragon-ball-pendant");
@@ -77,9 +79,9 @@ export default function Mechanisms() {
       <div className="wrap-wide py-24 lg:py-32">
         <Reveal>
           <p className="eyebrow">{t.atelier.engineering.eyebrow}</p>
-          <h2 id="engineering-title" className="title-caps tracking-[0.12em] mt-5 max-w-4xl t-title leading-[1.08] text-white [text-wrap:balance]">
+          <Title id="engineering-title" className="title-caps tracking-[0.12em] mt-5 max-w-4xl t-title leading-[1.08] text-white [text-wrap:balance]">
             {t.atelier.engineering.title}
-          </h2>
+          </Title>
           <p className="mt-6 max-w-2xl text-base text-bone">{t.atelier.engineering.lead}</p>
         </Reveal>
 

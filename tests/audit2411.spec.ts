@@ -123,7 +123,7 @@ test("4–5. The Berete Circle: one rule for every card; one name for each secti
 
 test("6–7. one style for the titles of section; « Your story, in diamonds » once; the photos of The Atelier sharp", async ({ page }) => {
   await skipIntro(page);
-  await page.goto("/atelier", { waitUntil: "load" });
+  await page.goto("/atelier/beyond-the-expected", { waitUntil: "load" });
   for (const h of await page.locator("main h2:visible").all()) expect(await h.evaluate((e) => getComputedStyle(e).textTransform), await h.innerText()).toBe("uppercase");
   await page.locator("[data-philosophy]").scrollIntoViewIfNeeded();
   await expect(page.locator("[data-philosophy] [data-quote]")).toBeVisible();
@@ -165,7 +165,7 @@ test("8–10. the cards: one format, « Enter the World → » on one line with 
 
 test("9. one button per card: the mechanisms (Enter the World), the press (the article, a photo on each)", async ({ page }) => {
   await skipIntro(page);
-  await page.goto("/atelier", { waitUntil: "load" });
+  await page.goto("/atelier/engineering", { waitUntil: "load" });
   for (const ring of await page.locator("[data-lifting-ring]").all()) await expect(ring.locator("[data-cta]")).toHaveCount(1);
   await expect(page.locator("main")).not.toContainText("Reveal the Secret");
   await page.goto("/press", { waitUntil: "load" });

@@ -149,7 +149,7 @@ test("the Dragon Ball pendant: its sphere turning in a circle on the home page; 
   await top.locator("[data-feature-sound]").click();
   // The making-of lives in The Atelier since 24/11/2026: a way there.
   await expect(page.locator("[data-making]:not([data-making-compact])")).toHaveCount(0);
-  await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier?piece=kevin-schade-dragon-ball-pendant");
+  await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier/making-of?piece=kevin-schade-dragon-ball-pendant");
   expect(problems.errors).toEqual([]);
 });
 
@@ -171,7 +171,7 @@ test("the cross of Malik Tillman that turns: the third mechanism of The Atelier 
     await expect(section.locator("[data-feature-fullscreen]")).toBeVisible();
     if (!lang) await page.screenshot({ path: shotPath(info, "yoni2311d-croix-mecanisme") });
   }
-  await open(page, "/fr/atelier");
+  await open(page, "/fr/atelier/engineering");
   const mechanisms = await page.locator("[data-engineering] [data-mechanism]").evaluateAll((els) => els.map((e) => e.getAttribute("data-mechanism")));
   expect(mechanisms).toEqual(["sphere", "lift", "cross"]);
   await expect(page.locator("[data-mechanism='cross']")).toContainText("La croix tournante");

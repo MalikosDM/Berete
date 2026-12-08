@@ -1,5 +1,5 @@
 // "Enter the Atelier" (src/components/AtelierRoom.tsx). Since 24/11/2026 (Yoni) the making-of lives in The Atelier only: the
-// page of a piece leads to /atelier?piece=<slug>, where its room opens at once (silent at first, with the sound, pause and
+// page of a piece leads to /atelier/making-of?piece=<slug>, where its room opens at once (silent at first, with the sound, pause and
 // the ways out: Escape, the back gesture), the photos of its steps waiting under it (src/components/MakingSteps.tsx); the
 // page The Atelier gathers the making-of of every published piece. Screenshots go to verification/atelier/.
 import { mkdirSync } from "node:fs";
@@ -52,12 +52,12 @@ for (const slug of PIECES) {
     await way.scrollIntoViewIfNeeded();
     await expect(way.locator("[data-enter-atelier-link]")).toHaveText(/Découvrir la fabrication dans l’Atelier/);
     const link = way.locator("[data-enter-atelier-link]");
-    await expect(link).toHaveAttribute("href", "/fr/atelier?piece=" + slug);
+    await expect(link).toHaveAttribute("href", "/fr/atelier/making-of?piece=" + slug);
     await page.waitForTimeout(600);
     await shot(page, slug + "-passage", info.project.name);
 
     await link.click();
-    await expect(page).toHaveURL(new RegExp("/fr/atelier\\?piece=" + slug + "$"));
+    await expect(page).toHaveURL(new RegExp("/fr/atelier\/making-of\\?piece=" + slug + "$"));
     const room = page.locator("[data-atelier-room]");
     await expect(room).toBeVisible();
     const video = room.locator("[data-atelier-video]");
@@ -81,7 +81,7 @@ for (const slug of PIECES) {
       await page.goBack();
       await expect(room).toHaveCount(0);
     } else await closeRoom(page);
-    expect(new URL(page.url()).pathname).toBe("/fr/atelier");
+    expect(new URL(page.url()).pathname).toBe("/fr/atelier/making-of");
     const steps = page.locator("#atelier-making-of [data-atelier-piece='" + slug + "']");
     await expect(steps).toBeVisible();
     await expect(steps.locator("[data-making-step]")).toHaveCount(stepsOf(slug).length);
@@ -92,7 +92,7 @@ for (const slug of PIECES) {
     await expect(room).toBeVisible();
     await room.locator("[data-atelier-close]:visible").click();
     await expect(room).toHaveCount(0);
-    expect(new URL(page.url()).pathname).toBe("/fr/atelier");
+    expect(new URL(page.url()).pathname).toBe("/fr/atelier/making-of");
     expect(problems.errors).toEqual([]);
   });
 }
@@ -100,7 +100,7 @@ for (const slug of PIECES) {
 test("after the making-of, The Finished Piece is offered (never started by itself, 2/12/2026), then the end", async ({ page }, info) => {
   // (24/11/2026: the reveal films of the Inter ring and of Dragon Ball were 3D renders, set to none: the VfB ring here.)
   const slug = "vfb-stuttgart-dfb-pokal-2025";
-  await page.goto("/atelier?piece=" + slug);
+  await page.goto("/atelier/making-of?piece=" + slug);
   const room = page.locator("[data-atelier-room]");
   const video = room.locator("[data-atelier-video]");
   await expect.poll(() => time(video), { timeout: 30_000 }).toBeGreaterThan(0.5);
@@ -133,7 +133,7 @@ test("after the making-of, The Finished Piece is offered (never started by itsel
 
 test("the Inter ring: no Final Reveal (its film was a 3D render), the end right after its making-of", async ({ page }) => {
   const slug = "campione-d-italia-2023-2024";
-  await page.goto("/atelier?piece=" + slug);
+  await page.goto("/atelier/making-of?piece=" + slug);
   const room = page.locator("[data-atelier-room]");
   const video = room.locator("[data-atelier-video]");
   await expect(room.locator("[data-chapter='reveal']")).toHaveCount(0);
@@ -157,7 +157,7 @@ test("a piece without a film of its fabrication nor steps has no way to the atel
 
 test("The Atelier: the making-of of every published piece, each opening its atelier", async ({ page }, info) => {
   const problems = watch(page);
-  await page.goto("/atelier");
+  await page.goto("/atelier/making-of");
   const section = page.locator("[data-atelier-films]");
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByRole("heading", { name: "Every Piece, Its Making-of" })).toBeVisible();
@@ -187,7 +187,7 @@ test("The Atelier: the making-of of every published piece, each opening its atel
   await expect(room).toHaveCount(0);
   // One step back: the page The Atelier again.
   await page.goBack();
-  await expect(page).toHaveURL(/\/atelier$/);
+  await expect(page).toHaveURL(/\/atelier\/making-of$/);
   expect(problems.errors).toEqual([]);
 });
 
@@ -218,7 +218,7 @@ test("admin: the films of a piece and their image, chosen per piece", async ({ p
   // The films of the piece in The Atelier: its list item (its image), its room opened from it (the making-of, with the
   // finished piece or not). (The room that opens at once with ?piece=: the next test.)
   const atelier = async (reveal: boolean, poster?: string) => {
-    await page.goto("/atelier");
+    await page.goto("/atelier/making-of");
     const item = page.locator("[data-atelier-film='" + slug + "']");
     await item.scrollIntoViewIfNeeded();
     if (poster) await expect(item.locator("img").first()).toHaveAttribute("src", poster);
@@ -282,7 +282,7 @@ test("The Atelier opened for a piece (?piece=) follows the films chosen in the a
   try {
     // No finished piece (as Yoni may choose in the admin): its room, opened at once, has its making-of only.
     expect((await request.put("/api/admin/pieces/" + String(row.id), { headers: auth, data: { ...row, atelier: { reveal: null } } })).ok()).toBe(true);
-    await page.goto("/atelier?piece=" + slug);
+    await page.goto("/atelier/making-of?piece=" + slug);
     const room = page.locator("[data-atelier-room]");
     await expect(room).toBeVisible();
     // (The catalogue of the server comes after the page: the room follows it.)

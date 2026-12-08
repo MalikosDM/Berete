@@ -192,7 +192,7 @@ test("Enter the Atelier: on a computer, a Retina Mac or a plain screen, its maki
     await silence(context);
     const page = await context.newPage();
     await skipIntro(page);
-    await page.goto("/atelier?piece=campione-d-italia-2023-2024", { waitUntil: "load" });
+    await page.goto("/atelier/making-of?piece=campione-d-italia-2023-2024", { waitUntil: "load" });
     const video = page.locator("[data-atelier-room] [data-atelier-video]");
     await expect(video, name).toHaveAttribute("src", making.src);
     await expect.poll(() => video.evaluate((v) => (v as HTMLVideoElement).currentTime), { timeout: 30_000 }).toBeGreaterThan(0.3);

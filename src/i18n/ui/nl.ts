@@ -414,6 +414,13 @@ export const nl: Messages = {
     ctaTitle: "Zie uw creatie tot leven komen.",
     ctaText: "Tijdens de hele creatie delen we via WhatsApp, stap voor stap, foto’s en video’s van de vorderingen met u.",
     seeProcess: "De ervaring op maat",
+    // The visit of the atelier (08/12/2026): its five stations, each a chapter at its own address.
+    tour: {
+      back: "Terug naar het atelier",
+      previous: "Vorig hoofdstuk",
+      next: "Volgend hoofdstuk",
+      stations: "De werkplekken van het atelier",
+    },
   },
 
   boxes: {

@@ -121,7 +121,7 @@ async function checkPieceStructure(page: Page, cat: Catalogue, piece: Piece) {
   await expect(page.locator("[data-enter-atelier-link]"), id + " the way to its making-of").toHaveCount(film ? 1 : 0);
   // (A step whose photo the page already shows, its trunk, is left out: never twice the same photo; at most one row of steps.)
   expect(await page.locator("[data-making-compact]").count(), id + " its steps at the foot of its page").toBeLessThanOrEqual(steps.length > 0 ? 1 : 0);
-  if (film) await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier?piece=" + piece.slug);
+  if (film) await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier/making-of?piece=" + piece.slug);
   for (const slug of piece.people.slice(0, 3)) await expect(page.locator('[data-made-for-person="' + slug + '"]'), id + " made for " + slug).toHaveAttribute("href", "/players/" + slug);
   // The pieces at the end (28/11/2026): four related pieces (same player or club, same family, same kind…), never itself.
   const others = cat.pieces.filter((p) => p.slug !== piece.slug);

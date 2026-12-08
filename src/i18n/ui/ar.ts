@@ -409,6 +409,13 @@ export const ar: Messages = {
     ctaTitle: "شاهدوا إبداعكم يبصر النور.",
     ctaText: "نشارككم عبر WhatsApp صور مراحل العمل ومقاطع الفيديو، خطوة بخطوة، طوال فترة الإبداع.",
     seeProcess: "رحلة الإبداع الخاص",
+    // The visit of the atelier (08/12/2026): its five stations, each a chapter at its own address.
+    tour: {
+      back: "العودة إلى المشغل",
+      previous: "الفصل السابق",
+      next: "الفصل التالي",
+      stations: "أركان المشغل",
+    },
   },
 
   boxes: {

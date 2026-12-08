@@ -439,6 +439,13 @@ export const en = {
     ctaTitle: "Witness Your Creation Come to Life.",
     ctaText: "Progress photos and videos are shared with you on WhatsApp, step by step, during the whole creation.",
     seeProcess: "The Bespoke Journey",
+    // The visit of the atelier (08/12/2026): its five stations, each a chapter at its own address.
+    tour: {
+      back: "Back to the Atelier",
+      previous: "Previous chapter",
+      next: "Next chapter",
+      stations: "The stations of the atelier",
+    },
   },
 
   boxes: {

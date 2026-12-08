@@ -426,6 +426,168 @@
    "src": "/media/pages/atelier/bench-640.8cf338833d.webp",
    "width": 3928,
    "height": 1720
+  },
+  "stations": {
+   "beyond-the-expected": {
+    "webp": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-beyond-the-expected-480.e26d322db9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-beyond-the-expected-1280.e26d322db9.webp"
+     },
+     {
+      "w": 2400,
+      "src": "/media/pages/atelier/station-beyond-the-expected-2400.e26d322db9.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-beyond-the-expected-480.e26d322db9.avif"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-beyond-the-expected-1280.e26d322db9.avif"
+     },
+     {
+      "w": 2400,
+      "src": "/media/pages/atelier/station-beyond-the-expected-2400.e26d322db9.avif"
+     }
+    ],
+    "width": 2437,
+    "height": 1371
+   },
+   "craftsmanship": {
+    "webp": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-craftsmanship-480.e26d322db9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-craftsmanship-1280.e26d322db9.webp"
+     },
+     {
+      "w": 2400,
+      "src": "/media/pages/atelier/station-craftsmanship-2400.e26d322db9.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-craftsmanship-480.e26d322db9.avif"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-craftsmanship-1280.e26d322db9.avif"
+     },
+     {
+      "w": 2400,
+      "src": "/media/pages/atelier/station-craftsmanship-2400.e26d322db9.avif"
+     }
+    ],
+    "width": 3017,
+    "height": 1697
+   },
+   "engineering": {
+    "webp": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-engineering-480.e26d322db9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-engineering-1280.e26d322db9.webp"
+     },
+     {
+      "w": 2263,
+      "src": "/media/pages/atelier/station-engineering-2263.e26d322db9.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-engineering-480.e26d322db9.avif"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-engineering-1280.e26d322db9.avif"
+     },
+     {
+      "w": 2263,
+      "src": "/media/pages/atelier/station-engineering-2263.e26d322db9.avif"
+     }
+    ],
+    "width": 2263,
+    "height": 1273
+   },
+   "art-of-setting": {
+    "webp": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-art-of-setting-480.e26d322db9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-art-of-setting-1280.e26d322db9.webp"
+     },
+     {
+      "w": 2112,
+      "src": "/media/pages/atelier/station-art-of-setting-2112.e26d322db9.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-art-of-setting-480.e26d322db9.avif"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-art-of-setting-1280.e26d322db9.avif"
+     },
+     {
+      "w": 2112,
+      "src": "/media/pages/atelier/station-art-of-setting-2112.e26d322db9.avif"
+     }
+    ],
+    "width": 2112,
+    "height": 1188
+   },
+   "making-of": {
+    "webp": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-making-of-480.e26d322db9.webp"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-making-of-1280.e26d322db9.webp"
+     },
+     {
+      "w": 2400,
+      "src": "/media/pages/atelier/station-making-of-2400.e26d322db9.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 480,
+      "src": "/media/pages/atelier/station-making-of-480.e26d322db9.avif"
+     },
+     {
+      "w": 1280,
+      "src": "/media/pages/atelier/station-making-of-1280.e26d322db9.avif"
+     },
+     {
+      "w": 2400,
+      "src": "/media/pages/atelier/station-making-of-2400.e26d322db9.avif"
+     }
+    ],
+    "width": 2437,
+    "height": 1371
+   }
   }
  }
 }

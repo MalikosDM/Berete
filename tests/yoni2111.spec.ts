@@ -110,8 +110,8 @@ test("Dragon Ball: its main view much larger and whole; its film after the openi
   expect(box.left + box.width).toBeLessThanOrEqual(vp.width + 1);
   await shot(page, info.project.name + "-dragon-2-piece");
   // Its atelier, in The Atelier: the same edit, played once (no Final Reveal).
-  await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier?piece=" + DRAGON);
-  await page.goto("/atelier?piece=" + DRAGON);
+  await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/atelier/making-of?piece=" + DRAGON);
+  await page.goto("/atelier/making-of?piece=" + DRAGON);
   const room = page.locator("[data-atelier-room]");
   await expect(room.locator("[data-atelier-video]")).toHaveAttribute("src", phone ? film.making!.mobile : film.making!.src);
   await expect(room.locator("[data-chapter='reveal']")).toHaveCount(0);

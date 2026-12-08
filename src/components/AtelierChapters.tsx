@@ -14,15 +14,17 @@ import { useI18n } from "@/i18n";
  * they sit under it (beside it, the sentence would be squeezed). A phone and a tablet keep the layout they had: the photo, then
  * its words.
  */
-export default function AtelierChapters() {
+export default function AtelierChapters({ heading = "h2" }: { heading?: "h1" | "h2" }) {
   const { t } = useI18n();
   const steps = t.atelier.steps;
+  // (08/12/2026) Its own chapter of the visit of the atelier (/atelier/craftsmanship): its title is the title of the page.
+  const Title = heading;
   return (
     <section aria-labelledby="atelier-steps" data-atelier-chapters className="relative z-20 border-t border-white/10 bg-ink">
       <div className="wrap-wide py-16 lg:py-24">
-        <h2 id="atelier-steps" className="title-caps t-title tracking-[0.12em]">
+        <Title id="atelier-steps" className="title-caps t-title tracking-[0.12em]">
           {t.atelier.making}
-        </h2>
+        </Title>
         <ol className="mt-12 grid gap-16 lg:mt-14 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-16 roomy:gap-x-16 roomy:gap-y-14">
           {chapters.map((chapter, i) => {
             const step = steps[i] ?? { title: t.atelier.step(i + 1), text: "" };

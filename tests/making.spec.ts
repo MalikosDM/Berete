@@ -1,7 +1,7 @@
 // Feedback of Yoni, 21/11/2026 (2).
 // 1. "The Making of a Masterpiece": only the real steps of each piece (src/data/making.ts), its complete making-of first;
 //    no image of the atelier repeated from piece to piece; a piece without a real step has no section. Since 24/11/2026
-//    (Yoni) it lives in The Atelier: /atelier?piece=<slug> opens its making-of at once, its steps wait under it.
+//    (Yoni) it lives in The Atelier: /atelier/making-of?piece=<slug> opens its making-of at once, its steps wait under it.
 // 2. From the opening of a capsule, one scroll leads to the next section (no pinned sequence any more).
 // 3. The amateur films at the end of "Every Angle" (src/data/angles.ts, AMATEUR_FILMS).
 // 4. N14: every useful photo of folder 22, its professional film at the opening and in its atelier.
@@ -84,8 +84,8 @@ for (const slug of PAGES) {
     if (steps.length === 0 && !film) {
       await expect(page.locator("[data-enter-atelier]")).toHaveCount(0);
     } else {
-      await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/fr/atelier?piece=" + slug);
-      await page.goto("/fr/atelier?piece=" + slug, { waitUntil: "load" });
+      await expect(page.locator("[data-enter-atelier-link]")).toHaveAttribute("href", "/fr/atelier/making-of?piece=" + slug);
+      await page.goto("/fr/atelier/making-of?piece=" + slug, { waitUntil: "load" });
       // Its making-of first: its film opens at once.
       if (film) {
         const room = page.locator("[data-atelier-room]");
@@ -141,7 +141,7 @@ test("N14: every useful photo of folder 22 with its text, its professional film 
   await expect(section.locator("[data-angle-text]")).toHaveCount(0);
   await shot(page, info.project.name + "-n14-2-angles");
   // Its atelier (in The Atelier since 24/11/2026): the same film, once (one chapter).
-  await page.goto("/fr/atelier?piece=" + slug, { waitUntil: "load" });
+  await page.goto("/fr/atelier/making-of?piece=" + slug, { waitUntil: "load" });
   const room = page.locator("[data-atelier-room]");
   await expect(room).toBeVisible();
   await expect(room.locator("[data-chapter='making']")).toHaveCount(1);

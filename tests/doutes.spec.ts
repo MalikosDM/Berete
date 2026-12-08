@@ -1,6 +1,6 @@
 // The answers of Yoni to the 20 doubts of the making-of (21/11/2026, the sheet _verif/making-of-doutes.jpg): the confirmed
 // steps are with their pieces, under the names asked; the rejected ones nowhere. Since 24/11/2026 (Yoni: no making-of on the
-// pages of the pieces) the steps of a piece wait in The Atelier, /atelier?piece=<slug>, under its making-of that opens at
+// pages of the pieces) the steps of a piece wait in The Atelier, /atelier/making-of?piece=<slug>, under its making-of that opens at
 // once. Computer and iPhone, silent. Screenshots go to verification/doutes/.
 import { mkdirSync } from "node:fs";
 import { expect, test } from "./fixtures";
@@ -64,7 +64,7 @@ for (const slug of SLUGS) {
   test(slug + ": its confirmed steps in its Making of in The Atelier, under their names", async ({ page }, info) => {
     const problems = watch(page);
     await skipIntro(page);
-    await page.goto("/fr/atelier?piece=" + slug, { waitUntil: "load" });
+    await page.goto("/fr/atelier/making-of?piece=" + slug, { waitUntil: "load" });
     // Its making-of opens at once; closed, its steps are there.
     if (resolveAtelier(slug, pieceOf(slug).atelier) || completeMakingOf(slug, pieceOf(slug).atelier)) {
       const room = page.locator("[data-atelier-room]");

@@ -128,13 +128,16 @@ test("2. The Atelier: the dark atelier at the top, nothing to click in it; a mak
   await expect(hero.locator("[data-atelier-decor]")).toHaveJSProperty("complete", true);
   expect(await hero.locator("[data-atelier-decor]").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator("[data-artisan]")).toHaveCount(0);
-  await expect(hero.locator("a, button")).toHaveCount(0);
+  // (08/12/2026, Malik) The atelier is visited now: its only links are its five stations (tests/atelier0812.spec.ts).
+  const links = await hero.locator("a, button").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
+  for (const href of links) expect(href).toMatch(/\/atelier\/(beyond-the-expected|craftsmanship|engineering|art-of-setting|making-of)$/);
   const box = (await hero.locator("[data-atelier-decor]").boundingBox())!;
   expect(box.height).toBeGreaterThan(phone(info.project.name) ? 300 : 450);
-  // The rest of the page as it was.
+  // The mechanisms: their chapter.
+  await visit(page, "/atelier/engineering");
   await expect(page.locator("[data-engineering]")).toHaveCount(1);
   // A making-of opened from its piece: over the dark atelier, blurred.
-  await visit(page, "/atelier?piece=vfb-stuttgart-dfb-pokal-2025");
+  await visit(page, "/atelier/making-of?piece=vfb-stuttgart-dfb-pokal-2025");
   const room = page.locator("[data-atelier-room]");
   await expect(room).toBeVisible();
   const ground = await room.evaluate((el) => {
@@ -157,7 +160,7 @@ test("3. « Watch the Making Of » in the opening of every piece with its film, 
     await visit(page, "/pieces/" + p.slug);
     const button = page.locator("[data-watch-making]:visible");
     await expect(button, p.slug).toHaveCount(1);
-    await expect(button).toHaveAttribute("href", new RegExp("/atelier\\?piece=" + p.slug + "$"));
+    await expect(button).toHaveAttribute("href", new RegExp("/atelier\/making-of\\?piece=" + p.slug + "$"));
     const b = (await button.boundingBox())!;
     const vh = page.viewportSize()!.height;
     expect(b.y + b.height, p.slug + " seen without scrolling").toBeLessThanOrEqual(vh);
@@ -170,7 +173,7 @@ test("3. « Watch the Making Of » in the opening of every piece with its film, 
   }
   // Its way: the making-of opens at once in The Atelier.
   await page.locator("[data-watch-making]:visible").click();
-  await expect(page).toHaveURL(/\/atelier\?piece=/);
+  await expect(page).toHaveURL(/\/atelier\/making-of\?piece=/);
   await expect(page.locator("[data-atelier-room]")).toBeVisible();
   // A piece without its film: no button (the Safi Link).
   await visit(page, SAFE);

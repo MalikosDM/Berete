@@ -1,7 +1,7 @@
 // The films of the site from the originals in HD (21/11/2026, "Videos HD/" of the folders of Yoni, scripts/film-media.mjs):
 // on a computer true 1080p, on a phone a light 720p copy, never heavier than before; their images taken from the
 // originals; every film loaded only once it is near (since 24/11/2026: the finished piece in its section right after the
-// opening, src/components/FeatureFilm.tsx; the making-of in The Atelier only, /atelier?piece=<slug>, its room opening at
+// opening, src/components/FeatureFilm.tsx; the making-of in The Atelier only, /atelier/making-of?piece=<slug>, its room opening at
 // once). Six capsules, on a computer and an iPhone, silent (fixtures). Screenshots go to verification/films/.
 import { mkdirSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -102,7 +102,7 @@ for (const slug of CAPSULES) {
 
     // 2. The making-of, in The Atelier: its room opens at once, the film for the screen, true 1080p on a computer.
     if (making) {
-      await page.goto("/fr/atelier?piece=" + slug);
+      await page.goto("/fr/atelier/making-of?piece=" + slug);
       const room = page.locator("[data-atelier-room]");
       const video = room.locator("[data-atelier-video]");
       await expect(video).toHaveAttribute("src", phone ? making.mobile : making.src);

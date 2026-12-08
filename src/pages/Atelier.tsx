@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { useLocation, useSearchParams } from "react-router";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { createPortal } from "react-dom";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
 import AtelierChapters from "@/components/AtelierChapters";
-import AtelierHero from "@/components/AtelierHero";
+import AtelierHero, { ATELIER_SCENE, StationImage, useStationName } from "@/components/AtelierHero";
 import AtelierRoom, { type UpNextFilm } from "@/components/AtelierRoom";
 import { posterWidth } from "@/components/AtelierPassage";
 import BrandIcon from "@/components/BrandIcon";
@@ -16,13 +16,14 @@ import PageIntro from "@/components/PageIntro";
 import Reveal from "@/components/Reveal";
 import TrunkReveal, { type TrunkPiece } from "@/components/TrunkReveal";
 import { filmTime, resolveAtelier, upNextOrder, type ResolvedAtelier } from "@/data/atelier";
+import { OLD_ANCHORS, STATION_KEYS, isArriving, isStation, markLeaving, stationHref, stationOf, type StationKey } from "@/data/atelierTour";
 import { SettingsGallery } from "@/pages/ArtOfSetting";
 import { completeMakingOf, makingSteps } from "@/data/making";
 import { BOXES, FEATURED_BOX } from "@/data/pieces";
 import { wholeView } from "@/data/showcase";
 import { trunkOf } from "@/data/trunks";
 import type { Box, Piece } from "@/data/types";
-import { Link, useI18n, useMadeFor } from "@/i18n";
+import { Link, Navigate, useI18n, useMadeFor } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { getLenis } from "@/lib/gsap";
 import { coverSizes, srcSetOf } from "@/lib/responsive";
@@ -31,9 +32,232 @@ import { waLink } from "@/lib/site";
 /** The place of each box of the catalogue on the page of the trunks. */
 const BOX_ORDER = new Map(BOXES.map((b, i) => [b.slug, i]));
 
+/*
+ * The Atelier (08/12/2026, Malik, validated with him: « on entre dans l'atelier, au lieu d'une longue page »): at /atelier its entry,
+ * the dark atelier full screen and its five stations (src/components/AtelierHero.tsx); each station a chapter at its own address,
+ * /atelier/<station> (src/data/atelierTour.ts), with its words and its images as they were on the long page: Beyond the Expected,
+ * The Art of Craftsmanship, Engineering the Extraordinary, The Art of Setting (its twelve techniques keep their pages,
+ * /atelier/art-of-setting/<technique>), Every Piece, Its Making-of. The old addresses still arrive: /atelier?piece=<slug> (« Watch
+ * the Making Of » of a piece) at the making-of of that piece, /atelier#art-of-setting… at their chapter.
+ */
 export default function Atelier() {
+  const { chapter } = useParams();
+  const { search, hash } = useLocation();
+  const navigate = useNavigate();
+  const { path } = useI18n();
+  // The old links of the long page: their chapter, in place of the entry (the server sends /atelier?piece=… there already).
+  useEffect(() => {
+    if (chapter) return;
+    const piece = new URLSearchParams(search).get("piece");
+    let anchor: string;
+    try {
+      anchor = decodeURIComponent(hash.slice(1));
+    } catch {
+      anchor = "";
+    }
+    if (piece) void navigate(path(stationHref("making-of")) + "?piece=" + encodeURIComponent(piece), { replace: true });
+    else if (OLD_ANCHORS[anchor]) void navigate(path(stationHref(OLD_ANCHORS[anchor])), { replace: true });
+  }, [chapter, search, hash, navigate, path]);
+  if (chapter) return isStation(chapter) ? <AtelierChapter key={chapter} station={chapter} /> : <Navigate to="/atelier" replace />;
+  return <AtelierEntry />;
+}
+
+/** /atelier: the entry, then the invitation of the house. */
+function AtelierEntry() {
   const { t } = useI18n();
-  const root = useRef<HTMLDivElement>(null);
+  return (
+    <div>
+      <AtelierHero />
+      <section className="relative z-20 border-t border-white/10 bg-ink">
+        <Reveal className="wrap flex flex-col items-center py-20 text-center lg:py-24">
+          <h2 className="title-caps tracking-[0.12em] max-w-4xl t-title text-white [text-wrap:balance]">{t.atelier.ctaTitle}</h2>
+          <p className="mt-5 max-w-xl text-base text-bone">{t.atelier.ctaText}</p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-8">
+            <Link to="/contact" data-cta className="btn-primary">
+              {t.common.startPiece}
+            </Link>
+            <Link to="/process" data-cta className="btn-secondary">
+              {t.atelier.seeProcess} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </div>
+  );
+}
+
+/** A side of a box that scrolls sideways (a row of photos): the swipe of the chapters leaves it to it. */
+function scrollsSideways(from: Element | null, root: Element): boolean {
+  for (let el = from; el && el !== root; el = el.parentElement) {
+    if (el.scrollWidth > el.clientWidth + 2) {
+      const o = getComputedStyle(el).overflowX;
+      if (o === "auto" || o === "scroll") return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * One chapter of the atelier, the whole page: the image of its station at the top (where the zoom of the entry ended), a bar always
+ * in view under the menu (back to the atelier, the chapter before and after), its words and images, then the way to the next one.
+ * Phones and tablets: a swipe to the left or to the right goes to the chapter beside it.
+ */
+function AtelierChapter({ station }: { station: StationKey }) {
+  const { t, path, dir } = useI18n();
+  const name = useStationName();
+  const navigate = useNavigate();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const index = STATION_KEYS.indexOf(station);
+  const prev = index > 0 ? STATION_KEYS[index - 1]! : null;
+  const next = index < STATION_KEYS.length - 1 ? STATION_KEYS[index + 1]! : null;
+  const s = stationOf(station);
+  // Arriving from the zoom of the entry: the chapter comes out of the black.
+  const [arriving] = useState(() => isArriving(station));
+  // Leaving (back to the entry by its button or the browser's): the entry goes back out of this station.
+  useLayoutEffect(() => () => markLeaving(station), [station]);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return undefined;
+    let x0 = 0;
+    let y0 = 0;
+    let t0 = 0;
+    let ok = false;
+    const start = (e: TouchEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      ok = e.touches.length === 1 && !!target && !target.closest("input, textarea, select, [data-no-swipe]") && !scrollsSideways(target, el);
+      x0 = e.touches[0]?.clientX ?? 0;
+      y0 = e.touches[0]?.clientY ?? 0;
+      t0 = Date.now();
+    };
+    const end = (e: TouchEvent) => {
+      if (!ok) return;
+      ok = false;
+      const p = e.changedTouches[0];
+      if (!p) return;
+      const dx = p.clientX - x0;
+      const dy = p.clientY - y0;
+      if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - t0 > 900) return;
+      const forward = dir === "rtl" ? dx > 0 : dx < 0;
+      const to = forward ? next : prev;
+      if (to) void navigate(path(stationHref(to)));
+    };
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchend", end, { passive: true });
+    return () => {
+      el.removeEventListener("touchstart", start);
+      el.removeEventListener("touchend", end);
+    };
+  }, [dir, navigate, next, path, prev]);
+
+  const content: Record<StationKey, ReactNode> = {
+    "beyond-the-expected": <Philosophy />,
+    craftsmanship: <AtelierChapters heading="h1" />,
+    engineering: <Mechanisms heading="h1" />,
+    "art-of-setting": <SettingsGallery heading="h1" />,
+    "making-of": <MakingOf />,
+  };
+  const number = (k: StationKey) => String(STATION_KEYS.indexOf(k) + 1).padStart(2, "0");
+  // On a phone or a tablet: 16 px in plain letters (the rule of the site for a link), on one line in every language.
+  const step = "inline-flex min-h-12 items-center gap-2 whitespace-nowrap text-[0.75rem] font-medium uppercase tracking-[0.16em] text-bone transition-colors hover:text-rose-light max-lg:text-base max-lg:normal-case max-lg:tracking-[0.02em]";
+
+  return (
+    <div ref={rootRef} data-atelier-chapter-view={station} data-arriving={arriving ? "" : undefined} className="atelier-chapter pt-[calc(4rem+1px)] desk:pt-[calc(6.25rem+1px)]">
+      <div data-atelier-band={station} className="atelier-band">
+        <StationImage station={s} sizes="100vw" priority className="absolute inset-0 h-full w-full object-cover" />
+        {/* On a phone the bar keeps only its three buttons: the place of the chapter is said here. */}
+        <span aria-hidden="true" className="eyebrow absolute bottom-4 start-5 z-10 tabular-nums sm:hidden">
+          {number(station)} / {String(STATION_KEYS.length).padStart(2, "0")}
+        </span>
+      </div>
+      <nav aria-label={t.atelier.tour.stations} data-chapter-nav className="sticky top-[calc(4rem+1px)] z-30 border-y border-white/10 bg-ink/90 backdrop-blur-md desk:top-[calc(6.25rem+1px)]">
+        <div className="wrap-wide flex min-h-14 items-center justify-between gap-3">
+          <Link to="/atelier" data-atelier-back onClick={() => markLeaving(station)} className={step + " text-white"}>
+            <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            {t.atelier.tour.back}
+          </Link>
+          <div className="flex items-center gap-1 sm:gap-3">
+            {prev ? (
+              <Link to={stationHref(prev)} data-chapter-prev={prev} aria-label={t.atelier.tour.previous + " · " + name(prev)} title={t.atelier.tour.previous} className={step + " min-w-12 justify-center px-2"}>
+                <ChevronLeft className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+                <span className="hidden xl:inline">{name(prev)}</span>
+              </Link>
+            ) : (
+              <span aria-hidden="true" className="inline-flex size-12 items-center justify-center text-white/20">
+                <ChevronLeft className="size-5 rtl:-scale-x-100" />
+              </span>
+            )}
+            <span data-chapter-count className="hidden text-[0.75rem] tracking-[0.2em] text-mist tabular-nums sm:inline">
+              {number(station)} / {String(STATION_KEYS.length).padStart(2, "0")}
+            </span>
+            {next ? (
+              <Link to={stationHref(next)} data-chapter-next={next} aria-label={t.atelier.tour.next + " · " + name(next)} title={t.atelier.tour.next} className={step + " min-w-12 justify-center px-2"}>
+                <span className="hidden xl:inline">{name(next)}</span>
+                <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+              </Link>
+            ) : (
+              <span aria-hidden="true" className="inline-flex size-12 items-center justify-center text-white/20">
+                <ChevronRight className="size-5 rtl:-scale-x-100" />
+              </span>
+            )}
+          </div>
+        </div>
+      </nav>
+      {content[station]}
+      {/* The way on: the next chapter, its image and its name; after the last, back to the atelier. */}
+      <div className="relative z-20 border-t border-white/10 bg-ink">
+        <div className="wrap-wide py-12 lg:py-16">
+          <Link to={next ? stationHref(next) : "/atelier"} data-chapter-onward={next ?? "atelier"} onClick={next ? undefined : () => markLeaving(station)} className="group grid items-center gap-5 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-8">
+            <span className="relative block aspect-[16/9] overflow-hidden border border-white/10 bg-black">
+              {next ? (
+                <StationImage station={stationOf(next)} sizes="(max-width: 639px) 92vw, 18rem" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+              ) : ATELIER_SCENE ? (
+                <img src={ATELIER_SCENE.decor.webp[0]!.src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+              ) : null}
+            </span>
+            <span>
+              <span className="eyebrow block">{next ? number(next) + " · " + t.atelier.tour.next : t.atelier.title}</span>
+              <span className="title-caps mt-2 flex items-center gap-3 t-lead tracking-[0.08em] text-white transition-colors group-hover:text-rose-light">
+                {next ? name(next) : t.atelier.tour.back}
+                <ArrowRight className="size-5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+              </span>
+            </span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Beyond the Expected: the philosophy of the house (Yoni, 23/11/2026; his words of Y copie 2, 07/12/2026). */
+function Philosophy() {
+  const { t } = useI18n();
+  return (
+    <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 bg-ink">
+      <div className="wrap-wide grid gap-8 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
+        <Reveal className="lg:col-span-6">
+          {/* One style for every title of section (25/11/2026); the sentence of the house is a quote, in italics, not a title. */}
+          <h1 id="philosophy-title" className="title-caps tracking-[0.12em] t-title">{t.atelier.philosophy.eyebrow}</h1>
+          <p data-quote className="mt-5 font-display t-lead italic font-light leading-[1.25] text-white [text-wrap:balance]">{t.atelier.philosophy.title}</p>
+        </Reveal>
+        <Reveal className="lg:col-span-5 lg:col-start-8 lg:self-end" delay={0.1}>
+          {t.atelier.philosophy.text.map((p) => (
+            <p key={p} className="mt-5 text-base leading-relaxed text-bone first:mt-0">{p}</p>
+          ))}
+          {/* The sentence of the house (Yoni, Y copie 2: « Phrase signature »). */}
+          <p data-philosophy-signature className="piece-lead mt-8 border-t border-white/12 pt-6">{t.atelier.philosophy.signature}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Every Piece, Its Making-of: the films of the making of every published piece. Coming from the page of a piece (« Watch the Making
+ * Of », /atelier/making-of?piece=<slug>): the steps of its making at the top of the chapter, in view, and its film opens at once
+ * over the atelier (silent at first); closed, the visitor is on its steps.
+ */
+function MakingOf() {
   const cat = useCatalogue();
   const madeFor = useMadeFor();
   const [params] = useSearchParams();
@@ -56,75 +280,32 @@ export default function Atelier() {
       })
     : [];
   const askedOk = asked && films.some((f) => f.piece.slug === asked) ? asked : null;
-  // Coming from the page of a piece (« Watch the Making Of », /atelier?piece=<slug>): its film opens at once, over the atelier.
   const openedAsked = useRef(false);
   useEffect(() => {
     if (!askedOk || openedAsked.current) return;
     openedAsked.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the film opens once the page is in the browser
+    // (the film opens once the page is in the browser)
     setOpenSlug(askedOk);
   }, [askedOk]);
-  // A piece without a film of its making (« WATCH THE MAKING OF » of Noah Okafor's jersey, Yoni, Y copie 19): the steps of its
-  // making, at the top of « Every Piece, Its Making-of », come into view.
+  // The steps of the asked piece in view, under the menu and the bar of the chapter (a piece without a film of its making, like
+  // the jersey of Noah Okafor, Yoni, Y copie 19, has only them).
   useEffect(() => {
-    if (!asked || askedOk) return undefined;
+    if (!asked) return undefined;
     const id = window.setTimeout(() => {
       const el = document.querySelector<HTMLElement>("[data-atelier-piece]");
       if (!el) return;
+      // Where the bar of the chapter stays once the page has moved (its sticky place under the menu), not where it is now.
+      const nav = document.querySelector<HTMLElement>("[data-chapter-nav]");
+      const bar = nav ? (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight : 110;
       const lenis = getLenis();
-      if (lenis) lenis.scrollTo(el, { offset: -110, immediate: true, force: true });
-      else el.scrollIntoView({ block: "start" });
+      if (lenis) lenis.scrollTo(el, { offset: -(bar + 12), immediate: true, force: true });
+      else window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - bar - 12);
     }, 120);
     return () => window.clearTimeout(id);
-  }, [asked, askedOk]);
-
+  }, [asked]);
   return (
-    <div ref={root}>
-      {/* The dark atelier of the house (Yoni, 29/11/2026): a decor, nothing to click; the films open below and from the pieces. */}
-      <AtelierHero />
-
-      {/* BEYOND THE EXPECTED: the philosophy of the house (Yoni, 23/11/2026; his words of Y copie 2, 07/12/2026). */}
-      <section aria-labelledby="philosophy-title" data-philosophy className="relative z-20 border-t border-white/10 bg-ink">
-        <div className="wrap-wide grid gap-8 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
-          <Reveal className="lg:col-span-6">
-            {/* One style for every title of section (25/11/2026); the sentence of the house is a quote, in italics, not a title. */}
-            <h2 id="philosophy-title" className="title-caps tracking-[0.12em] t-title">{t.atelier.philosophy.eyebrow}</h2>
-            <p data-quote className="mt-5 font-display t-lead italic font-light leading-[1.25] text-white [text-wrap:balance]">{t.atelier.philosophy.title}</p>
-          </Reveal>
-          <Reveal className="lg:col-span-5 lg:col-start-8 lg:self-end" delay={0.1}>
-            {t.atelier.philosophy.text.map((p) => (
-              <p key={p} className="mt-5 text-base leading-relaxed text-bone first:mt-0">{p}</p>
-            ))}
-            {/* The sentence of the house (Yoni, Y copie 2: « Phrase signature »). */}
-            <p data-philosophy-signature className="piece-lead mt-8 border-t border-white/12 pt-6">{t.atelier.philosophy.signature}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* The four chapters, in the magazine layout of the site (28/11/2026: no more full screen, no more black and white). */}
-      <AtelierChapters />
-
-      <Mechanisms />
-
-      {/* The Art of Setting (Yoni, Y copie 31, 07/12/2026): the twelve techniques, each leading to its page and its creations. */}
-      <SettingsGallery />
-
-      <AtelierFilms films={films} onOpen={setOpenSlug} asked={asked} />
-
-      <section className="relative z-20 border-t border-white/10 bg-ink">
-        <Reveal className="wrap flex flex-col items-center py-20 text-center lg:py-24">
-          <h2 className="title-caps tracking-[0.12em] max-w-4xl t-title text-white [text-wrap:balance]">{t.atelier.ctaTitle}</h2>
-          <p className="mt-5 max-w-xl text-base text-bone">{t.atelier.ctaText}</p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-8">
-            <Link to="/contact" data-cta className="btn-primary">
-              {t.common.startPiece}
-            </Link>
-            <Link to="/process" data-cta className="btn-secondary">
-              {t.atelier.seeProcess} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
-            </Link>
-          </div>
-        </Reveal>
-      </section>
+    <>
+      <AtelierFilms films={films} onOpen={setOpenSlug} asked={asked} heading="h1" />
       {open ? (
         <AtelierRoom
           title={open.piece.title}
@@ -140,7 +321,7 @@ export default function Atelier() {
           }}
         />
       ) : null}
-    </div>
+    </>
   );
 }
 
@@ -165,8 +346,9 @@ function atelierFilms(pieces: Piece[]): AtelierFilm[] {
  * whom. Each opens the same atelier as its page, full screen, with "Enter the World" towards the piece. The drafts
  * (unpublished) are not in the catalogue of the visitors, so not here.
  */
-function AtelierFilms({ films, onOpen, asked }: { films: AtelierFilm[]; onOpen: (slug: string) => void; asked: string }) {
+function AtelierFilms({ films, onOpen, asked, heading = "h2" }: { films: AtelierFilm[]; onOpen: (slug: string) => void; asked: string; heading?: "h1" | "h2" }) {
   const { t } = useI18n();
+  const Title = heading;
   const cat = useCatalogue();
   const madeFor = useMadeFor();
   // Coming from the page of a piece (/atelier?piece=<slug>): the steps of its making wait here too, at the top of the section, once
@@ -193,9 +375,9 @@ function AtelierFilms({ films, onOpen, asked }: { films: AtelierFilm[]; onOpen: 
       <div className="wrap-wide py-16 lg:py-20">
         <Reveal>
           <p className="eyebrow">{t.films.sectionEyebrow}</p>
-          <h2 id="atelier-films-title" className="title-caps tracking-[0.12em] mt-4 max-w-4xl t-title leading-[1.1] text-white [text-wrap:balance]">
+          <Title id="atelier-films-title" className="title-caps tracking-[0.12em] mt-4 max-w-4xl t-title leading-[1.1] text-white [text-wrap:balance]">
             {t.films.sectionTitle}
-          </h2>
+          </Title>
           <p className="mt-4 max-w-xl text-base text-bone">{t.films.sectionLead}</p>
         </Reveal>
         <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-6">

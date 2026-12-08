@@ -1,0 +1,10 @@
+{
+  "_": "The five stations of the dark atelier (08/12/2026, Malik): where each point of light sits on the image of the atelier (point, shares of its width and height) and where the image goes when the station opens (zoom: its centre and how much it grows). Read by src/data/atelierTour.ts and scripts/scene-media.mjs (the image of each station, cut from the original).",
+  "stations": [
+    { "key": "beyond-the-expected", "object": "the lit display case at the back on the left", "point": [0.355, 0.32], "zoom": [0.36, 0.38, 2.6] },
+    { "key": "craftsmanship", "object": "the two craftsmen at their benches at the back", "point": [0.765, 0.5], "zoom": [0.67, 0.47, 2.1] },
+    { "key": "engineering", "object": "the loupe and the small pieces on the bench", "point": [0.4, 0.805], "zoom": [0.445, 0.76, 2.8] },
+    { "key": "art-of-setting", "object": "the tray of diamonds on the right", "point": [0.715, 0.82], "zoom": [0.715, 0.76, 3] },
+    { "key": "making-of", "object": "the stand with the camera, on the right", "point": [0.6575, 0.33], "zoom": [0.655, 0.42, 2.6] }
+  ]
+}

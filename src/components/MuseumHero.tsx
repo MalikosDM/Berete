@@ -198,6 +198,10 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                   className="musee-decor"
                 />
               </picture>
+              {/* (08/12/2026, Malik: the three lines at the foot of the opening lost in the lit floor) The room darker, most of all
+                  under the plinths where the words are, softly down to black; drawn over the room only, under every bust (their
+                  jewels keep all their light). B keeps its trunk on the floor in its light: its darkening starts under it. */}
+              <span aria-hidden="true" data-musee-dim className="musee-dim" />
               {stands.map(({ plinth, piece }, i) => {
                 const bust: MuseeBust | undefined = piece ? scene.busts[piece.slug] : undefined;
                 if (!piece || !bust) return null;
@@ -278,20 +282,22 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
             </span>
           </Link>
         ) : null}
-        {/* On the floor of the room, small, under the busts (Yoni, « Y copie 2 »: his title, his short sentence, EXPLORE THE CREATIONS;
-            the three written in the admin, « Textes de l'accueil », else his words). */}
-        <div className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center bg-[radial-gradient(ellipse_46%_92%_at_50%_100%,rgba(10,10,10,0.82)_0%,rgba(10,10,10,0.55)_55%,transparent_100%)] px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center max-sm:bg-[radial-gradient(ellipse_90%_92%_at_50%_100%,rgba(10,10,10,0.85)_0%,rgba(10,10,10,0.55)_60%,transparent_100%)]">
-          <p data-home-tagline className="font-display text-base font-light uppercase tracking-[0.16em] text-balance text-bone sm:whitespace-nowrap sm:text-[0.9375rem] sm:tracking-[0.32em]">
+        {/* On the floor of the room, under the busts (Yoni, « Y copie 2 »: his title, his short sentence, EXPLORE THE CREATIONS; the
+            three written in the admin, « Textes de l'accueil », else his words). (08/12/2026, Malik: « trop discrètes ») Read at once:
+            the title larger and a notch heavier, the sentence larger in off-white, a real button with the fine outline of the house;
+            their size follows the height of the opening (never over a bust, nor over the trunk of B). */}
+        <div className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
+          <p data-home-tagline className="musee-tagline font-display font-normal uppercase text-balance text-white sm:whitespace-nowrap">
             {homeText(texts, "opening-title", locale, OPENING_TITLE[locale as HomeLang] ?? OPENING_TITLE.en)}
           </p>
-          <p data-home-opening-line className="mt-1 font-display text-[0.9375rem] italic leading-snug text-balance text-mist sm:text-base">
+          <p data-home-opening-line className="musee-line font-display font-normal italic text-balance text-bone">
             {homeText(texts, "opening-line", locale, OPENING_LINE[locale as HomeLang] ?? OPENING_LINE.en)}
           </p>
-          <Link to="/creations" data-home-explore data-cta className="btn-secondary pointer-events-auto mt-1 text-rose-light">
+          <Link to="/creations" data-home-explore data-cta className="btn-primary musee-explore pointer-events-auto">
             {homeText(texts, "opening-button", locale, OPENING_BUTTON[locale as HomeLang] ?? OPENING_BUTTON.en)}
             <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
           </Link>
-          <button type="button" onClick={onDiscover} data-home-discover aria-label={t.home.discoverMore} title={t.home.discoverMore} className="pointer-events-auto -mb-1 inline-flex size-12 items-center justify-center text-mist transition-colors hover:text-white">
+          <button type="button" onClick={onDiscover} data-home-discover aria-label={t.home.discoverMore} title={t.home.discoverMore} className="musee-discover pointer-events-auto -mb-1 inline-flex size-12 items-center justify-center text-mist transition-colors hover:text-white">
             <ArrowDown className="size-4" aria-hidden="true" />
           </button>
         </div>

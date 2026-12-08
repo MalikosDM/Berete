@@ -112,7 +112,7 @@ test("1. the jersey pendant in its night stadium, its Safi Link in three photos,
   expect(detailPhotos).not.toContain(JERSEY + "/p03");
   // « Watch the Making Of »: discreet, toward its steps in The Atelier.
   const making = page.locator("[data-enter-atelier-link]");
-  await expect(making).toHaveAttribute("href", "/atelier?piece=" + JERSEY);
+  await expect(making).toHaveAttribute("href", "/atelier/making-of?piece=" + JERSEY);
   await making.scrollIntoViewIfNeeded();
   await expect(making).toBeVisible();
   // The Moment of Reveal: its film never starts by itself.
@@ -121,7 +121,7 @@ test("1. the jersey pendant in its night stadium, its Safi Link in three photos,
 });
 
 test("1. its way to The Atelier opens on its steps", async ({ page }) => {
-  await open(page, "/atelier?piece=" + JERSEY);
+  await open(page, "/atelier/making-of?piece=" + JERSEY);
   const steps = page.locator("[data-atelier-piece]");
   await expect(steps).toHaveCount(1, { timeout: 15_000 });
   await expect.poll(() => steps.evaluate((e) => e.getBoundingClientRect().top), { timeout: 10_000 }).toBeLessThan(400);

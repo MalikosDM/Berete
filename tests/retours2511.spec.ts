@@ -242,7 +242,7 @@ test("The Bespoke Journey: follow your piece live, how the price is set", async 
 
 test("The Atelier: the film watched in the atelier, its steps, full screen", async ({ page }, info) => {
   await skipIntro(page);
-  await page.goto("/atelier?piece=kevin-schade-dragon-ball-pendant", { waitUntil: "load" });
+  await page.goto("/atelier/making-of?piece=kevin-schade-dragon-ball-pendant", { waitUntil: "load" });
   const room = page.locator("[data-atelier-room]");
   await expect(room).toBeVisible({ timeout: 20_000 });
   const scene = room.locator("[data-atelier-scene]");

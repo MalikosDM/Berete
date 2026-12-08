@@ -97,6 +97,14 @@ app.get(/^\/(?:(?:fr|es|de|nl|ar)\/)?(?:view\/[A-Za-z0-9_-]+|vip(?:\/[A-Za-z0-9_
   fs.stat(shell, (error) => (error ? next() : res.sendFile(shell, { headers: { "Cache-Control": PAGE_CACHE, "X-Robots-Tag": "noindex, nofollow" } })));
 });
 
+// (08/12/2026) The making-of of a piece is a chapter of the atelier now: /atelier?piece=<piece> → /atelier/making-of?piece=<piece>
+// (the links sent before keep working; the page does the same for a link followed inside the site).
+app.get(/^\/(?:(?:fr|es|de|nl|ar)\/)?atelier\/?$/, (req, res, next) => {
+  const piece = req.query.piece;
+  if (typeof piece !== "string" || !/^[a-z0-9-]+$/.test(piece)) return next();
+  res.redirect(301, req.path.replace(/\/+$/, "") + "/making-of?piece=" + piece);
+});
+
 // The pre-rendered pages are served at their address: /about is about.html,
 // /fr is fr.html, /fr/creations is fr/creations.html. This comes before the
 // static files, so an address that is also a folder (/creations, /fr) gets its

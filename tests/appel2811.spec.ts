@@ -199,7 +199,7 @@ test("4. the steps of creation at the foot of each piece, then the way to The At
   });
   expect(order.steps).toBeLessThan(order.link);
   await expect(section.locator("[data-enter-atelier-link] [data-atelier-artisan]")).toBeVisible();
-  await expect(section.locator("[data-enter-atelier-link]")).toHaveAttribute("href", /\/atelier\?piece=noah-okafor-octagon-pendant/);
+  await expect(section.locator("[data-enter-atelier-link]")).toHaveAttribute("href", /\/atelier\/making-of\?piece=noah-okafor-octagon-pendant/);
   // A photo of a step opens full screen (the magnifying glass lives there).
   await section.locator("[data-making-open]").first().click();
   await expect(page.locator("[role='dialog']").first()).toBeVisible();

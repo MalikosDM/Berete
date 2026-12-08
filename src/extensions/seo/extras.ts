@@ -50,6 +50,18 @@ export function extrasFor(path: string, cat?: Catalogue): SeoExtras | undefined 
     if (!found) return undefined;
     return { title: found.name + (found.conventional ? " — " + tr(found.conventional) : ""), description: clip(tr(found.text)) };
   }
+  // The other chapters of the atelier (08/12/2026, src/data/atelierTour.ts): their name, and their own words.
+  const chapter = /^\/atelier\/(beyond-the-expected|craftsmanship|engineering|making-of)$/.exec(neutral);
+  if (chapter) {
+    const a = t.atelier;
+    const pages: Record<string, SeoExtras> = {
+      "beyond-the-expected": { title: a.philosophy.eyebrow, description: clip(a.philosophy.title + " " + a.philosophy.text.join(" ")) },
+      craftsmanship: { title: a.making, description: clip(a.steps.map((x) => x.title + ". " + x.text).join(" ")) },
+      engineering: { title: a.engineering.title, description: clip(a.engineering.lead) },
+      "making-of": { title: t.films.sectionTitle, description: clip(t.films.sectionLead) },
+    };
+    return pages[chapter[1]];
+  }
   const person = /^\/players\/([a-z0-9-]+)$/.exec(neutral);
   if (person) {
     const found = c.people.find((x) => x.slug === person[1]);
@@ -64,7 +76,11 @@ export function dynamicPaths(cat: Catalogue = publicCatalogue(defaultCatalogue))
   return [
     ...cat.pieces.map((x) => "/pieces/" + x.slug),
     ...cat.people.map((x) => "/players/" + x.slug),
+    "/atelier/beyond-the-expected",
+    "/atelier/craftsmanship",
+    "/atelier/engineering",
     "/atelier/art-of-setting",
+    "/atelier/making-of",
     ...SETTINGS.map((x) => "/atelier/art-of-setting/" + x.slug),
   ];
 }

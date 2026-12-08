@@ -196,7 +196,7 @@ for (const slug of CAPSULES) {
     // "Enter the Atelier": its making-of is in The Atelier, where it starts at once.
     const box = piece.boxSlug ? defaultCatalogue.boxes.find((b) => b.slug === piece.boxSlug)?.images[0] : undefined;
     const atelier = page.locator("[data-enter-atelier-link]");
-    if (resolveAtelier(slug, piece.atelier) || completeMakingOf(slug, piece.atelier) || makingSteps(piece, box).length > 0) await expect(atelier).toHaveAttribute("href", "/fr/atelier?piece=" + slug);
+    if (resolveAtelier(slug, piece.atelier) || completeMakingOf(slug, piece.atelier) || makingSteps(piece, box).length > 0) await expect(atelier).toHaveAttribute("href", "/fr/atelier/making-of?piece=" + slug);
     else await expect(atelier).toHaveCount(0);
     expect(piece.gallery.length).toBeGreaterThan(0);
     expect(problems.errors).toEqual([]);

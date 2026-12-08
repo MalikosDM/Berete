@@ -440,7 +440,7 @@ export default function PiecePage() {
             {piece.slug === "campione-d-italia-2023-2024" ? <p data-atelier-text className="piece-text mt-4">{tc(INTER_BEHIND)}</p> : null}
           </div>
           {makingLink ? (
-            <Link to={"/atelier?piece=" + piece.slug} data-cta data-enter-atelier-link className="group flex shrink-0 items-center gap-4">
+            <Link to={"/atelier/making-of?piece=" + piece.slug} data-cta data-enter-atelier-link className="group flex shrink-0 items-center gap-4">
               {ATELIER_SCENE ? (
                 <img
                   src={ATELIER_SCENE.bench.src}
@@ -544,7 +544,7 @@ export default function PiecePage() {
         {/* Phones: « Watch the Making Of » at the foot of the jewel, seen without scrolling (Yoni, 29/11/2026). */}
         {hasFilm ? (
           <div className="relative z-10 -mt-3 flex justify-center px-5 lg:hidden">
-            <Link to={"/atelier?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary min-h-12 border border-white/25 bg-black/55 px-5 backdrop-blur-sm">
+            <Link to={"/atelier/making-of?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary min-h-12 border border-white/25 bg-black/55 px-5 backdrop-blur-sm">
               <Play className="size-3.5 fill-current" aria-hidden="true" /> {makingLabel}
             </Link>
           </div>
@@ -591,7 +591,7 @@ export default function PiecePage() {
               </a>
               {/* (Yoni, 29/11/2026) Its making-of, from its opening: its film opens at once in The Atelier, over the dark atelier. */}
               {hasFilm ? (
-                <Link to={"/atelier?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary hidden min-h-11 border border-white/30 bg-black/40 px-5 backdrop-blur-sm transition-colors hover:border-rose-light/70 lg:inline-flex">
+                <Link to={"/atelier/making-of?piece=" + piece.slug} data-cta data-watch-making className="btn-secondary hidden min-h-11 border border-white/30 bg-black/40 px-5 backdrop-blur-sm transition-colors hover:border-rose-light/70 lg:inline-flex">
                   <Play className="size-3.5 fill-current" aria-hidden="true" /> {makingLabel}
                 </Link>
               ) : null}
