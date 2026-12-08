@@ -63,14 +63,15 @@ const DECOR_WIDTHS = [1280, 1920, 2560, 3200];
 // (07/12/2026) Sharp on a Retina screen and a large screen: up to 1280 px wide (the bust of the middle, on a 5K screen).
 const BUST_WIDTHS = [320, 640, 960, 1280];
 /**
- * The size of the busts in the room (07/12/2026, Malik: « un peu plus larges que le socle, sans se toucher », the Safi Link in the
- * middle the largest): on each plinth, a bust as high as LAMP times the room between the top of its plinth and the lamp over it
- * (the lamp always seen just above its head, its light falling on it); the bust of the middle LARGER times the busts in front.
- * A bust is drawn as wide as its plinth says, its height by its own proportions (BUST_RATIO: their usual height / width).
+ * The size of the busts in the room (08/12/2026, Malik: « des bustes plus petits, à la taille de leur socle »; before, a bust was as
+ * high as the room under its lamp, the Safi Link 1.45 times the busts in front: 2.1 times as wide as its plinth). Now one rule for
+ * every bust: as wide as BUST_K times the top of its own plinth, as it is seen in the room (measured in the decor of each version,
+ * plinthTops; the two plinths at the same depth on the mean of their two measures): the shoulders just over the plinth, like a real
+ * display bust on its column; the depth comes by itself (the farther the plinth, the narrower, the smaller its bust). The Safi Link
+ * in the middle CENTRE_K times more, never more than 1.3 times its plinth.
  */
-const LAMP = 0.86;
-const BUST_RATIO = 1.46;
-const LARGER = 1.45;
+const BUST_K = 1.17;
+const CENTRE_K = 1.08;
 /** The frame of the bench and the craftsmen behind it (shares of the image), shown small on the pages of the pieces. */
 const BENCH = [0.3, 0.3, 0.92, 0.94];
 const ATELIER_WIDTHS = [960, 1600, 2560, 3200];
@@ -130,6 +131,76 @@ if (want("musee") && existsSync(MUSEE_DECOR)) {
   console.log("  + public/media/pages/musee (the room)");
 } else if (want("musee")) console.log("  = the room kept as it is (no master: " + MUSEE_DECOR + ")");
 
+/**
+ * The width of the top of each plinth as it is seen in a room (shares of the width of the room; 08/12/2026). On the lit top line of
+ * the plinth (the brightest row at its top), walking in from the wall on each side: the first sharp rise is its edge (the edge of a
+ * face rises within a few pixels, the light of a lamp on the wall slowly); a side face seen beside the front face is part of it.
+ * The boundary half-way between the wall and the face. Measured on the largest file of the room (3200 px wide), at a pixel or two.
+ */
+async function plinthTops(file, plinths, roomWidth) {
+  const { data: px, info } = await sharp(file).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width;
+  const H = info.height;
+  const k = W / roomWidth;
+  const v = (x, y) => px[y * W + x];
+  const mean = (a, i, j) => {
+    let t = 0;
+    for (let q = i; q < j; q++) t += a[q];
+    return t / (j - i);
+  };
+  return plinths.map((p) => {
+    const cx = Math.round(p.x * W);
+    const y = Math.round(p.y * H);
+    // The lit top line: the brightest row near the top of the plinth.
+    const near = Math.max(2, Math.round(6 * k));
+    let ty = y;
+    let best = -1;
+    for (let r = y - near; r <= y + near; r++) {
+      let t = 0;
+      for (let x = cx - 6; x <= cx + 6; x++) t += v(x, r);
+      if (t > best) [best, ty] = [t, r];
+    }
+    // Searched within 0.3 times the height of its column each side (p.w: 0.6, or 0.55 for the central one, times that height).
+    const R = Math.round((0.3 * p.w * W) / (p.depth === -1 ? 0.55 : 0.6));
+    const x0 = cx - R;
+    const dr = Math.max(1, Math.round(2 * k));
+    const raw = [];
+    for (let x = x0; x <= cx + R; x++) {
+      let m = 0;
+      for (let r = ty - dr; r <= ty + dr; r++) m = Math.max(m, v(x, r));
+      raw.push(m);
+    }
+    const T = raw.map((m, i) => (i === 0 || i === raw.length - 1 ? m : 0.25 * raw[i - 1] + 0.5 * m + 0.25 * raw[i + 1]));
+    const edge = (seq) => {
+      const n = Math.floor(0.15 * R);
+      const d = [];
+      for (let i = 1; i < n; i++) d.push(seq[i] - seq[i - 1]);
+      const md = d.reduce((a, b) => a + b, 0) / d.length;
+      const sd = Math.max(0.6, Math.sqrt(d.reduce((a, b) => a + (b - md) ** 2, 0) / d.length) / Math.SQRT2);
+      const thr = Math.max(4, 5 * sd);
+      const g = Math.max(1, Math.round(1.5 * k));
+      let i = n;
+      while (i < R - 2 * g) {
+        const base = mean(seq, i - 2 * g - 1, i - g);
+        if (mean(seq, i + 1, i + 1 + g) - base > thr && mean(seq, i + g + 1, i + 3 * g + 1) - base > thr) break;
+        i++;
+      }
+      if (i >= R - 2 * g) throw new Error("No edge found for the plinth at " + p.x + " in " + file);
+      const wall = mean(seq, i - 2 * g - 1, i - g);
+      const m = Math.max(2, Math.floor(3 * k));
+      const s = [...seq.slice(i + 1, i + 1 + m)].sort((a, b) => a - b);
+      const inner = m % 2 ? s[(m - 1) / 2] : (s[m / 2 - 1] + s[m / 2]) / 2;
+      const half = (wall + inner) / 2;
+      let j = i + 1;
+      while (j > n && seq[j - 1] > half) j--;
+      return j - 1 + (half - seq[j - 1]) / Math.max(1e-3, seq[j] - seq[j - 1]) + 0.5;
+    };
+    const left = x0 + edge(T);
+    const right = x0 + T.length - edge([...T].reverse());
+    return (right - left) / W;
+  });
+}
+
 if (want("musee") || want("busts")) {
   const musee = data.musee;
   if (!musee?.decor) throw new Error("No room yet: run with the master of the room first");
@@ -152,24 +223,24 @@ if (want("musee") || want("busts")) {
     busts[slug] = { ratio: meta[slug].ratio, footW: meta[slug].footW, webp: out.webp, src: out.webp.at(-1).src };
   }
   rmSync(tmp, { recursive: true, force: true });
-  // The lamp over each plinth, found in the room itself (the brightest point in the column of light above its top).
-  const room = join(OUT, "musee", musee.decor.a.webp.at(-1).src.split("/").pop());
-  const { data: px, info } = await sharp(room).greyscale().raw().toBuffer({ resolveWithObject: true });
-  const lampOf = (plinth) => {
-    const x0 = Math.round(plinth.x * info.width);
-    let bottom = -1;
-    for (let y = 0; y < Math.round(plinth.y * info.height); y++) {
-      for (let x = x0 - 15; x <= x0 + 15; x++) if (px[y * info.width + x] > 200) bottom = y;
-    }
-    if (bottom < 0) throw new Error("No lamp over the plinth at " + plinth.x);
-    return bottom / info.height;
+  // The top of each plinth measured in the room of each version (B: the same plinths, the room darkened around them: a side of a
+  // plinth that goes into its black is not seen there, so its bust is sized on what is seen).
+  const roomOf = (k) => join(OUT, "musee", musee.decor[k].webp.at(-1).src.split("/").pop());
+  const topsA = await plinthTops(roomOf("a"), [...musee.plinths, musee.centre], musee.width);
+  const topsB = await plinthTops(roomOf("b"), musee.plinths, musee.width);
+  const r5 = (x) => Math.round(x * 1e5) / 1e5;
+  // The room is symmetric: the two plinths at the same depth, mirror images of each other, carry busts of the same size, on the
+  // mean of their two measures (in B, the side of one may be lost in the black and not the other's: never one bust smaller than its
+  // twin across the room).
+  const pair = (tops, i) => {
+    const twin = musee.plinths.findIndex((q, j) => j !== i && q.depth === musee.plinths[i].depth);
+    return (tops[i] + tops[twin]) / 2;
   };
-  const aspect = musee.width / musee.height;
-  const sized = (plinth) => ({ ...plinth, bust: Math.round(((plinth.y - lampOf(plinth)) * LAMP * 1e5) / (BUST_RATIO * aspect)) / 1e5 });
-  const plinths = musee.plinths.map(sized);
-  const front = Math.max(...plinths.map((p) => p.bust));
-  const centre = sized(musee.centre);
-  centre.bust = Math.min(centre.bust, Math.round(front * LARGER * 1e5) / 1e5);
+  const plinths = musee.plinths.map((p, i) => ({ ...p, top: r5(topsA[i]), topB: r5(topsB[i]), bust: r5(pair(topsA, i) * BUST_K), bustB: r5(pair(topsB, i) * BUST_K) }));
+  const ct = topsA.at(-1);
+  const { topB: _t, bustB: _b, ...centreOf } = musee.centre;
+  const centre = { ...centreOf, top: r5(ct), bust: r5(ct * BUST_K * CENTRE_K) };
+  for (const p of [...plinths, centre]) console.log("    plinth " + p.depth + " at " + p.x + ": top " + p.top + (p.topB ? " (B " + p.topB + ")" : "") + ", bust " + p.bust + (p.bustB ? " (B " + p.bustB + ")" : ""));
   data.musee = { ...musee, plinths, centre, bustVersion: v, busts };
   console.log("  + public/media/pages/musee (" + Object.keys(busts).length + " busts)");
 }

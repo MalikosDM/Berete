@@ -15,10 +15,14 @@ type Files = { webp: { w: number; src: string }[]; avif: { w: number; src: strin
  * (height / width), the width of its foot (share of its width), its files.
  */
 export type MuseeBust = { ratio: number; footW: number; webp: { w: number; src: string }[]; src: string };
-/** A plinth: x (centre) and y (its top) as shares of the decor, w: a measure of its depth (scripts/musee-compose.py), bust: the
- * width of a bust on it (share of the width of the decor: its head just under the lamp, scripts/scene-media.mjs), depth: -1 the
- * central plinth, 0 front, 1 middle, 2 back. */
-export type MuseePlinth = { x: number; y: number; w: number; bust: number; depth: number };
+/**
+ * A plinth: x (centre) and y (its top) as shares of the decor, w: a measure of its depth (scripts/musee-compose.py), depth: -1 the
+ * central plinth, 0 front, 1 middle, 2 back. (08/12/2026, Malik) top: the width of its top as seen in the room of version A (topB in
+ * the room of version B, darker: a side of a plinth that goes into its black is not seen), measured in the decor; bust (bustB): the
+ * width of a bust on it, 1.17 times that (the two plinths at the same depth: the mean of their two tops; the Safi Link 1.08 times
+ * more), shares of the width of the decor (scripts/scene-media.mjs).
+ */
+export type MuseePlinth = { x: number; y: number; w: number; depth: number; top: number; bust: number; topB?: number; bustB?: number };
 export type MuseeScene = {
   version: string;
   /** The version of the files of the busts (made apart from the room). */

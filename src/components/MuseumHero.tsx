@@ -12,8 +12,8 @@ import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
 /*
  * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
  * black plinths going back into the depth in a V, a spot over each; on them, black busts wearing his pieces (07/12/2026: remade
- * by AI from the real photos of Yoni, validated by Malik; whole, their foot on the top of their plinth, the head just under the
- * lamp, lit from above, a soft contact shadow; src/data/musee.ts, scripts/musee-busts.py).
+ * by AI from the real photos of Yoni, validated by Malik; whole, their foot on the top of their plinth, lit from above, a soft
+ * contact shadow; src/data/musee.ts, scripts/musee-busts.py).
  * Two versions, chosen in the admin (« Textes de l'accueil »), /?musee=a and /?musee=b to compare without changing the choice:
  *   A  no trunk: the Safi Link on its bust on the central plinth, in front, lit, the six busts of the admin around it;
  *   B  the room all black, the real Sirius trunk (the photo of Anthony, cut out) on the floor in the middle, at the size of a real
@@ -21,7 +21,9 @@ import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
  * The server writes the version in the page (server/pages.ts: data-musee-version, its room): it never changes under the eyes.
  * Each bust is a link to its piece: on a computer a small bubble over it on hover (the image of its universe, its name), a click
  * enters its world; on a phone a first touch opens the bubble, a second the piece. (08/12/2026, Malik) Nothing follows the mouse
- * any more: the busts slid on their plinths with it; each stays exactly on its plinth, the room still.
+ * any more: the busts slid on their plinths with it; each stays exactly on its plinth, the room still. (08/12/2026, Malik: the
+ * busts too big, the Safi Link twice as wide as its plinth) Each bust takes its size from its own plinth, as seen in the room: 1.17
+ * times the width of its top (the Safi Link 1.08 times more), the same rule for all; the depth comes by itself.
  * Computers: the part of the room that matters (the stage: every bust whole, the floor under them for the signature) contained in
  * the screen under the menu, the rest of the room around it. Phones: the room as high as the screen, the middle of the room in the
  * middle (the Safi Link or the trunk, the two busts behind it whole), the others a light swipe away.
@@ -199,8 +201,9 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
               {stands.map(({ plinth, piece }, i) => {
                 const bust: MuseeBust | undefined = piece ? scene.busts[piece.slug] : undefined;
                 if (!piece || !bust) return null;
-                // (07/12/2026) A bust as wide as its plinth says (its head just under its lamp), its foot on the top of the plinth.
-                const w = plinth.bust;
+                // (08/12/2026, Malik) A bust a little wider than the top of its own plinth as seen in the room of this version (the
+                // shoulders just over it), its foot on the top of the plinth: the farther the plinth, the smaller its bust.
+                const w = (version === "b" ? plinth.bustB : undefined) ?? plinth.bust;
                 const style = {
                   left: (plinth.x - w / 2) * 100 + "%",
                   bottom: (1 - plinth.y) * 100 + "%",
