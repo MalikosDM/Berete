@@ -1078,3 +1078,16 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
   chaque buste et les deux touchers sur téléphone inchangés. Test `tests/bustes0812.spec.ts` (place de chaque buste souris à gauche puis
   à droite, écart < 0,5 px ; 1440, 2560, iPad ; iPhone) réussi en ligne ; captures `~/Downloads/_verif-0812/{avant,apres}/<version>-<taille>-souris-{gauche,droite}.jpg`,
   planches `~/Downloads/_verif-0812/planches/{a,b}-{1440,2560,ipad}.jpg` (les deux captures superposées : dédoublé avant, net après)
+
+## L'accueil : des bustes plus petits, à la taille de leur socle, 08/12 (demande de Malik) — hors compte
+
+- **BUS-04** — accueil, l'ouverture (le musée) — **FAIT** (08/12) — les bustes étaient trop gros pour leur socle : celui du centre
+  (The Safi Link) faisait 2,2 fois la largeur de son socle, ceux de devant 1,44 fois, ceux du milieu 1,5 fois, ceux du fond 1,65 fois
+  (mesuré en ligne avant le changement). Une seule règle maintenant : la largeur du haut de chaque socle est mesurée dans l'image du
+  décor (version A, et version B où la salle est noire), chaque buste fait 1,17 fois cette largeur (les épaules dépassent à peine), les
+  deux socles à la même profondeur sur la moyenne de leurs deux mesures (la salle est symétrique) ; The Safi Link 8 % de plus que la
+  règle. Chaque buste posé exactement sur le haut de son socle, centré ; plus le socle est loin, plus le buste est petit ; images
+  toujours assez grandes pour le Retina. Décor, bustes, bulle, liens, deux touchers et choix de l'admin inchangés. Test
+  `tests/taille0812.spec.ts` (1280, 1440, 1920, 2560, iPad debout et couché, iPhone ; versions A et B) ; captures
+  `~/Downloads/_verif-0812-taille/{avant,apres}/`, planches avec le tableau socle / buste / rapport
+  `~/Downloads/_verif-0812-taille/planches/{a,b}-{1440,2560,ipad,iphone}.jpg` (largeur des socles mesurée sur les captures)

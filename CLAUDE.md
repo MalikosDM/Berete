@@ -173,6 +173,20 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « des bustes plus petits, à la taille de leur socle » (demande de Malik, 08/12) — état au 08/12/2026
+- [x] **Accueil** : chaque buste fait 1,17 fois la largeur du haut de son socle **tel qu'on le voit dans le décor** (avant : The Safi Link
+      2,2 fois, les autres 1,44 à 1,65 fois). `plinthTops` de `scripts/scene-media.mjs` mesure chaque socle dans le plus grand fichier du
+      décor A et du décor B (le trait éclairé du haut, d'un bord à l'autre ; en B la salle est noire, le côté d'un socle peut s'y perdre),
+      `node scripts/scene-media.mjs --only=busts` écrit `top`, `topB`, `bust`, `bustB` de chaque socle (`scenes.generated.json`) ; les deux
+      socles à la même profondeur sur la moyenne de leurs deux mesures ; The Safi Link 8 % de plus (`BUST_K`, `CENTRE_K`). `MuseumHero.tsx`
+      prend `bustB` en version B. Plus de taille d'après la lampe (`LAMP`, `LARGER` retirés). Fichiers des bustes inchangés.
+- Vérifié en ligne (commit 5bd1385) : `tests/taille0812.spec.ts` réussi (1280, 1440, 1920, 2560, iPad debout et couché, iPhone ; A et B :
+      rapport buste / socle 1,1 à 1,25, jamais plus de 1,3, The Safi Link au plus 10 % de plus, posé sur le socle à 1 px, les deux bustes
+      d'une même profondeur égaux, fichiers assez grands), et `bustes0812`, le musée de `yoni0212` et `appel2811`. Mesuré sur les captures
+      (largeur des socles lue dans l'image elle-même) : avant 1,43 à 1,79 (The Safi Link 2,17) ; après 1,10 à 1,25 (The Safi Link 1,26).
+      Captures `~/Downloads/_verif-0812-taille/{avant,apres}/`, planches `planches/{a,b}-{1440,2560,ipad,iphone}.jpg`
+      (`.local/scripts/planche-taille-0812.py`). Registre : BUS-04.
+
 ## Passe « les bustes ne bougent plus avec la souris » (demande de Malik, 08/12) — état au 08/12/2026
 - [x] **Accueil** (`MuseumHero.tsx`, `.musee-world` / `.musee-bust` de `src/index.css`) : plus aucun effet de profondeur à la souris (les
       bustes glissaient sur leurs socles) ; la salle et les bustes sont immobiles, versions A et B, ordinateur, iPad, iPhone ; bulle,
