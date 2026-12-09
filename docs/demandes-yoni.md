@@ -1144,3 +1144,35 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
   agrandies deux fois. Au-delà de 1 920 px, les décors viennent de grands fichiers plus fins (salle 4 800 et 6 400 px, atelier 4 800 px) :
   plus de bandes ; décor, bustes et leur taille inchangés ; ailleurs les mêmes fichiers qu'avant (test). Planches
   `~/Downloads/_verif-0912-grands-ecrans/planches/{accueil,atelier}-1-haut.jpg`
+
+## L'accueil : l'ouverture plus sombre et nette, une section sur deux en plein écran, 09/12 (demande de Malik, ordre validé par lui le 09/12) — hors compte
+
+- **ACC-23** — accueil, l'ouverture (le musée) plus sombre — **FAIT** (09/12) — la salle environ 25 à 35 % plus sombre (assombrie dans
+  le décor lui-même, A et B), puis un dégradé vers le noir sous les socles, là où sont les mots ; les bustes et leurs bijoux restent
+  éclairés ; « THE ART OF INDIVIDUALITY », sa phrase et « EXPLORE THE CREATIONS » ressortent. Mesuré en ligne (luminosité moyenne de la
+  salle en 1440) : A 21,3 → 15,9, B 16,2 → 14,4 ; le cœur de chaque buste reste au-dessus de 110 (test). Planches
+  `~/Downloads/_verif-0912-accueil/planches/ouverture-{a,b}-{1440,1920x2,2560,ipad,iphone}.jpg` (avant / après)
+- **ACC-24** — accueil, le décor de l'ouverture net partout — **FAIT** (09/12) — fichiers du décor jusqu'à sa pleine largeur (7 602 px), en
+  AVIF et WebP ; le navigateur prend le bon ; un téléphone 5 000 px au plus. Fichier chargé en ligne (largeur du fichier / largeur
+  dessinée) : 1 920 Retina 3 200 → 7 602 (6 806 dessinés), 2 560 4 800 → 5 000 (4 485), iPad 5 000 (5 010), iPhone 3 200 → 5 000. Gros plan
+  avant / après sur Retina : `planches/gros-plan-retina-{a,b}.png` ; largeurs relevées : `~/Downloads/_verif-0912-accueil/{avant,apres}/decor.json`
+- **ACC-25** — accueil, une section sur deux en plein écran — **FAIT** (09/12) — dans l'ordre validé : le musée (pleine), « We begin with
+  what could be » (logo), The Safi Link (pleine), The Mechanism (logo), les deux bagues des champions (pleine), The Creations puis Press
+  (logo), The House (pleine), The Private Atelier et « Your story, in diamonds » (logo). Une section pleine a son propre fond, à peu près un
+  écran de haut, un léger effet de profondeur au défilement (immobile avec « réduire les animations ») ; une section au logo est
+  transparente : le monogramme BRT se voit derrière, sur ordinateur et sur téléphone (test : la page avec et sans le monogramme
+  comparée). Textes, liens et réglages de l'admin inchangés (6 langues ; test en anglais et en français). Planches
+  `planches/sections-{1440,1920x2,2560,ipad,iphone}.jpg`, pages entières `apres/<taille>-0-page-entiere.jpg`
+- **ACC-26** — accueil, les deux bagues des champions — **FAIT** (09/12) — côte à côte sur ordinateur, chacune dans son univers : l'Inter
+  (bleu et noir) à gauche, le VfB (rouge) à droite ; sur iPhone l'une sous l'autre, l'Inter d'abord ; la bague détourée, sa phrase, ses
+  photos, « ENTER THE WORLD ». Captures `apres/<taille>-5-bagues.jpg`, `apres/<taille>-5b-vfb.jpg`
+- **ACC-27** — accueil, The House et The Safi Link en plein écran — **FAIT** (09/12) — The House : le portrait noir et blanc de Yoni sur
+  toute la hauteur, les mots dessus, un dégradé sombre du côté du texte ; sur iPhone le portrait en pleine largeur, les mots sur son pied.
+  The Safi Link : la photo sur toute la hauteur de la section, les mots à gauche ; sur iPhone la photo puis les mots. Photos nettes à la
+  taille où elles sont dessinées (test). Captures `apres/<taille>-7-maison.jpg`, `apres/<taille>-3-safi.jpg`
+- **GEN-21** — The Bespoke Journey, deux images cassées sur Safari — **FAIT** (09/12) — la consultation et le shooting demandaient une copie
+  1 080 px qui n'existe pas (404) ; elles prennent maintenant la copie qui existe. Vérifié en ligne : aucune image ni aucun film cassé sur
+  l'accueil et The Bespoke Journey, en anglais et en français, ordinateur et iPhone
+- Vérifié en ligne (pass de test) : `tests/accueil0912.spec.ts` (ordinateur 1440, Retina 1920, iPhone), `grands-ecrans0912` (décors), le
+  contrôle des images cassées sur l'accueil et /process ; captures `~/Downloads/_verif-0912-accueil/{avant,apres}/` (1440, 1920 Retina, 2560,
+  iPad, iPhone), `.local/scripts/shots-0912-accueil.mjs`, `.local/scripts/planche-0912-accueil.py`

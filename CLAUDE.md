@@ -173,6 +173,32 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « accueil : l'ouverture plus sombre et nette, une section sur deux en plein écran » (demande de Malik, 09/12) — état au 09/12/2026
+- [x] **Ouverture (le musée) plus sombre** : la salle assombrie dans le décor lui-même (`darken()` de `scripts/musee-compose.py`, courbe de
+      luminosité `DARK_K`, `DARK_LO`, `DARK_HI`, versions A et B, l'écrin de B posé après), plus le dégradé `.musee-dim` sous les socles ;
+      bustes et bijoux inchangés. `node scripts/scene-media.mjs --only=room` refait seulement la salle (les mesures des bustes gardées ;
+      `--measure` pour les refaire).
+- [x] **Décor net partout** : `DECOR_WIDTHS` (1 280 à 6 400 px, plus la pleine largeur 7 602), AVIF 4:4:4 et WebP ; `roomSizes()` de
+      `MuseumHero.tsx` donne au navigateur la largeur dessinée ; téléphone limité à 5 000 px (`PHONE_MAX`, `<source media="(max-width: 767px)">`).
+      Les anciens fichiers `big-` de la salle retirés (ceux de l'Atelier, `BIG`, gardés).
+- [x] **Une section sur deux en plein écran** (`src/pages/Home.tsx`, bloc « The home page: one full section, one section on the monogram »
+      en fin de `src/index.css`) : pleines (`.home-full`, `data-home-full`, fond opaque, environ un écran de haut, profondeur au défilement
+      `home-depth` seulement avec `animation-timeline: view()` et sans « réduire les animations ») : le musée, The Safi Link (`.home-safi`),
+      les deux bagues (`Champions`, `src/components/HomeWorld.tsx` : le décor de l'univers placé comme sur la page de la pièce, même calcul
+      que `Universe.tsx` ; Inter à gauche, VfB à droite, l'une sous l'autre sur téléphone), The House (`.home-portrait` : portrait de Yoni sur
+      toute la hauteur, mots dessus). Au logo (sans fond, le monogramme de la page passe derrière) : « We begin… », The Mechanism, The
+      Creations et Press, The Private Atelier et la fin. Textes, liens, réglages de l'admin inchangés.
+- [x] The Bespoke Journey : `picture()` de `src/pages/Process.tsx` déclare la largeur du fichier montré (une copie `.w1080` inexistante
+      demandée par Safari, 404).
+- Vérifié en ligne (commit 48c614eb, pass de test) : `tests/accueil0912.spec.ts` (ordinateur, Retina 1920, iPhone : salle plus sombre,
+      bustes éclairés, mots lisibles, décor aussi net que l'écran, ordre des sections, monogramme vu derrière les sections au logo et jamais
+      derrière les pleines, bagues dans leur univers, textes et liens en anglais et en français, photos nettes), `grands-ecrans0912` (décors),
+      images cassées de l'accueil et de /process. Décor chargé : Retina 1920 7 602 px (avant 3 200), 2560 5 000, iPhone 5 000 (avant 3 200) ;
+      salle en 1440 : A 21,3 → 15,9, B 16,2 → 14,4. Captures `~/Downloads/_verif-0912-accueil/{avant,apres,planches}/`
+      (`.local/scripts/shots-0912-accueil.mjs`, `.local/scripts/planche-0912-accueil.py`). Registre : ACC-23 à ACC-27, GEN-21.
+- **Piège** : dans le test du monogramme, les photos d'une section pleine sont masquées (`mask`) : d'une visite à l'autre le téléphone
+      peut prendre une autre taille de la même photo (quelques grains de différence, rien à voir avec le monogramme).
+
 ## Passe « les grands écrans (2560 et 4K) : le site grandit avec l'écran » (demande de Malik, 09/12) — état au 09/12/2026
 - [x] **Au-delà de 1 920 px, tout le site grandit en proportion** (`src/index.css`, `@layer base`) : la taille du texte reste 15 px jusqu'à
       1 920, puis 22,5 px en 2 560 (1,5 fois l'ordinateur de 1 440) et 30 px en 3 840 (2 fois), jamais plus d'un soixantième de la hauteur

@@ -172,8 +172,11 @@ test("3. the monogram BRT behind every section on the logo, hidden behind the fu
   const LOGO = ["#home-next", "#innovation", "[data-home-selection]", "[data-home-press]", "[data-home-begin]"];
   const FULL = ["#home-safe-link", "#commission-1", "#home-house"];
   const shots: Record<string, Buffer[]> = {};
+  const clips: Record<string, { x: number; y: number; width: number; height: number }> = {};
   for (const mark of ["1", "0"]) {
     await home(page, "/?filigrane=" + mark);
+    // The bar of the phone at the foot of the screen shows or hides with the scroll: out of the way, the same region compared.
+    await page.addStyleTag({ content: "[data-mobile-bar]{display:none!important}" });
     await loadAll(page);
     for (const sel of [...LOGO, ...FULL]) {
       const el = page.locator(sel).first();
@@ -183,26 +186,33 @@ test("3. the monogram BRT behind every section on the logo, hidden behind the fu
         window.scrollTo(0, r.top + window.scrollY + r.height / 2 - window.innerHeight / 2);
       });
       await page.waitForTimeout(500);
-      const clip = await el.evaluate((e) => {
+      const clip = (clips[sel] ??= await el.evaluate((e) => {
         const r = e.getBoundingClientRect();
         const top = Math.max(r.top, document.querySelector("header")!.getBoundingClientRect().bottom);
-        // (The bar of the phone at the foot of the screen covers its bottom.)
-        const bar = [...document.querySelectorAll("[data-mobile-bar], [data-cta-bar]")].map((b) => b.getBoundingClientRect()).find((b) => b.height > 0 && b.bottom >= innerHeight - 1);
-        const bottom = Math.min(r.bottom, bar ? bar.top : innerHeight);
-        return { x: Math.max(0, r.left), y: top, width: Math.min(innerWidth, r.right) - Math.max(0, r.left), height: bottom - top };
-      });
+        const bottom = Math.min(r.bottom, innerHeight);
+        return { x: Math.round(Math.max(0, r.left)), y: Math.round(top), width: Math.round(Math.min(innerWidth, r.right) - Math.max(0, r.left)), height: Math.round(bottom - top) };
+      }));
       expect(clip.height, sel).toBeGreaterThan(60);
-      (shots[sel] ??= []).push(await page.screenshot({ clip }));
+      // In a full section its photos are covered the same in both passes: the phone may pick another size of a photo from
+      // one visit to the next (a few grains of difference on the ring, nothing to do with the monogram); the ground around
+      // them is what must hide the monogram.
+      const mask = FULL.includes(sel) ? [el.locator("img")] : [];
+      (shots[sel] ??= []).push(await page.screenshot({ clip, mask, maskColor: "#000000" }));
     }
   }
   const differ = async (a: Buffer, b: Buffer) => {
     const [x, y] = await Promise.all([a, b].map((p) => sharp(p).removeAlpha().raw().toBuffer()));
+    expect(x!.length, "the same region").toBe(y!.length);
     let n = 0;
     for (let i = 0; i + 2 < Math.min(x!.length, y!.length); i += 3) if (Math.abs(x![i]! - y![i]!) + Math.abs(x![i + 1]! - y![i + 1]!) + Math.abs(x![i + 2]! - y![i + 2]!) >= 9) n++;
     return n;
   };
   for (const sel of LOGO) expect(await differ(shots[sel]![0]!, shots[sel]![1]!), sel + ": the monogram seen").toBeGreaterThanOrEqual(300);
-  for (const sel of FULL) expect(await differ(shots[sel]![0]!, shots[sel]![1]!), sel + ": nothing of the monogram").toBeLessThanOrEqual(60);
+  for (const sel of FULL) {
+    const n = await differ(shots[sel]![0]!, shots[sel]![1]!);
+    if (n > 60) for (const [i, b] of shots[sel]!.entries()) await sharp(b).toFile(info.outputPath(sel.replace(/\W+/g, "") + "-" + i + ".png"));
+    expect(n, sel + ": nothing of the monogram").toBeLessThanOrEqual(60);
+  }
   await page.locator("#innovation").scrollIntoViewIfNeeded();
   await page.screenshot({ path: shotPath(info, "accueil0912-monogramme"), type: "jpeg", quality: 75 });
 });
