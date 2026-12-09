@@ -96,7 +96,7 @@ function Timeline({ steps }: { steps: ReturnType<typeof stepsOf> }) {
             const live = i === 2 ? <LiveStep key="live" /> : null;
             const to = TIMELINE_LINKS[i];
             const text = i === 3 && HAS_SERVER ? t.process.liveWithSpace : s.text;
-            const frame = image ? <MediaView item={image} alt={s.title} fit="cover" sizes="(min-width: 1280px) 12rem, (min-width: 1024px) 30vw, 11rem" /> : null;
+            const frame = image ? <MediaView item={image} alt={s.title} fit="cover" sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 30vw, 11rem" /> : null;
             // On a computer, the fine line from its point to the next step (none after the last of a line).
             const across = i === 5 ? "" : i === 2 ? " xl:block" : " lg:block";
             return [

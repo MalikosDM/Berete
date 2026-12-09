@@ -20,7 +20,7 @@ export default function CollectionTiles() {
 
   return (
     <section aria-labelledby="collections-title" data-collections className="bg-ink">
-      <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-5 px-5 pt-20 pb-10 sm:flex-row sm:items-end sm:px-8 lg:px-12 lg:pt-24 lg:pb-12">
+      <div className="mx-auto flex max-w-frame flex-col justify-between gap-5 px-5 pt-20 pb-10 sm:flex-row sm:items-end sm:px-8 lg:px-12 lg:pt-24 lg:pb-12">
         <div>
           <p className="eyebrow">{t.collections.eyebrow}</p>
           <h2 id="collections-title" className="title-caps tracking-[0.12em] mt-4 t-title ">
@@ -32,7 +32,7 @@ export default function CollectionTiles() {
         </Link>
       </div>
 
-      <ul className={"mx-auto grid max-w-[1600px] grid-cols-2 gap-x-4 gap-y-8 px-5 pb-20 sm:gap-x-6 sm:px-8 lg:gap-x-8 lg:px-12 lg:pb-28 xl:gap-x-10 " + columns}>
+      <ul className={"mx-auto grid max-w-frame grid-cols-2 gap-x-4 gap-y-8 px-5 pb-20 sm:gap-x-6 sm:px-8 lg:gap-x-8 lg:px-12 lg:pb-28 xl:gap-x-10 " + columns}>
         {tiles.map(({ collection, pieces, hero }, i) => {
           const name = collectionWords(t, collection.slug, collection).name;
           return (

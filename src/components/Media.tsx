@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type ImgH
 import Logo from "@/components/Logo";
 import type { MediaItem } from "@/data/types";
 import { afterLoad } from "@/lib/idle";
-import { coverSizes, SIZES_FOR, srcSetOf } from "@/lib/responsive";
+import { bigSizes, coverSizes, SIZES_FOR, srcSetOf } from "@/lib/responsive";
 
 type ImgProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & { src: string; alt: string; fade?: boolean };
 
@@ -27,7 +27,7 @@ export function Img({ src, alt, className = "", srcSet, sizes, fade = false, onL
       </span>
     );
   }
-  const copies = srcSet && plain !== src ? { srcSet, sizes } : {};
+  const copies = srcSet && plain !== src ? { srcSet, sizes: bigSizes(sizes) } : {};
   const look = fade ? (loaded === src ? " opacity-100" : " opacity-0") + (className.includes("transition") ? "" : " transition-opacity duration-700") : "";
   return (
     <img

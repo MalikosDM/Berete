@@ -255,7 +255,7 @@ export default function ConfortBar({ tools, api, mode, onMode, autoRotate, onAut
   return (
     <div
       ref={root}
-      className={"relative left-1/2 z-30 -mb-6 flex w-[calc(100vw-3rem)] -translate-x-1/2 flex-wrap items-center gap-2 border border-white/15 bg-ink p-2 " + (mode === "simple" ? "max-w-[1600px]" : "max-w-[1800px]")}
+      className={"relative left-1/2 z-30 -mb-6 flex w-[calc(100vw-3rem)] -translate-x-1/2 flex-wrap items-center gap-2 border border-white/15 bg-ink p-2 " + (mode === "simple" ? "max-w-frame" : "max-w-[1800px]")}
       role="toolbar"
       aria-label="Outils de l'éditeur"
       data-confort-bar

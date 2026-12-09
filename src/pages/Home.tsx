@@ -22,7 +22,7 @@ import type { MediaItem, Piece } from "@/data/types";
 import { YONI_MEDIA } from "@/data/yoniMedia";
 import { Link, useContentText, useI18n, useLocale } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
-import { srcSetOf } from "@/lib/responsive";
+import { bigSizes, srcSetOf } from "@/lib/responsive";
 import { getLenis } from "@/lib/gsap";
 import { homeText, useHomeTexts } from "@/lib/homeTexts";
 import { waLink } from "@/lib/site";
@@ -266,11 +266,11 @@ function SafeLinkFeature() {
         <div data-home-safe-link-frame className="relative mx-auto lg:aspect-video lg:w-[min(100%,calc((100svh-9rem)*16/9))]">
           <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={wide?.src ?? upright.src} className="relative block aspect-square w-full overflow-hidden border border-white/10 bg-ink lg:absolute lg:inset-0 lg:aspect-auto lg:border-0">
             <picture>
-              {wide ? <source media="(min-width: 1024px)" type="image/webp" srcSet={srcSetOf(wide.src, wide.width) ?? wide.src} sizes="min(92vw, 80rem)" /> : null}
+              {wide ? <source media="(min-width: 1024px)" type="image/webp" srcSet={srcSetOf(wide.src, wide.width) ?? wide.src} sizes={bigSizes("min(92vw, 80rem)")} /> : null}
               <img
                 src={upright.src}
                 srcSet={srcSetOf(upright.src, upright.width)}
-                sizes="(max-width: 1023px) 92vw, 80rem"
+                sizes={bigSizes("(max-width: 1023px) 92vw, 80rem")}
                 alt={upright.alt ?? piece.title}
                 width={upright.width}
                 height={upright.height}
@@ -401,7 +401,7 @@ function Mechanism() {
           <Link to={"/pieces/" + piece.slug} tabIndex={-1} aria-hidden="true" data-innovation-frame className="absolute inset-0 block">
             {view ? (
               <span data-fade-top={fadeTop(piece.slug, view) ? "" : undefined} style={fadeTop(piece.slug, view) ? ({ "--fade": fadeTop(piece.slug, view) * 100 + "%", "--r": view.width / view.height } as CSSProperties) : undefined} className="block h-full w-full">
-                <img src={cutoutSrc(piece.slug, view, view.widths[1] ?? view.widths[0]!)} srcSet={cutoutSrcSet(piece.slug, view)} sizes="(max-width: 1023px) 80vw, 24rem" alt={piece.title} width={view.width} height={view.height} loading="lazy" decoding="async" draggable={false} data-innovation-photo className="h-full w-full object-contain" />
+                <img src={cutoutSrc(piece.slug, view, view.widths[1] ?? view.widths[0]!)} srcSet={cutoutSrcSet(piece.slug, view)} sizes={bigSizes("(max-width: 1023px) 80vw, 24rem")} alt={piece.title} width={view.width} height={view.height} loading="lazy" decoding="async" draggable={false} data-innovation-photo className="h-full w-full object-contain" />
               </span>
             ) : (
               <MediaView item={piece.cover} alt={piece.title} fit="contain" sizes="(max-width: 1023px) 80vw, 24rem" />

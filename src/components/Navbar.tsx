@@ -103,7 +103,7 @@ export default function Navbar() {
           language, WhatsApp and, on a phone or a tablet, the menu button. */}
       {/* The name of the house sits exactly in the middle of the width of the page (Yoni, 24/11/2026: it was off centre, set
           between the logo and the buttons, which are not as wide), smaller; the logo at the start, the buttons at the end. */}
-      <div className="relative mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 desk:h-15 desk:px-8 roomy:px-12">
+      <div className="relative mx-auto flex h-16 max-w-frame items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 desk:h-15 desk:px-8 roomy:px-12">
         <Link to="/" data-brand className="group relative z-10 flex min-h-12 items-center" aria-label={t.site.homeLabel}>
           <Logo className="h-10 w-[3.5rem] shrink-0 desk:h-11 desk:w-[3.875rem]" />
         </Link>
@@ -150,7 +150,7 @@ export default function Navbar() {
 
       {/* The whole menu on every computer (Yoni, 23/11/2026: a laptop under Safari at a middle width showed the menu button):
           its own row under the name of the house, so the long names (The Berete Circle, The Bespoke Journey…) always fit. */}
-      <nav aria-label={t.nav.main} data-desktop-nav className="mx-auto hidden h-10 max-w-[1600px] items-center justify-center gap-x-3 px-4 desk:flex xl:gap-x-5 xl:px-8 roomy:gap-x-8 wide:gap-x-10">
+      <nav aria-label={t.nav.main} data-desktop-nav className="mx-auto hidden h-10 max-w-frame items-center justify-center gap-x-3 px-4 desk:flex xl:gap-x-5 xl:px-8 roomy:gap-x-8 wide:gap-x-10">
         <div className="group relative">
           <NavLink
             to="/creations"

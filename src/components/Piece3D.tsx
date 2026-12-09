@@ -80,7 +80,7 @@ export default function Piece3D({ piece, model }: { piece: Piece; model: PublicM
     };
   }, []);
   return (
-    <section ref={section} id="piece-3d" aria-labelledby="piece-3d-title" data-piece-3d className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section ref={section} id="piece-3d" aria-labelledby="piece-3d-title" data-piece-3d className="mx-auto max-w-frame px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow">3D</p>

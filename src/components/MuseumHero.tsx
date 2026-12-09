@@ -139,6 +139,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     ...(centre ? [{ plinth: scene.centre, piece: centre }] : []),
   ];
   const decor = scene.decor[version];
+  const big = (scene as { big?: Record<"a" | "b", typeof decor> }).big?.[version];
 
   /**
    * The bubble of a bust: centred over its top when there is room under the menu, else beside its shoulder, towards the middle of
@@ -149,16 +150,18 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     if (!frame) return;
     const f = frame.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    const bw = f.width < 640 ? 208 : 240;
+    // On a screen wider than 1 920 px the bubble grows with the site (src/index.css): its room and its margins with it.
+    const k = window.innerWidth > 1920 ? parseFloat(getComputedStyle(document.documentElement).fontSize) / 15 || 1 : 1;
+    const bw = (f.width < 640 ? 208 : 240) * k;
     const room = r.top - f.top;
     const touchOpened = touch.current;
-    if (room > 190) {
-      setBubble({ slug, x: Math.min(f.width - bw / 2 - 8, Math.max(bw / 2 + 8, r.left + r.width / 2 - f.left)), y: room - 12, side: "above", touch: touchOpened });
+    if (room > 190 * k) {
+      setBubble({ slug, x: Math.min(f.width - bw / 2 - 8 * k, Math.max(bw / 2 + 8 * k, r.left + r.width / 2 - f.left)), y: room - 12 * k, side: "above", touch: touchOpened });
       return;
     }
-    const toRight = r.left + r.width / 2 - f.left < f.width / 2 ? r.right - f.left + bw + 12 < f.width : r.left - f.left - bw - 12 < 0;
-    const y = Math.min(f.height - 200, Math.max(8, room + r.height * 0.06));
-    setBubble({ slug, x: toRight ? Math.min(f.width - bw - 8, r.right - f.left + 10) : Math.max(bw + 8, r.left - f.left - 10), y, side: toRight ? "right" : "left", touch: touchOpened });
+    const toRight = r.left + r.width / 2 - f.left < f.width / 2 ? r.right - f.left + bw + 12 * k < f.width : r.left - f.left - bw - 12 * k < 0;
+    const y = Math.min(f.height - 200 * k, Math.max(8 * k, room + r.height * 0.06));
+    setBubble({ slug, x: toRight ? Math.min(f.width - bw - 8 * k, r.right - f.left + 10 * k) : Math.max(bw + 8 * k, r.left - f.left - 10 * k), y, side: toRight ? "right" : "left", touch: touchOpened });
   };
 
   const onClick = (slug: string) => (e: MouseEvent<HTMLAnchorElement>) => {
@@ -183,6 +186,9 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
               style={{ left: (-STAGE.x / STAGE.w) * 100 + "%", top: (-STAGE.y / STAGE.h) * 100 + "%", width: 100 / STAGE.w + "%", height: 100 / STAGE.h + "%" } as CSSProperties}
             >
               <picture>
+                {/* A screen wider than 1 920 px: the room drawn 4 600 to 6 800 px wide, from its large files (scripts/scene-media.mjs, BIG). */}
+                {big ? <source media="(min-width: 1921px)" type="image/avif" srcSet={srcset([...decor.avif, ...big.avif])} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" /> : null}
+                {big ? <source media="(min-width: 1921px)" type="image/webp" srcSet={srcset([...decor.webp, ...big.webp])} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" /> : null}
                 <source type="image/avif" srcSet={srcset(decor.avif)} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" />
                 <img
                   src={decor.webp.at(-1)!.src}

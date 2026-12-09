@@ -152,7 +152,7 @@ export default function Editor3D({ model, layers, settings, token, onChange, onA
     return (
       <>
       {bar}
-      <div className="relative left-1/2 grid w-[calc(100vw-3rem)] max-w-[1600px] -translate-x-1/2 grid-cols-[minmax(0,1fr)] gap-px border border-white/15 bg-white/10 lg:h-[min(calc(100svh-250px),960px)] lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_30rem]" data-editor-3d data-editor-mode="simple" ref={shell}>
+      <div className="relative left-1/2 grid w-[calc(100vw-3rem)] max-w-frame -translate-x-1/2 grid-cols-[minmax(0,1fr)] gap-px border border-white/15 bg-white/10 lg:h-[min(calc(100svh-250px),960px)] lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_30rem]" data-editor-3d data-editor-mode="simple" ref={shell}>
         <div className="min-h-[60svh] bg-ink lg:min-h-0" data-editor-middle>
           <EditorCanvas model={model} settings={settings} scene={scene} views={views} selected={selected} highlight={highlight} onPick={onPick} onApi={takeApi} onLayers={onLayers} onAnalysis={setAnalysis} guesses={guesses} autoRotate={autoRotate} onAutoRotate={setAutoRotate} />
         </div>

@@ -366,7 +366,53 @@
     "src": "/media/pages/musee/bust-noah-okafor-jersey-pendant-1280.473f7212c7.webp"
    }
   },
-  "bustVersion": "473f7212c7"
+  "bustVersion": "473f7212c7",
+  "big": {
+   "a": {
+    "webp": [
+     {
+      "w": 4800,
+      "src": "/media/pages/musee/big-a-4800.256cb07c30.webp"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/big-a-6400.256cb07c30.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 4800,
+      "src": "/media/pages/musee/big-a-4800.256cb07c30.avif"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/big-a-6400.256cb07c30.avif"
+     }
+    ]
+   },
+   "b": {
+    "webp": [
+     {
+      "w": 4800,
+      "src": "/media/pages/musee/big-b-4800.256cb07c30.webp"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/big-b-6400.256cb07c30.webp"
+     }
+    ],
+    "avif": [
+     {
+      "w": 4800,
+      "src": "/media/pages/musee/big-b-4800.256cb07c30.avif"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/big-b-6400.256cb07c30.avif"
+     }
+    ]
+   }
+  }
  },
  "atelier": {
   "version": "8cf338833d",
@@ -588,6 +634,20 @@
     "width": 2437,
     "height": 1371
    }
+  },
+  "big": {
+   "webp": [
+    {
+     "w": 4800,
+     "src": "/media/pages/atelier/atelier-big-4800.3b62e123a6.webp"
+    }
+   ],
+   "avif": [
+    {
+     "w": 4800,
+     "src": "/media/pages/atelier/atelier-big-4800.3b62e123a6.avif"
+    }
+   ]
   }
  }
 }

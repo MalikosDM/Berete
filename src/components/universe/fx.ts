@@ -12,6 +12,7 @@
  * to 1.5, 1 on a phone), drawing only while the page is on screen and visible, never when the visitor asks for reduced
  * motion (the module is not even loaded).
  */
+import { canvasRatio } from "@/lib/canvasScale";
 
 /**
  * core: the sphere of light of the backdrop (Genkidama), where its particles go (its centre and its size, read on the
@@ -154,9 +155,10 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
   let cx = 0;
   let cy = 0;
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, dprMax);
     w = canvas.clientWidth;
     h = canvas.clientHeight;
+    // Never more pixels in all than on a Retina screen of 1920 px (src/lib/canvasScale.ts).
+    dpr = canvasRatio(w, h, dprMax);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

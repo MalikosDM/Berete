@@ -284,7 +284,7 @@ export default function SealedView() {
       <header className="flex justify-center">
         <Logo variant="full" position="center" className="h-12 w-48 sm:h-14 sm:w-56" />
       </header>
-      <div className="mx-auto mt-10 max-w-[1400px]">{body}</div>
+      <div className="mx-auto mt-10 max-w-[calc(1400*var(--px))]">{body}</div>
     </main>
   );
 }

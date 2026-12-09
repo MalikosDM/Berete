@@ -7,7 +7,7 @@ import MagazineGallery from "@/components/MagazineGallery";
 import { Lightbox } from "@/components/HorizontalGallery";
 import BoxSection from "@/components/BoxSection";
 import { Img, MediaView } from "@/components/Media";
-import { coverSrcSet } from "@/lib/responsive";
+import { bigSizes, coverSrcSet } from "@/lib/responsive";
 import PieceCard from "@/components/PieceCard";
 import Piece3D from "@/components/Piece3D";
 import Reveal from "@/components/Reveal";
@@ -445,7 +445,7 @@ export default function PiecePage() {
                 <img
                   src={ATELIER_SCENE.bench.src}
                   srcSet={ATELIER_SCENE.bench.webp.map((x) => x.src + " " + x.w + "w").join(", ")}
-                  sizes="7rem"
+                  sizes={bigSizes("7rem")}
                   alt=""
                   width={ATELIER_SCENE.bench.width}
                   height={ATELIER_SCENE.bench.height}

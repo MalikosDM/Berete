@@ -6,6 +6,7 @@ import { ART_OF_SETTING_TITLE } from "@/data/artOfSetting";
 import { STATIONS, leftStation, markArriving, stationHref, stationOf, type Station, type StationKey } from "@/data/atelierTour";
 import { Link, useContentText, useI18n } from "@/i18n";
 import { useReducedMotion } from "@/lib/gsap";
+import { bigSizes } from "@/lib/responsive";
 
 /*
  * The entry of The Atelier (08/12/2026, Malik, validated with him: « on entre dans l'atelier, au lieu d'une longue page »): the dark
@@ -25,6 +26,8 @@ export type AtelierScene = {
   height: number;
   /** The whole decor, at four widths. */
   decor: Files;
+  /** The decor for a screen wider than 1 920 px, larger and finer (scripts/scene-media.mjs, BIG). */
+  big?: Files;
   /** The decor blurred behind a film (computers), and its upright crop (phones). */
   room: string;
   roomPhone: string;
@@ -59,11 +62,11 @@ export function StationImage({ station, sizes, className, priority = false }: { 
   if (!img) return null;
   return (
     <picture>
-      <source type="image/avif" srcSet={srcset(img.avif)} sizes={sizes} />
+      <source type="image/avif" srcSet={srcset(img.avif)} sizes={bigSizes(sizes)} />
       <img
         src={img.webp.at(-1)!.src}
         srcSet={srcset(img.webp)}
-        sizes={sizes}
+        sizes={bigSizes(sizes)}
         alt=""
         width={img.width}
         height={img.height}
@@ -85,6 +88,7 @@ export default function AtelierHero() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
   const scene = ATELIER_SCENE;
+  const big = scene?.big;
   const frameRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
@@ -172,6 +176,9 @@ export default function AtelierHero() {
         <div ref={frameRef} data-atelier-frame className="atelier-frame" style={{ "--ar": scene.width / scene.height } as CSSProperties}>
           <div ref={worldRef} data-atelier-entry-room className="atelier-world" style={worldStyle}>
             <picture>
+              {/* A screen wider than 1 920 px: the atelier drawn up to 4 650 px wide, from its large file (scripts/scene-media.mjs, BIG). */}
+              {big ? <source media="(min-width: 1921px)" type="image/avif" srcSet={srcset([...scene.decor.avif, ...big.avif])} sizes="(max-aspect-ratio: 1/1) 260vw, 140vw" /> : null}
+              {big ? <source media="(min-width: 1921px)" type="image/webp" srcSet={srcset([...scene.decor.webp, ...big.webp])} sizes="(max-aspect-ratio: 1/1) 260vw, 140vw" /> : null}
               <source type="image/avif" srcSet={srcset(scene.decor.avif)} sizes="(max-aspect-ratio: 1/1) 260vw, 140vw" />
               <img
                 src={scene.decor.webp.at(-1)!.src}

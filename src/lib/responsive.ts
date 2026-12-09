@@ -49,6 +49,54 @@ export function scaleSizes(sizes: string, k: number): string {
     .join(",");
 }
 
+/*
+ * The `sizes` of a photo on a screen wider than 1 920 px (09/12/2026): there the whole site grows with the screen (src/index.css:
+ * the size of the text 15 px up to 1 920 px, 22.5 px at 2 560, 30 px at 3 840), but a `sizes` written in rem or in px does not
+ * follow (in `sizes`, a rem is always 16 px): a photo of 18rem drawn 540 px wide in 4K was taken from a copy of 288. So the size
+ * the browser would take at 1 920 px is given again, grown as the site grows, for the screens of 1 921 to 2 560 px and beyond:
+ * the browser then takes a copy as wide as the photo drawn. A size in vw already grows with the screen: unchanged. Below 1 920 px
+ * the browser never reads the added sizes.
+ */
+const ROOT_MID = "(15px + (100vw - 1920px) * 0.01171875)";
+const ROOT_HIGH = "(22.5px + (100vw - 2560px) * 0.005859375)";
+
+function grown(size: string, root: string): string {
+  const out = size.replace(/(\d*\.?\d+)(rem|px)\b/g, (_, n: string, unit: string) => "(" + (unit === "rem" ? n : String(Math.round((Number(n) / 15) * 10000) / 10000)) + " * " + root + ")");
+  return /^[a-z-]+\(/.test(size.trim()) ? out : "calc(" + out + ")";
+}
+
+/** A `sizes` that also follows the site on a screen wider than 1 920 px (see above). */
+export function bigSizes(sizes: string | undefined): string | undefined {
+  if (!sizes || sizes.includes("1921px")) return sizes;
+  const parts = sizes.split(/,(?![^(]*\))/).map((p) => p.trim());
+  // The size the browser takes on a screen of 1 921 px: the first part whose condition holds there (only min-width and max-width
+  // in px are read; any other condition, and the size is left as it is).
+  let size: string | undefined;
+  for (const part of parts) {
+    const m = /^((?:\([^)]*\)\s*(?:and\s*)?)*)\s*(.*)$/.exec(part);
+    if (!m) return sizes;
+    const cond = m[1]!.trim();
+    if (!cond) {
+      size = m[2];
+      break;
+    }
+    const tests = [...cond.matchAll(/\(([^)]*)\)/g)].map((t) => t[1]!.trim());
+    let holds = true;
+    for (const t of tests) {
+      const q = /^(min|max)-width:\s*(\d*\.?\d+)px$/.exec(t);
+      if (!q) return sizes;
+      const n = Number(q[2]);
+      if ((q[1] === "max" && n < 1921) || (q[1] === "min" && n > 1921)) holds = false;
+    }
+    if (holds) {
+      size = m[2];
+      break;
+    }
+  }
+  if (!size || !/\d(rem|px)\b/.test(size)) return sizes;
+  return "(min-width: 2561px) " + grown(size, ROOT_HIGH) + ", (min-width: 1921px) " + grown(size, ROOT_MID) + ", " + sizes;
+}
+
 function sized(src: string, width: number): string {
   return src.replace(/\.webp$/, ".w" + width + ".webp");
 }

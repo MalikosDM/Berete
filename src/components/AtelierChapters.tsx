@@ -1,6 +1,7 @@
 import chapters from "@/data/atelier-chapters.generated.json" with { type: "json" };
 import Reveal from "@/components/Reveal";
 import { useI18n } from "@/i18n";
+import { bigSizes } from "@/lib/responsive";
 
 /*
  * The four chapters of The Atelier ("01 The Birth of Form"…), in the magazine layout of the rest of the site (call of 28/11/2026,
@@ -39,7 +40,7 @@ export default function AtelierChapters({ heading = "h2" }: { heading?: "h1" | "
                     <img
                       src={chapter.still}
                       srcSet={chapter.still.replace(/\.webp$/, ".w640.webp") + " 640w, " + chapter.still + " " + chapter.width + "w"}
-                      sizes="(max-width: 1023px) 92vw, (max-width: 1439px) 44vw, (max-width: 1919px) 31vw, 520px"
+                      sizes={bigSizes("(max-width: 1023px) 92vw, (max-width: 1439px) 44vw, (max-width: 1919px) 31vw, 520px")}
                       alt={t.atelier.stepAlt(step.title)}
                       width={chapter.width}
                       height={chapter.height}

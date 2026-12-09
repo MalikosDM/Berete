@@ -18,7 +18,7 @@ export default function NotFound() {
         className="pointer-events-none absolute left-1/2 top-1/2 size-[46vmin] -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-deep/40"
       />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 text-center sm:px-8 lg:px-12">
+      <div className="relative mx-auto w-full max-w-frame px-5 text-center sm:px-8 lg:px-12">
         <p className="eyebrow">{t.notFound.eyebrow}</p>
         <h1 className="text-rose-gold mt-6 font-display text-[clamp(7rem,30vw,22rem)] font-light leading-[0.85] tracking-[0.06em]">
           404

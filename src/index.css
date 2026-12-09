@@ -46,6 +46,10 @@
   --breakpoint-roomy: 90rem;
   --breakpoint-wide: 112.5rem;
   --breakpoint-ultra: 120rem;
+  /* The width of the menu, of the foot of the page and of the wide sections (1 600 px), and of the frame of the text (1 280 px):
+     the same up to 1 920 px, then they grow with the screen (--px, below; 09/12/2026). */
+  --container-frame: calc(1600 * var(--px));
+  --container-page: calc(1280 * var(--px));
   --color-ink: #0a0a0a;
   --color-ink-soft: #141313;
   --color-ink-line: #2a2626;
@@ -321,7 +325,7 @@ input[type="radio"] {
 @utility wrap {
   margin-inline: auto;
   width: 100%;
-  max-width: 1280px;
+  max-width: calc(1280 * var(--px));
   padding-inline: 1.25rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
@@ -338,7 +342,7 @@ input[type="radio"] {
 @utility wrap-wide {
   margin-inline: auto;
   width: 100%;
-  max-width: 1280px;
+  max-width: calc(1280 * var(--px));
   padding-inline: 1.25rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
@@ -347,10 +351,10 @@ input[type="radio"] {
     padding-inline: 3rem;
   }
   @media (min-width: 1280px) {
-    max-width: 1600px;
+    max-width: calc(1600 * var(--px));
   }
   @media (min-width: 1920px) {
-    max-width: 1760px;
+    max-width: calc(1760 * var(--px));
   }
 }
 
@@ -384,6 +388,32 @@ input[type="radio"] {
   @media (min-width: 1024px) {
     html {
       font-size: 93.75%;
+    }
+  }
+
+  /*
+   * A screen wider than 1 920 px (09/12/2026, Malik: at 2 560 and in 4K the pages stayed 1 100 to 1 300 px wide, their texts,
+   * their photos and the menu tiny in the middle of the screen): the whole site grows with the screen, in proportion: 15 px up to
+   * 1 920 px, 22.5 px at 2 560 (1.5 times the computer of 1 440 px), 30 px at 3 840 (twice). Every size in rem follows (texts,
+   * margins, buttons, the menu, the grids: the same number of columns, each larger), and every width written in pixels is written
+   * `calc(N * var(--px))`: one pixel up to 1 920 px, then the same growth. Never taller than the screen allows: the size of the
+   * text is at most a sixtieth of the height of the window (as on a computer of 1 440 x 900), so a wide and low screen (2 560 x
+   * 1 080) does not push the page out of it. Below 1 920 px nothing changes.
+   */
+  :root {
+    --px: 1px;
+  }
+  @media (width > 1920px) {
+    :root {
+      --px: calc(1rem / 15);
+    }
+    html {
+      font-size: min(calc(15px + (100vw - 1920px) * 0.01171875), max(15px, calc(100vh / 60)));
+    }
+  }
+  @media (width > 2560px) {
+    html {
+      font-size: min(calc(22.5px + (100vw - 2560px) * 0.005859375), max(15px, calc(100vh / 60)));
     }
   }
 
@@ -715,6 +745,35 @@ html.lenis body {
   50% {
     opacity: 1;
     transform: scale(1.06);
+  }
+}
+/* On a screen wider than 1920 px (09/12/2026, Malik: on a 4K screen whole squares of a piece were left undrawn, the medallion of
+   Eljero Elia among them), the light of the piece breathes in its brightness only: swelling as well, it was drawn apart and
+   larger than the screen, and the page asked more of the graphics card than it gives some computers. Below, unchanged. */
+@media (width > 1920px) {
+  [data-light="halo"] .u-light {
+    animation-name: u-breathe-glow;
+  }
+  [data-light="aura"] .u-light {
+    animation-name: u-aura-glow;
+  }
+}
+@keyframes u-breathe-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes u-aura-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
   }
 }
 @keyframes u-sway {

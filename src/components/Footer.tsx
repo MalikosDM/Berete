@@ -36,7 +36,7 @@ export default function Footer() {
   return (
     <footer className="relative bg-ink pb-28 md:pb-0">
       <div className="rule-rose" />
-      <div className="mx-auto max-w-[1600px] px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20">
+      <div className="mx-auto max-w-frame px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20">
         {/* The logo, smaller, sharp and centred; the signature of the house under it, never above (Yoni, 24/11/2026). */}
         <div className="flex flex-col items-center text-center" data-footer-brand>
           <Link to="/" className="block" aria-label={t.site.homeLabel}>

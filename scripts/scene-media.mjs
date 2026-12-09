@@ -75,6 +75,15 @@ const CENTRE_K = 1.08;
 /** The frame of the bench and the craftsmen behind it (shares of the image), shown small on the pages of the pieces. */
 const BENCH = [0.3, 0.3, 0.92, 0.94];
 const ATELIER_WIDTHS = [960, 1600, 2560, 3200];
+/**
+ * The rooms on a screen wider than 1 920 px (09/12/2026, Malik: in 4K the room of the home page and the atelier showed lighter
+ * bands): there the room is drawn 4 600 to 6 800 px wide, from a file of 3 200 px made very light (its blacks squeezed in blocks):
+ * the blocks, made twice as large, showed. Files as large as the room is drawn, their dark values kept (a finer compression, every
+ * colour at full resolution), only for these screens (a <source> for the screens wider than 1 920 px: a phone, a tablet and a
+ * computer up to 1 920 px take the same files as before). `--only=big` makes them alone, without touching the rest of the rooms.
+ */
+const BIG = { musee: [4800, 6400], atelier: [4800] };
+const BIG_ENCODING = { quality: 88, avifOptions: { quality: 70, effort: 4, chromaSubsampling: "4:4:4" } };
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 const ONLY = onlyArg ? new Set(onlyArg.slice(7).split(",")) : null;
@@ -87,7 +96,7 @@ function clear(dir) {
   for (const f of readdirSync(dir)) rmSync(join(dir, f));
 }
 
-async function encode(input, dir, stem, widths, v, { avif = true, quality = 82 } = {}) {
+async function encode(input, dir, stem, widths, v, { avif = true, quality = 82, avifOptions = { quality: 56, effort: 4 } } = {}) {
   const out = { webp: [], avif: [] };
   for (const w of widths) {
     const base = sharp(input).resize({ width: w, kernel: "lanczos3" });
@@ -96,7 +105,7 @@ async function encode(input, dir, stem, widths, v, { avif = true, quality = 82 }
     out.webp.push({ w, src: "/media/pages/" + dir.slice(OUT.length + 1) + "/" + webp });
     if (avif) {
       const a = stem + "-" + w + "." + v + ".avif";
-      await base.clone().avif({ quality: 56, effort: 4 }).toFile(join(dir, a));
+      await base.clone().avif(avifOptions).toFile(join(dir, a));
       out.avif.push({ w, src: "/media/pages/" + dir.slice(OUT.length + 1) + "/" + a });
     }
   }
@@ -109,7 +118,8 @@ function clearOf(dir, prefix) {
   for (const f of readdirSync(dir)) if (f.startsWith(prefix)) rmSync(join(dir, f));
 }
 
-if (want("musee") && existsSync(MUSEE_DECOR)) {
+/** The room composed (the decor, the trunk of version B), in a folder of its own: its two images, its measures and its version. */
+async function composeMusee() {
   if (!existsSync(TRUNK)) throw new Error("Missing: " + TRUNK);
   if (!existsSync(TOOL)) execFileSync("swiftc", ["-O", join(ROOT, "scripts", "cutout-mask.swift"), "-o", TOOL], { stdio: "inherit" });
   const tmp = join(tmpdir(), "berete-musee");
@@ -122,12 +132,28 @@ if (want("musee") && existsSync(MUSEE_DECOR)) {
   execFileSync("python3", ["-I", join(ROOT, "scripts", "musee-compose.py"), MUSEE_DECOR, trunk, join(tmp, "trunk-mask.png"), tmp], { stdio: ["ignore", "inherit", "inherit"] });
   const meta = JSON.parse(readFileSync(join(tmp, "musee.json"), "utf8"));
   const v = fingerprint(Buffer.concat([readFileSync(MUSEE_DECOR), readFileSync(TRUNK), readFileSync(join(ROOT, "scripts", "musee-compose.py"))]));
+  return { tmp, meta, v };
+}
+
+/** The large files of the room of the home page (see BIG), from its two composed images. */
+async function museeBig(tmp, v) {
+  const dir = join(OUT, "musee");
+  clearOf(dir, "big-");
+  const vb = fingerprint(Buffer.from(v + JSON.stringify(BIG.musee) + JSON.stringify(BIG_ENCODING)));
+  const big = {};
+  for (const k of ["a", "b"]) big[k] = await encode(join(tmp, "decor-" + k + ".png"), dir, "big-" + k, BIG.musee, vb, BIG_ENCODING);
+  return big;
+}
+
+if (want("musee") && existsSync(MUSEE_DECOR)) {
+  const { tmp, meta, v } = await composeMusee();
   const dir = join(OUT, "musee");
   clearOf(dir, "decor-");
   const decor = {};
   for (const k of ["a", "b"]) decor[k] = await encode(join(tmp, "decor-" + k + ".png"), dir, "decor-" + k, DECOR_WIDTHS, v, { quality: 80 });
+  const big = await museeBig(tmp, v);
   rmSync(tmp, { recursive: true, force: true });
-  data.musee = { ...data.musee, version: v, width: meta.width, height: meta.height, decor, plinths: meta.plinths, centre: meta.centre, trunk: meta.trunk };
+  data.musee = { ...data.musee, version: v, width: meta.width, height: meta.height, decor, big, plinths: meta.plinths, centre: meta.centre, trunk: meta.trunk };
   console.log("  + public/media/pages/musee (the room)");
 } else if (want("musee")) console.log("  = the room kept as it is (no master: " + MUSEE_DECOR + ")");
 
@@ -245,6 +271,14 @@ if (want("musee") || want("busts")) {
   console.log("  + public/media/pages/musee (" + Object.keys(busts).length + " busts)");
 }
 
+/** The large files of the atelier (see BIG). */
+async function atelierBig(lifted, v) {
+  const dir = join(OUT, "atelier");
+  clearOf(dir, "atelier-big-");
+  const vb = fingerprint(Buffer.from(v + JSON.stringify(BIG.atelier) + JSON.stringify(BIG_ENCODING)));
+  return encode(lifted, dir, "atelier-big", BIG.atelier, vb, BIG_ENCODING);
+}
+
 if (want("atelier")) {
   if (!existsSync(ATELIER_DECOR)) throw new Error("Missing: " + ATELIER_DECOR);
   const original = readFileSync(ATELIER_DECOR);
@@ -255,6 +289,7 @@ if (want("atelier")) {
   // Its blacks are the black of the page (#0a0a0a), its lights untouched (a lift of the darkest values only).
   const lifted = await sharp(original).linear(245 / 255, 10).png({ compressionLevel: 1 }).toBuffer();
   const decor = await encode(lifted, dir, "atelier", ATELIER_WIDTHS, v, { quality: 80 });
+  const big = await atelierBig(lifted, v);
   // Its blurred, darkened copy behind every film that plays (computers: wide; phones: upright, framed on the bench and the lamp).
   const soft = (img) => img.blur(5).modulate({ brightness: 0.55 });
   const room = await encode(await soft(sharp(lifted).resize({ width: 1280 })).toBuffer(), dir, "atelier-room", [1280], v, { quality: 70 });
@@ -268,6 +303,7 @@ if (want("atelier")) {
     width,
     height,
     decor,
+    big,
     room: room.webp[0].src,
     roomPhone: roomPhone.webp[0].src,
     bench: { webp: bench.webp, src: bench.webp.at(-1).src, width: region.width, height: region.height },
@@ -302,6 +338,30 @@ if ((want("atelier") || want("stations")) && existsSync(ATELIER_DECOR) && data.a
     console.log("    station " + s.key + ": " + w + " × " + h);
   }
   data.atelier.stations = out;
+}
+
+/*
+ * `--only=big`: the large files alone (see BIG). The room of the home page is composed again from the same files; its measures
+ * must be those already kept (the busts stand on them): otherwise nothing is written.
+ */
+if (ONLY?.has("big") && !want("musee")) {
+  const { tmp, meta, v } = await composeMusee();
+  const kept = data.musee ?? {};
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const plain = (ps) => (ps ?? []).map(({ top: _t, topB: _tb, bust: _b, bustB: _bb, ...p }) => p);
+  if (v !== kept.version || meta.width !== kept.width || meta.height !== kept.height || !same(meta.trunk, kept.trunk) || !same(plain(meta.plinths), plain(kept.plinths)) || !same(plain([meta.centre]), plain([kept.centre]))) {
+    rmSync(tmp, { recursive: true, force: true });
+    throw new Error("The room composed again is not the one on the site: run --only=musee (then check the busts).");
+  }
+  data.musee = { ...kept, big: await museeBig(tmp, v) };
+  rmSync(tmp, { recursive: true, force: true });
+  console.log("  + public/media/pages/musee (the large files)");
+  if (existsSync(ATELIER_DECOR) && data.atelier) {
+    const original = readFileSync(ATELIER_DECOR);
+    const lifted = await sharp(original).linear(245 / 255, 10).png({ compressionLevel: 1 }).toBuffer();
+    data.atelier = { ...data.atelier, big: await atelierBig(lifted, data.atelier.version) };
+    console.log("  + public/media/pages/atelier (the large files)");
+  }
 }
 
 await writeFile(DATA, JSON.stringify(data, null, 1) + "\n");

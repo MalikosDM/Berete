@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { createPortal } from "react-dom";
 import { ArrowRight, LoaderCircle, Maximize, Minimize, Pause, Play, RotateCcw, SkipForward, Volume2, VolumeX, X } from "lucide-react";
 import { posterBehind } from "@/components/Media";
+import { bigSizes } from "@/lib/responsive";
 import { media } from "@/data/catalogue";
 import { makingSteps } from "@/data/making";
 import type { MakingStep } from "@/data/types";
@@ -453,7 +454,7 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
                           <img
                             src={f.poster}
                             srcSet={f.srcSet}
-                            sizes="(max-width: 1023px) 80px, 64px"
+                            sizes={bigSizes("(max-width: 1023px) 80px, 64px")}
                             alt=""
                             loading="lazy"
                             decoding="async"

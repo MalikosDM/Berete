@@ -105,7 +105,7 @@ export default function MagazineGallery({
           </h2>
           {marks.length > 0 && model ? (
             <div className="mt-10" data-details-3d>
-              <Detail3D model={model} marks={marks} words={t.viewer} className="h-[62svh] max-h-[760px] min-h-[340px] border border-white/10 lg:h-[72svh]" />
+              <Detail3D model={model} marks={marks} words={t.viewer} className="h-[62svh] max-h-[calc(760*var(--px))] min-h-[calc(340*var(--px))] border border-white/10 lg:h-[72svh]" />
               <p className="mt-4 text-base text-mist">
                 <span className="[@media(pointer:coarse)]:hidden">{t.viewer.detailHint}</span>
                 <span className="hidden [@media(pointer:coarse)]:inline">{t.viewer.detailHintTouch}</span>

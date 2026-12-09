@@ -6,6 +6,7 @@
  * parallax (src/components/Universe.tsx). On a phone, a slow drift by itself (no gyroscope: it would ask for a permission).
  * Nothing moves with "reduce motion", nothing is drawn while the opening is off screen or the tab hidden.
  */
+import { canvasRatio } from "@/lib/canvasScale";
 
 const VERTEX = `
 attribute vec2 a;
@@ -120,8 +121,9 @@ export async function startDepth(canvas: HTMLCanvasElement, image: string, depth
   let stopped = false;
 
   const size = () => {
-    // Sharp enough, never heavier than needed: at most 1.5 pixels of the canvas for one point of the screen.
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    // Sharp enough, never heavier than needed: at most 1.5 pixels of the canvas for one point of the screen, and never more
+    // pixels in all than on a Retina screen of 1920 px (src/lib/canvasScale.ts: a 4K screen left whole squares undrawn).
+    const dpr = canvasRatio(canvas.clientWidth, canvas.clientHeight, 1.5);
     const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
     const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {

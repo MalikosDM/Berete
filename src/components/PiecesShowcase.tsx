@@ -62,7 +62,7 @@ export default function PiecesShowcase({
         aria-labelledby="capsules-title"
         className="relative overflow-hidden bg-ink py-20 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-0"
       >
-        <div className="mx-auto mb-8 flex w-full max-w-[1600px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-end sm:px-8 lg:mb-10 lg:px-12">
+        <div className="mx-auto mb-8 flex w-full max-w-frame flex-col justify-between gap-4 px-5 sm:flex-row sm:items-end sm:px-8 lg:mb-10 lg:px-12">
           <div>
             <p className="eyebrow">{t.showcase.eyebrow}</p>
             <h2
