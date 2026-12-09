@@ -1091,3 +1091,36 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
   `tests/taille0812.spec.ts` (1280, 1440, 1920, 2560, iPad debout et couché, iPhone ; versions A et B) ; captures
   `~/Downloads/_verif-0812-taille/{avant,apres}/`, planches avec le tableau socle / buste / rapport
   `~/Downloads/_verif-0812-taille/planches/{a,b}-{1440,2560,ipad,iphone}.jpg` (largeur des socles mesurée sur les captures)
+
+## L'accueil : le texte du bas plus visible ; l'Atelier en vraie visite, 08/12 (demande de Malik, visite validée par lui) — hors compte
+
+- **ACC-22** — accueil, l'ouverture (le musée), les trois lignes du bas — **FAIT** (08/12) — « THE ART OF INDIVIDUALITY », « Where Diamond
+  Heritage Meets Contemporary Culture » et « EXPLORE THE CREATIONS » étaient trop discrets. La salle s'assombrit doucement sous les socles
+  (dégradé vers le noir ; les bustes et leurs bijoux restent dans la lumière, vérifié par test) ; le titre environ deux fois plus grand (27 px au
+  lieu de 14 sur un écran 1440, mesuré en ligne) et un cran plus épais, la phrase plus grande (20 px au lieu de 15) en blanc cassé (toujours la police des titres), « EXPLORE THE CREATIONS » devient un vrai bouton
+  à fin contour or rose, plus grand. Textes inchangés, pas de nouvelle couleur, deux polices. Versions A et B, ordinateur 1280 à 2560,
+  iPad, iPhone : jamais sur un buste, l'écrin de B au-dessus. Test `tests/atelier0812.spec.ts` (n° 1) réussi en ligne ; captures
+  `~/Downloads/_verif-0812-atelier/{avant,apres}/accueil-{a,b}-{1440,2560,ipad,iphone}.jpg`, planches
+  `~/Downloads/_verif-0812-atelier/planches/accueil-*.jpg` (avant à gauche, après à droite)
+- **ATE-19** — The Atelier, l'entrée — **FAIT** (08/12) — l'image de l'atelier sombre en plein écran, « THE ATELIER » et « Where
+  imagination meets mastery. » dessus ; cinq points cuivrés discrets (un fin contour sombre : visibles aussi sur la vitrine éclairée) sur
+  la vitrine (Beyond the Expected), les deux artisans (The Art of Craftsmanship), la loupe sur l'établi (Engineering the Extraordinary), le
+  plateau de diamants (The Art of Setting), le pied de caméra (Every Piece, Its Making-of) ; le nom au survol ; les cinq noms en bas de
+  l'écran. Seule l'image d'entrée se charge d'abord (test). `src/components/AtelierHero.tsx`, `src/data/atelier-stations.json` (place des
+  points et des zooms), images des postes par `node scripts/scene-media.mjs --only=stations` ; captures
+  `~/Downloads/_verif-0812-atelier/apres/atelier-entree-{1440,2560,ipad,iphone}.jpg`, `atelier-survol-{1440,2560}.jpg`
+- **ATE-20** — The Atelier, les chapitres — **FAIT** (08/12) — un clic : zoom vers l'objet (0,76 s), puis le chapitre en plein écran, à
+  son adresse : `/atelier/beyond-the-expected`, `/atelier/craftsmanship`, `/atelier/engineering`, `/atelier/art-of-setting` (ses 12 pages
+  inchangées), `/atelier/making-of` (6 langues, titres Google). Textes et images de chaque chapitre gardés mot pour mot. Flèches vers le
+  chapitre d'avant et d'après, « Back to the Atelier » toujours visible, qui refait le zoom à l'envers. Aucun film qui démarre avec le son,
+  rien qui s'enchaîne seul (test). Captures `~/Downloads/_verif-0812-atelier/apres/atelier-zoom-{mi-chemin,arrivee}-{1440,2560}.jpg`,
+  `chapitre-<n>-<chapitre>-<taille>.jpg`, `retour-{mi-chemin,atelier}-<taille>.jpg`, planche `planches/chapitres-1440.jpg`
+- **ATE-21** — The Atelier sur iPhone et iPad — **FAIT** (08/12) — l'image en haut, puis les cinq postes en grandes lignes (petite image et
+  nom, 48 px au moins) ; un toucher ouvre le chapitre, un glissement à gauche ou à droite passe au voisin, le bouton de retour ramène à
+  l'atelier ; la barre du chapitre sur une ligne dans toutes les langues (« 02 / 05 » sur l'image du poste). Planche
+  `~/Downloads/_verif-0812-atelier/planches/tactile.jpg`
+- **ATE-22** — les liens qui existaient — **FAIT** (08/12) — « WATCH / DISCOVER THE MAKING OF » d'une pièce ouvre le chapitre Making-of sur
+  cette pièce (son film muet, ses étapes) ; les noms de serti des pièces mènent à leur page ; les anciens liens `/atelier?piece=…` (301 du
+  serveur) et `/atelier#…` mènent au bon chapitre ; un seul « THE ATELIER » dans le menu. Captures
+  `~/Downloads/_verif-0812-atelier/apres/lien-serti-{1-piece,2-technique}-<taille>.jpg`, `making-{1-piece,2-film,3-etapes}-<taille>.jpg`,
+  planche `planches/liens-1440.jpg`

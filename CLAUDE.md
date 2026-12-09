@@ -173,6 +173,31 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « le texte de l'accueil plus visible, l'Atelier en vraie visite » (demande de Malik, 08/12) — état au 09/12/2026
+- [x] **Accueil, bas de l'ouverture** (`MuseumHero.tsx`, `.musee-dim` de `src/index.css`, versions A et B) : la salle s'assombrit en
+      dégradé sous les socles (`data-musee-dim`), les bustes et leurs bijoux restent éclairés ; « THE ART OF INDIVIDUALITY » en
+      Cormorant plus grand et un cran plus épais (27 px au lieu de 14 en 1440), la phrase dessous en blanc cassé (20 px au lieu de 15),
+      « EXPLORE THE CREATIONS » = bouton à fin contour (`btn-primary`). Textes inchangés. Sur iPhone, rien ne recouvre un buste.
+- [x] **Atelier en visite** (validée par Malik le 08/12) : entrée = l'atelier sombre plein écran avec « THE ATELIER » et sa phrase
+      (`AtelierHero.tsx`, `data-atelier-entry-room`), 5 points cuivrés sur des objets (vitrine, deux artisans, loupe, plateau de
+      diamants, pied de caméra ; places dans `src/data/atelier-stations.json`, logique dans `src/data/atelierTour.ts`) ; nom au survol
+      et les 5 noms en bas ; clic = zoom vers l'objet (0,76 s), puis le chapitre plein écran, ses textes et images mot pour mot. Adresses :
+      `/atelier/beyond-the-expected`, `/craftsmanship`, `/engineering`, `/art-of-setting` (ses 12 pages inchangées), `/making-of`
+      (route `atelier/:chapter` de `src/App.tsx`, titres Google dans `src/extensions/seo/extras.ts`). Dans un chapitre : flèches
+      avant / après, « Retour à l'atelier » toujours visible, qui refait le zoom à l'envers. iPhone et iPad (et tout écran sans souris
+      fine) : l'image en haut, puis 5 grandes lignes (nom + petite image), glissement = chapitre voisin. Images des postes :
+      `node scripts/scene-media.mjs --only=stations` (recadrées dans le décor, puis `npm run media:sizes`).
+- [x] **Anciens liens** : « WATCH / DISCOVER THE MAKING OF » et « Enter the Atelier » des pièces → `/atelier/making-of?piece=<pièce>`
+      (le Making-of s'ouvre sur ses étapes) ; `/atelier?piece=` → 301 vers `/atelier/making-of?piece=` (`server/index.ts`, 6 langues) ;
+      anciennes ancres `/atelier#…` → leur chapitre ; liens de serti inchangés ; un seul « THE ATELIER » au menu.
+- **Pièges** : la requête d'un test (`request`) n'a pas le pass de test : utiliser `page.request`. WebKit de Playwright n'a pas
+      `new Touch()` : un glissement se simule avec `new Event("touchstart")` et `touches` posés par `Object.defineProperty`. Ne jamais
+      lancer deux séries de tests avec navigateur en même temps (le Mac s'est rempli le 08/12).
+- Vérifié en ligne (commit e7f90027) : `tests/atelier0812.spec.ts` réussi (1280 à 2560, iPad, iPhone ; A et B) ; les anciens tests mis à
+      jour pour les nouvelles adresses : 134 réussis (les 3 lents de l'iPhone repassés seuls ; la boucle Dragon Ball de `yoni2411`
+      arrive après le délai du test, vérifiée à part : elle se charge et tourne en 1 s). Captures `~/Downloads/_verif-0812-atelier/`
+      (`avant/`, `apres/`, `planches/`), `.local/scripts/shots-0812-atelier.mjs`. Registre : ACC-22, ATE-19 à ATE-22.
+
 ## Passe « des bustes plus petits, à la taille de leur socle » (demande de Malik, 08/12) — état au 08/12/2026
 - [x] **Accueil** : chaque buste fait 1,17 fois la largeur du haut de son socle **tel qu'on le voit dans le décor** (avant : The Safi Link
       2,2 fois, les autres 1,44 à 1,65 fois). `plinthTops` de `scripts/scene-media.mjs` mesure chaque socle dans le plus grand fichier du

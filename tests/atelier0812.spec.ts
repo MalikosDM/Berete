@@ -206,10 +206,11 @@ test("3. The visit on a computer: a click zooms towards the object in less than 
   await expect(page.locator("[data-atelier-hero] [data-station]").first()).toBeVisible();
 });
 
-test("4. Each chapter at its own address: its words and images, one title, no film that starts by itself with sound", async ({ page, request }) => {
+test("4. Each chapter at its own address: its words and images, one title, no film that starts by itself with sound", async ({ page }) => {
   for (const [i, key] of KEYS.entries()) {
     // The page exists for the browser and for Google (title of the chapter).
-    const res = await request.get("/atelier/" + key);
+    // (Through the page: its pass of the site under construction goes with it.)
+    const res = await page.request.get("/atelier/" + key);
     expect(res.status(), key).toBe(200);
     const title = /<title[^>]*>([^<]*)<\/title>/.exec(await res.text())?.[1] ?? "";
     expect(title.toLowerCase(), key).toContain(NAMES[i]!.split(",")[0]!.toLowerCase());
