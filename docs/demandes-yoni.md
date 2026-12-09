@@ -1124,3 +1124,23 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
   serveur) et `/atelier#…` mènent au bon chapitre ; un seul « THE ATELIER » dans le menu. Captures
   `~/Downloads/_verif-0812-atelier/apres/lien-serti-{1-piece,2-technique}-<taille>.jpg`, `making-{1-piece,2-film,3-etapes}-<taille>.jpg`,
   planche `planches/liens-1440.jpg`
+
+## Les grands écrans (2560 et 4K), 09/12 (demande de Malik, audit `~/Downloads/_audit-0912/`) — hors compte
+
+- **ECR-01** — tout le site sur un écran de plus de 1 920 px — **FAIT** (09/12) — en 2 560 et en 3 840 le site ne grandissait pas : pages
+  de contenu sur 1 100 à 1 300 px au milieu de l'écran, textes, photos, menu et mots des ouvertures minuscules (The Creations, The House,
+  les chapitres de l'Atelier, le bas des pièces, The Bespoke Journey, les écrins). Maintenant, au-delà de 1 920 px, tout grandit dans les
+  mêmes proportions : environ 1,5 fois la version 1 440 en 2 560, 2 fois en 3 840 (mesuré en ligne : texte 22,5 px et 30 px au lieu de
+  15), mêmes colonnes qu'en 1 440, cadres, menu, marges et photos plus grands ; sur un écran large mais peu haut (2 560 × 1 080), la taille
+  suit la hauteur. Jusqu'à 1 920 px, iPad et iPhone : rien ne change (test). Captures `~/Downloads/_verif-0912-grands-ecrans/{avant,apres}/`,
+  planches `~/Downloads/_verif-0912-grands-ecrans/planches/{accueil,atelier,atelier-craftsmanship,creations,about,process}-*.jpg`
+- **ECR-02** — les photos sur les grands écrans — **FAIT** (09/12) — chaque photo reçoit un fichier à la taille où elle est dessinée :
+  aucune photo floue en 3 840, ni en 2 560 à 150 % (test sur 16 pages, en ligne)
+- **ECR-03** — le médaillon d'Eljero Elia en 4K (et toutes les pièces) — **FAIT** (09/12) — en 3 840 la carte graphique manquait de mémoire
+  et laissait des carrés non dessinés, le bijou compris. Les effets des univers ne dépassent plus la mémoire d'un écran Retina de 1 920.
+  Passage automatique en ligne sur les 43 pièces en 3 840 : chacune dessinée dans son ouverture. Planches
+  `~/Downloads/_verif-0912-grands-ecrans/planches/{eljero-elia-clover-medallion,the-safi-link,kevin-schade-dragon-ball-pendant,campione-d-italia-2023-2024,losene-keita-black-panther}-*.jpg`
+- **ECR-04** — les décors de l'accueil et de l'Atelier en 4K — **FAIT** (09/12) — les bandes plus claires venaient d'images trop petites
+  agrandies deux fois. Au-delà de 1 920 px, les décors viennent de grands fichiers plus fins (salle 4 800 et 6 400 px, atelier 4 800 px) :
+  plus de bandes ; décor, bustes et leur taille inchangés ; ailleurs les mêmes fichiers qu'avant (test). Planches
+  `~/Downloads/_verif-0912-grands-ecrans/planches/{accueil,atelier}-1-haut.jpg`

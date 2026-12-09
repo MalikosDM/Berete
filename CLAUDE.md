@@ -173,6 +173,35 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « les grands écrans (2560 et 4K) : le site grandit avec l'écran » (demande de Malik, 09/12) — état au 09/12/2026
+- [x] **Au-delà de 1 920 px, tout le site grandit en proportion** (`src/index.css`, `@layer base`) : la taille du texte reste 15 px jusqu'à
+      1 920, puis 22,5 px en 2 560 (1,5 fois l'ordinateur de 1 440) et 30 px en 3 840 (2 fois), jamais plus d'un soixantième de la hauteur
+      de la fenêtre (2 560 × 1 080 : 18 px, comme un 1 440 × 900). Tout ce qui est en rem suit : textes, marges, boutons, menu, blocs de mots
+      des ouvertures, grilles (mêmes colonnes qu'en 1 440, cartes et photos plus grandes). Une largeur en pixels s'écrit `calc(N * var(--px))`
+      (`--px` = 1 px jusqu'à 1 920, puis grandit pareil) : `wrap`, `wrap-wide`, `max-w-frame` (1 600 : menu, pied de page, sections larges),
+      `max-w-page` (1 280). Sous 1 920 px et sur téléphone ou tablette, rien ne change. La bulle des bustes suit (`MuseumHero.tsx`).
+- [x] **Photos nettes** : `bigSizes()` de `src/lib/responsive.ts` (dans `Img` et dans les images écrites à la main) redonne au navigateur,
+      au-delà de 1 920 px, la taille en rem ou en px qui grandit comme le site. **Piège** : dans `sizes`, un rem vaut toujours 16 px (jamais
+      la taille de la page) : une nouvelle image dont le `sizes` est en rem ou en px passe par `Img` ou `bigSizes()`.
+- [x] **Le médaillon d'Eljero Elia en 4K** (et toutes les pièces) : la carte graphique manquait de mémoire et laissait des carrés entiers
+      non dessinés, le bijou compris. Les deux calques animés de l'univers (profondeur, effets) n'ont jamais plus de pixels que sur un écran
+      Retina de 1 920 (`src/lib/canvasScale.ts`) ; au-delà de 1 920, la lumière derrière la pièce respire sans changer de taille. Mesuré
+      avec Chrome (`--force-gpu-mem-available-mb`) : 4K propre jusqu'à 320 Mo de mémoire graphique (avant : des manques dès 448 Mo).
+- [x] **Décors de l'accueil et de l'Atelier sans bandes en 4K** : au-delà de 1 920 px ils viennent de grands fichiers plus fins (`BIG` de
+      `scripts/scene-media.mjs` : salle 4 800 et 6 400 px, atelier 4 800 ; `node scripts/scene-media.mjs --only=big` les refait seuls et
+      refuse si la salle recomposée n'est pas celle du site : bustes intouchés), par un `<source media="(min-width: 1921px)">` : téléphone,
+      tablette et ordinateur jusqu'à 1 920 prennent les mêmes fichiers qu'avant.
+- Vérifié en ligne (commit 701a275, pass de test) : `tests/grands-ecrans0912.spec.ts` réussi (ordinateur, iPhone) : taille du texte de 1 440
+      à 3 840 et en 2 560 × 1 080 ; mêmes colonnes et proportions qu'en 1 440 (±8 %) en 2 560 et 3 840 ; rien plus large que l'écran ; grands
+      décors seulement au-delà de 1 920 ; photos nettes en 3 840 et en 2 560 à 150 % ; **les 43 pièces dessinées dans leur ouverture en
+      3 840** (image de l'écran comparée au fichier du bijou : 0,62 à 0,98, un bijou caché donne 0,12 à 0,20) ; iPhone inchangé (16 px, deux
+      colonnes, mêmes fichiers). `piece-scale` et `taille0812` repassés en ligne. Captures `~/Downloads/_verif-0912-grands-ecrans/{avant,apres}/`
+      (accueil, Atelier, un chapitre, Créations, The House, The Bespoke Journey, 5 pièces ; 1440, 1920, 2560, 3840, iPhone ; haut, milieu,
+      bas), planches `planches/<page>-<endroit>.jpg` (`.local/scripts/shots-0912-grands-ecrans.mjs`, `.local/scripts/planche-0912.py`).
+      Registre : ECR-01 à ECR-04.
+- Deux anciens tests échouent sans lien avec ce passage (données des pièces, déjà là avant) : `cutouts2711` (liseré de la vue de face IA
+      d'Eljero Elia sur gris moyen, 24,7 %) et `yoni2211` (la galerie du pendentif Butterfly contient p59).
+
 ## Passe « le texte de l'accueil plus visible, l'Atelier en vraie visite » (demande de Malik, 08/12) — état au 09/12/2026
 - [x] **Accueil, bas de l'ouverture** (`MuseumHero.tsx`, `.musee-dim` de `src/index.css`, versions A et B) : la salle s'assombrit en
       dégradé sous les socles (`data-musee-dim`), les bustes et leurs bijoux restent éclairés ; « THE ART OF INDIVIDUALITY » en
