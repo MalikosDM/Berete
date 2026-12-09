@@ -1,6 +1,6 @@
 {
  "musee": {
-  "version": "720c48a350",
+  "version": "33168c25d2",
   "width": 7602,
   "height": 3386,
   "decor": {
@@ -8,37 +8,69 @@
     "webp": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-a-1280.720c48a350.webp"
+      "src": "/media/pages/musee/decor-a-1280.8760a081dd.webp"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-a-1920.720c48a350.webp"
+      "src": "/media/pages/musee/decor-a-1920.8760a081dd.webp"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-a-2560.720c48a350.webp"
+      "src": "/media/pages/musee/decor-a-2560.8760a081dd.webp"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-a-3200.720c48a350.webp"
+      "src": "/media/pages/musee/decor-a-3200.8760a081dd.webp"
+     },
+     {
+      "w": 4000,
+      "src": "/media/pages/musee/decor-a-4000.8760a081dd.webp"
+     },
+     {
+      "w": 5000,
+      "src": "/media/pages/musee/decor-a-5000.8760a081dd.webp"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/decor-a-6400.8760a081dd.webp"
+     },
+     {
+      "w": 7602,
+      "src": "/media/pages/musee/decor-a-7602.8760a081dd.webp"
      }
     ],
     "avif": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-a-1280.720c48a350.avif"
+      "src": "/media/pages/musee/decor-a-1280.8760a081dd.avif"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-a-1920.720c48a350.avif"
+      "src": "/media/pages/musee/decor-a-1920.8760a081dd.avif"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-a-2560.720c48a350.avif"
+      "src": "/media/pages/musee/decor-a-2560.8760a081dd.avif"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-a-3200.720c48a350.avif"
+      "src": "/media/pages/musee/decor-a-3200.8760a081dd.avif"
+     },
+     {
+      "w": 4000,
+      "src": "/media/pages/musee/decor-a-4000.8760a081dd.avif"
+     },
+     {
+      "w": 5000,
+      "src": "/media/pages/musee/decor-a-5000.8760a081dd.avif"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/decor-a-6400.8760a081dd.avif"
+     },
+     {
+      "w": 7602,
+      "src": "/media/pages/musee/decor-a-7602.8760a081dd.avif"
      }
     ]
    },
@@ -46,37 +78,69 @@
     "webp": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-b-1280.720c48a350.webp"
+      "src": "/media/pages/musee/decor-b-1280.8760a081dd.webp"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-b-1920.720c48a350.webp"
+      "src": "/media/pages/musee/decor-b-1920.8760a081dd.webp"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-b-2560.720c48a350.webp"
+      "src": "/media/pages/musee/decor-b-2560.8760a081dd.webp"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-b-3200.720c48a350.webp"
+      "src": "/media/pages/musee/decor-b-3200.8760a081dd.webp"
+     },
+     {
+      "w": 4000,
+      "src": "/media/pages/musee/decor-b-4000.8760a081dd.webp"
+     },
+     {
+      "w": 5000,
+      "src": "/media/pages/musee/decor-b-5000.8760a081dd.webp"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/decor-b-6400.8760a081dd.webp"
+     },
+     {
+      "w": 7602,
+      "src": "/media/pages/musee/decor-b-7602.8760a081dd.webp"
      }
     ],
     "avif": [
      {
       "w": 1280,
-      "src": "/media/pages/musee/decor-b-1280.720c48a350.avif"
+      "src": "/media/pages/musee/decor-b-1280.8760a081dd.avif"
      },
      {
       "w": 1920,
-      "src": "/media/pages/musee/decor-b-1920.720c48a350.avif"
+      "src": "/media/pages/musee/decor-b-1920.8760a081dd.avif"
      },
      {
       "w": 2560,
-      "src": "/media/pages/musee/decor-b-2560.720c48a350.avif"
+      "src": "/media/pages/musee/decor-b-2560.8760a081dd.avif"
      },
      {
       "w": 3200,
-      "src": "/media/pages/musee/decor-b-3200.720c48a350.avif"
+      "src": "/media/pages/musee/decor-b-3200.8760a081dd.avif"
+     },
+     {
+      "w": 4000,
+      "src": "/media/pages/musee/decor-b-4000.8760a081dd.avif"
+     },
+     {
+      "w": 5000,
+      "src": "/media/pages/musee/decor-b-5000.8760a081dd.avif"
+     },
+     {
+      "w": 6400,
+      "src": "/media/pages/musee/decor-b-6400.8760a081dd.avif"
+     },
+     {
+      "w": 7602,
+      "src": "/media/pages/musee/decor-b-7602.8760a081dd.avif"
      }
     ]
    }
@@ -366,53 +430,7 @@
     "src": "/media/pages/musee/bust-noah-okafor-jersey-pendant-1280.473f7212c7.webp"
    }
   },
-  "bustVersion": "473f7212c7",
-  "big": {
-   "a": {
-    "webp": [
-     {
-      "w": 4800,
-      "src": "/media/pages/musee/big-a-4800.256cb07c30.webp"
-     },
-     {
-      "w": 6400,
-      "src": "/media/pages/musee/big-a-6400.256cb07c30.webp"
-     }
-    ],
-    "avif": [
-     {
-      "w": 4800,
-      "src": "/media/pages/musee/big-a-4800.256cb07c30.avif"
-     },
-     {
-      "w": 6400,
-      "src": "/media/pages/musee/big-a-6400.256cb07c30.avif"
-     }
-    ]
-   },
-   "b": {
-    "webp": [
-     {
-      "w": 4800,
-      "src": "/media/pages/musee/big-b-4800.256cb07c30.webp"
-     },
-     {
-      "w": 6400,
-      "src": "/media/pages/musee/big-b-6400.256cb07c30.webp"
-     }
-    ],
-    "avif": [
-     {
-      "w": 4800,
-      "src": "/media/pages/musee/big-b-4800.256cb07c30.avif"
-     },
-     {
-      "w": 6400,
-      "src": "/media/pages/musee/big-b-6400.256cb07c30.avif"
-     }
-    ]
-   }
-  }
+  "bustVersion": "473f7212c7"
  },
  "atelier": {
   "version": "8cf338833d",

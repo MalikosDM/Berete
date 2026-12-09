@@ -104,6 +104,15 @@ test("each piece on one side, in turn left and right, its words beside it (its l
       expect(await section.locator("[data-home-words]").evaluate((el) => getComputedStyle(el).textAlign)).toBe("center");
       for (const p of await section.locator("[data-home-words] p").all()) expect(parseFloat(await p.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
       expect((await section.locator("[data-cta]").boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    } else if (b.id.startsWith("commission-")) {
+      // (09/12/2026) The two rings side by side in one full section, each in its universe: the ring, its words under it, centred
+      // in its half (Inter on the left, VfB on the right).
+      expect(visual.y + visual.height).toBeLessThanOrEqual(words.y + 1);
+      const half = (await section.boundingBox())!;
+      expect(Math.abs(words.x + words.width / 2 - (half.x + half.width / 2))).toBeLessThan(4);
+      const vw = page.viewportSize()!.width;
+      if (b.side === "start") expect(half.x + half.width).toBeLessThanOrEqual(vw / 2 + 1);
+      else expect(half.x).toBeGreaterThanOrEqual(vw / 2 - 1);
     } else {
       // Side by side: the piece and its words share the same height of the screen, on two sides that never overlap.
       if (b.side === "start") expect(visual.x + visual.width).toBeLessThanOrEqual(words.x);

@@ -320,9 +320,10 @@ test("6. its block on the home page, right after the house: its name, « The Bir
   const photo = (await block.locator("[data-home-safe-link-photo]").boundingBox())!;
   const words = (await block.locator("[data-home-safe-link-words]").boundingBox())!;
   if (!phone(info.project.name)) {
-    // « One powerful photograph » (2/12/2026): its wide frame across the whole block, its words on its black, beside the jewel.
+    // « One powerful photograph » (2/12/2026): its wide frame across the whole block, its words on its black, beside the jewel
+    // (09/12/2026: a full section, the whole width of the screen).
     expect(await img.evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(/\/media\/pages\/safe-link\/wide-(flower|clasp)\./);
-    const wrap = (await block.locator(".wrap").first().boundingBox())!;
+    const wrap = (await block.boundingBox())!;
     expect(photo.width, "the photo across the block").toBeGreaterThan(wrap.width * 0.85);
     expect(words.x).toBeGreaterThanOrEqual(photo.x - 1);
     expect(words.y).toBeGreaterThanOrEqual(photo.y - 1);

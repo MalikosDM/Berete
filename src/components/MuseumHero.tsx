@@ -38,6 +38,26 @@ const STAGE = { x: 0.27, y: 0.125, w: 0.46, h: 0.65 };
  */
 const WORLD_WIDE = 1.95;
 const WORLD_UPRIGHT = 4.7;
+/** A phone takes the room at most this wide (09/12/2026: 2.7 real pixels for one of the screen, sharp; never a file of 30 Mo). */
+const PHONE_MAX = 5000;
+
+/**
+ * How wide the room is drawn, for the browser to take the file its screen needs (09/12/2026, Malik: the room blurred on a Retina
+ * screen, its largest file 3 200 px for a room drawn 5 560 real pixels wide): the stage is STAGE.w of the room, and as high as the
+ * opening under the menu or less. Upright: the stage at most 1.36 widths of the screen high (src/index.css), the room 4.7 screens
+ * wide on a phone, else as high as the screen less the menu (64 px). A computer: the stage contained under the menu (100 px; more
+ * above 1 920 px, so a larger file, never a smaller one), as high as the screen less it when the screen is wide, else as wide as the
+ * screen (the room 2.17 screens wide). (In `sizes`, never a rem: it is always 16 px there.)
+ */
+function roomSizes(scene: { width: number; height: number }): string {
+  const perHeight = (scene.width / scene.height / STAGE.h).toFixed(3);
+  return [
+    "(max-aspect-ratio: 3/4) " + Math.ceil((136 * scene.width) / scene.height / STAGE.h) + "vw",
+    "(max-aspect-ratio: 1/1) calc((100vh - 64px) * " + perHeight + ")",
+    "(min-aspect-ratio: 7/5) calc((100vh - 100px) * " + perHeight + ")",
+    Math.ceil(100 / STAGE.w) + "vw",
+  ].join(", ");
+}
 
 /** The version written by the server in the page (the pre-render: A). */
 function versionInPage(): MuseeVersion | null {
@@ -139,7 +159,8 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     ...(centre ? [{ plinth: scene.centre, piece: centre }] : []),
   ];
   const decor = scene.decor[version];
-  const big = (scene as { big?: Record<"a" | "b", typeof decor> }).big?.[version];
+  const sizes = roomSizes(scene);
+  const phone = (list: { w: number; src: string }[]) => list.filter((f) => f.w <= PHONE_MAX);
 
   /**
    * The bubble of a bust: centred over its top when there is room under the menu, else beside its shoulder, towards the middle of
@@ -186,14 +207,15 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
               style={{ left: (-STAGE.x / STAGE.w) * 100 + "%", top: (-STAGE.y / STAGE.h) * 100 + "%", width: 100 / STAGE.w + "%", height: 100 / STAGE.h + "%" } as CSSProperties}
             >
               <picture>
-                {/* A screen wider than 1 920 px: the room drawn 4 600 to 6 800 px wide, from its large files (scripts/scene-media.mjs, BIG). */}
-                {big ? <source media="(min-width: 1921px)" type="image/avif" srcSet={srcset([...decor.avif, ...big.avif])} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" /> : null}
-                {big ? <source media="(min-width: 1921px)" type="image/webp" srcSet={srcset([...decor.webp, ...big.webp])} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" /> : null}
-                <source type="image/avif" srcSet={srcset(decor.avif)} sizes="(max-aspect-ratio: 1/1) 400svh, 180vw" />
+                {/* Every width up to the whole room (scripts/scene-media.mjs, DECOR_WIDTHS): the browser takes the one its screen
+                    needs, a phone at most PHONE_MAX wide. */}
+                <source media="(max-width: 767px)" type="image/avif" srcSet={srcset(phone(decor.avif))} sizes={sizes} />
+                <source media="(max-width: 767px)" type="image/webp" srcSet={srcset(phone(decor.webp))} sizes={sizes} />
+                <source type="image/avif" srcSet={srcset(decor.avif)} sizes={sizes} />
                 <img
-                  src={decor.webp.at(-1)!.src}
+                  src={decor.webp.find((f) => f.w === 3200)?.src ?? decor.webp.at(-1)!.src}
                   srcSet={srcset(decor.webp)}
-                  sizes="(max-aspect-ratio: 1/1) 400svh, 180vw"
+                  sizes={sizes}
                   alt={version === "b" ? t.home.heroAltB : t.home.heroAlt}
                   width={scene.width}
                   height={scene.height}

@@ -3629,7 +3629,9 @@ html[lang="ar"] [data-piece] [data-u-title] {
 }
 /* (08/12/2026, Malik: the three lines at the foot of the opening lost in the lit floor) The room a little darker, much darker under
    the plinths, softly down to black where the words are: in the room itself (shares of its height), over the room and under every
-   bust, so no jewel loses its light. A: from the foot of the plinths of the front; B: under the trunk on the floor (its light kept). */
+   bust, so no jewel loses its light. A: from the foot of the plinths of the front; B: under the trunk on the floor (its light kept).
+   (09/12/2026, Malik: « l'image n'a pas été assombrie ») The room itself about 30 % darker (scripts/musee-compose.py, its lights
+   kept), and here the bottom third, where the words stand, going down to black sooner: dark from the top of the title. */
 .musee-dim {
   position: absolute;
   inset: 0;
@@ -3638,23 +3640,23 @@ html[lang="ar"] [data-piece] [data-u-title] {
   background: linear-gradient(
     to bottom,
     rgb(10 10 10 / 0.08) 0%,
-    rgb(10 10 10 / 0.1) 54%,
-    rgb(10 10 10 / 0.3) 59%,
-    rgb(10 10 10 / 0.62) 64%,
-    rgb(10 10 10 / 0.84) 70%,
-    rgb(10 10 10 / 0.93) 78%,
-    rgb(10 10 10 / 0.95) 100%
+    rgb(10 10 10 / 0.1) 50%,
+    rgb(10 10 10 / 0.38) 55.5%,
+    rgb(10 10 10 / 0.74) 60%,
+    rgb(10 10 10 / 0.9) 65%,
+    rgb(10 10 10 / 0.97) 73%,
+    rgb(10 10 10 / 0.98) 100%
   );
 }
 [data-musee-version="b"] .musee-dim {
   background: linear-gradient(
     to bottom,
     rgb(10 10 10 / 0.08) 0%,
-    rgb(10 10 10 / 0.1) 61.5%,
-    rgb(10 10 10 / 0.55) 65.5%,
-    rgb(10 10 10 / 0.82) 70%,
-    rgb(10 10 10 / 0.93) 78%,
-    rgb(10 10 10 / 0.95) 100%
+    rgb(10 10 10 / 0.1) 61%,
+    rgb(10 10 10 / 0.62) 64.5%,
+    rgb(10 10 10 / 0.88) 68.5%,
+    rgb(10 10 10 / 0.97) 75%,
+    rgb(10 10 10 / 0.98) 100%
   );
 }
 /* The words on the floor: sized on the height of the opening (its frame is a container), never wider than a narrow screen allows. */
@@ -4661,4 +4663,279 @@ li:first-child > .atelier-station {
   line-height: 1.28;
   color: var(--color-white);
   text-wrap: balance;
+}
+
+/* ---------- The home page: one full section, one section on the monogram (09/12/2026, Malik: « une section pleine, une section
+   sur le fond au logo BRT ») ----------
+   A full section (.home-full): the whole width, about the height of the screen under the header (64 px + its line on a phone,
+   100 px + its line on a computer), its own picture: The Safi Link, the two champion rings in their universes, the portrait of
+   Yoni. The sections between them have no background: the monogram BRT of the page (src/components/BrandMark.tsx) shows behind
+   them. The picture of a full section moves a little with the scroll (.home-depth), never with « reduce motion ». */
+.home-full {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  min-height: calc(100svh - 4rem - 1px);
+}
+@media (min-width: 64rem), (min-width: 56.25rem) and (hover: hover) and (pointer: fine) {
+  .home-full {
+    min-height: calc(100svh - 6.25rem - 1px);
+  }
+}
+@keyframes home-depth {
+  from {
+    transform: translate3d(0, -2.5%, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(0, 2.5%, 0) scale(1.06);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-depth {
+      animation: home-depth linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* The two champion rings (src/pages/Home.tsx, Champions): side by side from 1 024 px (Inter Milan on the left, VfB Stuttgart on
+   the right), one under the other on a phone and an upright tablet (Inter, then VfB), each the height of the screen. */
+.home-champions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-champions > .home-world {
+  min-height: calc(100svh - 4rem - 1px);
+}
+@media (min-width: 64rem) {
+  .home-champions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-champions > .home-world {
+    min-height: calc(100svh - 6.25rem - 1px);
+  }
+  .home-champions > .home-world + .home-world {
+    border-inline-start: 1px solid rgb(255 255 255 / 0.08);
+  }
+}
+
+/* One world (src/components/HomeWorld.tsx): the decor of the universe of the piece placed as on its page (its anchor under the
+   piece: --hw-w, --hw-l, --hw-t), the piece in front, its words at the foot over a veil (contrast AA). */
+.home-world {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+}
+.home-world-depth {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.home-world-decor img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.home-world[data-anchored] .home-world-decor img {
+  inset: auto;
+  left: var(--hw-l);
+  top: var(--hw-t);
+  width: var(--hw-w);
+  height: auto;
+  object-fit: fill;
+}
+.home-world-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(10 10 10 / 0.3) 0%, rgb(10 10 10 / 0) 16%, rgb(10 10 10 / 0) 42%, rgb(10 10 10 / 0.62) 60%, rgb(10 10 10 / 0.88) 76%, rgb(10 10 10 / 0.94) 100%);
+}
+.home-world-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: clamp(1.25rem, 4svh, 3rem) 1.25rem clamp(2.5rem, 6svh, 4rem);
+  text-align: center;
+}
+.home-world-piece {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 36svh;
+}
+.home-world-halo {
+  position: absolute;
+  inset: 4% 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(10 10 10 / 0.6), rgb(10 10 10 / 0.25) 60%, transparent);
+  pointer-events: none;
+}
+.home-world-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.home-world-jewel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 40px rgb(0 0 0 / 0.55));
+}
+.home-world-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+/* The Safi Link (src/pages/Home.tsx, SafeLinkFeature): its real close-up across the whole section on a computer — as high as the
+   section, against its right edge (its studio black prolonged on the left: the black of the page beyond), its words on that black;
+   on a phone the photo upright at the top, its words under it. */
+.home-safi {
+  display: flex;
+  flex-direction: column;
+}
+.home-safi-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.home-safi-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.home-safi-words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 3rem;
+  text-align: center;
+}
+@media (min-width: 64rem) {
+  .home-safi {
+    flex-direction: row;
+    align-items: center;
+  }
+  [dir="rtl"] .home-safi {
+    flex-direction: row-reverse;
+  }
+  .home-safi-photo {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .home-safi-photo img {
+    inset: 0 0 auto auto;
+    width: auto;
+    height: 100%;
+  }
+  /* On a screen narrower than the photo, the black of its left side melts under the words. */
+  .home-safi-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.7) 26%, rgb(10 10 10 / 0) 44%);
+    pointer-events: none;
+  }
+  .home-safi-photo img {
+    aspect-ratio: var(--home-safi-r, 16 / 9);
+  }
+  .home-safi-words {
+    flex: 0 0 42%;
+    align-items: flex-start;
+    padding: 3rem 3% 3rem 6%;
+    text-align: start;
+  }
+}
+
+/* The House (src/pages/Home.tsx, HouseSummary): the portrait of Yoni in black and white, as high as the section against its right
+   edge on a computer (his studio black is the black of the page), a dark gradient on the side of the words, the words on it; on a
+   phone the portrait across the width at the top, its words over its foot and under it. */
+.home-portrait {
+  display: flex;
+  flex-direction: column;
+}
+.home-portrait-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1440 / 1929;
+  overflow: hidden;
+}
+.home-portrait-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.home-portrait-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(10 10 10 / 0) 52%, rgb(10 10 10 / 0.75) 80%, rgb(10 10 10 / 1) 100%);
+  pointer-events: none;
+}
+.home-portrait-words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -5rem;
+  padding: 0 1.25rem 3.5rem;
+  text-align: center;
+}
+@media (min-width: 64rem) {
+  .home-portrait {
+    flex-direction: row;
+    align-items: center;
+  }
+  [dir="rtl"] .home-portrait {
+    flex-direction: row-reverse;
+  }
+  .home-portrait-photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: auto;
+    height: 100%;
+  }
+  .home-portrait-photo::after {
+    background: linear-gradient(to right, rgb(10 10 10 / 1) 0%, rgb(10 10 10 / 0.6) 16%, rgb(10 10 10 / 0) 40%), linear-gradient(to top, rgb(10 10 10 / 0.7) 0%, rgb(10 10 10 / 0) 18%);
+  }
+  .home-portrait-words {
+    flex: 0 0 50%;
+    align-items: flex-start;
+    margin-top: 0;
+    padding: 3rem 3% 3rem 6%;
+    text-align: start;
+  }
 }

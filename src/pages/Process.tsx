@@ -22,8 +22,14 @@ function pad(n: number): string {
 }
 
 const picture = (key: keyof typeof pages): MediaItem | null => {
-  const p = pages[key] as { src?: string; width?: number; height?: number } | undefined;
-  return p?.src ? { type: "image", src: p.src, width: p.width, height: p.height } : null;
+  const p = pages[key] as { src?: string; width?: number; height?: number; webp?: { w: number; src: string }[] } | undefined;
+  if (!p?.src) return null;
+  // (09/12/2026) The width of the file shown, not of the original (4 176 px for a file of 1 200: the browser asked for a copy of
+  // 1 080 px that is never made, a broken image).
+  const file = p.webp?.find((x) => x.src === p.src)?.w;
+  const width = file ?? p.width;
+  const height = file && p.width && p.height ? Math.round((p.height * file) / p.width) : p.height;
+  return { type: "image", src: p.src, width, height };
 };
 const trunk = (slug: string, i: number): MediaItem | null => {
   const p = trunkPhotos(slug)[i];

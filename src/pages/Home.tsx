@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import HomeWorld from "@/components/HomeWorld";
 import MuseumHero from "@/components/MuseumHero";
 import { createPortal } from "react-dom";
 import { ArrowRight } from "lucide-react";
@@ -6,7 +7,6 @@ import BrandIcon from "@/components/BrandIcon";
 import Lightbox from "@/components/Lightbox";
 import { forceMuted, MediaView, posterBehind } from "@/components/Media";
 import PieceCard from "@/components/PieceCard";
-import PieceThumb from "@/components/PieceThumb";
 import Reveal from "@/components/Reveal";
 import ScrollVideo, { type ScrollStep } from "@/components/ScrollVideo";
 import { media } from "@/data/catalogue";
@@ -22,6 +22,7 @@ import type { MediaItem, Piece } from "@/data/types";
 import { YONI_MEDIA } from "@/data/yoniMedia";
 import { Link, useContentText, useI18n, useLocale } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
+import { loupeOf, useLoupes } from "@/lib/loupe";
 import { bigSizes, srcSetOf } from "@/lib/responsive";
 import { getLenis } from "@/lib/gsap";
 import { homeText, useHomeTexts } from "@/lib/homeTexts";
@@ -84,12 +85,12 @@ function photoOf(piece: Piece | undefined, file: string): MediaItem | null {
  * The real photos beside the words of a section (28/11/2026, Yoni: understand each piece better, with more photos): a small
  * row in the fine frame of the site, each opening full screen among the others (its films there silent, in a loop).
  */
-function Thumbs({ items, label }: { items: Thumb[]; label: string }) {
+function Thumbs({ items, label, className = "mt-7 max-w-[24rem] lg:mt-6" }: { items: Thumb[]; label: string; className?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   if (items.length === 0) return null;
   return (
     <>
-      <ul data-home-thumbs aria-label={label} className="mt-7 grid w-full max-w-[24rem] grid-cols-3 gap-3 text-start lg:mt-6">
+      <ul data-home-thumbs aria-label={label} className={"grid w-full grid-cols-3 gap-3 text-start " + className}>
         {items.map((th, i) => (
           <li key={th.item.src} className="flex min-w-0 flex-col">
             {/* The button and its photo named alike (its description, else its step, else the section): before the photo loads too. */}
@@ -138,10 +139,10 @@ function HomeLoop({ src, poster, label, className = "", data, attrs }: { src: st
  * row (28/11/2026) and its way in. On a phone: the piece, then its words, centred. `after`: what follows under both (the
  * other mechanisms of the house).
  */
-function Feature({ id, data, side, visual, title, heading = "h2", lead, leadClass = "mt-5 text-base leading-relaxed text-bone", name, block, text, more = [], thumbs, links = [], attrs, after, wide = false }: { id: string; data: string; side: Side; visual: ReactNode; title: string; heading?: "h1" | "h2"; lead?: string; leadClass?: string; name?: string; block: string; text: string; more?: string[]; thumbs?: ReactNode; links?: { to: string; label: string; attrs?: Record<string, string> }[]; attrs?: Record<string, string>; after?: ReactNode; wide?: boolean }) {
+function Feature({ id, data, side, visual, title, heading = "h2", lead, leadClass = "mt-5 text-base leading-relaxed text-bone", name, block, text, more = [], thumbs, links = [], attrs, after, wide = false, bare = false }: { id: string; data: string; side: Side; visual: ReactNode; title: string; heading?: "h1" | "h2"; lead?: string; leadClass?: string; name?: string; block: string; text: string; more?: string[]; thumbs?: ReactNode; links?: { to: string; label: string; attrs?: Record<string, string> }[]; attrs?: Record<string, string>; after?: ReactNode; wide?: boolean; bare?: boolean }) {
   const H = heading;
   return (
-    <section id={id} aria-labelledby={id + "-title"} data-home-story={data} data-home-side={side} {...attrs} className="scroll-mt-0 border-t border-white/10">
+    <section id={id} aria-labelledby={id + "-title"} data-home-story={data} data-home-side={side} {...attrs} className={"scroll-mt-0" + (bare ? "" : " border-t border-white/10")}>
       {/* One screen at most on a computer (28/11/2026: 1280 × 800 included). */}
       <div className="wrap py-20 lg:py-14">
         <div className="grid items-center gap-y-10 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-24">
@@ -221,6 +222,7 @@ function House() {
       id="home-next"
       data="house"
       side="start"
+      bare
       heading="h1"
       title={t.home.hook}
       lead={t.home.who}
@@ -246,10 +248,11 @@ function House() {
 /**
  * The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026: « Introduce it on the homepage through a dedicated
  * editorial feature… Use one powerful photograph… Avoid a large amount of text »), right after the house. One strong real
- * close-up, whole (chosen in the admin, « Textes de l'accueil » → « The Safi Link »): on a computer its wide frame across the whole
- * block (scripts/safe-link-media.mjs: its studio black at the black of the page, prolonged on the left), its name, « The Birth of a
- * Signature. » and its way in on that black, beside the jewel; on a phone the photo upright, the words just under it. One screen
- * at most on a computer (1280 × 800 included).
+ * close-up, whole (chosen in the admin, « Textes de l'accueil » → « The Safi Link »). A full section since 09/12/2026 (Malik: « une
+ * section pleine, une section sur le fond au logo BRT »): on a computer its wide frame as high as the section, against its right
+ * edge (scripts/safe-link-media.mjs: its studio black at the black of the page, prolonged on the left), its name, « The Birth of a
+ * Signature. » and its way in on that black; on a phone the photo upright at the top, the words just under it (src/index.css,
+ * .home-safi).
  */
 function SafeLinkFeature() {
   const tc = useContentText();
@@ -260,37 +263,35 @@ function SafeLinkFeature() {
   const upright = photoOf(piece, settings.homePhoto) ?? piece.cover;
   const wide = safeLinkCrop("wide-" + settings.homePhoto);
   const href = "/pieces/" + piece.slug;
+  // The width of the photo as drawn on a computer: as high as the section (the screen under the header), in its proportions.
+  const ratio = wide?.width && wide.height ? wide.width / wide.height : upright.width && upright.height ? upright.width / upright.height : 16 / 9;
+  const desk = "calc((100vh - 100px) * " + ratio.toFixed(3) + ")";
   return (
-    <section id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-photo-name={settings.homePhoto} className="border-t border-white/10">
-      <div className="wrap py-16 lg:py-12">
-        <div data-home-safe-link-frame className="relative mx-auto lg:aspect-video lg:w-[min(100%,calc((100svh-9rem)*16/9))]">
-          <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={wide?.src ?? upright.src} className="relative block aspect-square w-full overflow-hidden border border-white/10 bg-ink lg:absolute lg:inset-0 lg:aspect-auto lg:border-0">
-            <picture>
-              {wide ? <source media="(min-width: 1024px)" type="image/webp" srcSet={srcSetOf(wide.src, wide.width) ?? wide.src} sizes={bigSizes("min(92vw, 80rem)")} /> : null}
-              <img
-                src={upright.src}
-                srcSet={srcSetOf(upright.src, upright.width)}
-                sizes={bigSizes("(max-width: 1023px) 92vw, 80rem")}
-                alt={upright.alt ?? piece.title}
-                width={upright.width}
-                height={upright.height}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </picture>
-          </Link>
-          {/* Its words on the black on the left of the jewel (left on the screen in every language: the photo is never mirrored). */}
-          <div data-home-safe-link-words className="mt-8 flex flex-col items-center text-center lg:absolute lg:inset-y-0 lg:left-0 lg:mt-0 lg:w-[40%] lg:items-start lg:justify-center lg:pr-[3%] lg:pl-[6%] lg:text-start rtl:lg:items-end">
-            <h2 id="home-safe-link-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
-              {SAFE_LINK_HOME.title}
-            </h2>
-            <p data-home-lead className="piece-lead mt-3">{tc(SAFE_LINK_HOME.subtitle)}</p>
-            <Link to={href} data-cta data-home-safe-link-cta className="btn-secondary mt-7 lg:mt-9">
-              {tc(SAFE_LINK_HOME.cta)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
+    <section id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-full="" data-home-photo-name={settings.homePhoto} style={{ "--home-safi-r": ratio.toFixed(4) } as CSSProperties} className="home-full home-safi">
+      <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={wide?.src ?? upright.src} className="home-safi-photo">
+        <span className="home-depth absolute inset-0 block">
+          <picture>
+            {wide ? <source media="(min-width: 1024px)" type="image/webp" srcSet={srcSetOf(wide.src, wide.width) ?? wide.src} sizes={desk} /> : null}
+            <img
+              src={upright.src}
+              srcSet={srcSetOf(upright.src, upright.width)}
+              sizes={"(min-width: 1024px) " + desk + ", 100vw"}
+              alt={upright.alt ?? piece.title}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </span>
+      </Link>
+      {/* Its words on the black on the left of the jewel (left on the screen in every language: the photo is never mirrored). */}
+      <div data-home-safe-link-words className="home-safi-words">
+        <h2 id="home-safe-link-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
+          {SAFE_LINK_HOME.title}
+        </h2>
+        <p data-home-lead className="piece-lead mt-3">{tc(SAFE_LINK_HOME.subtitle)}</p>
+        <Link to={href} data-cta data-home-safe-link-cta className="btn-secondary mt-7 lg:mt-9">
+          {tc(SAFE_LINK_HOME.cta)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
@@ -383,6 +384,7 @@ function Mechanism() {
       id="innovation"
       data="mechanism"
       side="end"
+      bare
       attrs={{ "data-home-innovation": "" }}
       title={t.feature.mechanism}
       name={piece.title}
@@ -437,38 +439,70 @@ const COMMISSION_SENTENCE: Record<string, RegExp> = {
   "vfb-stuttgart-dfb-pokal-2025": /^Created to immortalise/,
 };
 
-function Commission({ slug, index }: { slug: string; index: number }) {
+/**
+ * The two champion rings in one full section (09/12/2026, Malik: « les deux bagues de champions côte à côte, Inter Milan dans son
+ * univers bleu et noir à gauche, VfB Stuttgart dans son univers rouge à droite… Sur iPhone, les deux s'empilent »): each ring in
+ * the decor of its universe, the very image of its page (src/components/HomeWorld.tsx), shown whole as in its opening; under it its
+ * words, unchanged — its name, its short text, the sentence of Yoni, its three real photos, « Enter the World ».
+ */
+function Champion({ piece, index }: { piece: Piece; index: number }) {
   const { t } = useI18n();
   const tc = useContentText();
   const cat = useCatalogue();
   const textOf = useBlockText();
-  const piece = cat.pieces.find((p) => p.slug === slug);
-  if (!piece) return null;
+  const slug = piece.slug;
   const block = "ring-" + slug;
+  const id = "commission-" + index;
   const box = cat.boxes.find((b) => b.slug === piece.boxSlug);
   const sentence = YONI[slug]?.story.find((x) => COMMISSION_SENTENCE[slug]?.test(x));
   const photos = (COMMISSION_PHOTOS[slug]?.(piece, box?.images ?? []) ?? [])
     .filter((m): m is MediaItem => Boolean(m?.src))
     .map((m) => ({ item: { ...m, alt: m.alt ? tc(m.alt) : piece.title } }));
+  const text = textOf(block, piece);
   return (
-    <Feature
-      id={"commission-" + index}
-      data={block}
-      // After the house (left) and The Mechanism (right): the first ring on the left, the second on the right.
-      side={index % 2 === 1 ? "start" : "end"}
-      title={piece.title}
-      block={block}
-      text={textOf(block, piece)}
-      more={sentence ? [tc(sentence)] : []}
-      thumbs={<Thumbs items={photos} label={piece.title} />}
-      links={[{ to: "/pieces/" + piece.slug, label: t.common.enterWorld }]}
-      visual={
-        <Link to={"/pieces/" + piece.slug} tabIndex={-1} aria-hidden="true" data-special-ring={piece.slug} data-thumb-frame className="relative mx-auto block aspect-[4/3] w-full max-w-[34rem] overflow-hidden">
-          {/* The ring on the black, like every thumbnail (its cut-out: never the rectangle of its photo, 25/11/2026). */}
-          <PieceThumb piece={piece} frame={4 / 3} sizes="(max-width: 1023px) 90vw, 34rem" />
-        </Link>
+    <HomeWorld
+      piece={piece}
+      id={id}
+      // The first ring on the left of the screen, the second on the right (mirrored in Arabic).
+      data={{ "data-home-story": block, "data-home-side": index % 2 === 1 ? "start" : "end", "aria-labelledby": id + "-title", role: "group" }}
+      pieceSizes={bigSizes("(max-width: 1023px) 80vw, 34rem") ?? "34rem"}
+      words={
+        <>
+          <h2 id={id + "-title"} className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
+            {piece.title}
+          </h2>
+          {text ? (
+            <p data-home-text={block} className="mt-4 text-base leading-relaxed text-bone [text-wrap:pretty] lg:mt-3">
+              {text}
+            </p>
+          ) : null}
+          {sentence ? (
+            <p data-home-more={block} className="mt-3 text-base leading-relaxed text-bone [text-wrap:pretty] lg:mt-2">
+              {tc(sentence)}
+            </p>
+          ) : null}
+          <Thumbs items={photos} label={piece.title} className="mt-6 max-w-[21rem] lg:mt-5 lg:max-w-[16rem]" />
+          <div className="mt-6 flex justify-center lg:mt-5">
+            <Link to={"/pieces/" + slug} data-cta className="btn-secondary">
+              {t.common.enterWorld} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+            </Link>
+          </div>
+        </>
       }
     />
+  );
+}
+
+function Champions() {
+  const cat = useCatalogue();
+  const rings = SPECIAL_PROJECT.map((r) => cat.pieces.find((p) => p.slug === r.slug)).filter((p): p is Piece => p !== undefined);
+  if (rings.length === 0) return null;
+  return (
+    <section data-home-champions="" data-home-full="" className="home-full home-champions">
+      {rings.map((piece, i) => (
+        <Champion key={piece.slug} piece={piece} index={i + 1} />
+      ))}
+    </section>
   );
 }
 
@@ -479,7 +513,7 @@ function Selection() {
   const pieces = SELECTION.map((s) => cat.pieces.find((p) => p.slug === s)).filter((p): p is Piece => p !== undefined);
   if (pieces.length === 0) return null;
   return (
-    <section aria-labelledby="selection-title" data-home-selection className="border-t border-white/10">
+    <section aria-labelledby="selection-title" data-home-selection>
       <div className="wrap flex flex-col items-center py-20 text-center lg:py-28">
         <h2 id="selection-title" className="title-caps tracking-[0.12em] t-title ">{t.nav.creations}</h2>
         <ul className="mt-12 grid w-full grid-cols-2 gap-x-3 gap-y-10 text-start sm:gap-x-5 lg:grid-cols-3 lg:gap-x-8">
@@ -526,34 +560,48 @@ function PressBand() {
 
 /**
  * « The House » (28/11/2026), after Press: who Yoni Berete is, in a few sentences of the page The House (src/data/houseSummary.ts,
- * or the text written in the admin, block « house-summary »), beside his portrait; the way to the page.
+ * or the text written in the admin, block « house-summary »); the way to the page. A full section since 09/12/2026 (Malik: « le
+ * portrait noir et blanc de Yoni en plein écran, le texte posé dessus, un dégradé sombre côté texte »): on a computer the portrait as
+ * high as the section against its right edge, the words on the dark on its left; on a phone the portrait across the width, the words
+ * over its foot (src/index.css, .home-portrait).
  */
 function HouseSummary() {
   const { t } = useI18n();
   const cat = useCatalogue();
   const locale = useLocale();
   const texts = useHomeTexts();
+  const loupes = useLoupes();
   const portrait = housePhoto(cat, housePhotoKey.portrait);
   const text = homeText(texts, "house-summary", locale, HOUSE_SUMMARY[locale as HomeLang] ?? HOUSE_SUMMARY.en);
+  const big = portrait ? loupeOf(loupes, portrait.src) : null;
+  const srcSet = portrait ? [srcSetOf(portrait.src, portrait.width), big ? big.src + " " + big.width + "w" : null].filter(Boolean).join(", ") || undefined : undefined;
+  const ratio = portrait?.width && portrait.height ? portrait.width / portrait.height : 0.75;
   return (
-    <Feature
-      id="home-house"
-      data="house-summary"
-      side="start"
-      title={t.nav.about}
-      block="house-summary"
-      text={text}
-      wide
-      links={[{ to: "/about", label: t.home.discoverHouse, attrs: { "data-home-house-link": "" } }]}
-      visual={
-        portrait ? (
-          <Link to="/about" tabIndex={-1} aria-hidden="true" data-home-portrait className="relative mx-auto block aspect-[4/5] w-full max-w-[22rem] overflow-hidden border border-white/10 bg-ink-soft">
-            {/* Framed from its top: the whole head (the frame only trims the bottom). */}
-            <MediaView item={{ ...portrait, onBlack: false }} alt={t.about.founderPortrait} fit="cover" frame={4 / 5} sizes="(max-width: 1023px) 80vw, 22rem" className="object-top" />
+    <section id="home-house" aria-labelledby="home-house-title" data-home-story="house-summary" data-home-side="start" data-home-full="" className="home-full home-portrait">
+      {portrait ? (
+        <Link to="/about" tabIndex={-1} aria-hidden="true" data-home-portrait className="home-portrait-photo">
+          <span className="home-depth absolute inset-0 block">
+            {/* Framed from its top: the whole head. */}
+            <img src={portrait.src} srcSet={srcSet} sizes={"(min-width: 1024px) calc((100vh - 100px) * " + ratio.toFixed(3) + "), 100vw"} alt={t.about.founderPortrait} width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
+          </span>
+        </Link>
+      ) : null}
+      <div data-home-words className="home-portrait-words">
+        <h2 id="home-house-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
+          {t.nav.about}
+        </h2>
+        {text ? (
+          <p data-home-text="house-summary" className="mt-5 max-w-[34rem] text-base leading-relaxed text-bone [text-wrap:pretty]">
+            {text}
+          </p>
+        ) : null}
+        <div className="mt-7 flex lg:mt-6">
+          <Link to="/about" data-cta data-home-house-link="" className="btn-secondary">
+            {t.home.discoverHouse} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
           </Link>
-        ) : null
-      }
-    />
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -566,7 +614,7 @@ function Beyond() {
   const pub = useAtelierPublic();
   if (!pub.server || !pub.siteTexts) return null;
   return (
-    <section aria-labelledby="home-beyond-title" data-home-beyond className="border-t border-white/10">
+    <section aria-labelledby="home-beyond-title" data-home-beyond>
       <div className="wrap flex flex-col items-center py-14 text-center lg:py-16">
         <h2 id="home-beyond-title" className="title-caps tracking-[0.12em] t-sub text-white">{tc(BEYOND_CREATION.title)}</h2>
         <p className="piece-lead mt-4 max-w-xl">{tc(BEYOND_CREATION.text)}</p>
@@ -638,9 +686,7 @@ export default function Home() {
       <House />
       <SafeLinkFeature />
       <Mechanism />
-      {SPECIAL_PROJECT.map((r, i) => (
-        <Commission key={r.slug} slug={r.slug} index={i + 1} />
-      ))}
+      <Champions />
       <Selection />
       <PressBand />
       <HouseSummary />

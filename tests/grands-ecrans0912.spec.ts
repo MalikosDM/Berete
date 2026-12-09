@@ -247,7 +247,7 @@ test.describe("computers", () => {
     expect(wrong, wrong.join("\n")).toEqual([]);
   });
 
-  test("the rooms of the home page and of the atelier: their large files only on a screen wider than 1 920 px", async ({
+  test("the rooms of the home page and of the atelier: the room of the home page as large as drawn (09/12/2026), the large atelier only beyond 1 920 px", async ({
     page,
   }) => {
     const files = async (path: string, re: RegExp) => {
@@ -270,16 +270,29 @@ test.describe("computers", () => {
         re.source,
       );
     };
-    const ROOM = /\/musee\/(decor|big)-/;
+    const ROOM = /\/musee\/decor-a-\d/;
     const ATELIER = /\/atelier\/atelier-(big-)?\d/;
+    // The room of the home page (09/12/2026, « le décor est pixelisé »): one set of files up to the whole room (7 602 px), the
+    // browser takes the one as wide as the room is drawn (its full width at most); never a « big- » file any more.
+    const room = async () => {
+      const name = await files("/", ROOM);
+      const drawn = await page.locator("[data-musee-decor]").evaluate((i) => Math.round(i.getBoundingClientRect().width * devicePixelRatio));
+      return { name, w: Number(/^decor-a-(\d+)\./.exec(name)?.[1] ?? 0), drawn };
+    };
     // From the smallest screen to the largest (a browser keeps a larger file it already has when the window narrows).
     await page.setViewportSize({ width: 1920, height: 1080 });
-    expect(await files("/", ROOM)).toMatch(/^decor-a-3200\./);
+    for (const size of [
+      { width: 1920, height: 1080 },
+      { width: 2560, height: 1440 },
+      { width: 3840, height: 2160 },
+    ]) {
+      await page.setViewportSize(size);
+      const r = await room();
+      expect(r.w, size.width + ": " + r.name + " for " + r.drawn + " px").toBeGreaterThanOrEqual(Math.min(7602, r.drawn * 0.9));
+    }
+    await page.setViewportSize({ width: 1920, height: 1080 });
     expect(await files("/atelier", ATELIER)).toMatch(/^atelier-3200\./);
-    await page.setViewportSize({ width: 2560, height: 1440 });
-    expect(await files("/", ROOM)).toMatch(/^big-a-4800\./);
     await page.setViewportSize({ width: 3840, height: 2160 });
-    expect(await files("/", ROOM)).toMatch(/^big-a-6400\./);
     expect(await files("/atelier", ATELIER)).toMatch(/^atelier-big-4800\./);
   });
 
@@ -528,7 +541,7 @@ test.describe("computers", () => {
   });
 });
 
-test("a phone: nothing moves (16 px, the same frame, the same files of the rooms, two columns of creations)", async ({
+test("a phone: nothing moves (16 px, the same frame, room files of 5 000 px at most, two columns of creations)", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "iphone", "the phone");
@@ -549,11 +562,13 @@ test("a phone: nothing moves (16 px, the same frame, the same files of the rooms
     null,
     { timeout: 30_000 },
   );
+  // (09/12/2026) A phone never takes a room file wider than 5 000 px (its memory).
   expect(
     await page.evaluate(() =>
-      [...document.querySelectorAll("img")].some((i) =>
-        /\/musee\/big-/.test(i.currentSrc),
-      ),
+      [...document.querySelectorAll("img")].some((i) => {
+        const m = /\/musee\/(?:decor|big)-[ab]-(\d+)\./.exec(i.currentSrc);
+        return /\/musee\/big-/.test(i.currentSrc) || (m ? Number(m[1]) > 5000 : false);
+      }),
     ),
   ).toBe(false);
   await open(page, "/creations");

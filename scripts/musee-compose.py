@@ -52,6 +52,12 @@ BUST_K, BUST_K_CENTRE = 0.6, 0.55
 TRUNK_W, TRUNK_FLOOR = 0.088, 0.758
 # How much room is added around the room: each side (share of the width), below (share of the height).
 SIDE, BOTTOM = 0.10, 0.26
+# (09/12/2026, Malik: « la salle reste aussi claire qu'avant, le texte du bas ne ressort pas ») The room darker, its lights kept: a
+# curve on the brightness of each pixel; its dark parts (walls, floor, the haze of the spots) brought DARK_K of their way to the
+# black of the page, the lit parts (the lamps, the lit tops of the plinths, the rings of light on the floor) as they were, smoothly
+# between DARK_LO and DARK_HI. The room about 30 % darker over the stage (A; B, already black, about 17 %); the busts are drawn over
+# it (their own light) and the trunk of B is set after it, in its spot.
+DARK_K, DARK_LO, DARK_HI = 0.4, 30.0, 160.0
 
 
 def blur(x, r):
@@ -105,6 +111,13 @@ def prolong(a):
     return o * w8 + PAGE * (1 - w8), sd
 
 
+def darken(o):
+    """The room darker, its lights kept (DARK_K): the black of the page stays the black of the page."""
+    lum = 0.2126 * o[..., 0] + 0.7152 * o[..., 1] + 0.0722 * o[..., 2]
+    g = DARK_K + (1 - DARK_K) * smooth((lum - DARK_LO) / (DARK_HI - DARK_LO))
+    return PAGE + (o - PAGE) * g[..., None]
+
+
 def at(fx, fy):
     """A point of the original room in the prolonged one (pixels)."""
     return E + fx * W, fy * H
@@ -126,6 +139,7 @@ Y, X = np.mgrid[wy0:wy1, wx0:wx1].astype(np.float32)
 halo = np.exp(-(((X - px) / (cw * W * 1.5)) ** 2 + ((Y - (py - ch * H * 0.32)) / (ch * H * 0.42)) ** 2))
 roomA[wy0:wy1, wx0:wx1] += (halo * 7.0)[..., None] * np.array([1.0, 0.86, 0.74], np.float32)
 del Y, X, halo
+roomA = darken(roomA)
 save(roomA, "decor-a.png", sd)
 del roomA
 
@@ -149,6 +163,7 @@ lum = b.mean(2, keepdims=True)
 keep = 0.3 + 0.7 * smooth((lum - 34) / 110)
 b = b * keep
 roomB, _ = prolong(b)
+roomB = darken(roomB)
 del b, fill, lum, keep
 
 # The trunk on the floor: the real photo of the Sirius trunk, cut out by macOS, under the spot.
