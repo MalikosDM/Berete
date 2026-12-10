@@ -219,7 +219,7 @@ test("the embed code: the viewer alone in a frame of another page, framable", as
     await openViewer(
       page,
       `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;padding:16px;background:#f4f2ef;font:16px system-ui;color:#0a0a0a">` +
-        `<p style="margin:0 0 12px">A page of another site</p><div style="max-width:640px"><iframe src="${src}" title="Test — Berete Jewellers" width="100%" style="aspect-ratio: 1; border: 0;" loading="lazy" allow="fullscreen; xr-spatial-tracking; camera" allowfullscreen></iframe></div></body></html>`,
+        `<p style="margin:0 0 12px">A page of another site</p><div style="max-width:640px"><iframe src="${src}" title="Test | Berete Jewellers" width="100%" style="aspect-ratio: 1; border: 0;" loading="lazy" allow="fullscreen; xr-spatial-tracking; camera" allowfullscreen></iframe></div></body></html>`,
       true,
     );
     const frame = page.frameLocator("iframe");

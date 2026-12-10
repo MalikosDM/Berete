@@ -188,7 +188,7 @@ function QuoteFields({ f, set, p }: { f: Form; set: (f: Form) => void; p: Sectio
       <label className={labelCls}>
         Version chiffrée
         <select name="versionId" value={f.versionId} onChange={(e) => set({ ...f, versionId: e.target.value })} className={inputCls}>
-          <option value="">— Choisir la version —</option>
+          <option value="">Choisir la version</option>
           {p.versions.map((v) => (
             <option key={v.id} value={v.id}>
               Version {v.number}

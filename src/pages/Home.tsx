@@ -32,6 +32,7 @@ import { BEYOND_CREATION, PRIVATE_ATELIER, YONI } from "@/data/yoni2711";
 import { SAFE_LINK_HOME, SAFE_LINK_SLUG, safeLinkCrop } from "@/data/safeLink";
 import { useSafeLinkSettings } from "@/components/SafeLink";
 import { useWhatsAppMessage } from "@/lib/whatsapp";
+import { TitleLines } from "@/lib/pieceName";
 
 /*
  * The home page (Yoni, 23/11/2026, then the call of 23-24/11/2026: "luxury does not shout"): one large photo first, full
@@ -324,15 +325,15 @@ function OtherMechanisms() {
   const vfbSpec = spec(VFB, "HIDDEN MECHANISM");
   const interSpec = spec(INTER, "MECHANISM");
   const okaSpec = spec("noah-okafor-oka-pendant", "SPECIAL MECHANISM");
-  const mt = detail("malik-tillman-cross-pendant", "02 — THE ROTATING MT SIGNATURE");
+  const mt = detail("malik-tillman-cross-pendant", "02 · THE ROTATING MT SIGNATURE");
   const spin = YONI_MEDIA.tillmanSpin;
   const cloverLoop = (pages as { "clover-spin"?: { video: string; poster: string } })["clover-spin"];
   const list: (Mechanism | null)[] = [
     vfb && vfbSpec ? { piece: vfb, label: tc(vfbSpec[0]), text: tc(vfbSpec[1]), photo: photoOf(vfb, "p14") } : null,
     inter && interSpec ? { piece: inter, label: tc(interSpec[0]), text: tc(interSpec[1]), photo: photoOf(inter, "p05") } : null,
     oka && okaSpec ? { piece: oka, label: tc(okaSpec[0]), text: tc(okaSpec[1]), photo: photoOf(oka, "p03") } : null,
-    // Its detail « 02 — The Rotating MT Signature »: its title without its number, its last sentence (the centre turns).
-    cross && mt && spin ? { piece: cross, label: tc(mt[0]).replace(/^\s*\d+\s*[—–-]\s*/, ""), text: tc(mt[1]).split("\n").at(-1)!, loop: { src: spin.src, poster: spin.poster ?? "" } } : null,
+    // Its detail « 02 · The Rotating MT Signature »: its title without its number, its last sentence (the centre turns).
+    cross && mt && spin ? { piece: cross, label: tc(mt[0]).replace(/^\s*\d+\s*·\s*/, ""), text: tc(mt[1]).split("\n").at(-1)!, loop: { src: spin.src, poster: spin.poster ?? "" } } : null,
     // Its own words (its page): the last sentence, the centre that turns under the finger.
     clover && cloverLoop ? { piece: clover, text: clover.story.trim().split(/(?<=[.!?。])\s+/).at(-1) ?? "", loop: { src: cloverLoop.video, poster: cloverLoop.poster } } : null,
   ];
@@ -469,7 +470,7 @@ function Champion({ piece, index }: { piece: Piece; index: number }) {
       words={
         <>
           <h2 id={id + "-title"} className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
-            {piece.title}
+            <TitleLines title={piece.title} />
           </h2>
           {text ? (
             <p data-home-text={block} className="mt-4 text-base leading-relaxed text-bone [text-wrap:pretty] lg:mt-3">

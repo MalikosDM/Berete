@@ -126,7 +126,7 @@ test("Loïs Openda — Script Pendant: one piece with everything of Bouzou, no d
   const piece = PUBLISHED.find((p) => p.slug === OPENDA)!;
   expect(PUBLISHED.find((p) => p.slug === BOUZOU)).toBeUndefined();
   expect(RENAMED_PIECES[BOUZOU]).toBe(OPENDA);
-  expect(piece.title).toBe("Loïs Openda — Script Pendant");
+  expect(piece.title).toBe("Loïs Openda · Script Pendant");
   expect(piece.people).toEqual(["lois-openda"]);
   // Everything of the folder 14 (12 photos, its film, its cut-out), and the close-up of the stories, once each.
   const all = [piece.cover, ...piece.gallery].map((m) => m.src);
@@ -143,7 +143,7 @@ test("Loïs Openda — Script Pendant: one piece with everything of Bouzou, no d
   await skipIntro(page);
   await page.goto("/pieces/" + OPENDA, { waitUntil: "load" });
   await ready(page);
-  await expect(page.locator("h1#piece-title")).toHaveText("Loïs Openda — Script Pendant");
+  await expect(page.locator("h1#piece-title")).toHaveText("Loïs Openda Script Pendant");
   await expect(page.locator("[data-made-for] h2")).toContainText("Created exclusively for Loïs Openda");
   await shot(page, info.project.name + "-openda");
 

@@ -56,7 +56,7 @@ export async function notifyTeam(subject: string, text: string): Promise<void> {
 }
 
 const dayLabel = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dubai" });
-export const versionLabel = (number: number, at: Date | null) => "Design v" + number + (at ? " — " + dayLabel(at) : "");
+export const versionLabel = (number: number, at: Date | null) => "Design v" + number + (at ? " · " + dayLabel(at) : "");
 const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 const dayOf = (d: Date | null | undefined) => (d ? d.toISOString().slice(0, 10) : null);
 
@@ -249,7 +249,7 @@ export async function confirmPayment(paymentId: string, info: { sessionId: strin
   if (info.amountTotal !== pay.amountCents || (info.currency ?? "").toUpperCase() !== pay.currency.toUpperCase()) {
     await prisma.payment.update({ where: { id: pay.id }, data: { status: "review" } });
     await event(pay.projectId, "payment-review", "stripe", { paymentId: pay.id, amount: info.amountTotal, expected: pay.amountCents });
-    await notifyTeam("Paiement à vérifier — " + pay.project.title, "Stripe annonce un montant différent de celui demandé (" + info.amountTotal + " au lieu de " + pay.amountCents + " centimes). Rien n'a été confirmé.");
+    await notifyTeam("Paiement à vérifier : " + pay.project.title, "Stripe annonce un montant différent de celui demandé (" + info.amountTotal + " au lieu de " + pay.amountCents + " centimes). Rien n'a été confirmé.");
     return "mismatch";
   }
   const paidAt = new Date();
@@ -284,7 +284,7 @@ export async function confirmPayment(paymentId: string, info: { sessionId: strin
     const m = MAILS.receipt(project.client.name, number, siteOrigin() + "/vip/project/" + project.id);
     await sendMail(to, m.subject, m.text, "receipt", [{ filename: "BERETE-receipt-" + number + ".pdf", content: r.data, contentType: "application/pdf" }]);
   }
-  await notifyTeam("Paiement reçu — " + project.title, project.client.name + " a payé " + formatMoney(pay.amountCents, pay.currency) + " (" + (PAYMENT_KINDS[pay.kind as PaymentKind] ?? pay.kind) + "), reçu " + number + ".");
+  await notifyTeam("Paiement reçu : " + project.title, project.client.name + " a payé " + formatMoney(pay.amountCents, pay.currency) + " (" + (PAYMENT_KINDS[pay.kind as PaymentKind] ?? pay.kind) + "), reçu " + number + ".");
   return "done";
 }
 

@@ -144,7 +144,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     expect(approved.userAgent.length).toBeGreaterThan(10);
 
     // 4. The quotation (Yoni's terms written first); no payment before both validations.
-    await call(a, "PUT", "/api/admin/atelier/settings", { terms: "TEST TERMS — written by Yoni in the admin (test)." });
+    await call(a, "PUT", "/api/admin/atelier/settings", { terms: "TEST TERMS, written by Yoni in the admin (test)." });
     const q1 = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + project.id + "/quotes", { versionId: v2.id, materials: "18k white gold, round diamonds.", priceCents: 1_200_000, feesCents: 0, leadTime: "About ten weeks.", schedule: "50% deposit, balance before delivery." });
     await call(a, "POST", "/api/admin/atelier/projects/" + project.id + "/quotes/" + q1.id + "/send");
     await c.reload();
@@ -186,7 +186,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     // 6. The order accepted, the making authorized; three steps, a photo and a film in the journal; the client told.
     const order = await call<{ production: boolean }>(a, "POST", "/api/admin/atelier/projects/" + project.id + "/order");
     expect(order.production).toBe(true);
-    for (const step of [2, 3, 4]) await call(a, "PUT", "/api/admin/atelier/projects/" + project.id + "/step", { step, note: "Step " + step + " — test", notify: true });
+    for (const step of [2, 3, 4]) await call(a, "PUT", "/api/admin/atelier/projects/" + project.id + "/step", { step, note: "Step " + step + ", test", notify: true });
     const photo = await upload(a, client.id, "setting.jpg", JPEG);
     const film = await upload(a, client.id, "polish.mp4", Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from("ftypisom"), Buffer.alloc(64)]));
     await call(a, "POST", "/api/admin/clients/" + client.id + "/updates", { note: "The stones are being set.", files: [photo, film], projectId: project.id, draft: false });

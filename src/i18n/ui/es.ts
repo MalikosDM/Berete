@@ -31,7 +31,7 @@ export const es: Messages = {
 
   language: {
     label: "Idioma",
-    choose: "Elegir el idioma",
+    choose: "Elija un idioma",
   },
 
   common: {
@@ -52,9 +52,9 @@ export const es: Messages = {
     madeFor: (who: string, type?: string) => (type === "chain" || type === "bracelet" ? "Creada" : "Creado") + " en exclusiva para " + inSentence(who),
     privateCollector: PRIVATE_COLLECTOR,
     newPiecesTitle: "Nuevas piezas en creación",
-    newPiecesText: "Esta colección se desvelará pronto. Mientras tanto, empiece la suya.",
+    newPiecesText: "Esta colección se desvelará pronto. Mientras tanto, puede comenzar su propia creación.",
     signature: "Una firma Berete",
-    signatureText: "Una cadena de la casa, dibujada por Berete.",
+    signatureText: "Una cadena de diseño propio de Berete.",
     seeMore: "Ver más",
   },
 
@@ -125,17 +125,17 @@ export const es: Messages = {
 
   collections: {
     items: {
-      pendants: { name: "Colgantes", intro: "Iniciales, emblemas, celebraciones: cada colgante cuenta una historia, esculpido en volumen y engastado piedra a piedra." },
+      pendants: { name: "Colgantes", intro: "Iniciales, emblemas y celebraciones de gol, esculpidos en volumen y engastados piedra a piedra." },
       chains: { name: "Cadenas", intro: "Eslabones dibujados uno a uno, de las mariposas a los nudos infinitos, en cadenas que se llevan solas o con un colgante." },
       rings: { name: "Anillos", intro: "Mucho más que un símbolo de victoria. Un legado inmortalizado en oro y diamantes." },
       bracelets: { name: "Pulseras", intro: "Pulseras a medida, eslabón a eslabón." },
       watches: { name: "Relojes", intro: "Relojes engastados con diamantes, de la caja al brazalete." },
       "jesus-pieces": { name: "Jesus Pieces", intro: "De las calles de Nueva York a Biggie, que la hizo legendaria, la Jesus piece se convirtió en uno de los símbolos más reconocibles de la cultura. No cambiamos esa historia, solo le añadimos nuestra parte." },
-      "celebration": { name: "Colgantes de celebración", intro: "Las celebraciones de gol de los jugadores, esculpidas en diamantes: un gesto en el campo, guardado para siempre." },
+      "celebration": { name: "Colgantes de celebración", intro: "El gesto de un jugador tras un gol, esculpido en oro y engastado con diamantes." },
       "cross": { name: "Colgantes de cruz", intro: "Cruces diseñadas por la casa, enmarcadas con baguettes o engastadas piedra a piedra." },
       "name": { name: "Colgantes de nombre", intro: "Un nombre, o las iniciales de un nombre, dibujado en oro y engastado con diamantes." },
-      "letter": { name: "Colgantes de letra", intro: "Una sola letra, y toda la historia de quien la lleva." },
-      "signature": { name: "Cadenas exclusivas", intro: "Las cadenas de la casa, diseñadas por Berete: la Safi Link y BRT Flowers." },
+      "letter": { name: "Colgantes de letra", intro: "Una sola letra que representa a quien la lleva, esculpida y engastada con diamantes." },
+      "signature": { name: "Cadenas exclusivas", intro: "La Safi Link y BRT Flowers, cadenas de diseño propio de la casa." },
       "cuban": { name: "Cadenas cubanas", intro: "El eslabón cubano, cubierto de diamantes, en distintos anchos." },
       "tennis": { name: "Cadenas tenis", intro: "Una línea de diamantes, piedra tras piedra." },
       "infinity": { name: "Cadenas infinito", intro: "Eslabones dibujados en forma de infinito." },
@@ -153,7 +153,7 @@ export const es: Messages = {
     subAll: (collection: string) => (/^cadenas/i.test(collection) ? "Todas las " : "Todos los ") + collection.toLowerCase(),
     others: "Todas las creaciones",
     ctaTitle: "La suya, desde el primer boceto.",
-    ctaText: "Cada pieza empieza con una conversación. Cuéntenos su historia: nosotros la dibujamos.",
+    ctaText: "Cuéntenos su historia y nosotros la dibujaremos.",
     ctaButton: "Comience su creación",
   },
 
@@ -296,7 +296,7 @@ export const es: Messages = {
     makingEyebrow: "De la visión a la realidad",
     makingTitle: "El nacimiento de una obra maestra",
     thisPiece: "Esta pieza",
-    makingFilm: "Toda la fabricación de esta pieza, filmada en el taller.",
+    makingFilm: "La fabricación de esta pieza, filmada de principio a fin en el taller.",
     delivered: "Entregada",
     handedOverTo: (_client: string) => "La presentación oficial",
     handover: "La entrega",
@@ -312,7 +312,7 @@ export const es: Messages = {
     more: (_collection: string) => "Descubrir más creaciones",
     theCollection: "Explorar el Portfolio",
     ctaTitle: "Su visión. Su universo.",
-    ctaText: "Cuéntenos su historia: le respondemos con una primera idea y los siguientes pasos.",
+    ctaText: "Cuéntenos su historia. Le responderemos con una primera idea y los siguientes pasos.",
     otherWays: "Contacto privado",
     trunk: "El estuche",
     wornAsPendant: "Llevado como colgante",
@@ -323,7 +323,7 @@ export const es: Messages = {
   gallery: {
     /** The little help of the viewer, once per visit (src/components/Lightbox.tsx). */
     clickToZoom: "Haga clic para ampliar",
-    hoverToMagnify: "Pase sobre la foto para la lupa · rueda para ampliarla · haga clic para acercar",
+    hoverToMagnify: "Pase el cursor sobre la foto para ampliarla · use la rueda para cambiar el aumento · haga clic para acercar",
     tapToZoom: "Toque para ampliar",
     holdToMagnify: "Mantenga pulsado para la lupa · toque para ampliar",
     title: "Detalles",
@@ -392,7 +392,7 @@ export const es: Messages = {
     engineering: {
       eyebrow: "Mecanismos",
       title: "La ingeniería de lo extraordinario",
-      lead: "Algunas piezas giran, se abren o revelan lo que esconden: mecanismos imaginados con los artesanos de la casa.",
+      lead: "Algunas piezas giran; otras se abren para revelar lo que esconden. Cada mecanismo se estudia con los artesanos de la casa.",
       sphereTitle: "La Spirit Bomb que gira",
       sphereText: "En el colgante Dragon Ball de Kevin Schade, la esfera engastada de diamantes se diseñó para girar, y lleva el movimiento al corazón mismo de la creación. Aquí se gira a mano en el banco de trabajo, antes del engaste.",
       sphereFilm: "La esfera del colgante Dragon Ball girada a mano en el banco de trabajo, antes del engaste",
@@ -452,11 +452,11 @@ export const es: Messages = {
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Fotos y vídeos del avance en directo por WhatsApp y en su espacio privado de cliente.",
-    spaceAfterDeposit: "Tras el anticipo del diseño, accede a su espacio privado de cliente: su pieza en 3D y su avance en directo.",
-    live: { title: "Siga su pieza, en directo", text: "En su espacio privado, ve el diseño 3D de su pieza y lo aprueba; después sigue cada etapa de su fabricación en fotos y vídeos, como un paquete que se rastrea, sin tener que pedirlo." },
-    price: { title: "¿Cómo se fija el precio?", items: ["Usted llega con su presupuesto, y el diseño se concibe para ese presupuesto.", "Se pide un presupuesto mínimo.", "El precio depende de los materiales, la calidad de los diamantes, el peso del oro, la complejidad de la pieza y sus mecanismos (piezas que se abren, que giran)."] },
+    spaceAfterDeposit: "Una vez abonado el anticipo del diseño, se abre su espacio privado de cliente, con su pieza en 3D y su avance en tiempo real.",
+    live: { title: "Siga su pieza, en directo", text: "En su espacio privado, ve el diseño 3D de su pieza y lo aprueba. Después sigue cada etapa de su fabricación en fotos y vídeos, sin tener que pedirlo." },
+    price: { title: "¿Cómo se fija el precio?", items: ["Usted llega con su presupuesto, y el diseño se concibe en función de él.", "Se pide un presupuesto mínimo.", "El precio depende de los materiales, la calidad de los diamantes, el peso del oro, la complejidad de la pieza y sus mecanismos (piezas que se abren, que giran)."] },
     quick: {
-      lead: "Del primer boceto a la entrega en su estuche: seis etapas, seguidas con usted por WhatsApp.",
+      lead: "Seis etapas, del primer boceto a la entrega en su estuche, que seguimos con usted por WhatsApp.",
       steps: [
         { title: "El boceto", text: "Su idea se convierte en un primer dibujo, a mano." },
         { title: "La aprobación del diseño", text: "Usted aprueba el diseño, cada vista, antes de fabricar nada." },
@@ -464,14 +464,14 @@ export const es: Messages = {
         { title: "La revelación", text: "Su pieza terminada, revelada en su estuche." },
       ],
       orderQ: "¿Cómo hago un pedido?",
-      orderA: "Pulse «Comience su creación» o escríbanos por WhatsApp con su idea, sus referencias y su historia: a continuación, una consulta privada.",
+      orderA: "Pulse «Comience su creación» o escríbanos por WhatsApp con su idea, sus referencias y su historia. Después le propondremos una consulta privada.",
       timeQ: "¿Cuánto tiempo lleva?",
-      timeA: "Cada pieza tiene su propio plazo, según su complejidad: unas diez semanas de media.",
+      timeA: "Cada pieza tiene su propio plazo, según su complejidad. De media, una pieza lleva unas diez semanas.",
     },
     filmLabel: "El proceso, paso a paso, que avanza al desplazarse por la página",
     steps: [
       { title: "La consulta privada", text: "Ideas y presupuesto. Cuéntenos el momento que desea celebrar, sus referencias, su historia.", meter: "0%", payNote: "Ningún pago en esta etapa." },
-      { title: "El encargo del diseño", text: "El anticipo de diseño pone en marcha el dibujo: se descuenta del precio final si confirma y cubre el diseño si cancela.", meter: "Anticipo", payNote: "El anticipo de diseño." },
+      { title: "El encargo del diseño", text: "El anticipo de diseño pone en marcha el dibujo. Se descuenta del precio final si sigue adelante y cubre los costes del diseño si cancela.", meter: "Anticipo", payNote: "El anticipo de diseño." },
       { title: "La aprobación del diseño", text: "Usted aprueba cada vista del diseño antes de cualquier fabricación.", meter: "50%", payNote: "El 50 % de la producción, al aprobar el diseño." },
       { title: "El arte de la creación", text: "Fotos y vídeos del avance en directo por WhatsApp.", meter: "50%", payNote: "Nada más que pagar mientras creamos su pieza." },
       { title: "La revelación en imágenes", text: "Una sesión de fotos dedicada y, después, la preparación de la entrega.", meter: "50%", payNote: "Su pieza se fotografía antes de salir del taller." },
@@ -485,7 +485,7 @@ export const es: Messages = {
     noPayment: "Ningún pago en esta etapa.",
     clear: "Transparencia absoluta",
     overviewTitle: "Su experiencia, paso a paso",
-    overviewText: "El anticipo de diseño pone en marcha el dibujo; el 50 % de la producción al aprobar el diseño; el saldo antes de la entrega.",
+    overviewText: "Un anticipo para comenzar el diseño, el 50 % de la producción una vez aprobado el diseño y el saldo antes de la entrega.",
     closingEyebrow: "Todo empieza con una conversación",
   },
 
@@ -496,7 +496,7 @@ export const es: Messages = {
     founderLabel: "La visión detrás de Berete",
     founderPortrait: "Retrato de Yoni Berete",
     chapters: "La trayectoria de Berete",
-    quoteNumber: (index: number, label: string) => String(index).padStart(2, "0") + " — " + label,
+    quoteNumber: (index: number, label: string) => String(index).padStart(2, "0") + " · " + label,
     quoted: (text: string) => "«" + text + "»",
   },
 
@@ -511,7 +511,7 @@ export const es: Messages = {
     title: "Comience su creación",
     lead: "Toda obra maestra comienza con una conversación.",
     inspired: "¿Y si creara la suya?",
-    oneConversation: "Basta una conversación para empezar. Cuéntenos su idea por WhatsApp: le responderemos personalmente.",
+    oneConversation: "Basta una conversación para empezar. Cuéntenos su idea por WhatsApp y le responderemos personalmente.",
     trustedBy: "La confianza de los campeones",
     configTitle: "Su consulta privada",
     configSteps: ["La creación que desea", "Presupuesto", "Plazo"],
@@ -533,33 +533,33 @@ export const es: Messages = {
     callSent: "Gracias. Le llamaremos en breve.",
     callButton: "Llámenme",
     emailTitle: "Por correo electrónico",
-    emailSent: "Gracias. Hemos recibido su mensaje; le responderemos personalmente.",
+    emailSent: "Gracias. Hemos recibido su mensaje y le responderemos personalmente.",
     callWhatsapp: (name: string, phone: string, about: string) => "Hola Berete Jewellers, ¿podrían llamarme? Nombre: " + name + ". Teléfono: " + phone + "." + (about ? " Sobre: " + about + "." : ""),
     emailWhatsapp: (name: string, email: string, idea: string) => "Hola Berete Jewellers, soy " + name + " (" + email + "). Mi idea: " + idea,
-    readyWhatsapp: "Su solicitud se abrió en WhatsApp, ya redactada: solo falta enviarla.",
-    failedWhatsapp: "No se pudo enviar el formulario. Envíe su solicitud por WhatsApp: ya está redactada.",
+    readyWhatsapp: "Su solicitud está abierta en WhatsApp, ya redactada. Solo tiene que enviarla.",
+    failedWhatsapp: "No se pudo enviar el formulario. Envíe su solicitud por WhatsApp, donde ya está redactada.",
     sendWhatsapp: "Enviar por WhatsApp",
     emailButton: "Enviar el mensaje",
     /* The private correspondence: Instagram, photos (22/11/2026) */
     instagram: "Instagram (opcional)",
     instagramPlaceholder: "@tunombre",
     photos: "Fotos (opcional)",
-    photosHint: "Hasta 6: un boceto, una inspiración, una pieza que te encanta. Desde tu ordenador o la galería de tu teléfono.",
+    photosHint: "Hasta 6 fotos: un boceto, una inspiración, una pieza que le guste. Desde su ordenador o la galería de su teléfono.",
     addPhotos: "Añadir fotos",
     removePhoto: (name: string) => "Quitar la foto " + name,
     preparingPhoto: "Preparando la foto…",
-    errPhotoRead: (name: string) => "No se ha podido leer «" + name + "». Elige una foto JPEG o PNG.",
-    errTooManyPhotos: "6 fotos como máximo: las demás no se han añadido.",
+    errPhotoRead: (name: string) => "No se ha podido leer «" + name + "». Elija una foto JPEG o PNG.",
+    errTooManyPhotos: "6 fotos como máximo. Las demás no se han añadido.",
     sending: "Enviando…",
-    emailSentPhotos: (n: number) => "Gracias. Tu mensaje y " + (n === 1 ? "tu foto han llegado" : "tus " + n + " fotos han llegado") + ", te responderemos personalmente.",
-    photosWhatsapp: "Tus fotos no pueden viajar en este mensaje: añádelas en la conversación de WhatsApp.",
+    emailSentPhotos: (n: number) => "Gracias. Hemos recibido su mensaje y " + (n === 1 ? "su foto" : "sus " + n + " fotos") + ". Le responderemos personalmente.",
+    photosWhatsapp: "Las fotos no se pueden enviar con este mensaje. Añádalas en la conversación de WhatsApp.",
     /** Why the message could not leave (src/lib/api.ts). */
     sendErrors: {
-      network: "Tu mensaje no se ha podido enviar: sin conexión. Comprueba tu conexión e inténtalo de nuevo.",
-      "too-large": "Tus fotos pesan demasiado para enviarlas juntas. Quita una o dos e inténtalo de nuevo.",
-      "too-many": "Demasiados mensajes en poco tiempo. Inténtalo de nuevo dentro de unos minutos.",
-      invalid: "Tu mensaje no se ha podido enviar. Revisa el formulario y las fotos e inténtalo de nuevo.",
-      server: "Tu mensaje no se ha podido enviar. Inténtalo de nuevo en un momento.",
+      network: "Su mensaje no se ha podido enviar porque no tiene conexión. Compruebe su conexión e inténtelo de nuevo.",
+      "too-large": "Sus fotos son demasiado grandes para enviarlas juntas. Quite una o dos e inténtelo de nuevo.",
+      "too-many": "Demasiados mensajes en poco tiempo. Inténtelo de nuevo dentro de unos minutos.",
+      invalid: "Su mensaje no se ha podido enviar. Revise el formulario y las fotos e inténtelo de nuevo.",
+      server: "Su mensaje no se ha podido enviar. Inténtelo de nuevo en un momento.",
     },
   },
 
@@ -623,7 +623,7 @@ export const es: Messages = {
   notFound: {
     eyebrow: "Página no encontrada",
     title: "Esta pieza no existe… todavía.",
-    text: "La página que busca se ha trasladado o nunca llegó a existir. Toda gran pieza empieza con una conversación: cuéntenos la suya.",
+    text: "La página que busca se ha trasladado o nunca ha existido. Si tiene una pieza en mente, háblenos de ella.",
     home: "Volver al inicio",
     whatsapp: "WhatsApp",
   },
@@ -631,10 +631,10 @@ export const es: Messages = {
   seoPages: {
     "/press": {
       title: "Prensa",
-      description: "Berete Jewellers en la prensa: los anillos de campeón del VfB Stuttgart y del Inter de Milán contados por Goal.com Deutschland, el Stuttgarter Nachrichten y el Daily Mail.",
+      description: "Berete Jewellers en la prensa: los anillos de campeón del VfB Stuttgart y del Inter de Milán en Goal.com Deutschland, el Stuttgarter Nachrichten y el Daily Mail.",
     },
     "/": {
-      title: "Berete Jewellers — El arte de la singularidad, Dubái",
+      title: "Berete Jewellers | El arte de la singularidad, Dubái",
       description: "Alta joyería única para quienes definen su propio legado. Colgantes, cadenas y anillos de campeón creados en Dubái. Creado por nosotros. Inspirado por usted.",
     },
     "/creations": {
@@ -643,7 +643,7 @@ export const es: Messages = {
     },
     "/creations/pendants": {
       title: "Colgantes de diamantes a medida",
-      description: "Colgantes de Berete Jewellers: iniciales, emblemas y celebraciones esculpidos en volumen, engastados piedra a piedra en Dubái para futbolistas y coleccionistas.",
+      description: "Iniciales, emblemas y celebraciones de gol, esculpidos en volumen y engastados piedra a piedra. Colgantes de diamantes de Berete Jewellers para futbolistas y coleccionistas, creados en Dubái.",
     },
     "/creations/chains": {
       title: "Cadenas de diamantes a medida",
@@ -655,27 +655,27 @@ export const es: Messages = {
     },
     "/creations/watches": {
       title: "Relojes engastados con diamantes",
-      description: "Relojes engastados con diamantes de la caja al brazalete, lucidos por futbolistas: los relojes de Berete Jewellers, Dubái.",
+      description: "Relojes engastados con diamantes por Berete Jewellers en Dubái, de la caja al brazalete, y lucidos por futbolistas.",
     },
     "/creations/pendants/celebration": {
       title: "Colgantes de celebración: celebraciones de gol en diamantes",
-      description: "Los colgantes de celebración de Berete Jewellers: las celebraciones de gol de los futbolistas esculpidas en oro y diamantes, creadas en Dubái.",
+      description: "La celebración de gol de un futbolista, esculpida en oro y diamantes. Los colgantes de celebración de Berete Jewellers, creados en Dubái.",
     },
     "/creations/pendants/cross": {
       title: "Colgantes de cruz con diamantes",
-      description: "Los colgantes de cruz de Berete Jewellers: cruces enmarcadas con baguettes o engastadas piedra a piedra, creadas en Dubái.",
+      description: "Cruces enmarcadas con baguettes o engastadas piedra a piedra, creadas en Dubái por Berete Jewellers.",
     },
     "/creations/pendants/name": {
       title: "Colgantes de nombre e iniciales",
-      description: "Los colgantes de nombre de Berete Jewellers: nombres e iniciales dibujados en oro y engastados con diamantes, creados en Dubái.",
+      description: "Nombres e iniciales dibujados en oro y engastados con diamantes. Colgantes de nombre de Berete Jewellers, creados en Dubái.",
     },
     "/creations/pendants/letter": {
       title: "Colgantes de letra con diamantes",
-      description: "Los colgantes de letra de Berete Jewellers: una letra esculpida y engastada con diamantes, creada en Dubái.",
+      description: "Una sola letra, esculpida y engastada con diamantes por Berete Jewellers en Dubái.",
     },
     "/creations/chains/signature": {
       title: "Cadenas exclusivas: Safi Link y BRT Flowers",
-      description: "Las cadenas exclusivas de Berete Jewellers, la Safi Link y BRT Flowers, diseñadas por la casa y creadas en Dubái.",
+      description: "La Safi Link y BRT Flowers, las cadenas exclusivas de Berete Jewellers, diseñadas por la casa y creadas en Dubái.",
     },
     "/creations/chains/cuban": {
       title: "Cadenas cubanas con diamantes",
@@ -683,7 +683,7 @@ export const es: Messages = {
     },
     "/creations/chains/infinity": {
       title: "Cadenas infinito",
-      description: "Las cadenas infinito de Berete Jewellers: eslabones en forma de infinito, creadas en Dubái.",
+      description: "Las cadenas infinito de Berete Jewellers, con eslabones dibujados en forma de infinito, hechas en Dubái.",
     },
     "/creations/pendants/jesus-pieces": {
       title: "Jesus Pieces: colgantes de Cristo con diamantes a medida",
@@ -710,7 +710,7 @@ export const es: Messages = {
       description: "Seis capítulos. Una visión. De la consulta privada a la presentación final, con cada etapa de pago explicada con claridad desde el principio.",
     },
     "/about": {
-      title: "La Casa — Yoni Berete, fundador y director creativo",
+      title: "La Casa: Yoni Berete, fundador y director creativo",
       description: "Una visión independiente de la alta joyería contemporánea. La historia de Yoni Berete, fundador de Berete Jewellers: dos mundos, un legado, una visión singular.",
     },
     "/contact": {
@@ -736,7 +736,7 @@ export const es: Messages = {
       title + ": " + type.toLowerCase() + (FEMININE.has(type.toLowerCase()) ? " creada" : " creado") + " en exclusiva para " + inSentence(who) + " por Berete Jewellers, Dubái.",
     personTitle: (name: string, kind: "player" | "club" | "personality") => name + (kind === "player" ? ", deportista" : kind === "club" ? ", club icónico" : ""),
     personDescription: (name: string, kind: "player" | "club" | "personality") =>
-      "Las historias y las piezas personalizadas de " + name + " (" + (kind === "club" ? "club" : kind === "personality" ? "personalidad" : "deportista") + ") con Berete Jewellers, alta joyería a medida creada en Dubái.",
+      "Las piezas a medida y las historias de " + name + " (" + (kind === "club" ? "club" : kind === "personality" ? "personalidad" : "deportista") + ") con Berete Jewellers, alta joyería creada en Dubái.",
   },
 
   /** El visor 3D (páginas de las piezas, enlaces privados) y la página de un enlace privado. */
@@ -746,7 +746,7 @@ export const es: Messages = {
     see: "Verla en 3D",
     /** The mark on the card of a piece that has a 3D model (read aloud). */
     available: "Disponible en 3D",
-    intro: "Gírela, acérquese a la piedra más pequeña, pruebe sus metales.",
+    intro: "Gire la pieza y observe de cerca la piedra más pequeña. Después, pruébela en otros metales.",
     canvasLabel: (piece: string) => piece + " en 3D",
     loading: (percent: number) => "Cargando el modelo 3D · " + percent + " %",
     preparing: "Preparando el modelo 3D",
@@ -766,8 +766,8 @@ export const es: Messages = {
     light: "Girar la luz",
     views: { front: "Frente", side: "Lado", top: "Arriba" },
     reset: "Volver a la primera vista",
-    autoRotate: "Girar sola",
-    stopRotate: "Dejar de girar",
+    autoRotate: "Rotación automática",
+    stopRotate: "Detener la rotación",
     fullscreen: "Pantalla completa",
     exitFullscreen: "Salir de pantalla completa",
     capture: "Guardar una imagen (PNG)",
@@ -775,16 +775,16 @@ export const es: Messages = {
     backgrounds: { black: "Negro", "studio-dark": "Estudio oscuro", "studio-light": "Estudio claro", white: "Blanco", rose: "Rosado", wood: "Mesa de nogal", velvet: "Terciopelo negro", satin: "Satén champán", leather: "Cuero blanco", marble: "Mármol negro" },
     want: "Comience su creación",
     metalOf: (metal: string, part: string) => metal + " (" + part + ")",
-    wantMessage: (piece: string, metals: string) => "Hola, Berete Jewellers: quiero la pieza «" + piece + "»" + (metals ? " en " + metals.toLowerCase() : "") + ". ¿Podemos hablarlo?",
+    wantMessage: (piece: string, metals: string) => "Hola, Berete Jewellers: me interesa la pieza «" + piece + "»" + (metals ? " en " + metals.toLowerCase() : "") + ". ¿Podemos hablarlo?",
     privateEyebrow: "Preparado para usted",
     privateTitle: "Su pieza en 3D",
-    privateText: "Gírela, acérquese a los detalles, pruebe los metales. Después díganos qué le parece.",
+    privateText: "Gire la pieza y estudie sus detalles. Después pruebe los metales y díganos qué le parece.",
     love: "Me encanta",
     change: "Me gustaría un cambio",
     loveMessage: (piece: string, metals: string, link: string) => "Hola, Berete Jewellers: me encanta la pieza «" + piece + "»" + (metals ? " en " + metals.toLowerCase() : "") + ". " + link,
     changeMessage: (piece: string, metals: string, link: string) => "Hola, Berete Jewellers: me gustaría un cambio en la pieza «" + piece + "»" + (metals ? " (" + metals.toLowerCase() + ")" : "") + ": " + link,
     expiredTitle: "Este enlace ha caducado",
-    expiredText: "Pídanos uno nuevo por WhatsApp: se lo enviamos enseguida.",
+    expiredText: "Pídanos uno nuevo por WhatsApp y se lo enviaremos enseguida.",
     missingTitle: "Este enlace no existe",
     missingText: "Compruebe la dirección recibida o escríbanos por WhatsApp.",
     askLink: "Pedir por WhatsApp",
@@ -793,7 +793,7 @@ export const es: Messages = {
     passwordText: "Introduzca la contraseña recibida con el enlace.",
     password: "Contraseña",
     open: "Abrir",
-    wrongPassword: "Esta contraseña no es correcta.",
+    wrongPassword: "Esta contraseña es incorrecta.",
     validUntil: (date: string) => "Enlace válido hasta el " + date,
     share: "Compartir",
     copied: "Enlace copiado",
@@ -813,7 +813,7 @@ export const es: Messages = {
     code: "Código de acceso",
     codeHint: "El código que le enviamos, por ejemplo 7KQ2-9MXA.",
     enter: "Entrar",
-    wrong: "Este código no es correcto.",
+    wrong: "Este código es incorrecto.",
     opening: "Abriendo su espacio…",
     linkMissing: "Este enlace ya no funciona. Introduzca su código o pídanos un nuevo enlace por WhatsApp.",
     hello: (name: string) => "Hola, " + name,
@@ -821,7 +821,7 @@ export const es: Messages = {
     logout: "Cerrar sesión",
     footerLink: "Espacio cliente",
     askCode: "Pedir mi código por WhatsApp",
-    askMessage: "Hola, Berete Jewellers: ¿podrían enviarme mi código de acceso a mi espacio privado?",
+    askMessage: "Hola, Berete Jewellers: ¿podrían enviarme el código de acceso a mi espacio privado?",
     soon: "Su espacio privado abrirá muy pronto. Mientras tanto, escríbanos por WhatsApp y le enviaremos sus piezas en 3D directamente.",
     soonMessage: "Hola Berete Jewellers, me gustaría ver mis piezas en 3D.",
     journey: "El recorrido de su pieza",
@@ -829,7 +829,7 @@ export const es: Messages = {
     stepDone: "Completada",
     stepCurrent: "En curso",
     stepNext: "Próximamente",
-    delivered: "Todas las etapas están completas: su pieza ya le ha sido entregada.",
+    delivered: "Todas las etapas están completas. Su pieza ya le ha sido entregada.",
     estimated: "Finalización estimada",
     estimateChanged: (on: string, before: string) => "Actualizada el " + on + "; antes prevista para el " + before,
     news: "Noticias del taller",
@@ -853,11 +853,11 @@ export const es: Messages = {
     soundOff: "Silenciar",
     fullscreen: "Ver en pantalla completa",
     dragonLine: "Su Spirit Bomb engastada con diamantes gira.",
-    progress: "Avance del vídeo: deslice para avanzar o retroceder",
+    progress: "Posición del vídeo: deslice para avanzar o retroceder",
   },
   films: {
     pieceSection: "La pieza terminada",
-    pieceSectionLead: (title: string) => "La película de la pieza terminada: " + title + ". A pantalla completa, con sonido.",
+    pieceSectionLead: (title: string) => "La película de " + title + ", la pieza terminada. Véala a pantalla completa, con sonido.",
     eyebrow: "Detrás de la pieza",
     enter: "Entrar en el taller",
     lead: (title: string, reveal: boolean) => "Pase detrás del banco de trabajo y vea nacer " + title + (reveal ? "; después, descubra la pieza terminada." : "."),

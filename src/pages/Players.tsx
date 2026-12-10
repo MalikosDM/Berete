@@ -132,7 +132,7 @@ export function PlayerPage() {
                     <li key={p.slug}>
                       <Link to={"/pieces/" + p.slug} data-player-summary-piece={p.slug} className="group inline-flex min-h-12 items-center gap-3 font-display text-[1.25rem] leading-tight tracking-[0.06em] text-white uppercase hover:text-rose-light">
                         {/* On his own page, the name of the piece without his name before it. */}
-                        <KeepCase title={p.title.startsWith(person.name + " — ") ? p.title.slice(person.name.length + 3) : p.title} />
+                        <KeepCase title={p.title.startsWith(person.name + " · ") ? p.title.slice(person.name.length + 3) : p.title} />
                         <ArrowRight className="size-4 shrink-0 text-rose-light transition-transform group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true" />
                       </Link>
                     </li>

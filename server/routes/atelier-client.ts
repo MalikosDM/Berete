@@ -319,7 +319,7 @@ atelierClient.post("/vip/atelier/projects/:id/requests", requireClient, async (r
   const r = await prisma.changeRequest.create({ data: { projectId: id, versionId: version.id, comment: body.data.comment, point: body.data.point ?? undefined } });
   await event(id, "change-requested", "client", { requestId: r.id, version: version.number });
   await audit(req, "client:" + req.atelierClient!.clientId, "change-requested", id, { version: version.number });
-  await notifyTeam("Modification demandée — design v" + version.number, req.atelierClient!.name + " demande une modification sur la version " + version.number + " : « " + body.data.comment.slice(0, 500) + " »");
+  await notifyTeam("Modification demandée : design v" + version.number, req.atelierClient!.name + " demande une modification sur la version " + version.number + " : « " + body.data.comment.slice(0, 500) + " »");
   res.json({ state: "ok" });
 });
 
@@ -336,7 +336,7 @@ atelierClient.post("/vip/atelier/projects/:id/approve", requireClient, async (re
     await event(id, "design-approved", "client", { version: latest.number });
     await audit(req, "client:" + req.atelierClient!.clientId, "design-approved", id, { version: latest.number });
     await reachStep(id, 0, "client");
-    await notifyTeam("Design validé — v" + latest.number, req.atelierClient!.name + " a validé le design final (version " + latest.number + ").");
+    await notifyTeam("Design validé : v" + latest.number, req.atelierClient!.name + " a validé le design final (version " + latest.number + ").");
   }
   res.json({ state: "ok" });
 });
@@ -356,7 +356,7 @@ atelierClient.post("/vip/atelier/projects/:id/quotes/:quoteId/accept", requireCl
   if (won.count === 1) {
     await event(id, "quote-accepted", "client", { quote: q.number, sha256: q.pdfSha256 });
     await audit(req, "client:" + req.atelierClient!.clientId, "quote-accepted", id, { quote: q.number });
-    await notifyTeam("Devis accepté — Q" + q.number, req.atelierClient!.name + " a accepté le devis Q" + q.number + ".");
+    await notifyTeam("Devis accepté : Q" + q.number, req.atelierClient!.name + " a accepté le devis Q" + q.number + ".");
   }
   res.json({ state: "ok" });
 });
@@ -387,7 +387,7 @@ atelierClient.post("/vip/atelier/projects/:id/pay", requireClient, async (req, r
       projectId: id,
       amountCents: amount,
       currency: p.currency,
-      label: "BERETE — " + p.title + " — " + PAYMENT_KINDS[kind] + " (Q" + q.number + ")",
+      label: "BERETE · " + p.title + " · " + PAYMENT_KINDS[kind] + " (Q" + q.number + ")",
       email: p.client.loginEmail ?? p.client.email,
       successUrl: origin + "/vip/project/" + id + "?payment=done",
       cancelUrl: origin + "/vip/project/" + id + "?payment=cancelled",
@@ -446,7 +446,7 @@ atelierClient.post("/vip/atelier/projects/:id/messages", requireClient, async (r
   const saved = body.success ? await saveMessage(id, req.atelierClient!.clientId, "client", body.data) : null;
   if (!saved) return void res.status(400).json({ state: "bad" });
   await audit(req, "client:" + req.atelierClient!.clientId, "message", id);
-  await notifyTeam("Nouveau message — " + req.atelierClient!.name, req.atelierClient!.name + " vous a écrit dans son Private Atelier.");
+  await notifyTeam("Nouveau message : " + req.atelierClient!.name, req.atelierClient!.name + " vous a écrit dans son Private Atelier.");
   res.json({ state: "ok" });
 });
 

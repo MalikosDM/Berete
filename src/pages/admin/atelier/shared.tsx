@@ -177,7 +177,7 @@ export function eventFr(kind: string, data: Record<string, unknown> | null): str
     case "journal":
       return "Nouvelle page du journal de l'atelier publiée";
     case "delivery":
-      return "Fenêtre de livraison : " + (d.from ? dayShort(String(d.from)) : "?") + " – " + (d.to ? dayShort(String(d.to)) : "?");
+      return "Fenêtre de livraison : " + (d.from ? dayShort(String(d.from)) : "?") + " au " + (d.to ? dayShort(String(d.to)) : "?");
     case "payment-confirmed":
       return "Paiement reçu : " + (typeof d.amountCents === "number" ? money(d.amountCents, String(d.currency ?? "EUR")) : "") + (d.receipt ? " (reçu " + String(d.receipt) + ")" : "");
     case "payment-review":

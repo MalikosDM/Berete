@@ -142,7 +142,7 @@ function ModelThumb({ v }: { v: VersionView }) {
 function ModelSelect({ value, models, onChange }: { value: string; models: ModelSummary[] | null; onChange: (id: string) => void }) {
   return (
     <select name="modelId" value={value} onChange={(e) => onChange(e.target.value)} className={inputCls}>
-      <option value="">— Choisir un modèle 3D prêt —</option>
+      <option value="">Choisir un modèle 3D prêt</option>
       {(models ?? []).map((m) => (
         <option key={m.id} value={m.id}>
           {m.name}
@@ -294,7 +294,7 @@ function DraftEditor({ token, projectId, v, models, busy, onSaved, onPublish, on
         </button>
         {v.model ? (
           <span className="inline-flex items-center gap-2 text-base text-mist">
-            <Eye className="size-4" aria-hidden="true" /> Le client verra « {v.label.split(" — ")[0]} »
+            <Eye className="size-4" aria-hidden="true" /> Le client verra « {v.label.split(" · ")[0]} »
           </span>
         ) : null}
       </div>

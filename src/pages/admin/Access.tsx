@@ -88,7 +88,7 @@ export default function Access({ token, onExpired, onState }: { token: string; o
     );
   }
 
-  const status = !state.construction ? "Site ouvert à tous" : state.hasPassword ? "Site en construction — accès privé actif" : "Choisissez le mot de passe d'accès privé";
+  const status = !state.construction ? "Site ouvert à tous" : state.hasPassword ? "Site en construction, accès privé actif" : "Choisissez le mot de passe d'accès privé";
 
   return (
     <section className="mx-auto grid max-w-2xl gap-8 border border-white/15 p-6 sm:p-8" data-admin-access>

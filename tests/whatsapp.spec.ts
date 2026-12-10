@@ -94,7 +94,7 @@ for (const [lang, prefix, t] of LANGS) {
 
 test("the messages: every page and piece in six languages, the special letters kept whole through the link", () => {
   for (const t of [en, fr, ar]) {
-    for (const message of [t.whatsapp.piece("Loïs Openda — Script Pendant"), t.whatsapp.pages.house, t.whatsapp.person("VfB Stuttgart"), t.whatsapp.hello]) {
+    for (const message of [t.whatsapp.piece("Loïs Openda · Script Pendant"), t.whatsapp.pages.house, t.whatsapp.person("VfB Stuttgart"), t.whatsapp.hello]) {
       const href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
       expect(read(href)).toBe(message);
     }

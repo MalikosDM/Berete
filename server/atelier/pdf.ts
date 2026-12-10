@@ -153,9 +153,9 @@ export type QuotePdf = {
 };
 
 export async function quotePdf(q: QuotePdf): Promise<{ data: Buffer; sha256: string }> {
-  const { doc, w } = await start("Quotation Q" + q.number + " — " + q.projectTitle);
+  const { doc, w } = await start("Quotation Q" + q.number + " · " + q.projectTitle);
   w.text("QUOTATION Q" + q.number, { size: 15, bold: true, gap: 2 });
-  w.text(q.projectTitle + " — for " + q.clientName, { size: 11, gap: 2 });
+  w.text(q.projectTitle + ", for " + q.clientName, { size: 11, gap: 2 });
   w.text("Issued on " + day(q.sentAt) + (q.version ? " · Design " + q.version : ""), { size: 9.5, color: MIST, gap: 12 });
   w.rule();
   if (q.materials.trim()) {
@@ -167,7 +167,7 @@ export async function quotePdf(q: QuotePdf): Promise<{ data: Buffer; sha256: str
   if (q.feesCents) w.row(q.feesLabel.trim() || "Applicable fees", formatMoney(q.feesCents, q.currency));
   w.row("Total", formatMoney(q.priceCents + q.feesCents, q.currency), true);
   if (q.designFeeCents) w.row("Professional design fee already paid, deducted", "- " + formatMoney(q.designFeeCents, q.currency));
-  w.row("Remaining to pay", formatMoney(Math.max(0, q.priceCents + q.feesCents - q.designFeeCents), q.currency), true);
+  w.row("Amount remaining", formatMoney(Math.max(0, q.priceCents + q.feesCents - q.designFeeCents), q.currency), true);
   w.rule();
   if (q.leadTime.trim()) {
     w.text("ESTIMATED MAKING AND DELIVERY", { size: 9, bold: true, color: ROSE, gap: 4 });
@@ -204,7 +204,7 @@ export type ReceiptPdf = {
 export async function receiptPdf(r: ReceiptPdf): Promise<{ data: Buffer; sha256: string }> {
   const { doc, w } = await start("Receipt " + r.number);
   w.text("PAYMENT RECEIPT " + r.number, { size: 15, bold: true, gap: 2 });
-  w.text(r.projectTitle + " — " + r.clientName, { size: 11, gap: 2 });
+  w.text(r.projectTitle + " · " + r.clientName, { size: 11, gap: 2 });
   w.text("Confirmed on " + day(r.paidAt), { size: 9.5, color: MIST, gap: 12 });
   w.rule();
   w.row("Payment", r.kind);
@@ -212,9 +212,9 @@ export async function receiptPdf(r: ReceiptPdf): Promise<{ data: Buffer; sha256:
   if (r.method) w.row("Means", r.method);
   w.row("Quotation", "Q" + r.quoteNumber);
   w.rule();
-  w.row("Total of the commission", formatMoney(r.totalCents, r.currency));
+  w.row("Commission total", formatMoney(r.totalCents, r.currency));
   w.row("Received so far (design fee included)", formatMoney(r.creditedCents, r.currency));
-  w.row("Remaining to pay", formatMoney(r.remainingCents, r.currency), true);
+  w.row("Amount remaining", formatMoney(r.remainingCents, r.currency), true);
   w.footer("BERETE Jewellers · Receipt " + r.number);
   const data = Buffer.from(await doc.save({ useObjectStreams: false }));
   return { data, sha256: sha256(data) };

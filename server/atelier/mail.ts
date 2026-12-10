@@ -76,7 +76,7 @@ export const MAILS = {
   }),
   /** A notification: only that something waits, and the way to the secure space. */
   notice: (name: string, what: string, link: string) => ({
-    subject: "BERETE Private Atelier — " + what,
+    subject: "BERETE Private Atelier · " + what,
     text: "Dear " + name + ",\n\n" + what + " in your Private Atelier.\n\nSign in to see it:\n" + link + SIGN,
   }),
   receipt: (name: string, number: string, link: string) => ({

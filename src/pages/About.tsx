@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Numbered } from "@/lib/pieceName";
 import { ArrowRight } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import { MediaView } from "@/components/Media";
@@ -82,7 +83,7 @@ export default function About() {
                       <span aria-hidden="true" className="text-rose-gold block font-display text-3xl font-light leading-none lg:text-4xl">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="title-caps mt-4 t-sub leading-[1.25] tracking-[0.1em] text-white [text-wrap:balance]">{chapter.title}</h3>
+                      <h3 className="title-caps mt-4 t-sub leading-[1.25] tracking-[0.1em] text-white [text-wrap:balance]"><Numbered title={chapter.title} /></h3>
                       <HousePhoto photo={photo} alt={chapter.title} className="mt-7 max-w-xs" />
                     </div>
                     <div className="max-w-2xl space-y-5 lg:col-span-7 lg:col-start-6">
@@ -97,7 +98,7 @@ export default function About() {
                     <li data-house-quote={q + 1} className="border-y border-rose-light/30 bg-white/[0.025] py-20 sm:py-24 lg:py-32">
                       <div className={"grid gap-12 " + (quotePhoto ? "lg:grid-cols-12 lg:items-center lg:gap-16" : "")}>
                         <figure className={quotePhoto ? "lg:col-span-7" : "mx-auto max-w-4xl px-2 text-center"}>
-                          <p className="eyebrow">{t.about.quoteNumber(q + 1, quote.label)}</p>
+                          <p className="eyebrow"><Numbered title={t.about.quoteNumber(q + 1, quote.label)} /></p>
                           <blockquote className="mt-7">
                             <p data-house-quote-text className="font-display text-[1.625rem] font-light italic leading-[1.3] text-white [text-wrap:balance] sm:text-[2rem] lg:text-[2.25rem]">
                               {t.about.quoted(quote.text)}

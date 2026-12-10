@@ -226,7 +226,7 @@ test("capsules: worlds, watermark, Ruby T all black, Dragon Ball, studio photos,
 test("the Bosnia ring, its trunk", async ({ page }, info) => {
   const problems = watch(page);
   await open(page, "/pieces/bosnia-and-herzegovina-world-cup-2026-ring");
-  await expect(page.locator("[data-piece-opening] h1")).toHaveText("Bosnia and Herzegovina — World Cup 2026 Ring");
+  await expect(page.locator("[data-piece-opening] h1")).toHaveText("Bosnia and Herzegovina World Cup 2026 Ring");
   await expect(page.locator(".universe")).toHaveAttribute("data-universe", "noir");
   await expect(page.locator("main")).toContainText("First World Cup Game");
   await page.locator("[data-angle-more]").click();

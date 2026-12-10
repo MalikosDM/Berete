@@ -50,7 +50,7 @@ export const fr: HouseTexts = {
       ],
     },
     {
-      title: "2020 — Un commencement à contretemps",
+      title: "2020 · Un commencement à contretemps",
       paragraphs: [
         "En janvier 2020, Yoni Berete se lance dans l’entrepreneuriat.",
         "À peine trois mois plus tard, la pandémie de Covid-19 frappe le monde. Les activités s’interrompent, les perspectives disparaissent et l’élan de ses débuts laisse place au découragement.",
@@ -133,7 +133,7 @@ export const fr: HouseTexts = {
       ],
     },
     {
-      title: "2025 — De la Belgique à Dubaï",
+      title: "2025 · De la Belgique à Dubaï",
       paragraphs: [
         "De 2020 au début de l’année 2025, Yoni Berete développe son activité depuis la Belgique, construit sa réputation et étend progressivement son réseau à l’international.",
         "En 2025, il décide d’ouvrir un nouveau chapitre en exportant son activité à Dubaï.",

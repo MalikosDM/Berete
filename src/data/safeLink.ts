@@ -22,9 +22,9 @@ export const SAFE_LINK_HERO = { chapter: "Chapter I", subtitle: "A Personal Trib
 /** « The Vision Behind the Creation »: its subtitle (the lead), the paragraphs, its last words (the closing). */
 export const SAFE_LINK_STORY: string[] = [
   "A Personal Tribute. The Birth of a Signature.",
-  "Originality doesn’t always begin with something entirely new. Sometimes, it begins with seeing what already exists differently — exploring familiar ideas until they take on an identity of their own.",
+  "Originality doesn’t always begin with something entirely new. Sometimes, it begins with seeing what already exists differently, exploring familiar ideas until they take on an identity of their own.",
   "Inspired by the Flower Link, I set out to create a chain with a stronger sculptural presence and a distinctive rhythm of its own.",
-  "Marquise and pear-shaped diamonds, embraced by delicate halos, became the foundation of a new composition — where every link, every proportion and every contrast contributes to the character of the whole.",
+  "Marquise and pear-shaped diamonds, embraced by delicate halos, became the foundation of a new composition, where every link, every proportion and every contrast contributes to the character of the whole.",
   "But behind this creation lies something far more personal.",
   "Named in honour of my late grandmother, Safi, the piece carries a name I wanted to preserve through my art.",
   "The vision extended beyond its appearance. A removable connection allows different pendants to become part of the chain, offering new possibilities without compromising its identity.",
@@ -45,10 +45,10 @@ export const SAFE_LINK_SPECS: [string, string][] = [
 
 /** « The Art of Detail », each beside the real photo that shows it (EXPLAIN of src/data/magazine.ts). */
 export const SAFE_LINK_DETAILS: [string, string][] = [
-  ["01 — THE SCULPTURAL LINK", "A distinctive arrangement of interconnected forms creates a continuous rhythm of diamonds, volume and movement."],
-  ["02 — THE HALO COMPOSITION", "Marquise and pear-shaped diamonds framed by delicate halos create depth, brilliance and definition throughout the necklace."],
-  ["03 — THE INTERCHANGEABLE CONNECTION", "The chain features a removable locking element, allowing compatible pendants to attach directly to the necklace."],
-  ["04 — THE ART OF CONTRAST", "The combination of rose gold, white gold and diamonds establishes the visual rhythm of the creation."],
+  ["01 · THE SCULPTURAL LINK", "A distinctive arrangement of interconnected forms creates a continuous rhythm of diamonds, volume and movement."],
+  ["02 · THE HALO COMPOSITION", "Marquise and pear-shaped diamonds framed by delicate halos create depth, brilliance and definition throughout the necklace."],
+  ["03 · THE INTERCHANGEABLE CONNECTION", "The chain features a removable locking element, allowing compatible pendants to attach directly to the necklace."],
+  ["04 · THE ART OF CONTRAST", "The combination of rose gold, white gold and diamonds establishes the visual rhythm of the creation."],
 ];
 
 /** « The Language of Links »: its words, then three cards (the Flower Link, the Butterfly Link, the chain itself). */
@@ -69,7 +69,7 @@ export const SAFE_LINK_MOTION = {
   title: "A SIGNATURE IN MOTION",
   paragraphs: [
     "Chapter I introduces the first interpretation of “The Safi Link„.",
-    "Its distinctive link construction establishes the foundation for future expressions of the design — each exploring new proportions, compositions and possibilities while preserving a recognizable identity.",
+    "Its distinctive link construction establishes the foundation for future expressions of the design, each exploring new proportions, compositions and possibilities while preserving a recognizable identity.",
   ],
   closing: "The first chapter of a continuing story.",
 } as const;

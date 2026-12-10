@@ -35,7 +35,7 @@ test("main pages: no error, no 404, no overflow, own title", async ({ page }, in
     const name = path === "/" ? "home" : path.slice(1);
     titles.set(path, await checkPage(page, info, path, name, path === "/" || path === "/process" ? 6 : 3));
   }
-  expect(titles.get("/")).toBe("Berete Jewellers — The Art of Individuality, Dubai");
+  expect(titles.get("/")).toBe("Berete Jewellers | The Art of Individuality, Dubai");
   expect(new Set(titles.values()).size, "every page has its own title").toBe(titles.size);
 });
 
@@ -80,7 +80,7 @@ async function sharpness(page: Page, selector: string): Promise<{ score: number;
 /** What a piece page must show: its cover (sharp), gallery, people, the five steps, similar pieces, the WhatsApp button. */
 async function checkPieceStructure(page: Page, cat: Catalogue, piece: Piece) {
   const id = piece.slug;
-  await expect(page.locator("h1#piece-title"), id).toHaveText(piece.title);
+  await expect(page.locator("h1#piece-title"), id).toHaveText(piece.title.replace(" · ", " "));
   // The photo of the opening as it is shown (since 28/11/2026 the layout not shown loads a transparent pixel instead).
   const cover = 'section[aria-labelledby="piece-title"] img:visible';
   await expect.poll(() => page.locator(cover).first().evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0), { message: id + " cover loaded" }).toBe(true);
@@ -312,7 +312,7 @@ test("piece -> player and stories, story -> piece", async ({ page }) => {
   await similar.click();
   await expect(page).toHaveURL(new RegExp("/pieces/" + next + "$"));
   const nextTitle = (await getCatalogue(page)).pieces.find((p) => p.slug === next)!.title;
-  await expect(page.locator("h1#piece-title")).toHaveText(nextTitle);
+  await expect(page.locator("h1#piece-title")).toHaveText(nextTitle.replace(" · ", " "));
   await page.goto("/creations/pendants");
   await page.locator('main a[href="/creations/chains"]').first().evaluate((el) => el.scrollIntoView({ block: "center" }));
   await page.locator('main a[href="/creations/chains"]').first().click();

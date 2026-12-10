@@ -196,7 +196,7 @@ const POSTERS = {
  * of the frame, rotate: degrees }]. Kinds: front, threequarter, crown, face, claws, crownface, other (See More).
  */
 const BALLET_STILLS = [
-  ["front", 2.2, "front", "The Samuel Ballet Jesus Piece whole on black velvet: the face set with diamonds, the crown of pear diamonds and the bail"],
+  ["front", 2.2, "front", "Samuel Ballet's Jesus Piece in full on black velvet: the face set with diamonds, the crown of pear diamonds and the bail"],
   ["threequarter", 4.2, "threequarter", "The Jesus Piece in three-quarter view: the bail, the crown of pear diamonds and the sculpted face and beard in relief"],
   ["crown", 9.05, "crown", "Close-up of the white-gold crown of the Jesus Piece and its pear diamonds", { crop: [0, 0, 1, 0.3] }],
   ["face", 9.05, "face", "Close-up of the rose-gold face of the Jesus Piece: the eyes, the nose and the beard in a mosaic of diamonds", { crop: [0, 0.22, 1, 0.6] }],

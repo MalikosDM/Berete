@@ -161,13 +161,13 @@ function ClientView({ v, urls }: { v: ProjectView; urls: Urls }) {
           {v.steps.map((s) => (
             <li key={s.index} className={s.state === "pending" ? "text-mist" : "text-white"}>
               {STEP_LINE(s)} {s.label}
-              {s.note ? <span className="text-bone"> — {s.note}</span> : null}
+              {s.note ? <span className="text-bone"> ({s.note})</span> : null}
             </li>
           ))}
         </ol>
         {v.delivery ? (
           <p className="text-base text-bone">
-            Delivery window: {dayEn(v.delivery.from)} – {dayEn(v.delivery.to)}
+            Delivery window: {dayEn(v.delivery.from)} to {dayEn(v.delivery.to)}
           </p>
         ) : null}
       </section>

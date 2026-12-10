@@ -64,12 +64,12 @@ const STEP_NAMES: Record<string, string> = { read: "lecture du fichier", pieces:
 
 
 function mb(bytes: number | undefined): string {
-  if (!bytes) return "–";
+  if (!bytes) return "·";
   return bytes >= 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(bytes / 1024)) + " Ko";
 }
 
 function count(n: number | undefined): string {
-  return n === undefined ? "–" : n.toLocaleString("fr-FR");
+  return n === undefined ? "·" : n.toLocaleString("fr-FR");
 }
 
 type PieceChoice = { slug: string; title: string };
@@ -763,7 +763,7 @@ function EmbedCode({ origin, token, title }: { origin: string; token: string; ti
   const [copied, setCopied] = useState(false);
   const query = [transparent ? "bg=transparent" : "", logo ? "" : "logo=0", rotate ? "rotate=" + rotate : ""].filter(Boolean).join("&");
   const src = origin + (lang ? "/" + lang : "") + "/embed/" + token + (query ? "?" + query : "");
-  const safeTitle = (title + " — Berete Jewellers").replace(/[&"<>]/g, (c) => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" })[c]!);
+  const safeTitle = (title + " | Berete Jewellers").replace(/[&"<>]/g, (c) => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" })[c]!);
   const code = '<iframe src="' + src + '" title="' + safeTitle + '" width="100%" style="aspect-ratio: 1; border: 0;" loading="lazy" allow="fullscreen; xr-spatial-tracking; camera" allowfullscreen></iframe>';
   const copy = async () => {
     try {

@@ -29,7 +29,7 @@ export const en = {
 
   language: {
     label: "Language",
-    choose: "Choose the language",
+    choose: "Choose a language",
   },
 
   /** Buttons and links found on many pages. */
@@ -52,9 +52,9 @@ export const en = {
     madeFor: (who: string, _type?: string) => "Created exclusively for " + inSentence(who),
     privateCollector: PRIVATE_COLLECTOR,
     newPiecesTitle: "New pieces are being crafted",
-    newPiecesText: "This collection will be revealed soon. Start yours in the meantime.",
+    newPiecesText: "This collection will be unveiled soon. In the meantime, you can begin your own creation.",
     signature: "A Berete Signature",
-    signatureText: "A chain of the house, drawn by Berete.",
+    signatureText: "A chain of Berete's own design.",
     seeMore: "See More",
   },
 
@@ -114,7 +114,7 @@ export const en = {
     eyebrow: "Press",
     title: "Press",
     lead: "The house in the press: the championship rings of VfB Stuttgart and Inter Milan.",
-    all: "All the articles",
+    all: "All articles",
     about: (title: string) => "About " + title,
   },
 
@@ -133,18 +133,18 @@ export const en = {
   collections: {
     /** By address of the collection (/creations/pendants). */
     items: {
-      pendants: { name: "Pendants", intro: "Initials, emblems, celebrations: each pendant tells one story, sculpted in volume and set stone by stone." },
+      pendants: { name: "Pendants", intro: "Initials, emblems and goal celebrations, each sculpted in volume and set stone by stone." },
       chains: { name: "Chains", intro: "Links drawn one by one, from butterflies to infinity knots, made to be worn alone or with a pendant." },
       rings: { name: "Rings", intro: "More than a symbol of victory. A legacy immortalised in gold and diamonds." },
       bracelets: { name: "Bracelets", intro: "Bracelets made to measure, link by link." },
       watches: { name: "Watches", intro: "Watches set with diamonds from the case to the bracelet." },
       "jesus-pieces": { name: "Jesus Pieces", intro: "From the streets of New York to Biggie making it legendary, the Jesus piece became one of the most recognizable symbols in the culture. We're not changing that story just adding our part to it." },
-      "celebration": { name: "Celebration Pendants", intro: "The goal celebrations of the players, sculpted in diamonds: a gesture on the pitch, kept for good." },
+      "celebration": { name: "Celebration Pendants", intro: "The gesture a player makes after a goal, sculpted in gold and set with diamonds." },
       "cross": { name: "Cross Pendants", intro: "Crosses drawn by the house, framed in baguettes or set stone by stone." },
       "name": { name: "Name Pendants", intro: "A name, or the initials of a name, drawn in gold and set with diamonds." },
-      "letter": { name: "Letter Pendants", intro: "One letter, and the whole story of the one who wears it." },
-      "signature": { name: "Signature Chains", intro: "The chains of the house, drawn by Berete: the Safi Link and BRT Flowers." },
-      "cuban": { name: "Cuban Chains", intro: "The Cuban link, iced with diamonds, from one width to another." },
+      "letter": { name: "Letter Pendants", intro: "A single letter that stands for the one who wears it, sculpted and set with diamonds." },
+      "signature": { name: "Signature Chains", intro: "The Safi Link and BRT Flowers, chains of the house's own design." },
+      "cuban": { name: "Cuban Chains", intro: "The Cuban link, iced with diamonds, in several widths." },
       "tennis": { name: "Tennis Chains", intro: "A line of diamonds, stone after stone." },
       "infinity": { name: "Infinity Chains", intro: "Links drawn in the shape of infinity." },
     },
@@ -162,7 +162,7 @@ export const en = {
     subAll: (collection: string) => "All " + collection.toLowerCase(),
     others: "All Creations",
     ctaTitle: "Yours, from the first sketch.",
-    ctaText: "Every piece starts with one conversation. Tell us your story, we draw it.",
+    ctaText: "Tell us your story, and we will draw it.",
     ctaButton: "Begin Your Creation",
   },
 
@@ -303,7 +303,7 @@ export const en = {
     behindCreation: "Behind the Creation",
     discoverMakingOf: "Discover the making of in The Atelier",
     watchMakingOf: "Watch the Making Of",
-    /** SKP — The Butterfly Effect (Yoni, Y copie 32: « DISCOVER THE MAKING OF »), on its page only. */
+    /** SKP · The Butterfly Effect (Yoni, Y copie 32: « DISCOVER THE MAKING OF »), on its page only. */
     discoverTheMakingOf: "Discover the Making Of",
     accompanyingChains: "The Accompanying Chains",
     accompanyingTennisChain: "The Accompanying Tennis Chain",
@@ -314,7 +314,7 @@ export const en = {
     makingTitle: "The Making of a Masterpiece",
     thisPiece: "This piece",
     /** The complete making-of of a piece, first in "The Making of a Masterpiece". */
-    makingFilm: "The whole fabrication of this piece, filmed in the atelier.",
+    makingFilm: "The making of this piece, filmed from start to finish in the atelier.",
     delivered: "Delivered",
     handedOverTo: (_client: string) => "The Official Presentation",
     handover: "The handover",
@@ -330,7 +330,7 @@ export const en = {
     more: (_collection: string) => "Discover More Creations",
     theCollection: "Explore the Portfolio",
     ctaTitle: "Your Vision. Your Universe.",
-    ctaText: "Tell us your story: we answer with a first idea and the next steps.",
+    ctaText: "Tell us your story. We will reply with a first idea and the next steps.",
     otherWays: "Private Enquiries",
     trunk: "The Trunk",
     wornAsPendant: "Worn as a Pendant",
@@ -341,7 +341,7 @@ export const en = {
   gallery: {
     /** The little help of the viewer, once per visit (src/components/Lightbox.tsx). */
     clickToZoom: "Click to zoom",
-    hoverToMagnify: "Move over the photo to magnify · scroll to change the magnifying glass · click to zoom",
+    hoverToMagnify: "Move over the photo to magnify · scroll to change the magnification · click to zoom",
     tapToZoom: "Tap to zoom",
     holdToMagnify: "Touch and hold for the magnifying glass · tap to zoom",
     title: "Details",
@@ -415,7 +415,7 @@ export const en = {
     engineering: {
       eyebrow: "Mechanisms",
       title: "Engineering the Extraordinary",
-      lead: "Some pieces turn, open or reveal what they hide: mechanisms imagined with the artisans of the house.",
+      lead: "Some pieces turn, others open to reveal what they hide. Each mechanism is worked out with the artisans of the house.",
       sphereTitle: "The Spirit Bomb that rotates",
       sphereText: "On Kevin Schade's Dragon Ball pendant, the diamond-set sphere was engineered to rotate, bringing movement to the very heart of the creation. Here it is turned by hand at the bench, before the setting.",
       sphereFilm: "The sphere of the Dragon Ball pendant turned by hand at the bench, before the setting",
@@ -449,7 +449,7 @@ export const en = {
   },
 
   boxes: {
-    heroLink: "See all the trunks",
+    heroLink: "See all trunks",
     heroAlt: "The Dragon Ball trunk, closed: its artwork and the BRT mark on its face",
     hidePhotos: "Hide the photos",
     eyebrow: "Individually Crafted",
@@ -476,11 +476,11 @@ export const en = {
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Live progress photos and videos on WhatsApp and in your private client space.",
-    spaceAfterDeposit: "After the design deposit, you enter your private client space: your piece in 3D and its progress, live.",
-    live: { title: "Follow your piece, live", text: "In your private space, you see the 3D design of your piece and approve it, then follow each step of its making in photos and videos, like a parcel you track, without having to ask." },
-    price: { title: "How is the price set?", items: ["You come with your budget, and the design is conceived for that budget.", "A minimum budget is required.", "The price depends on the materials, the quality of the diamonds, the weight of the gold, the complexity of the piece and its mechanisms (pieces that open, that turn)."] },
+    spaceAfterDeposit: "Once the design deposit is paid, your private client space opens, with your piece in 3D and its progress as it happens.",
+    live: { title: "Follow your piece, live", text: "In your private space, you see the 3D design of your piece and approve it. You then follow each step of its making in photos and videos, without having to ask." },
+    price: { title: "How is the price set?", items: ["You come with your budget, and the design is conceived around it.", "A minimum budget is required.", "The price depends on the materials, the quality of the diamonds, the weight of the gold, the complexity of the piece and its mechanisms (pieces that open, that turn)."] },
     quick: {
-      lead: "From a first sketch to the handover in its case: six steps, followed with you on WhatsApp.",
+      lead: "Six steps, from a first sketch to the handover in its case, followed with you on WhatsApp.",
       steps: [
         { title: "The Sketch", text: "Your idea becomes a first drawing, by hand." },
         { title: "Design Approval", text: "You approve the design, every view, before anything is made." },
@@ -488,17 +488,17 @@ export const en = {
         { title: "The Reveal", text: "Your finished piece, revealed in its case." },
       ],
       orderQ: "How do I order?",
-      orderA: "Press Begin Your Creation, or write to us on WhatsApp, with your idea, your references and your story: a private consultation follows.",
+      orderA: "Press Begin Your Creation, or write to us on WhatsApp with your idea, your references and your story. A private consultation follows.",
       timeQ: "How long does it take?",
-      timeA: "Each piece has its own timeline, depending on its complexity: around ten weeks on average.",
+      timeA: "Each piece has its own timeline, set by its complexity. On average, a piece takes around ten weeks.",
     },
     filmLabel: "The process, step by step, played by scrolling",
     steps: [
       { title: "The Private Consultation", text: "Ideas and budget. Tell us the moment you want to mark, your references, your story.", meter: "0%", payNote: "No payment at this stage." },
-      { title: "The Design Commission", text: "The design deposit starts the design: deducted from the final price if you confirm, it covers the design if you cancel.", meter: "Deposit", payNote: "The design deposit." },
-      { title: "Design Approval", text: "You approve every view of the design before anything is made.", meter: "50%", payNote: "50% of production, at the approval of the design." },
+      { title: "The Design Commission", text: "The design deposit begins the design. It is deducted from the final price if you go ahead, and covers the design costs if you cancel.", meter: "Deposit", payNote: "The design deposit." },
+      { title: "Design Approval", text: "You approve every view of the design before anything is made.", meter: "50%", payNote: "50% of production, on approval of the design." },
       { title: "The Art of Creation", text: "Live progress photos and videos on WhatsApp.", meter: "50%", payNote: "Nothing more to pay while we craft." },
-      { title: "The Editorial Reveal", text: "A dedicated shoot, then the preparation of the handover.", meter: "50%", payNote: "Your piece is photographed before it leaves the atelier." },
+      { title: "The Editorial Reveal", text: "A dedicated photo shoot, then preparation for the handover.", meter: "50%", payNote: "Your piece is photographed before it leaves the atelier." },
       { title: "Final Payment & Presentation", text: "Your piece is handed over to you, in its case.", meter: "100%", payNote: "The balance, before the handover." },
     ],
     eyebrow: "Six Chapters. One Vision.",
@@ -509,7 +509,7 @@ export const en = {
     noPayment: "No payment at this stage.",
     clear: "Complete Transparency",
     overviewTitle: "Your Journey, Step by Step",
-    overviewText: "The design deposit starts the design; 50% of production at the approval of the design; the balance before the handover.",
+    overviewText: "A deposit to begin the design, 50% of production once the design is approved, and the balance before the handover.",
     closingEyebrow: "It All Begins with a Conversation",
   },
 
@@ -522,8 +522,8 @@ export const en = {
     founderPortrait: "Portrait of Yoni Berete",
     /** The title of the chapters of his story. */
     chapters: "The Berete Journey",
-    /** "01 — The Identity", above each quote. */
-    quoteNumber: (index: number, label: string) => String(index).padStart(2, "0") + " — " + label,
+    /** "01 · The Identity", above each quote (the number on its own line). */
+    quoteNumber: (index: number, label: string) => String(index).padStart(2, "0") + " · " + label,
     /** A quote of Yoni, in the quotation marks of the language. */
     quoted: (text: string) => "“" + text + "”",
   },
@@ -540,7 +540,7 @@ export const en = {
     title: "Begin Your Creation",
     lead: "Every masterpiece begins with a conversation.",
     inspired: "Inspired to Create?",
-    oneConversation: "One conversation is enough to begin. Tell us your idea on WhatsApp, we answer personally.",
+    oneConversation: "One conversation is enough to begin. Tell us your idea on WhatsApp and we will answer personally.",
     trustedBy: "The Trust of Champions",
     /* The configurator */
     configTitle: "Your Private Consultation",
@@ -565,31 +565,31 @@ export const en = {
     callSent: "Thank you. We will call you back shortly.",
     callButton: "Call me back",
     emailTitle: "By Email",
-    emailSent: "Thank you. Your message has been received, we will reply personally.",
+    emailSent: "Thank you. Your message has been received and we will reply personally.",
     /** The site without its server (online before the real server): the forms go through WhatsApp, already written. */
     callWhatsapp: (name: string, phone: string, about: string) => "Hello Berete Jewellers, could you call me back? Name: " + name + ". Phone: " + phone + "." + (about ? " About: " + about + "." : ""),
     emailWhatsapp: (name: string, email: string, idea: string) => "Hello Berete Jewellers, I am " + name + " (" + email + "). My idea: " + idea,
-    readyWhatsapp: "Your request opened in WhatsApp, already written: just send it.",
-    failedWhatsapp: "The form could not be sent. Send your request on WhatsApp instead: it is already written.",
+    readyWhatsapp: "Your request is open in WhatsApp, already written. You only need to send it.",
+    failedWhatsapp: "The form could not be sent. Please send your request on WhatsApp instead, where it is already written.",
     sendWhatsapp: "Send on WhatsApp",
     emailButton: "Send message",
     /* The private correspondence: Instagram, photos (22/11/2026) */
     instagram: "Instagram (optional)",
     instagramPlaceholder: "@yourname",
     photos: "Photos (optional)",
-    photosHint: "Up to 6: a sketch, an inspiration, a piece you love. From your computer or the gallery of your phone.",
+    photosHint: "Up to 6 photos: a sketch, an inspiration, a piece you love. From your computer or your phone's gallery.",
     addPhotos: "Add photos",
     removePhoto: (name: string) => "Remove the photo " + name,
     preparingPhoto: "Preparing the photo…",
     errPhotoRead: (name: string) => "“" + name + "” could not be read. Please choose a JPEG or PNG photo.",
-    errTooManyPhotos: "Up to 6 photos: the others were not added.",
+    errTooManyPhotos: "6 photos at most. The others were not added.",
     sending: "Sending…",
-    emailSentPhotos: (n: number) => "Thank you. Your message and your " + (n === 1 ? "photo have" : n + " photos have") + " been received, we will reply personally.",
-    photosWhatsapp: "Your photos cannot travel in this message: add them in the WhatsApp conversation.",
+    emailSentPhotos: (n: number) => "Thank you. Your message and your " + (n === 1 ? "photo have" : n + " photos have") + " been received and we will reply personally.",
+    photosWhatsapp: "Photos cannot be sent with this message. Please add them in the WhatsApp conversation.",
     /** Why the message could not leave (src/lib/api.ts). */
     sendErrors: {
-      network: "Your message could not be sent: no connection. Please check your connection and try again.",
-      "too-large": "Your photos are too heavy to be sent together. Remove one or two, then try again.",
+      network: "Your message could not be sent because you are offline. Please check your connection and try again.",
+      "too-large": "Your photos are too large to send together. Remove one or two, then try again.",
       "too-many": "Too many messages in a short time. Please try again in a few minutes.",
       invalid: "Your message could not be sent. Please check the form and the photos, then try again.",
       server: "Your message could not be sent. Please try again in a moment.",
@@ -656,7 +656,7 @@ export const en = {
   notFound: {
     eyebrow: "Page not found",
     title: "This piece does not exist… yet.",
-    text: "The page you are looking for has moved or was never made. Every great piece starts with a conversation: tell us yours.",
+    text: "The page you are looking for has moved, or never existed. If you have a piece in mind, tell us about it.",
     home: "Back home",
     whatsapp: "WhatsApp",
   },
@@ -673,7 +673,7 @@ export const en = {
     pieceDescription: (title: string, type: string, who: string) => title + ": " + type.toLowerCase() + " created exclusively for " + inSentence(who) + " by Berete Jewellers, Dubai.",
     personTitle: (name: string, kind: "player" | "club" | "personality") => name + (kind === "player" ? ", Athlete" : kind === "club" ? ", Iconic Club" : ""),
     personDescription: (name: string, kind: "player" | "club" | "personality") =>
-      "The stories and the custom pieces of " + name + " (" + (kind === "club" ? "club" : kind === "personality" ? "personality" : "athlete") + ") with Berete Jewellers, custom high jewellery made in Dubai.",
+      "The bespoke pieces and stories of " + name + " (" + (kind === "club" ? "club" : kind === "personality" ? "personality" : "athlete") + ") with Berete Jewellers, high jewellery made in Dubai.",
   },
   /** The 3D viewer (pages of pieces, private links) and the page of a private link. */
   viewer: {
@@ -682,7 +682,7 @@ export const en = {
     see: "See it in 3D",
     /** The mark on the card of a piece that has a 3D model (read aloud). */
     available: "Available in 3D",
-    intro: "Turn it, come close to the smallest stone, try its metals.",
+    intro: "Turn the piece and look closely at the smallest stone, then try it in other metals.",
     canvasLabel: (piece: string) => piece + " in 3D",
     loading: (percent: number) => "Loading the 3D model · " + percent + "%",
     preparing: "Preparing the 3D model",
@@ -695,16 +695,16 @@ export const en = {
     detailHintTouch: "One finger to turn the piece · Pinch to zoom",
     metal: "Metal",
     metals: { "yellow-gold": "18k yellow gold", "white-gold": "18k white gold", "rose-gold": "18k rose gold", platinum: "Platinum", "black-rhodium": "Black rhodium", "yellow-gold-14": "14k yellow gold", "white-gold-14": "14k white gold", "rose-gold-14": "14k rose gold", "palladium": "Palladium", "silver": "Silver" },
-    stoneColor: "Colour of the stones",
+    stoneColor: "Stone colour",
     /** The title of the panel of choices beside the 3D viewer (metals, background, lighting). */
     customize: "Customise",
     ambiance: "Lighting",
     ambiances: { studio: "Studio", warm: "Warm", spotlight: "Spotlight" },
-    light: "Turn the light",
+    light: "Rotate the light",
     views: { front: "Front", side: "Side", top: "Top" },
     reset: "Back to the first view",
-    autoRotate: "Turn by itself",
-    stopRotate: "Stop turning",
+    autoRotate: "Rotate automatically",
+    stopRotate: "Stop rotating",
     fullscreen: "Full screen",
     exitFullscreen: "Leave full screen",
     capture: "Save an image (PNG)",
@@ -712,16 +712,16 @@ export const en = {
     backgrounds: { black: "Black", "studio-dark": "Dark studio", "studio-light": "Light studio", white: "White", rose: "Rose", wood: "Walnut table", velvet: "Black velvet", satin: "Champagne satin", leather: "White leather", marble: "Black marble" },
     want: "Begin Your Creation",
     metalOf: (metal: string, part: string) => metal + " (" + part + ")",
-    wantMessage: (piece: string, metals: string) => 'Hello Berete Jewellers, I want the piece "' + piece + '"' + (metals ? " in " + metals : "") + ". Can we talk about it?",
+    wantMessage: (piece: string, metals: string) => 'Hello Berete Jewellers, I would like the piece "' + piece + '"' + (metals ? " in " + metals : "") + ". Can we talk about it?",
     privateEyebrow: "Prepared for you",
     privateTitle: "Your piece in 3D",
-    privateText: "Turn it, come close to the details, try the metals. Then tell us what you think.",
+    privateText: "Turn the piece and study its details, then try the metals and tell us what you think.",
     love: "I love it",
     change: "I'd like a change",
     loveMessage: (piece: string, metals: string, link: string) => 'Hello Berete Jewellers, I love the piece "' + piece + '"' + (metals ? " in " + metals : "") + ". " + link,
     changeMessage: (piece: string, metals: string, link: string) => 'Hello Berete Jewellers, I would like a change to the piece "' + piece + '"' + (metals ? " (" + metals + ")" : "") + ": " + link,
     expiredTitle: "This link has expired",
-    expiredText: "Ask us for a new one on WhatsApp: we will send it at once.",
+    expiredText: "Ask us for a new one on WhatsApp and we will send it straight away.",
     missingTitle: "This link does not exist",
     missingText: "Check the address you received, or write to us on WhatsApp.",
     askLink: "Ask on WhatsApp",
@@ -730,7 +730,7 @@ export const en = {
     passwordText: "Enter the password you received with the link.",
     password: "Password",
     open: "Open",
-    wrongPassword: "This password is not the right one.",
+    wrongPassword: "This password is incorrect.",
     validUntil: (date: string) => "Link valid until " + date,
     share: "Share",
     copied: "Link copied",
@@ -749,7 +749,7 @@ export const en = {
     code: "Access code",
     codeHint: "The code we sent you, for example 7KQ2-9MXA.",
     enter: "Enter",
-    wrong: "This code is not the right one.",
+    wrong: "This code is incorrect.",
     opening: "Opening your space…",
     linkMissing: "This link no longer works. Enter your code, or ask us for a new link on WhatsApp.",
     hello: (name: string) => "Hello " + name,
@@ -757,7 +757,7 @@ export const en = {
     logout: "Log out",
     footerLink: "Client space",
     askCode: "Ask for my code on WhatsApp",
-    askMessage: "Hello Berete Jewellers, could you send me my access code to my private space?",
+    askMessage: "Hello Berete Jewellers, could you send me the access code to my private space?",
     /** The client space on the site without its server. */
     soon: "Your private space opens very soon. Until then, write to us on WhatsApp and we will send you your pieces in 3D directly.",
     soonMessage: "Hello Berete Jewellers, I would like to see my pieces in 3D.",
@@ -767,7 +767,7 @@ export const en = {
     stepDone: "Completed",
     stepCurrent: "In progress",
     stepNext: "To come",
-    delivered: "Every step is complete: your piece has been handed over to you.",
+    delivered: "Every step is complete. Your piece has been handed over to you.",
     estimated: "Estimated completion",
     /** The estimated date changed: when, and the date it replaced (dates written by Intl). */
     estimateChanged: (on: string, before: string) => "Updated on " + on + ", previously " + before,
@@ -794,11 +794,11 @@ export const en = {
     soundOff: "Turn the sound off",
     fullscreen: "Watch full screen",
     dragonLine: "Its Spirit Bomb, set with diamonds, turns.",
-    progress: "Where the film is: pull to move forward or back",
+    progress: "Film position: drag to move forward or back",
   },
   films: {
     pieceSection: "The Finished Piece",
-    pieceSectionLead: (title: string) => "The film of " + title + ", finished. Full screen, with its sound.",
+    pieceSectionLead: (title: string) => "The film of " + title + ", the finished piece. Watch it full screen, with sound.",
     eyebrow: "Behind the Piece",
     enter: "Enter the Atelier",
     lead: (title: string, reveal: boolean) => "Step behind the bench and watch " + title + " come to life" + (reveal ? ", then discover The Finished Piece." : "."),

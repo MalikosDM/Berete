@@ -49,7 +49,7 @@ try {
     code = 1;
   }
   const s = accessState();
-  console.log(!s.construction ? "Site ouvert à tous." : s.hasPassword ? "Site en construction — accès privé actif." : "Site en construction — en attente du mot de passe d'accès privé (admin → Accès au site).");
+  console.log(!s.construction ? "Site ouvert à tous." : s.hasPassword ? "Site en construction, accès privé actif." : "Site en construction, en attente du mot de passe d'accès privé (admin → Accès au site).");
 } finally {
   await prisma.$disconnect();
 }

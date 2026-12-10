@@ -51,7 +51,7 @@ const ONLY = onlyArg ? new Set(onlyArg.slice(7).split(",")) : null;
  * fam-01 is the only small one (1066 x 1600): no loupe copy.
  */
 const FAM = [
-  ["fam-06.jpeg", "front", "front", "The FAM medallion from the front on a dark bust: a round medallion paved with diamonds inside a fluted rose gold rim, the word FAM in polished rose gold gothic letters among rose gold roses, hanging from a diamond-set bail on a diamond-set Cuban chain"],
+  ["fam-06.jpeg", "front", "front", "The FAM medallion from the front on a dark bust: a round medallion paved with diamonds inside a fluted rim, the word FAM in polished gothic letters among roses, all in rose gold, on a diamond-set bail and Cuban chain"],
   ["fam-02.jpeg", "front-bust", "front", "The FAM medallion from the front on a dark leather bust, its diamond-set bail and Cuban chain above it"],
   ["fam-03.jpeg", "front-chain", "front", "The FAM medallion hanging from its diamond-set Cuban chain, seen from the front on a dark bust"],
   ["fam-08.jpeg", "centre", "centre", "The FAM medallion up close from the front: the polished rose gold letters FAM, rose gold roses and marquise-cut diamonds over the diamond pavé, inside its fluted rim"],
@@ -73,7 +73,7 @@ const STORIES = join(ROOT, "public", "media", "stories");
 const THORNED_T = [
   ["thuram-ss23/05.mp4", 0.6, "angle", "threequarter", [0.08, 0.1, 0.78, 0.8], "Marcus Thuram's Thorned T turned at an angle on black velvet: the dripping T paved with diamonds, wound with rose gold thorns"],
   ["thuram-ss23/05.mp4", 11.5, "close", "front", [0.1, 0.1, 0.82, 0.78], "The Thorned T up close: the diamond pavé of the T and the rose gold branches wound around it from top to bottom"],
-  ["thuram-ss23/03.mp4", 3.2, "on-chain", "other", [0.45, 0.0, 0.55, 0.86], "The Thorned T on its chain, laid beside the Jesus Piece of Marcus Thuram"],
+  ["thuram-ss23/03.mp4", 3.2, "on-chain", "other", [0.45, 0.0, 0.55, 0.86], "The Thorned T on its chain, laid beside Marcus Thuram's Jesus Piece"],
   ["thuram-ss23/05.mp4", 11.5, "thorns", "other", [0.3, 0.48, 0.5, 0.36], "Close-up of the foot of the Thorned T: rose gold thorns and a rose wound around the diamond pavé"],
 ];
 

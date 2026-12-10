@@ -64,7 +64,7 @@ async function details(page: Page, key: string) {
   await expect(shown).toHaveCount(blocks.length);
   for (const [i, [title, ...words]] of blocks.entries()) {
     const b = shown.nth(i);
-    expect(norm((await b.locator("h3").textContent()) ?? "")).toBe(norm(title!));
+    expect(norm((await b.locator("h3").textContent()) ?? "")).toBe(norm(title!).replace(/^(\d+) · /, "$1 "));
     expect(norm((await b.locator("[data-magazine-text] p").textContent()) ?? "")).toBe(norm(words.join("\n")));
     // (A detail told in several photos, the Safi Link since 07/12/2026: its first photo.)
     await expect(b.locator("[data-magazine-photo] img, [data-magazine-photo] video, [data-sequence-step] img").first()).toBeVisible();
@@ -174,7 +174,8 @@ test.describe("Yoni's definitive contents (26-27/11/2026)", () => {
 
   test("T9: its name, Every Angle (front, three-quarters, side, macro), vision, composition, five details, the evolution of the T", async ({ page }) => {
     await open(page, PIECES.t9);
-    await expect(page.locator("#piece-title")).toHaveText("Marcus Thuram — T9 Pendant");
+    await expect(page.locator("#piece-title [data-title-lead]")).toHaveText("Marcus Thuram");
+  await expect(page.locator("#piece-title [data-title-main]")).toHaveText("T9 Pendant");
     const srcs = await page.locator("[data-every-angle] > ol > li img").evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
     expect(srcs.map((s) => /\/(p\d+)\./.exec(s)?.[1])).toEqual(["p08", "p17", "p10", "p09"]);
     await vision(page, "t9-vision");

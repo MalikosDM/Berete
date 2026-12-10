@@ -656,7 +656,7 @@ function Editor({ kind, token, initial, models, titles, drift = [], onDone, onEx
     <form onSubmit={submit} className="mt-8 grid gap-6 border border-rose-light/40 p-5 sm:p-8">
       {kind === "pieces" && drift.length > 0 ? (
         <div data-editor-drift className="flex flex-wrap items-center gap-3 border border-white/20 p-4 text-base text-bone">
-          <span>Modifiée dans l'admin — ne suit plus le site (différent : {drift.join(", ")}).</span>
+          <span>Modifiée dans l'admin : ne suit plus le site (différent : {drift.join(", ")}).</span>
           <button type="button" onClick={() => void followSite()} disabled={busy} className={btn} data-follow-site>
             Revenir à la version du site
           </button>
@@ -805,7 +805,7 @@ function Section({ kind, token, onExpired }: { kind: Kind; token: string; onExpi
                   {item.draft === true ? <span className="border border-white/25 px-2 text-bone">Brouillon</span> : null}
                   {kind === "pieces" && (drift[asText(item.slug)]?.length ?? 0) > 0 ? (
                     <span className="border border-white/25 px-2 text-bone" data-row-drift title={"Différent du site : " + drift[asText(item.slug)]!.join(", ")}>
-                      Modifiée dans l'admin — ne suit plus le site
+                      Modifiée dans l'admin : ne suit plus le site
                     </span>
                   ) : null}
                   <span className="break-all">/{asText(item.slug)}{Array.isArray(item.media) ? " · " + item.media.length + " fichiers" : ""}</span>

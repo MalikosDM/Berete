@@ -1,4 +1,5 @@
 import SettingText from "@/components/SettingText";
+import { Numbered } from "@/lib/pieceName";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Play, ZoomIn } from "lucide-react";
@@ -194,7 +195,7 @@ export default function MagazineGallery({
                     <div data-magazine-text className={"self-center " + (b.sequence ? "sm:col-span-5 lg:col-span-4 " + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end" : "sm:order-2 sm:col-start-8 lg:col-start-9") : (big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big ? "" : "lg:col-start-2") : "sm:order-2 " + (big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8")))}>
                       {b.texts.map((x, k) => (
                         <div key={k} className={k > 0 ? "mt-6" : ""}>
-                          {x.title ? <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{x.title}</h3> : null}
+                          {x.title ? <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white"><Numbered title={x.title} /></h3> : null}
                           <p className={"piece-text whitespace-pre-line " + (x.title ? "mt-3" : "")}><SettingText text={x.text} /></p>
                         </div>
                       ))}
@@ -213,11 +214,11 @@ export default function MagazineGallery({
                   <li key={d.title + i} data-detail={i + 1}>
                     {shown ? (
                       <button type="button" data-detail-photo onClick={() => show(shown)} aria-label={t.gallery.open(d.title)} className="group flex items-start gap-2 text-start">
-                        <span className="title-caps t-sub leading-tight tracking-[0.08em] text-white transition-colors group-hover:text-rose-light">{d.title}</span>
+                        <span className="title-caps t-sub leading-tight tracking-[0.08em] text-white transition-colors group-hover:text-rose-light"><Numbered title={d.title} /></span>
                         <ZoomIn className="mt-0.5 size-4 shrink-0 text-rose-light" aria-hidden="true" />
                       </button>
                     ) : (
-                      <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white">{d.title}</h3>
+                      <h3 className="title-caps t-sub leading-tight tracking-[0.08em] text-white"><Numbered title={d.title} /></h3>
                     )}
                     <p className="mt-2 text-base text-bone"><SettingText text={d.text} /></p>
                   </li>

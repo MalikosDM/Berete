@@ -79,7 +79,7 @@ test("2. each great section tells more of its piece: real photos, a sentence of 
   expect(await thread.nth(0).getAttribute("data-home-thumb")).toMatch(/^\/media\/sketches\/michy-batshuayi-butterfly-chain\./);
   expect(await thread.nth(1).getAttribute("data-home-thumb")).toMatch(/\/michy-batshuayi-butterfly-chain\/p77\./);
   expect(await thread.nth(2).getAttribute("data-home-thumb")).toMatch(/michy-batshuayi-butterfly-pendant\/setting\./);
-  await expect(house.locator("[data-home-more]")).toHaveText("From a first sketch to the handover in its case: six steps, followed with you on WhatsApp.");
+  await expect(house.locator("[data-home-more]")).toHaveText("Six steps, from a first sketch to the handover in its case, followed with you on WhatsApp.");
   // One way in per section: The Bespoke Journey; the photo of the piece leads into its world.
   await expect(house.locator("[data-cta]")).toHaveCount(1);
   await expect(house.locator("a[href='/process'][data-cta]")).toHaveCount(1);

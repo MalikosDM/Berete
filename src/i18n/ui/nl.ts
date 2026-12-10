@@ -29,7 +29,7 @@ export const nl: Messages = {
 
   language: {
     label: "Taal",
-    choose: "Kies de taal",
+    choose: "Kies een taal",
   },
 
   common: {
@@ -50,9 +50,9 @@ export const nl: Messages = {
     madeFor: (who: string, _type?: string) => "Exclusief gecreëerd voor " + inSentence(who),
     privateCollector: PRIVATE_COLLECTOR,
     newPiecesTitle: "Nieuwe juwelen in de maak",
-    newPiecesText: "Deze collectie wordt binnenkort onthuld. Begin intussen aan uw eigen juweel.",
+    newPiecesText: "Deze collectie wordt binnenkort onthuld. Intussen kunt u al aan uw eigen creatie beginnen.",
     signature: "Een Berete-signatuur",
-    signatureText: "Een ketting van het huis, getekend door Berete.",
+    signatureText: "Een ketting naar een eigen ontwerp van Berete.",
     seeMore: "Meer bekijken",
   },
 
@@ -123,17 +123,17 @@ export const nl: Messages = {
 
   collections: {
     items: {
-      pendants: { name: "Hangers", intro: "Initialen, emblemen, juichgebaren: elke hanger vertelt één verhaal, driedimensionaal gebeeldhouwd en steen voor steen gezet." },
+      pendants: { name: "Hangers", intro: "Initialen, emblemen en juichgebaren, elk driedimensionaal gebeeldhouwd en steen voor steen gezet." },
       chains: { name: "Kettingen", intro: "Schakels die één voor één worden getekend, van vlinders tot oneindigheidstekens, om alleen of met een hanger te dragen." },
       rings: { name: "Ringen", intro: "Meer dan een symbool van de overwinning. Een erfenis, vereeuwigd in goud en diamanten." },
       bracelets: { name: "Armbanden", intro: "Armbanden op maat, schakel voor schakel." },
       watches: { name: "Horloges", intro: "Horloges bezet met diamanten, van de kast tot de band." },
       "jesus-pieces": { name: "Jesus Pieces", intro: "Van de straten van New York tot Biggie die het legendarisch maakte: het Jesus piece werd een van de herkenbaarste symbolen van de cultuur. We veranderen dat verhaal niet, we voegen er alleen ons deel aan toe." },
-      "celebration": { name: "Vieringshangers", intro: "De doelpuntvieringen van de spelers, in diamanten gebeeldhouwd: een gebaar op het veld, voorgoed bewaard." },
+      "celebration": { name: "Vieringshangers", intro: "Het gebaar van een speler na een doelpunt, gebeeldhouwd in goud en bezet met diamanten." },
       "cross": { name: "Kruishangers", intro: "Kruisen getekend door het huis, omlijst met baguettes of steen voor steen gezet." },
       "name": { name: "Naamhangers", intro: "Een naam, of de initialen van een naam, in goud getekend en met diamanten gezet." },
-      "letter": { name: "Letterhangers", intro: "Eén letter, en het hele verhaal van wie hem draagt." },
-      "signature": { name: "Signature-kettingen", intro: "De kettingen van het huis, getekend door Berete: de Safi Link en BRT Flowers." },
+      "letter": { name: "Letterhangers", intro: "Eén letter die staat voor wie hem draagt, gebeeldhouwd en bezet met diamanten." },
+      "signature": { name: "Signature-kettingen", intro: "The Safi Link en BRT Flowers, kettingen naar een eigen ontwerp van het huis." },
       "cuban": { name: "Cubaanse kettingen", intro: "De Cubaanse schakel, bezet met diamanten, in verschillende breedtes." },
       "tennis": { name: "Tenniskettingen", intro: "Een lijn van diamanten, steen na steen." },
       "infinity": { name: "Infinity-kettingen", intro: "Schakels getekend in de vorm van oneindigheid." },
@@ -151,7 +151,7 @@ export const nl: Messages = {
     subAll: (collection: string) => "Alle " + collection.toLowerCase(),
     others: "Alle creaties",
     ctaTitle: "De uwe, vanaf de eerste schets.",
-    ctaText: "Elk stuk begint met één gesprek. Vertel ons uw verhaal, wij tekenen het.",
+    ctaText: "Vertel ons uw verhaal, en wij tekenen het.",
     ctaButton: "Begin aan uw creatie",
   },
 
@@ -294,7 +294,7 @@ export const nl: Messages = {
     makingEyebrow: "Van visie tot werkelijkheid",
     makingTitle: "Zo ontstaat een meesterwerk",
     thisPiece: "Dit juweel",
-    makingFilm: "De hele vervaardiging van dit juweel, gefilmd in het atelier.",
+    makingFilm: "De vervaardiging van dit stuk, van begin tot eind gefilmd in het atelier.",
     delivered: "Geleverd",
     handedOverTo: (_client: string) => "De officiële overhandiging",
     handover: "De overhandiging",
@@ -310,7 +310,7 @@ export const nl: Messages = {
     more: (_collection: string) => "Ontdek meer creaties",
     theCollection: "Verken het portfolio",
     ctaTitle: "Uw visie. Uw universum.",
-    ctaText: "Vertel ons uw verhaal: we antwoorden met een eerste idee en de volgende stappen.",
+    ctaText: "Vertel ons uw verhaal. Wij antwoorden met een eerste idee en de volgende stappen.",
     otherWays: "Persoonlijk contact",
     trunk: "De koffer",
     wornAsPendant: "Gedragen als hanger",
@@ -321,7 +321,7 @@ export const nl: Messages = {
   gallery: {
     /** The little help of the viewer, once per visit (src/components/Lightbox.tsx). */
     clickToZoom: "Klik om in te zoomen",
-    hoverToMagnify: "Beweeg over de foto voor het vergrootglas · scroll om het te vergroten · klik om te zoomen",
+    hoverToMagnify: "Beweeg over de foto om te vergroten · scroll om de vergroting aan te passen · klik om te zoomen",
     tapToZoom: "Tik om in te zoomen",
     holdToMagnify: "Lang drukken voor het vergrootglas · tik om te zoomen",
     title: "Details",
@@ -390,7 +390,7 @@ export const nl: Messages = {
     engineering: {
       eyebrow: "Mechanismen",
       title: "Het buitengewone, vakkundig gebouwd",
-      lead: "Sommige stukken draaien, gaan open of onthullen wat ze verbergen: mechanismen bedacht met de ambachtslieden van het huis.",
+      lead: "Sommige stukken draaien, andere gaan open en tonen wat ze verbergen. Elk mechanisme wordt uitgewerkt met de ambachtslieden van het huis.",
       sphereTitle: "De Spirit Bomb die draait",
       sphereText: "Bij de Dragon Ball-hanger van Kevin Schade werd de met diamanten bezette bol ontworpen om te draaien: beweging in het hart van de creatie. Hier wordt hij aan de werkbank met de hand gedraaid, vóór het zetten.",
       sphereFilm: "De bol van de Dragon Ball-hanger, aan de werkbank met de hand gedraaid, vóór het zetten",
@@ -424,7 +424,7 @@ export const nl: Messages = {
   },
 
   boxes: {
-    heroLink: "Bekijk alle etuis",
+    heroLink: "Bekijk alle koffers",
     heroAlt: "Het Dragon Ball-etui gesloten: het kunstwerk en het BRT-merk op de voorkant",
     hidePhotos: "Foto's verbergen",
     eyebrow: "Stuk voor stuk vervaardigd",
@@ -450,11 +450,11 @@ export const nl: Messages = {
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Live foto’s en video’s van de voortgang via WhatsApp en in uw privé-klantenruimte.",
-    spaceAfterDeposit: "Na de aanbetaling voor het ontwerp krijgt u toegang tot uw privé-klantenruimte: uw stuk in 3D en de voortgang ervan, live.",
-    live: { title: "Volg uw stuk, live", text: "In uw privéruimte ziet u het 3D-ontwerp van uw stuk en keurt u het goed; daarna volgt u elke stap van de vervaardiging in foto’s en video’s, zoals een pakket dat u volgt, zonder erom te hoeven vragen." },
-    price: { title: "Hoe wordt de prijs bepaald?", items: ["U komt met uw budget, en het ontwerp wordt voor dat budget bedacht.", "Er wordt een minimumbudget gevraagd.", "De prijs hangt af van de materialen, de kwaliteit van de diamanten, het gewicht van het goud, de complexiteit van het stuk en zijn mechanismen (stukken die opengaan, die draaien)."] },
+    spaceAfterDeposit: "Zodra de aanbetaling voor het ontwerp is voldaan, gaat uw privé-klantenruimte open. Daar ziet u uw stuk in 3D en volgt u de voortgang op de voet.",
+    live: { title: "Volg uw stuk, live", text: "In uw privéruimte ziet u het 3D-ontwerp van uw stuk en keurt u het goed. Daarna volgt u elke stap van de vervaardiging in foto’s en video’s, zonder erom te hoeven vragen." },
+    price: { title: "Hoe wordt de prijs bepaald?", items: ["U komt met uw budget, en het ontwerp wordt daaromheen bedacht.", "Er wordt een minimumbudget gevraagd.", "De prijs hangt af van de materialen, de kwaliteit van de diamanten, het gewicht van het goud, de complexiteit van het stuk en zijn mechanismen (stukken die opengaan, die draaien)."] },
     quick: {
-      lead: "Van een eerste schets tot de overhandiging in zijn koffer: zes stappen, samen met u gevolgd via WhatsApp.",
+      lead: "Zes stappen, van een eerste schets tot de overhandiging in zijn koffer, samen met u gevolgd via WhatsApp.",
       steps: [
         { title: "De schets", text: "Uw idee wordt een eerste tekening, met de hand." },
         { title: "Goedkeuring van het ontwerp", text: "U keurt het ontwerp goed, elk aanzicht, voordat er iets wordt gemaakt." },
@@ -462,15 +462,15 @@ export const nl: Messages = {
         { title: "De onthulling", text: "Uw voltooide stuk, onthuld in zijn etui." },
       ],
       orderQ: "Hoe bestel ik?",
-      orderA: "Druk op ‘Begin aan uw creatie’ of schrijf ons via WhatsApp, met uw idee, uw referenties en uw verhaal: daarna volgt een privéconsult.",
+      orderA: "Druk op ‘Begin aan uw creatie’ of schrijf ons via WhatsApp met uw idee, uw referenties en uw verhaal. Daarna volgt een privéconsult.",
       timeQ: "Hoe lang duurt het?",
-      timeA: "Elk stuk heeft zijn eigen termijn, afhankelijk van de complexiteit: gemiddeld ongeveer tien weken.",
+      timeA: "Elk stuk heeft zijn eigen termijn, afhankelijk van de complexiteit. Gemiddeld duurt een stuk ongeveer tien weken.",
     },
     filmLabel: "De werkwijze, stap voor stap, afgespeeld door te scrollen",
     steps: [
       { title: "Het privéconsult", text: "Ideeën en budget. Vertel ons welk moment u wilt vastleggen, uw referenties, uw verhaal.", meter: "0%", payNote: "Geen betaling in deze fase." },
-      { title: "De ontwerpopdracht", text: "De ontwerpaanbetaling start het ontwerp: bij bevestiging afgetrokken van de eindprijs, bij annulering dekt ze het ontwerp.", meter: "Voorschot", payNote: "De ontwerpaanbetaling." },
-      { title: "Goedkeuring van het ontwerp", text: "U keurt elk aanzicht van het ontwerp goed voordat er iets wordt gemaakt.", meter: "50%", payNote: "50% van de productie, bij de goedkeuring van het ontwerp." },
+      { title: "De ontwerpopdracht", text: "De ontwerpaanbetaling zet het ontwerp in gang. Ze wordt van de eindprijs afgetrokken als u doorgaat, en dekt de ontwerpkosten als u annuleert.", meter: "Voorschot", payNote: "De ontwerpaanbetaling." },
+      { title: "Goedkeuring van het ontwerp", text: "U keurt elk aanzicht van het ontwerp goed voordat er iets wordt gemaakt.", meter: "50%", payNote: "50% van de productie, bij goedkeuring van het ontwerp." },
       { title: "De kunst van de creatie", text: "Live foto’s en video’s van de voortgang via WhatsApp.", meter: "50%", payNote: "Tijdens het maken hoeft u niets meer te betalen." },
       { title: "De onthulling in beeld", text: "Een eigen fotoshoot, daarna de voorbereiding van de overhandiging.", meter: "50%", payNote: "Uw juweel wordt gefotografeerd voordat het het atelier verlaat." },
       { title: "Saldo & overhandiging", text: "Uw stuk wordt u overhandigd, in zijn koffer.", meter: "100%", payNote: "Het saldo, vóór de overhandiging." },
@@ -483,7 +483,7 @@ export const nl: Messages = {
     noPayment: "Geen betaling in deze fase.",
     clear: "Volledige transparantie",
     overviewTitle: "Uw traject, stap voor stap",
-    overviewText: "De ontwerpaanbetaling start het ontwerp; 50% van de productie bij de goedkeuring van het ontwerp; het saldo vóór de overhandiging.",
+    overviewText: "Een aanbetaling om het ontwerp te beginnen, 50% van de productie zodra het ontwerp is goedgekeurd, en het saldo vóór de overhandiging.",
     closingEyebrow: "Alles begint met een gesprek",
   },
 
@@ -494,7 +494,7 @@ export const nl: Messages = {
     founderLabel: "De visie achter Berete",
     founderPortrait: "Portret van Yoni Berete",
     chapters: "De weg van Berete",
-    quoteNumber: (index: number, label: string) => String(index).padStart(2, "0") + " — " + label,
+    quoteNumber: (index: number, label: string) => String(index).padStart(2, "0") + " · " + label,
     quoted: (text: string) => "“" + text + "”",
   },
 
@@ -509,7 +509,7 @@ export const nl: Messages = {
     title: "Begin aan uw creatie",
     lead: "Elk meesterwerk begint met een gesprek.",
     inspired: "Geïnspireerd om zelf te creëren?",
-    oneConversation: "Eén gesprek is genoeg om te beginnen. Vertel ons uw idee via WhatsApp, wij antwoorden persoonlijk.",
+    oneConversation: "Eén gesprek is genoeg om te beginnen. Vertel ons uw idee via WhatsApp en wij antwoorden persoonlijk.",
     trustedBy: "Het vertrouwen van kampioenen",
     configTitle: "Uw privéconsult",
     configSteps: ["Uw gewenste creatie", "Budget", "Termijn"],
@@ -531,33 +531,33 @@ export const nl: Messages = {
     callSent: "Dank u. Wij bellen u binnenkort terug.",
     callButton: "Bel mij terug",
     emailTitle: "Per e-mail",
-    emailSent: "Dank u. Uw bericht is goed ontvangen, wij antwoorden u persoonlijk.",
+    emailSent: "Dank u. Uw bericht is goed ontvangen en wij antwoorden u persoonlijk.",
     callWhatsapp: (name: string, phone: string, about: string) => "Hallo Berete Jewellers, kunt u mij terugbellen? Naam: " + name + ". Telefoon: " + phone + "." + (about ? " Het gaat over: " + about + "." : ""),
     emailWhatsapp: (name: string, email: string, idea: string) => "Hallo Berete Jewellers, ik ben " + name + " (" + email + "). Mijn idee: " + idea,
-    readyWhatsapp: "Uw aanvraag is geopend in WhatsApp, al uitgeschreven: u hoeft hem alleen nog te versturen.",
-    failedWhatsapp: "Het formulier kon niet worden verzonden. Stuur uw aanvraag via WhatsApp: hij is al uitgeschreven.",
+    readyWhatsapp: "Uw aanvraag is in WhatsApp geopend en al uitgeschreven. U hoeft die alleen nog te versturen.",
+    failedWhatsapp: "Het formulier kon niet worden verzonden. Stuur uw aanvraag in plaats daarvan via WhatsApp, waar die al klaarstaat.",
     sendWhatsapp: "Versturen via WhatsApp",
     emailButton: "Bericht versturen",
     /* The private correspondence: Instagram, photos (22/11/2026) */
     instagram: "Instagram (optioneel)",
-    instagramPlaceholder: "@jouwnaam",
+    instagramPlaceholder: "@uwnaam",
     photos: "Foto’s (optioneel)",
-    photosHint: "Tot 6: een schets, een inspiratie, een stuk waar je van houdt. Vanaf je computer of uit de galerij van je telefoon.",
+    photosHint: "Tot 6 foto’s: een schets, een inspiratie, een stuk waar u van houdt. Vanaf uw computer of uit de galerij van uw telefoon.",
     addPhotos: "Foto’s toevoegen",
     removePhoto: (name: string) => "Foto " + name + " verwijderen",
     preparingPhoto: "Foto wordt voorbereid…",
     errPhotoRead: (name: string) => "‘" + name + "’ kon niet worden gelezen. Kies een JPEG- of PNG-foto.",
-    errTooManyPhotos: "Maximaal 6 foto’s: de andere zijn niet toegevoegd.",
+    errTooManyPhotos: "Maximaal 6 foto’s. De andere zijn niet toegevoegd.",
     sending: "Bezig met verzenden…",
-    emailSentPhotos: (n: number) => "Dank je. Je bericht en " + (n === 1 ? "je foto zijn" : "je " + n + " foto’s zijn") + " goed aangekomen, we antwoorden je persoonlijk.",
-    photosWhatsapp: "Je foto’s kunnen niet met dit bericht mee: voeg ze toe in het WhatsApp-gesprek.",
+    emailSentPhotos: (n: number) => "Dank u. Uw bericht en " + (n === 1 ? "uw foto zijn" : "uw " + n + " foto’s zijn") + " goed aangekomen en wij antwoorden u persoonlijk.",
+    photosWhatsapp: "Foto’s kunnen niet met dit bericht worden meegestuurd. Voeg ze toe in het WhatsApp-gesprek.",
     /** Why the message could not leave (src/lib/api.ts). */
     sendErrors: {
-      network: "Je bericht kon niet worden verzonden: geen verbinding. Controleer je verbinding en probeer het opnieuw.",
-      "too-large": "Je foto’s zijn samen te zwaar. Verwijder er een of twee en probeer het opnieuw.",
+      network: "Uw bericht kon niet worden verzonden, omdat u offline bent. Controleer uw verbinding en probeer het opnieuw.",
+      "too-large": "Uw foto’s zijn te groot om samen te versturen. Verwijder er een of twee en probeer het opnieuw.",
       "too-many": "Te veel berichten in korte tijd. Probeer het over een paar minuten opnieuw.",
-      invalid: "Je bericht kon niet worden verzonden. Controleer het formulier en de foto’s en probeer het opnieuw.",
-      server: "Je bericht kon niet worden verzonden. Probeer het zo meteen opnieuw.",
+      invalid: "Uw bericht kon niet worden verzonden. Controleer het formulier en de foto’s en probeer het opnieuw.",
+      server: "Uw bericht kon niet worden verzonden. Probeer het zo meteen opnieuw.",
     },
   },
 
@@ -621,7 +621,7 @@ export const nl: Messages = {
   notFound: {
     eyebrow: "Pagina niet gevonden",
     title: "Dit juweel bestaat niet… nog niet.",
-    text: "De pagina die u zoekt, is verplaatst of heeft nooit bestaan. Elk bijzonder juweel begint met een gesprek: vertel ons over het uwe.",
+    text: "De pagina die u zoekt, is verplaatst of heeft nooit bestaan. Als u een stuk in gedachten hebt, vertel ons er dan over.",
     home: "Terug naar de startpagina",
     whatsapp: "WhatsApp",
   },
@@ -629,10 +629,10 @@ export const nl: Messages = {
   seoPages: {
     "/press": {
       title: "Pers",
-      description: "Berete Jewellers in de pers: de kampioensringen van VfB Stuttgart en Inter Milan, verteld door Goal.com Deutschland, de Stuttgarter Nachrichten en de Daily Mail.",
+      description: "Berete Jewellers in de pers: de kampioensringen van VfB Stuttgart en Inter Milan, zoals beschreven door Goal.com Deutschland, de Stuttgarter Nachrichten en de Daily Mail.",
     },
     "/": {
-      title: "Berete Jewellers — De kunst van individualiteit, Dubai",
+      title: "Berete Jewellers | De kunst van individualiteit, Dubai",
       description: "Haute joaillerie in één exemplaar, voor wie zijn eigen verhaal schrijft. Hangers, kettingen en kampioensringen uit Dubai. Door ons gemaakt. Door u geïnspireerd.",
     },
     "/creations": {
@@ -641,7 +641,7 @@ export const nl: Messages = {
     },
     "/creations/pendants": {
       title: "Hangers: diamanten hangers op maat",
-      description: "Hangers van Berete Jewellers: initialen, emblemen en juichgebaren, driedimensionaal gebeeldhouwd en steen voor steen gezet voor voetballers en verzamelaars, in Dubai.",
+      description: "Initialen, emblemen en juichgebaren, driedimensionaal gebeeldhouwd en steen voor steen gezet. Diamanten hangers van Berete Jewellers voor voetballers en verzamelaars, gemaakt in Dubai.",
     },
     "/creations/chains": {
       title: "Kettingen: diamanten kettingen op maat",
@@ -653,27 +653,27 @@ export const nl: Messages = {
     },
     "/creations/watches": {
       title: "Horloges bezet met diamanten",
-      description: "Horloges bezet met diamanten, van de kast tot de band, gedragen door voetballers: de horloges van Berete Jewellers, Dubai.",
+      description: "Horloges van Berete Jewellers in Dubai, met diamanten bezet van de kast tot de band en gedragen door voetballers.",
     },
     "/creations/pendants/celebration": {
       title: "Vieringshangers: doelpuntvieringen in diamanten",
-      description: "De vieringshangers van Berete Jewellers: de doelpuntvieringen van voetballers, in goud en diamanten gebeeldhouwd, gemaakt in Dubai.",
+      description: "Het juichgebaar van een voetballer, gebeeldhouwd in goud en diamanten. De vieringshangers van Berete Jewellers, gemaakt in Dubai.",
     },
     "/creations/pendants/cross": {
       title: "Kruishangers met diamanten",
-      description: "De kruishangers van Berete Jewellers: kruisen omlijst met baguettes of steen voor steen gezet, gemaakt in Dubai.",
+      description: "Kruisen omlijst met baguettes of steen voor steen gezet, gemaakt in Dubai door Berete Jewellers.",
     },
     "/creations/pendants/name": {
       title: "Naam- en initialenhangers",
-      description: "De naamhangers van Berete Jewellers: namen en initialen in goud getekend en met diamanten gezet, gemaakt in Dubai.",
+      description: "Namen en initialen, getekend in goud en bezet met diamanten. Naamhangers van Berete Jewellers, gemaakt in Dubai.",
     },
     "/creations/pendants/letter": {
       title: "Letterhangers met diamanten",
-      description: "De letterhangers van Berete Jewellers: één letter, gebeeldhouwd en met diamanten gezet, gemaakt in Dubai.",
+      description: "Eén letter, gebeeldhouwd en met diamanten bezet door Berete Jewellers in Dubai.",
     },
     "/creations/chains/signature": {
       title: "Signature-kettingen: Safi Link en BRT Flowers",
-      description: "De signature-kettingen van Berete Jewellers, de Safi Link en BRT Flowers, getekend door het huis en gemaakt in Dubai.",
+      description: "The Safi Link en BRT Flowers, de signature-kettingen van Berete Jewellers, ontworpen door het huis en gemaakt in Dubai.",
     },
     "/creations/chains/cuban": {
       title: "Cubaanse kettingen met diamanten",
@@ -681,7 +681,7 @@ export const nl: Messages = {
     },
     "/creations/chains/infinity": {
       title: "Infinity-kettingen",
-      description: "De infinity-kettingen van Berete Jewellers: schakels in de vorm van oneindigheid, gemaakt in Dubai.",
+      description: "De infinity-kettingen van Berete Jewellers, met schakels in de vorm van het oneindigheidsteken, gemaakt in Dubai.",
     },
     "/creations/pendants/jesus-pieces": {
       title: "Jesus Pieces: Christushangers met diamanten op maat",
@@ -708,7 +708,7 @@ export const nl: Messages = {
       description: "Zes hoofdstukken. Eén visie. Van het privéconsult tot de overhandiging, met elke betalingsfase vanaf het begin helder uitgelegd.",
     },
     "/about": {
-      title: "Het Huis — Yoni Berete, oprichter & creatief directeur",
+      title: "Het Huis: Yoni Berete, oprichter & creatief directeur",
       description: "Een onafhankelijke visie op hedendaagse haute joaillerie. Het verhaal van oprichter Yoni Berete: twee werelden, één erfenis, een unieke visie.",
     },
     "/contact": {
@@ -733,7 +733,7 @@ export const nl: Messages = {
     pieceDescription: (title: string, type: string, who: string) => title + ": een " + type.toLowerCase() + " exclusief gecreëerd voor " + inSentence(who) + " door Berete Jewellers in Dubai.",
     personTitle: (name: string, kind: "player" | "club" | "personality") => name + (kind === "player" ? ", atleet" : kind === "club" ? ", iconische club" : ""),
     personDescription: (name: string, kind: "player" | "club" | "personality") =>
-      "De stories en de juwelen op maat van " + name + " (" + (kind === "club" ? "club" : kind === "personality" ? "persoonlijkheid" : "atleet") + ") bij Berete Jewellers, haute joaillerie op maat uit Dubai.",
+      "De creaties op maat en de stories van " + name + " (" + (kind === "club" ? "club" : kind === "personality" ? "persoonlijkheid" : "atleet") + ") bij Berete Jewellers, haute joaillerie gemaakt in Dubai.",
   },
 
   /** De 3D-viewer (pagina's van de stukken, privélinks) en de pagina van een privélink. */
@@ -743,7 +743,7 @@ export const nl: Messages = {
     see: "Bekijk in 3D",
     /** The mark on the card of a piece that has a 3D model (read aloud). */
     available: "Beschikbaar in 3D",
-    intro: "Draai het, kom dicht bij de kleinste steen, probeer de metalen.",
+    intro: "Draai het stuk, bekijk de kleinste steen van dichtbij en probeer het daarna in andere metalen.",
     canvasLabel: (piece: string) => piece + " in 3D",
     loading: (percent: number) => "3D-model wordt geladen · " + percent + "%",
     preparing: "3D-model wordt voorbereid",
@@ -756,14 +756,14 @@ export const nl: Messages = {
     detailHintTouch: "Draai het juweel met één vinger · Knijp om te zoomen",
     metal: "Metaal",
     metals: { "yellow-gold": "18 karaat geelgoud", "white-gold": "18 karaat witgoud", "rose-gold": "18 karaat roségoud", platinum: "Platina", "black-rhodium": "Zwart rodium", "yellow-gold-14": "14 karaat geelgoud", "white-gold-14": "14 karaat witgoud", "rose-gold-14": "14 karaat roségoud", "palladium": "Palladium", "silver": "Zilver" },
-    stoneColor: "Kleur van de stenen",
+    stoneColor: "Steenkleur",
     customize: "Personaliseren",
     ambiance: "Licht",
     ambiances: { studio: "Studio", warm: "Warm", spotlight: "Spot" },
     light: "Licht draaien",
     views: { front: "Voorkant", side: "Zijkant", top: "Bovenkant" },
     reset: "Terug naar het eerste beeld",
-    autoRotate: "Vanzelf draaien",
+    autoRotate: "Automatisch draaien",
     stopRotate: "Stoppen met draaien",
     fullscreen: "Volledig scherm",
     exitFullscreen: "Volledig scherm verlaten",
@@ -772,16 +772,16 @@ export const nl: Messages = {
     backgrounds: { black: "Zwart", "studio-dark": "Donkere studio", "studio-light": "Lichte studio", white: "Wit", rose: "Rosé", wood: "Notenhouten tafel", velvet: "Zwart fluweel", satin: "Champagne satijn", leather: "Wit leer", marble: "Zwart marmer" },
     want: "Begin aan uw creatie",
     metalOf: (metal: string, part: string) => metal + " (" + part + ")",
-    wantMessage: (piece: string, metals: string) => "Hallo Berete Jewellers, ik wil het stuk ‘" + piece + "’" + (metals ? " in " + metals.toLowerCase() : "") + ". Kunnen we erover praten?",
+    wantMessage: (piece: string, metals: string) => "Hallo Berete Jewellers, ik zou graag het stuk ‘" + piece + "’" + (metals ? " in " + metals.toLowerCase() : "") + " hebben. Kunnen we erover praten?",
     privateEyebrow: "Voor u voorbereid",
     privateTitle: "Uw stuk in 3D",
-    privateText: "Draai het, kom dicht bij de details, probeer de metalen. Laat ons daarna weten wat u ervan vindt.",
+    privateText: "Draai het stuk en bekijk de details van dichtbij. Probeer daarna de metalen en laat ons weten wat u ervan vindt.",
     love: "Ik vind het prachtig",
     change: "Ik wil graag een wijziging",
     loveMessage: (piece: string, metals: string, link: string) => "Hallo Berete Jewellers, ik vind het stuk ‘" + piece + "’" + (metals ? " in " + metals.toLowerCase() : "") + " prachtig. " + link,
     changeMessage: (piece: string, metals: string, link: string) => "Hallo Berete Jewellers, ik wil graag een wijziging aan het stuk ‘" + piece + "’" + (metals ? " (" + metals.toLowerCase() + ")" : "") + ": " + link,
     expiredTitle: "Deze link is verlopen",
-    expiredText: "Vraag ons via WhatsApp om een nieuwe: we sturen hem meteen.",
+    expiredText: "Vraag ons via WhatsApp om een nieuwe, dan sturen we die meteen.",
     missingTitle: "Deze link bestaat niet",
     missingText: "Controleer het adres dat u kreeg, of schrijf ons via WhatsApp.",
     askLink: "Vragen via WhatsApp",
@@ -818,7 +818,7 @@ export const nl: Messages = {
     logout: "Afmelden",
     footerLink: "Klantenruimte",
     askCode: "Mijn code vragen via WhatsApp",
-    askMessage: "Hallo Berete Jewellers, kunt u mij mijn toegangscode voor mijn privéruimte sturen?",
+    askMessage: "Hallo Berete Jewellers, kunt u mij de toegangscode voor mijn privéruimte sturen?",
     soon: "Uw privéruimte opent binnenkort. Schrijf ons in de tussentijd op WhatsApp, dan sturen we u uw stukken rechtstreeks in 3D.",
     soonMessage: "Hallo Berete Jewellers, ik wil graag mijn stukken in 3D zien.",
     journey: "De weg van uw stuk",
@@ -826,7 +826,7 @@ export const nl: Messages = {
     stepDone: "Voltooid",
     stepCurrent: "Bezig",
     stepNext: "Volgt nog",
-    delivered: "Alle stappen zijn voltooid: uw stuk is aan u overhandigd.",
+    delivered: "Alle stappen zijn voltooid. Uw stuk is aan u overhandigd.",
     estimated: "Verwachte voltooiing",
     estimateChanged: (on: string, before: string) => "Bijgewerkt op " + on + ", eerder gepland op " + before,
     news: "Nieuws uit het atelier",
@@ -850,11 +850,11 @@ export const nl: Messages = {
     soundOff: "Geluid uitzetten",
     fullscreen: "Bekijk op volledig scherm",
     dragonLine: "Zijn met diamanten gezette Spirit Bomb draait.",
-    progress: "Voortgang van de film: sleep om vooruit of terug te gaan",
+    progress: "Positie in de film: sleep om vooruit of terug te gaan",
   },
   films: {
     pieceSection: "Het voltooide stuk",
-    pieceSectionLead: (title: string) => "De film van het voltooide stuk: " + title + ". Op volledig scherm, met geluid.",
+    pieceSectionLead: (title: string) => "De film van " + title + ", het voltooide stuk. Bekijk hem op volledig scherm, met geluid.",
     eyebrow: "Achter het stuk",
     enter: "Betreed het atelier",
     lead: (title: string, reveal: boolean) => "Stap achter de werkbank en zie " + title + " tot leven komen" + (reveal ? "; ontdek daarna het voltooide stuk." : "."),

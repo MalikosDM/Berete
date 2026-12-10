@@ -62,7 +62,7 @@ const STATUS_FR: Record<string, string> = { new: "Nouvelle", read: "Lue", archiv
 /** The title proposed for the project: the idea of the first concept, else the first line of the message. */
 function proposedTitle(r: Request): string {
   const raw = (r.concepts[0]?.prompt || r.message.split("\n")[0] || "").trim();
-  if (!raw) return "Création sur mesure — " + r.name;
+  if (!raw) return "Création sur mesure · " + r.name;
   const short = raw.length > 80 ? raw.slice(0, 78).replace(/\s+\S*$/, "") + "…" : raw;
   return short.charAt(0).toUpperCase() + short.slice(1);
 }
@@ -128,7 +128,7 @@ function RequestCard({ r, token, onChanged, fail }: { r: Request; token: string;
 
       {r.concepts.length ? (
         <div>
-          <p className="text-base text-mist">Concepts choisis ({r.concepts.length}) — images IA, pas des pièces Berete</p>
+          <p className="text-base text-mist">Concepts choisis ({r.concepts.length}) : images IA, pas des pièces Berete</p>
           <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {r.concepts.map((c) => (
               <li key={c.id} className="grid gap-1">
@@ -164,7 +164,7 @@ function RequestCard({ r, token, onChanged, fail }: { r: Request; token: string;
           Client : <strong className="font-medium text-white">{r.client.name}</strong>
           {r.project ? (
             <>
-              — projet : <strong className="font-medium text-white">{r.project.title}</strong> (onglets « Clients VIP » et « Private Atelier »)
+              , projet : <strong className="font-medium text-white">{r.project.title}</strong> (onglets « Clients VIP » et « Private Atelier »)
             </>
           ) : null}
         </p>

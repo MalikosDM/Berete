@@ -549,7 +549,7 @@ studio.post("/studio/:token/requests", async (req, res) => {
   const m = STUDIO_MAILS[lang].request(d.name, link);
   await sendMail(d.email, m.subject, m.text + SIGN[lang], "studio");
   await notifyTeam(
-    "AI Studio — nouvelle demande de " + d.name,
+    "AI Studio : nouvelle demande de " + d.name,
     [
       "Une demande de consultation est arrivée depuis le studio de création IA.",
       "",
@@ -557,7 +557,7 @@ studio.post("/studio/:token/requests", async (req, res) => {
       "E-mail : " + d.email,
       ...(d.phone ? ["Téléphone : " + d.phone] : []),
       "Langue : " + lang,
-      "Concepts choisis : " + concepts.length + " — photos d'inspiration : " + references.length,
+      "Concepts choisis : " + concepts.length + ", photos d'inspiration : " + references.length,
       "",
       d.message || "(sans message)",
       "",
@@ -657,7 +657,7 @@ studio.put("/studio/admin/requests/:id", async (req, res) => {
 /** The title of the project from the request: the idea of its first concept, else the first line of the message. */
 function titleOf(prompt: string | undefined, message: string, name: string): string {
   const raw = (prompt || message.split("\n")[0] || "").trim();
-  if (!raw) return "Création sur mesure — " + name;
+  if (!raw) return "Création sur mesure · " + name;
   const short = raw.length > 80 ? raw.slice(0, 78).replace(/\s+\S*$/, "") + "…" : raw;
   return short.charAt(0).toUpperCase() + short.slice(1);
 }

@@ -36,7 +36,7 @@ import { SAFE_LINK_CLASP_FILM, SAFE_LINK_CTA, SAFE_LINK_HERO, SAFE_LINK_NAME, SA
 import { adminOrdered, magazineOf } from "@/data/magazine";
 import openingMasks from "@/data/opening-masks.generated.json" with { type: "json" };
 import { pieceMediaOf, sameViewsOf } from "@/data/pageMedia";
-import { KeepCase } from "@/lib/pieceName";
+import { KeepCase, TitleLines } from "@/lib/pieceName";
 import { resolveShowcase } from "@/data/showcase";
 import { pressOfPiece } from "@/data/press";
 import { storyBlocks, type StoryBlock } from "@/data/story";
@@ -65,16 +65,7 @@ const SMALL_WORN = new Set(["kenan-yildiz-celebration-pendant"]);
 const MAKING_LINK_ONLY = new Set(["noah-okafor-jersey-pendant"]);
 
 function unbroken(title: string): ReactNode {
-  // The long dash « — » in the letters of the house (28/11/2026: the font of the watches, Michroma, drew it as a short « - »).
-  return title.split(/( — )/).map((chunk, k) =>
-    chunk === " — " ? (
-      <span key={"d" + k} data-title-dash className="font-display font-normal">
-        {" — "}
-      </span>
-    ) : (
-      chunk.split(/(\S+-\S+)/).map((p, i) => (/\S+-\S+/.test(p) ? <span key={k + "-" + i} className="whitespace-nowrap">{p}</span> : p))
-    ),
-  );
+  return title.split(/(\S+-\S+)/).map((p, i) => (/\S+-\S+/.test(p) ? <span key={i} className="whitespace-nowrap">{p}</span> : p));
 }
 
 /** The soft outline of a photo as its mask, placed as the photo is (whole, centred in its box). */
@@ -560,7 +551,7 @@ export default function PiecePage() {
                 {collectionName}
               </Link>
               <h1 id="piece-title" data-u-title className="title-caps mt-2 leading-[1.15] tracking-[0.08em] break-words text-white [text-wrap:balance]">
-                {safeLink ? <span data-link-quoted>{SAFE_LINK_NAME}</span> : <KeepCase title={piece.title}>{unbroken}</KeepCase>}
+                {safeLink ? <span data-link-quoted>{SAFE_LINK_NAME}</span> : <TitleLines title={piece.title}>{unbroken}</TitleLines>}
               </h1>
               {/* Its words under its name, as on Yoni's mock-up (the Genki Dama): in italics, a fine rule, for whom. The signature
                   chain (2/12/2026): « Chapter I », discreet, then its subtitle. */}
@@ -970,7 +961,7 @@ function RichRows({ rows, hideClosing }: { rows: (Spec & { en: string })[]; hide
         <ul data-composition-notes className="mt-14 flex max-w-3xl flex-col gap-2 border-t border-white/12 pt-6">
           {notes.map((r, i) => (
             <li key={i} className="piece-text">
-              <span className="text-white">{r.label}</span> — <SettingText text={r.value} label={r.en} />
+              <span className="text-white">{r.label}</span>: <SettingText text={r.value} label={r.en} />
             </li>
           ))}
         </ul>
@@ -1005,7 +996,7 @@ function CircleSection({ person, photo, madeFor, earlier, more = [] }: { person:
           {/* His piece before this one, to see the evolution (the MT — NEXUS CROSS → his first pendant, Yoni 28/11/2026): discreet. */}
           {earlier ? (
             <p className="mt-6 text-base text-mist">
-              {tc(EARLIER_LABEL)} —{" "}
+              {tc(EARLIER_LABEL)}:{" "}
               <Link to={"/pieces/" + earlier.slug} data-circle-earlier className="text-bone underline decoration-rose-light/50 underline-offset-4 transition-colors hover:text-rose-light">
                 <KeepCase title={earlier.title} />
               </Link>

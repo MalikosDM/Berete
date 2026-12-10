@@ -14,7 +14,7 @@ export type DoorMode = "soon" | "admin" | "vip";
 
 const WORDS = {
   en: {
-    title: "Berete Jewellers — Coming soon",
+    title: "Berete Jewellers | Coming soon",
     soon: "Coming soon",
     signature: "Made by us. Inspired by you.",
     privateAccess: "Private access",
@@ -42,7 +42,7 @@ const WORDS = {
     usePassword: "Sign in with my e-mail",
   },
   fr: {
-    title: "Berete Jewellers — Bientôt disponible",
+    title: "Berete Jewellers | Bientôt disponible",
     soon: "Bientôt disponible",
     signature: "Créé par nous. Inspiré par vous.",
     privateAccess: "Accès privé",
@@ -206,15 +206,15 @@ export function doorPage(opts: { lang: DoorLang; mode: DoorMode; next?: string; 
       `<button type="submit">${admin ? "Se connecter" : w.enter}</button></form><p class="msg" id="msg" role="alert"></p></div></main>` +
       script(admin ? "admin" : "vip", w);
   }
-  const title = opts.mode === "admin" ? "Berete Jewellers — Administration" : opts.mode === "vip" ? "Berete Jewellers — " + w.client : w.title;
+  const title = opts.mode === "admin" ? "Berete Jewellers | Administration" : opts.mode === "vip" ? "Berete Jewellers | " + w.client : w.title;
   return (
     `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">` +
     `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0A0A0A">` +
     `<meta name="robots" content="noindex, nofollow"><title>${title}</title>` +
     // The previews of a link (WhatsApp, iMessage): only « Berete Jewellers — Coming soon » and the monogram.
-    `<meta property="og:title" content="Berete Jewellers — Coming soon"><meta property="og:site_name" content="Berete Jewellers"><meta property="og:type" content="website">` +
+    `<meta property="og:title" content="Berete Jewellers | Coming soon"><meta property="og:site_name" content="Berete Jewellers"><meta property="og:type" content="website">` +
     `<meta property="og:image" content="${escape(opts.origin)}/soon/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` +
-    `<meta property="og:image:alt" content="Berete Jewellers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Berete Jewellers — Coming soon">` +
+    `<meta property="og:image:alt" content="Berete Jewellers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Berete Jewellers | Coming soon">` +
     `<link rel="icon" type="image/svg+xml" href="/soon/favicon.svg">` +
     `<link rel="preload" href="/soon/cormorant-garamond-300.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/soon/manrope-400.woff2" as="font" type="font/woff2" crossorigin>` +
     `<style>${STYLE}</style></head><body data-door="${opts.mode}">${body}</body></html>`

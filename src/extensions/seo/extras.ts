@@ -48,7 +48,7 @@ export function extrasFor(path: string, cat?: Catalogue): SeoExtras | undefined 
     if (!setting[1]) return { title: titleCase(tr(ART_OF_SETTING_TITLE)), description: clip(SETTINGS.map((x) => x.name).join(" · ")) };
     const found = settingBySlug(setting[1]);
     if (!found) return undefined;
-    return { title: found.name + (found.conventional ? " — " + tr(found.conventional) : ""), description: clip(tr(found.text)) };
+    return { title: found.name + (found.conventional ? " (" + tr(found.conventional) + ")" : ""), description: clip(tr(found.text)) };
   }
   // The other chapters of the atelier (08/12/2026, src/data/atelierTour.ts): their name, and their own words.
   const chapter = /^\/atelier\/(beyond-the-expected|craftsmanship|engineering|making-of)$/.exec(neutral);

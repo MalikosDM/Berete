@@ -37,6 +37,10 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   scroll, filigrane. Ses couleurs vivent seulement dans le fond, le titre et les effets, toujours sombres derrière les
   textes (contraste AA) ; boutons et liens restent en or rose. L'univers Inter a un **fond bleu nuit** (stade de nuit).
 - Lisibilité mobile : texte ≥ 16 px, contrastes AA, boutons ≥ 48 px.
+- **Jamais de tiret long — ni – dans un texte visible ; écrire comme une vraie maison de joaillerie, sans tics d'IA.** (Yoni, 10/12/2026.)
+  Le nom d'une pièce s'écrit « Personne · Pièce » sur une ligne (cartes, menus, onglet, partage) ; dans un grand titre, la personne
+  en petit au-dessus (`TitleLines` de `src/lib/pieceName.tsx`) ; un intertitre numéroté s'écrit « 01 · TITRE » (`Numbered` : le
+  numéro sur sa petite ligne). Contrôle en ligne : `tests/tirets1012.spec.ts` (toutes les pages, 6 langues, onglet et partage).
 - Vidéos de l'accueil et de /process pilotées par le scroll (jamais d'autoplay ni de boucle).
 - Ne jamais inventer de chiffres (carats, poids, prix, heures) : textes des pièces = brouillons à faire valider par Yoni.
 - Ne jamais utiliser le dossier « 99 - NE PAS ENVOYER (a valider) ». Visuels Dragon Ball / Goku : **droits à confirmer

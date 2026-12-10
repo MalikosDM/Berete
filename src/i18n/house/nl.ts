@@ -50,7 +50,7 @@ export const nl: HouseTexts = {
       ],
     },
     {
-      title: "2020 — Een begin tegen de stroom in",
+      title: "2020 · Een begin tegen de stroom in",
       paragraphs: [
         "In januari 2020 zette Yoni Berete de stap naar het ondernemerschap.",
         "Amper drie maanden later trof de covid-19-pandemie de wereld. De activiteiten vielen stil, de vooruitzichten verdwenen en het elan van zijn eerste stappen maakte plaats voor ontmoediging.",
@@ -133,7 +133,7 @@ export const nl: HouseTexts = {
       ],
     },
     {
-      title: "2025 — Van België naar Dubai",
+      title: "2025 · Van België naar Dubai",
       paragraphs: [
         "Van 2020 tot begin 2025 liet Yoni Berete zijn zaak vanuit België groeien, bouwde hij zijn reputatie op en breidde hij zijn netwerk geleidelijk uit tot ver over de grenzen.",
         "In 2025 besloot hij een nieuw hoofdstuk te openen door zijn activiteiten naar Dubai te verhuizen.",

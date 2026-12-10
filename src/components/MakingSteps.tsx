@@ -1,3 +1,4 @@
+import { TitleLines } from "@/lib/pieceName";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ZoomIn } from "lucide-react";
@@ -68,7 +69,7 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
       <div className={compact ? "wrap" : "mx-auto max-w-frame px-5 sm:px-8 lg:px-12"}>
         <p className="eyebrow">{t.piece.makingEyebrow}</p>
         <h2 id={id} className={"title-caps tracking-[0.12em] mt-4 " + (compact ? "t-sub" : "t-title")}>
-          {title ?? t.piece.makingTitle}
+          {title ? <TitleLines title={title} /> : t.piece.makingTitle}
         </h2>
       </div>
       <ol data-making-few={few ? "" : undefined} className={few ? "mt-8 grid gap-8 px-5 sm:px-8 lg:mx-auto lg:max-w-page lg:px-12 " + (count === 2 ? "lg:grid-cols-2" : "lg:mx-auto lg:max-w-[52rem]") : "no-scrollbar " + (compact ? "mt-8" : "mt-10") + " flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:gap-6 lg:overflow-visible " + (compact ? "lg:max-w-page lg:px-12 " : "lg:max-w-frame lg:px-12 ") + columns}>

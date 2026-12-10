@@ -50,7 +50,7 @@ export const es: HouseTexts = {
       ],
     },
     {
-      title: "2020 — Un comienzo a destiempo",
+      title: "2020 · Un comienzo a destiempo",
       paragraphs: [
         "En enero de 2020, Yoni Berete se lanzó a emprender.",
         "Apenas tres meses después, la pandemia de covid-19 sacudió el mundo. La actividad se detuvo, las perspectivas se desvanecieron y el impulso de sus comienzos dio paso al desánimo.",
@@ -133,7 +133,7 @@ export const es: HouseTexts = {
       ],
     },
     {
-      title: "2025 — De Bélgica a Dubái",
+      title: "2025 · De Bélgica a Dubái",
       paragraphs: [
         "De 2020 a principios de 2025, Yoni Berete hizo crecer su negocio desde Bélgica, construyó su reputación y amplió poco a poco su red a escala internacional.",
         "En 2025, decidió abrir un nuevo capítulo trasladando su actividad a Dubái.",

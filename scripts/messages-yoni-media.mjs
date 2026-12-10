@@ -18,7 +18,7 @@ const DATA = join(ROOT, "src/data/messages-yoni.generated.json");
 
 /** [piece, name, film (in public/media/films), second, top of the 2:3 crop (share of the free height: 0 top, 1 bottom), alt]. */
 const STILLS = [
-  ["celestial-initial-medallion", "side", "celestial-initial-medallion/reveal.mp4", 7.0, 0.5, "The side of N°14 — Astralis: rows of round diamonds of varying sizes set along its edge"],
+  ["celestial-initial-medallion", "side", "celestial-initial-medallion/reveal.mp4", 7.0, 0.5, "The side of N°14 · Astralis, set along its edge with rows of round diamonds of varying sizes"],
   ["losene-keita-black-panther", "panther", "panther-champion-pendant/reveal.mp4", 13.0, 0.35, "The Black Panther up close: its open jaws and its body covered in pavé-set diamonds"],
   ["losene-keita-black-panther", "fangs-claws", "panther-champion-pendant/reveal.mp4", 20.0, 0.45, "The polished white-gold fangs and claws of the panther gripping the championship belt"],
   ["losene-keita-black-panther", "belt", "panther-champion-pendant/reveal.mp4", 16.0, 0.5, "The miniature championship belt: its yellow-gold plates, the name LASANA, diamond accents and black enamel"],

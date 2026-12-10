@@ -117,7 +117,7 @@ export function SecurityPanel({ onOut }: { onOut: () => void }) {
           </span>
           <span className="text-white">{w.modes[data.twoFactor]}</span>
           <span className="mx-2 opacity-60" aria-hidden="true">
-            —
+            ·
           </span>
           {noteOf[data.twoFactor]}
         </p>

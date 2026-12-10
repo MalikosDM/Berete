@@ -128,7 +128,7 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
       {blocks.map((block) => (
         <fieldset key={block.id} className="grid gap-4 border border-white/15 p-5 sm:p-6" data-home-text-block={block.id}>
           <legend className="px-2 text-base text-white">
-            {block.label} {block.piece ? <span className="text-bone">— {titleOf(block.piece)}</span> : null}
+            {block.label} {block.piece ? <span className="text-bone">· {titleOf(block.piece)}</span> : null}
           </legend>
           {HOME_LANGS.map((lang) => (
             <label key={lang} className="block text-base text-bone">
@@ -243,7 +243,7 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
         {(["a", "b"] as const).map((v) => (
           <label key={v} className="flex min-h-12 items-center gap-3 text-base text-bone">
             <input type="radio" name="musee-version" value={v} checked={version === v} onChange={() => { setMsg(""); setVersion(v); }} data-musee-version={v} className="size-5 accent-[#e8b4a0]" />
-            {v === "a" ? "Version A — The Safi Link au centre, sans écrin" : "Version B — l'écrin Sirius au sol, la salle toute noire"}
+            {v === "a" ? "Version A : The Safi Link au centre, sans écrin" : "Version B : l'écrin Sirius au sol, la salle toute noire"}
           </label>
         ))}
       </fieldset>

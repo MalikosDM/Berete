@@ -88,7 +88,7 @@ for (const { code, ui } of LANGUAGES) {
     }
     expect(titles.size, "every page has its own title").toBe(PAGES.length);
     const home = ui.seoPages["/"]!.title;
-    expect(homeTitle, "home title in " + code).toBe(home.includes("Berete Jewellers") ? home : home + " — Berete Jewellers");
+    expect(homeTitle, "home title in " + code).toBe(home.includes("Berete Jewellers") ? home : home + " | Berete Jewellers");
   });
 }
 

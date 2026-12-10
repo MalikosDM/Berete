@@ -252,7 +252,7 @@ const vfbPhotos = group("pieces/" + VFB, [], false);
 const V = (file: string, texts: Partial<MediaItem>) => yoni(VFB, file, texts);
 const vfb = {
   front: V("p17", at("VfB Stuttgart championship ring, front view, set with diamonds and red stones")),
-  open: V("p13", at("The ring opened: its removable top reveals the DFB-Pokal", "The top lifts off")),
+  open: V("p13", at("The ring opened, the DFB-Pokal beneath its removable top", "The top lifts off")),
   cup: V("p14", at("The sculpted DFB-Pokal under the top of the ring", "The cup, under the top")),
   engraving: V("p15", at("DFB-Pokal engraving on the side of the ring", "The DFB-Pokal engraving")),
   profile: V("p16", at("Profile of the ring with the cup on its side", "The profile")),
@@ -261,7 +261,7 @@ const vfb = {
   stiller: V("p12", at("Angelo Stiller's ring with his number 6", "Angelo Stiller · 6")),
   mittelstaedt: V("p11", at("Maximilian Mittelstädt's ring with his number 7", "Maximilian Mittelstädt · 7")),
   karazor: V("p18", at("Atakan Karazor's ring with his number 16", "Atakan Karazor · 16")),
-  squad: V("p22", at("Rings of the squad, side by side", "A ring for each player")),
+  squad: V("p22", at("The squad's rings, side by side", "A ring for each player")),
   presentation: V("p7", { ...at("VfB Stuttgart players with their rings at the handover", "The Moment of Victory"), onBlack: false }),
   showcase: V("p8", { ...at("The DFB-Pokal in the club showcase"), onBlack: false }),
   shown: V("p4", { ...at("A VfB Stuttgart player shows his ring", "The ring on his finger"), onBlack: false }),
@@ -351,15 +351,15 @@ function afterDetails({ cover, gallery }: { cover: Maybe; gallery: Maybe[] }, it
 /** Texts shared by the photos of many pieces. */
 const RAW = () => at("The piece in raw metal, before the setting", "This piece, before the setting");
 /* The steps of "The Making of a Masterpiece" taken from the films of each piece (21/11/2026: src/data/making.ts). */
-const SET = () => ({ ...at("The stones set by hand, under magnification", "In the setting"), onBlack: false });
+const SET = () => ({ ...at("The stones set by hand, under magnification", "Setting the stones"), onBlack: false });
 const POLISH = () => ({ ...at("The piece polished at the wheel", "At the polishing wheel"), onBlack: false });
 const MODEL = () => ({ ...at("The model of the piece, before casting", "The model"), onBlack: false });
-const CHECKED = () => ({ ...at("The finished piece checked in gloves", "Checked by hand"), onBlack: false });
+const CHECKED = () => ({ ...at("The finished piece, checked in gloved hands", "Checked by hand"), onBlack: false });
 const IN_BOX = () => ({ ...at("The piece in its box", "In its box"), onBlack: false });
 const IN_TRUNK = () => ({ ...at("The piece in its trunk", "In its trunk"), onBlack: false });
 const HANDED = () => ({ ...at("The piece handed over", "Handed over"), onBlack: false });
 const raw = (dir: string, file: string) => yoni(dir, file, { ...RAW(), onBlack: false });
-const SETTING_FILM = () => at("Film: the stones set by hand", "In the setting");
+const SETTING_FILM = () => at("Film: the stones set by hand", "Setting the stones");
 const BACK = () => at("The back of the pendant with the BRT mark", "The back");
 const BAIL = () => at("The bail set with diamonds", "The bail");
 
@@ -378,7 +378,7 @@ const SITE_PIECES: Piece[] = [
   /* Rings */
   piece({
     slug: VFB,
-    title: "VfB Stuttgart — DFB-Pokal 2025 Ring",
+    title: "VfB Stuttgart · DFB-Pokal 2025 Ring",
     type: "ring",
     // Yoni's definitive texts (26/11/2026): its vision, three details beside their close-ups (the jersey of a player's ring, the
     // crest in its shield of red stones, the cup under the crown), its composition.
@@ -400,7 +400,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: INTER,
-    title: "Inter Milan — Campione d'Italia Ring",
+    title: "Inter Milan · Campione d'Italia Ring",
     type: "ring",
     // Yoni's definitive texts (26/11/2026): its vision, its composition, six details beside their close-ups (« Six Months of
     // Craftsmanship » removed): the stars and diamonds around the crest, the stripes, the tricolour, TIKUS and the 9 of Marcus
@@ -437,16 +437,16 @@ const SITE_PIECES: Piece[] = [
     ],
     boxSlug: "campione-d-italia-case",
     // setting2: baguettes set on its side (08/v25, the same session as 08/v24 and 08/v26: confirmed by Yoni, 21/11/2026).
-    making: { raw: raw(INTER, "v02-14_6s"), setting: yoni(INTER, "v02-27_4s", SET()), setting2: yoni(INTER, "08-v25-3s", { ...at("Baguettes set on the side of the ring", "In the setting"), onBlack: false }), polishing: yoni(INTER, "v02-34_4s", POLISH()), delivery: inter.case },
+    making: { raw: raw(INTER, "v02-14_6s"), setting: yoni(INTER, "v02-27_4s", SET()), setting2: yoni(INTER, "08-v25-3s", { ...at("Baguettes set on the side of the ring", "Setting the stones"), onBlack: false }), polishing: yoni(INTER, "v02-34_4s", POLISH()), delivery: inter.case },
   }),
   piece({
     slug: "tanguy-nianzou-nz-ring",
-    title: "Tanguy Nianzou — NZ Ring",
+    title: "Tanguy Nianzou · NZ Ring",
     type: "ring",
-    line: "His initials, on a ring paved all around.",
+    line: "The letters NZ, raised on a ring paved on every face.",
     story: "A wide ring in rose gold, paved with diamonds on every face, with the letters NZ raised on its top.",
     people: ["tanguy-nianzou"],
-    cover: still("pieces/tanguy-nianzou-nz-ring/cover", at("The NZ ring of Tanguy Nianzou, held between two gloved fingers")),
+    cover: still("pieces/tanguy-nianzou-nz-ring/cover", at("Tanguy Nianzou's NZ ring, held between two gloved fingers")),
     gallery: [st("tanguy-nianzou", 2, at("Film of the NZ ring turning in the hand"))],
     specs: [
       ["Type", "Ring"],
@@ -458,10 +458,10 @@ const SITE_PIECES: Piece[] = [
     slug: "marcus-thuram-signet-ring",
     title: "Iced Signet Ring",
     type: "ring",
-    line: "A signet ring with no metal left to see.",
+    line: "A signet ring in diamonds, with no metal showing.",
     story: "A broad signet ring, set with diamonds over its whole surface, shown on the hand of the man who wears it.",
     people: ["marcus-thuram"],
-    cover: still("pieces/marcus-thuram-signet-ring/cover", at("The iced signet ring of Marcus Thuram, worn on the hand")),
+    cover: still("pieces/marcus-thuram-signet-ring/cover", at("Marcus Thuram's iced signet ring, worn on the hand")),
     gallery: [st("marcus-thuram", 5, at("Film of the signet ring on the hand"))],
     specs: [
       ["Type", "Signet ring"],
@@ -517,12 +517,12 @@ const SITE_PIECES: Piece[] = [
       setting: yoni("kevin-schade-dragon-ball-pendant", "v01-17_5s", SET()),
       polishing: yoni("kevin-schade-dragon-ball-pendant", "v01-10s", POLISH()),
       // Its trunk open on it, in its professional photo (22/11/2026).
-      delivery: proImages("dragon-ball-trunk", [{}, {}, at("The orange trunk open on the Dragon Ball pendant")])[2] ?? yoni("boxes/dragon-ball-trunk", "p01", at("The orange trunk open on the Dragon Ball pendant")),
+      delivery: proImages("dragon-ball-trunk", [{}, {}, at("The orange trunk, open, with the Dragon Ball pendant inside")])[2] ?? yoni("boxes/dragon-ball-trunk", "p01", at("The orange trunk, open, with the Dragon Ball pendant inside")),
     },
   }),
   piece({
     slug: "kenan-yildiz-celebration-pendant",
-    title: "Kenan Yildiz — Celebration Pendant",
+    title: "Kenan Yildiz · Celebration Pendant",
     type: "pendant",
     // Yoni's definitive text (26/11/2026).
     line: "A signature celebration. Immortalised in diamonds.",
@@ -549,7 +549,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "noah-okafor-jersey-pendant",
-    title: "Noah Okafor — Jersey Pendant",
+    title: "Noah Okafor · Jersey Pendant",
     type: "pendant",
     // Yoni's definitive texts (27/11/2026): its vision, its composition and his descriptive lines, eight details beside their
     // close-ups (the celebration, the two flags, the stripes, OKA 4, the crown, the settings, the Safi Link, on its bust).
@@ -577,7 +577,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "noah-okafor-oka-pendant",
-    title: "Noah Okafor — OKA Nameplate Pendant",
+    title: "Noah Okafor · OKA Nameplate Pendant",
     type: "pendant",
     // Yoni's definitive texts (27/11/2026): its vision, its composition (the pendant and its chain apart), five details beside
     // their close-ups (the camouflage, the two maps, the football, the settings, the two-tone Cuban: a photo of the chain).
@@ -591,7 +591,7 @@ const SITE_PIECES: Piece[] = [
     // turned on their edge are pure black: the chain reads as broken), stays in the admin.
     showcase: { mode: "single", views: ["alone"] },
     ...sorted("noah-okafor-oka-pendant", [
-      yoni("noah-okafor-oka-pendant", "p17", at("The OKA nameplate pendant of Noah Okafor on its Cuban chain")),
+      yoni("noah-okafor-oka-pendant", "p17", at("Noah Okafor's OKA nameplate pendant on its Cuban chain")),
       yoni("noah-okafor-oka-pendant", "p03", at("Close-up of the rose gold football", "The ball")),
       yoni("noah-okafor-oka-pendant", "p05", at("The OKA pendant on its Cuban chain, on a black bust")),
       yoni("noah-okafor-oka-pendant", "p06", at("The letter O, set with baguettes")),
@@ -606,7 +606,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "noah-okafor-octagon-pendant",
-    title: "Noah Okafor — NO Octagon Pendant",
+    title: "Noah Okafor · NO Octagon Pendant",
     type: "pendant",
     // Yoni's definitive texts (27/11/2026): its vision, its composition, four details beside their close-ups (the O, the N, the
     // two golds, the tennis chains: a photo of the chain).
@@ -628,16 +628,16 @@ const SITE_PIECES: Piece[] = [
     boxSlug: "okafor-trunk",
     making: {
       raw: raw("noah-okafor-octagon-pendant", "v02-13s"),
-      setting: yoni("noah-okafor-octagon-pendant", "p11", { ...at("The pendant on the setting wax, its stones being set", "In the setting"), onBlack: false }),
+      setting: yoni("noah-okafor-octagon-pendant", "p11", { ...at("The pendant on the setting wax, its stones being set", "Setting the stones"), onBlack: false }),
       polishing: yoni("noah-okafor-octagon-pendant", "v02-9s", POLISH()),
       // Confirmed by Yoni (21/11/2026): the trunk with a photograph and the tennis chains are those of the octagon.
-      delivery: st("noah-okafor-ii", 5, { ...at("Noah Okafor opens the trunk of his octagon pendant, wearing it", "Handed over"), onBlack: false }),
+      delivery: st("noah-okafor-ii", 5, { ...at("Noah Okafor, wearing his octagon pendant, opens its trunk", "Handed over"), onBlack: false }),
     },
   }),
   piece({
     slug: "marcus-thuram-t-serpent-pendant",
     // T9 (Yoni, 27/11/2026): its name everywhere; its address kept.
-    title: "Marcus Thuram — T9 Pendant",
+    title: "Marcus Thuram · T9 Pendant",
     type: "pendant",
     // Yoni's definitive texts (27/11/2026): its vision, its composition, five details beside their close-ups (the mosaic of the T,
     // the Float Setting, the Serpent Bezel Setting, the ruby eye, the T and the 9).
@@ -661,18 +661,18 @@ const SITE_PIECES: Piece[] = [
       raw: yoni("marcus-thuram-t-serpent-pendant", "08-p02", { ...at("The T-Serpent pendant before the setting", "This piece, before the setting"), onBlack: false }),
       setting: yoni("marcus-thuram-t-serpent-pendant", "v03", { ...SETTING_FILM(), onBlack: false }),
       // The scales set one by one (08/v19, the same as in its making-of 08/v14: confirmed by Yoni, 21/11/2026).
-      setting2: yoni("marcus-thuram-t-serpent-pendant", "08-v19-2s", { ...at("The scales of the serpent, set one by one", "In the setting"), onBlack: false }),
+      setting2: yoni("marcus-thuram-t-serpent-pendant", "08-v19-2s", { ...at("The scales of the serpent, set one by one", "Setting the stones"), onBlack: false }),
     },
   }),
   piece({
     slug: "marcus-thuram-t-monster-pendant",
-    title: "Marcus Thuram — T-Monster Pendant",
+    title: "Marcus Thuram · T-Monster Pendant",
     type: "pendant",
     line: "A dripping T, gripped by a hand.",
     story:
       "A T in white diamonds whose arms drip like melting ice, gripped by a sculpted hand. The house named it T-Monster, and Marcus Thuram was photographed wearing it.",
     people: ["marcus-thuram"],
-    cover: still("pieces/marcus-thuram-t-monster-pendant/cover", at("The T-Monster pendant of Marcus Thuram in a white glove")),
+    cover: still("pieces/marcus-thuram-t-monster-pendant/cover", at("Marcus Thuram's T-Monster pendant in a white glove")),
     gallery: [
       st("marcus-thuram", 6, at("Film of the T-Monster pendant in front of the house logo")),
       st("marcus-thuram", 2, at("Film of the T-Monster pendant in a white glove")),
@@ -686,7 +686,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "marcus-thuram-thorned-t-pendant",
-    title: "Marcus Thuram — Thorned T Pendant",
+    title: "Marcus Thuram · Thorned T Pendant",
     type: "pendant",
     line: "A T in diamonds, wound with rose gold thorns.",
     story: "A dripping T paved with white diamonds, wound with branches of rose gold thorns from top to bottom.",
@@ -710,7 +710,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "marcus-thuram-jesus-piece",
-    title: "Marcus Thuram — Jesus Piece",
+    title: "Marcus Thuram · Jesus Piece",
     type: "pendant",
     line: "A face in white diamonds, a crown of red stones.",
     story:
@@ -746,7 +746,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "angelo-stiller-as-pendant",
-    title: "Angelo Stiller — AS Pendant",
+    title: "Angelo Stiller · AS Pendant",
     type: "pendant",
     // Yoni's texts (27/11/2026): its vision, its composition (the pendant and its tennis chain apart), three details beside their
     // close-ups (the invisible-set baguettes, the AS monogram, the pointed silhouette).
@@ -767,13 +767,13 @@ const SITE_PIECES: Piece[] = [
     making: {
       raw: raw("angelo-stiller-as-pendant", "p12"),
       // The seats cut, no stone yet (18/v04): the preparation of the setting (confirmed by Yoni, 21/11/2026).
-      preparation: yoni("angelo-stiller-as-pendant", "v04-2s", { ...at("The seats of the stones cut into the AS, before the setting", "The seats of the stones, ready for the setting"), onBlack: false }),
+      preparation: yoni("angelo-stiller-as-pendant", "v04-2s", { ...at("The stone seats cut into the AS, before the setting", "The stone seats, ready for setting"), onBlack: false }),
       delivery: yoni("angelo-stiller-as-pendant", "v03-3s", CHECKED()),
     },
   }),
   piece({
     slug: "jamie-leweling-jl-pendant",
-    title: "Jamie Leweling — JL Initials Pendant",
+    title: "Jamie Leweling · JL Initials Pendant",
     type: "pendant",
     line: "His initials, in baguettes framed with rose gold.",
     story: "The letters J and L, filled with baguette-cut diamonds and outlined with round stones and a fine rose gold edge.",
@@ -801,7 +801,7 @@ const SITE_PIECES: Piece[] = [
   piece({
     slug: "deniz-undav-l-pendant",
     // « AngeL Pendant », its A and its L in capitals, as Yoni wants it (27/11/2026).
-    title: "Deniz Undav — AngeL Pendant",
+    title: "Deniz Undav · AngeL Pendant",
     type: "pendant",
     // Yoni's texts (27/11/2026): its vision, its composition, five details beside their close-ups (the volume of the L, the mosaic,
     // the angel against it, the back and its emblem, the two golds together). Its meaning stays discreet: nothing more is said.
@@ -823,7 +823,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "samuel-ballet-jesus-piece",
-    title: "Samuel Ballet — Jesus Piece",
+    title: "Samuel Ballet · Jesus Piece",
     type: "pendant",
     // Yoni's texts (28/11/2026): its vision, its composition, four details beside their close-ups (from its film).
     line: "An icon of hip-hop culture. Reimagined.",
@@ -852,7 +852,7 @@ const SITE_PIECES: Piece[] = [
     slug: "malik-tillman-cross-pendant",
     // « MT — NEXUS CROSS », its official name (Yoni, 28/11/2026); « Cross Pendant & Infinity Chain » is only its description, in
     // its composition. Its address is kept.
-    title: "MT — NEXUS CROSS",
+    title: "MT · NEXUS CROSS",
     type: "pendant",
     line: "A symbol of faith. A vision without boundaries.",
     ...yoniTexts("malik-tillman-cross-pendant", ["p08", "p13", "p11", "p10", "p19", "p14"].map((f) => yoni("malik-tillman-cross-pendant", f))),
@@ -880,10 +880,10 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "malik-tillman-tm-pendant",
-    title: "Malik Tillman — TM Pendant",
+    title: "Malik Tillman · TM Pendant",
     type: "pendant",
     line: "A gothic T over an M.",
-    story: "His initials in gothic letters, the T set over the M, both set with diamonds. It is worn on a diamond-set Cuban chain in rose gold.",
+    story: "The letters TM in gothic script, the T laid over the M, both set with diamonds. It hangs on a diamond-set Cuban chain in rose gold.",
     people: ["malik-tillman"],
     theme: { preset: "facettes", tint: "#2a1a16", glow: "#e8b4a0", font: "gothique", mark: "TM" },
     // Its real photo only (26/11/2026: its studio image, made by AI, no longer shown).
@@ -918,9 +918,9 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "tanguy-nianzou-nz-pendant",
-    title: "Tanguy Nianzou — NZ Pendant",
+    title: "Tanguy Nianzou · NZ Pendant",
     type: "pendant",
-    line: "His two letters, sharp as a signature.",
+    line: "NZ in diamonds, with sharp, angled ends.",
     story: "The letters NZ with sharp, angled ends, paved with diamonds and hung from a diamond-set Cuban chain.",
     people: ["tanguy-nianzou"],
     cover: still("pieces/tanguy-nianzou-nz-pendant/cover", at("Tanguy Nianzou's NZ pendant on a Cuban chain")),
@@ -933,7 +933,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "eljero-elia-clover-medallion",
-    title: "Eljero Elia — Clover Medallion",
+    title: "Eljero Elia · Clover Medallion",
     type: "pendant",
     line: "A clover at the heart of a medallion.",
     story:
@@ -960,7 +960,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "sidney-eweka-999-pendant",
-    title: "Sidney Eweka — 999 Star Pendant",
+    title: "Sidney Eweka · 999 Star Pendant",
     type: "pendant",
     line: "Three nines under a star.",
     story: "The number 999 set with diamonds in white and yellow gold, under a star. It was drawn first as a 3D model, then made to match it.",
@@ -968,7 +968,7 @@ const SITE_PIECES: Piece[] = [
     cover: still("pieces/sidney-eweka-999-pendant/cover", at("Sidney Eweka's 999 pendant under its star")),
     gallery: [
       st("sidney-eweka", 3, at("The 999 pendant up close")),
-      st("sidney-eweka", 4, at("The 999 pendant, real piece", "The real piece")),
+      st("sidney-eweka", 4, at("The finished 999 pendant", "The finished piece")),
       st("sidney-eweka", 6, at("Film of the 999 pendants on a mirror")),
       st("sidney-eweka", 1, at("Film of Sidney Eweka discovering his pendant", "Worn by Sidney Eweka")),
       st("collectors", 34, at("Sidney Eweka wearing the 999 pendant")),
@@ -977,12 +977,12 @@ const SITE_PIECES: Piece[] = [
       ["Type", "Pendant"],
       ["Motif", "The number 999 under a star"],
     ],
-    seen: "White gold and gold · round diamonds in pavé",
+    seen: "White and yellow gold · round diamonds in pavé",
     making: { sketch: st("sidney-eweka", 5, at("The 3D design of the 999 pendant", "The 3D design")) },
   }),
   piece({
     slug: "jeff-chabot-jc-pendant",
-    title: "Jeff Chabot — JC Initials Pendant",
+    title: "Jeff Chabot · JC Initials Pendant",
     type: "pendant",
     line: "Two letters, interlaced.",
     story: "His initials J and C interlaced, in white metal set with diamonds, worn on a fine chain.",
@@ -1007,11 +1007,11 @@ const SITE_PIECES: Piece[] = [
    */
   piece({
     slug: "lois-openda-script-pendant",
-    title: "Loïs Openda — Script Pendant",
+    title: "Loïs Openda · Script Pendant",
     type: "pendant",
     line: "Script letters and a cross of baguettes.",
     story:
-      "A name written in script letters in rose gold, paved with diamonds and outlined in polished gold, with marquise and pear-shaped diamonds and a cross of baguettes in its first letter; a band of baguettes runs around its edge. The back is engraved with the BRT mark and the word Faith. It hangs on the Cross Infinity chain: round links paved with diamonds, joined by crosses of baguettes.",
+      "A name in rose gold script, paved with diamonds and outlined in polished gold, with marquise and pear-shaped diamonds and a cross of baguettes in its first letter; a band of baguettes runs around its edge. The back is engraved with the BRT mark and the word Faith. It hangs on the Cross Infinity chain, whose round links are paved with diamonds and joined by crosses of baguettes.",
     people: ["lois-openda"],
     theme: { preset: "sacre", tint: "#2b1913", font: "bodoni" },
     ...afterDetails(
@@ -1031,10 +1031,10 @@ const SITE_PIECES: Piece[] = [
     title: "The Hand",
     type: "pendant",
     line: "A rose gold hand, paved with diamonds, holding a red stone.",
-    story: "A hand in rose gold, set stone by stone with diamonds. A red oval stone catches the light at every movement, and the BRT mark is engraved at the wrist.",
+    story: "A hand in rose gold, set stone by stone with diamonds. A red oval stone catches the light with every movement, and the BRT mark is engraved at the wrist.",
     theme: { preset: "infini" },
     ...sorted("the-hand", [
-      yoni("the-hand", "p07", at("The Hand pendant, a diamond-paved rose gold hand holding a ruby")),
+      yoni("the-hand", "p07", at("The Hand pendant, a rose gold hand paved with diamonds, holding a red stone")),
       yoni("the-hand", "p04", at("The Hand held by its bail, the red stone hanging below")),
       yoni("the-hand", "p01", at("Close-up of the diamond pavé of The Hand", "Set stone by stone")),
       yoni("the-hand", "p02", at("The Hand pendant lying on its side", "In profile")),
@@ -1054,7 +1054,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "flaneur-medallion",
-    title: "Flâneur — Medallion Pendant",
+    title: "Flâneur · Medallion Pendant",
     type: "pendant",
     line: "A walker under his umbrella.",
     story: "A round medallion paved with diamonds, with the word FLÂNEUR and a rose gold walker holding an umbrella, worn on a tennis chain.",
@@ -1069,7 +1069,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "jack-nameplate-pendant",
-    title: "JACK — Nameplate Pendant",
+    title: "JACK · Nameplate Pendant",
     type: "pendant",
     line: "A name in rose gold, under a horned head.",
     story: "The name JACK in diamond-set letters edged with rose gold, under a white horned head, worn on a Cuban chain.",
@@ -1088,7 +1088,7 @@ const SITE_PIECES: Piece[] = [
     line: "Tulips for Amsterdam, and a collection taken across Europe.",
     story:
       "## A Collection on Tour\n\n" +
-      "Tulips on Tour is the name of a collection by a Dutch shoe designer, which he promoted across Europe. This medallion is his.\n\n" +
+      "Tulips on Tour is the name a Dutch shoe designer gave to a collection he promoted across Europe. The medallion was made for him.\n\n" +
       "## Amsterdam in Bloom\n\n" +
       "The tulips evoke Amsterdam. On a domed medallion, they bloom beside a cart and a small figure, in white diamonds and red, pink and blue stones.\n\n" +
       "## A Scene in Relief\n\n" +
@@ -1114,7 +1114,7 @@ const SITE_PIECES: Piece[] = [
     ],
     boxSlug: "tulips-on-tour",
     making: {
-      setting: yoni("tulips-on-tour-medallion", "p25", { ...at("The scene set with its stones, before it goes into its frame", "In the setting"), onBlack: false }),
+      setting: yoni("tulips-on-tour-medallion", "p25", { ...at("The scene set with its stones, before it goes into its frame", "Setting the stones"), onBlack: false }),
       // Its last adjustment at the bench (24/v13, confirmed by Yoni, 21/11/2026).
       finishing: yoni("tulips-on-tour-medallion", "v13-0_5s", { ...at("The last adjustment of the medallion at the bench", "At the bench"), onBlack: false }),
       delivery: yoni("boxes/tulips-on-tour", "p04", IN_BOX()),
@@ -1130,7 +1130,7 @@ const SITE_PIECES: Piece[] = [
   piece({
     slug: "skp-the-butterfly-effect",
     // Its official name and Yoni's texts word for word (Y copie 32, 07/12/2026: src/data/yoni2711.ts).
-    title: "SKP — The Butterfly Effect",
+    title: "SKP · The Butterfly Effect",
     type: "pendant",
     line: YONI["skp-the-butterfly-effect"]!.story[0]!,
     ...yoniTexts("skp-the-butterfly-effect"),
@@ -1158,7 +1158,7 @@ const SITE_PIECES: Piece[] = [
     making: {
       raw: raw(BUTTERFLY, "p77"),
       // The setting of its wings, filmed at the bench (Yoni, 23/11/2026: « Sertissage papillon »), then its moment of the story.
-      setting: extra("skp-the-butterfly-effect", "setting", { ...at("Film: the wings of the butterfly set by hand", "In the setting"), onBlack: false }) ?? undefined,
+      setting: extra("skp-the-butterfly-effect", "setting", { ...at("Film: the wings of the butterfly set by hand", "Setting the stones"), onBlack: false }) ?? undefined,
       setting2: still("pieces/michy-batshuayi-butterfly-chain/setting", SET()),
       delivery: yoni(BUTTERFLY, "v01-4_8s", IN_TRUNK()),
     },
@@ -1168,7 +1168,7 @@ const SITE_PIECES: Piece[] = [
   // The chain of the Butterfly pendant, alone (22/11/2026): the five photos of the chain without its pendant.
   piece({
     slug: "butterfly-chain",
-    title: "Michy Batshuayi — Butterfly Chain",
+    title: "Michy Batshuayi · Butterfly Chain",
     type: "chain",
     line: "A chain of diamond butterflies.",
     story: "Rose gold links set with diamonds, with butterflies placed along the chain and purple pear-shaped stones on their wings.\n\nIt carries the Butterfly Pendant.",
@@ -1189,7 +1189,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "marcus-thuram-ruby-t-necklace",
-    title: "Marcus Thuram — Ruby T Necklace",
+    title: "Marcus Thuram · Ruby T Necklace",
     type: "chain",
     line: "Gothic T links, and a red stone at the end of the drop.",
     story:
@@ -1292,13 +1292,13 @@ const SITE_PIECES: Piece[] = [
       extra("the-safi-link", "flower", at("A flower of The Safi Link: marquise and pear-shaped diamonds in their halos, and the links on either side")),
       extra("the-safi-link", "links", at("The Safi Link from behind: the rose gold construction of its links")),
       safeLinkCrop("halo"),
-      extra("the-safi-link", "clasp", at("The clasp of The Safi Link, a flower around the BRT mark: its removable connection")),
+      extra("the-safi-link", "clasp", at("The removable clasp of The Safi Link, a flower around the BRT mark")),
       safeLinkCrop("contrast"),
       extra("the-safi-link", "side", at("The Safi Link on a black bust, from the side")),
       yoni("the-safi-link", "p01", { ...at("The Safi Link worn, seen from behind"), onBlack: false }),
       // (07/12/2026: its worn photo p01 now closes the sequence of its connection, beside detail 03; « SEE MORE » keeps a real photo
       // not shown elsewhere on its page: the necklace whole, carrying the jersey pendant of Noah Okafor.)
-      yoni("noah-okafor-jersey-pendant", "p20", at("The Safi Link carrying the jersey pendant of Noah Okafor, from the front")),
+      yoni("noah-okafor-jersey-pendant", "p20", at("The Safi Link carrying Noah Okafor's jersey pendant, from the front")),
     ],
   }),
   piece({
@@ -1337,7 +1337,7 @@ const SITE_PIECES: Piece[] = [
   /* Watches */
   piece({
     slug: "marcus-thuram-skeleton-watch",
-    title: "Marcus Thuram — Iced Skeleton Watch",
+    title: "Marcus Thuram · Iced Skeleton Watch",
     type: "watch",
     line: "An open dial, a case and bracelet in diamonds.",
     story: "A square watch with a skeleton dial, its case and bracelet entirely set with diamonds, shown with a Cuban chain.",
@@ -1356,7 +1356,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "tajon-buchanan-iced-watch",
-    title: "Tajon Buchanan — Iced Square Watch",
+    title: "Tajon Buchanan · Iced Square Watch",
     type: "watch",
     line: "A square watch, set from the case to the clasp.",
     story: "A square watch with Roman numerals, its case, dial and bracelet set with diamonds.",
@@ -1375,7 +1375,7 @@ const SITE_PIECES: Piece[] = [
   }),
   piece({
     slug: "radja-nainggolan-iced-watch",
-    title: "Radja Nainggolan — Iced Watch",
+    title: "Radja Nainggolan · Iced Watch",
     type: "watch",
     line: "A diamond dial on a diamond bracelet.",
     story: "A watch with a dial paved with diamonds and a bracelet set link by link.",
@@ -1451,7 +1451,7 @@ const COLLECTED: Piece[] = [
     type: "pendant",
     line: "A Christ in rose gold, wound with thorns and roses.",
     story:
-      "A cross paved with baguette diamonds carries a Christ sculpted in rose gold, wound with a thorny vine and sculpted roses. The back is carved with a star pattern and the BRT mark in rose gold.",
+      "A cross paved with baguette diamonds carries a Christ sculpted in rose gold, wound with a thorny vine and roses in relief. The back is carved with a star pattern and the BRT mark in rose gold.",
     // Its roses gone (Yoni, 07/12/2026): the sacred light of the cathedral, as the other Jesus pieces.
     theme: { preset: "sacre" },
     specs: [
@@ -1468,7 +1468,7 @@ const COLLECTED: Piece[] = [
     type: "pendant",
     line: "Rows of baguettes, inside a border of diamonds.",
     story:
-      "A cross in rose gold filled with rows of baguette diamonds inside a border of round diamonds, under a bail set with baguettes. Turned over, its arms are carved with stars, the BRT mark at their crossing.",
+      "A cross in rose gold filled with rows of baguette diamonds inside a border of round diamonds, under a bail set with baguettes. On the back, its arms are carved with stars, with the BRT mark where they cross.",
     theme: { preset: "sacre" },
     specs: [
       ["Type", "Pendant"],
@@ -1495,7 +1495,7 @@ const COLLECTED: Piece[] = [
   collected({
     slug: "losene-keita-black-panther",
     // Its official name (Yoni, Y copie 29, 07/12/2026: « LOSENE KEITA — BLACK PANTHER ») and his texts word for word.
-    title: "Losene Keita — Black Panther",
+    title: "Losene Keita · Black Panther",
     type: "pendant",
     client: "Losene Keita",
     // The fighter on its photos, with his belts, is the person of the circle « Losene Keita » (Malik, 23/11/2026; which name is
@@ -1527,7 +1527,7 @@ const COLLECTED: Piece[] = [
     slug: "celestial-initial-medallion",
     // Its official name and Yoni's texts word for word (Y copie 30, 07/12/2026: src/data/yoni2711.ts); never the name of the
     // collector, nor his names and dates explained.
-    title: "N°14 — Astralis",
+    title: "N°14 · Astralis",
     type: "pendant",
     line: YONI["celestial-initial-medallion"]!.story[0]!,
     ...yoniTexts("celestial-initial-medallion"),
@@ -1572,7 +1572,7 @@ const COLLECTED: Piece[] = [
     type: "chain",
     line: "Round links paved with diamonds, joined by crosses.",
     story:
-      "A chain of round links in rose gold, each one paved with diamonds, joined by crosses of baguettes. Its oval clasp is paved too, with baguettes around the BRT mark. In its photos it carries the pendant of Loïs Openda.",
+      "A chain of round links in rose gold, each one paved with diamonds, joined by crosses of baguettes. Its oval clasp is paved too, with baguettes around the BRT mark. In its photos it carries Loïs Openda's pendant.",
     theme: { preset: "sacre", tint: "#2b1913", font: "bodoni" },
     specs: [
       ["Type", "Chain"],
@@ -1589,7 +1589,7 @@ const COLLECTED: Piece[] = [
     line: "The signature chain of the house, in two widths.",
     story:
       "BRT Flowers is the signature chain of Berete Jewellers. Along twisted links in rose gold, paved with diamonds, run flowers of round diamonds with leaves of marquise-cut diamonds. Its rectangular clasp is paved with diamonds around the BRT mark; seen from the back, it is polished smooth.\n\n" +
-      "It is made in two widths, 12 mm and 16 mm. It is the chain of the Sirius piece, and the one Kevin Schade wears.",
+      "It comes in two widths, 12 mm and 16 mm. It carries the Sirius nameplate, and Kevin Schade wears one of his own.",
     people: ["kevin-schade"],
     // Its roses gone (Yoni, 07/12/2026): « The Flower Link » lives in the world of the links of the house (arches in marquise).
     theme: { preset: "safe-link" },
@@ -1604,7 +1604,7 @@ const COLLECTED: Piece[] = [
           yoni("sirius", "p16", at("Its twisted links and its diamond flowers")),
           yoni("sirius", "p17", at("Its twisted links and its diamond flowers")),
           yoni("sirius", "p22", at("Its clasp, signed BRT", "The clasp")),
-          st("kevin-schade", 3, at("The chain of Kevin Schade laid in its box")),
+          st("kevin-schade", 3, at("Kevin Schade's chain, laid in its box")),
           st("kevin-schade", 14, at("Film of the chain and its diamond flowers")),
           st("kevin-schade", 1, at("Kevin Schade wearing his chain", "Worn by Kevin Schade")),
         ],
@@ -1660,8 +1660,8 @@ const COLLECTED: Piece[] = [
     slug: "wide-rose-iced-cuban-chain",
     title: "Rose Cuban Chain 20 mm",
     type: "chain",
-    line: "A 20 mm Cuban chain, densely paved, under a domed clasp.",
-    story: "A 20 mm Cuban chain in rose gold, each link densely paved with round diamonds, the back polished. The domed clasp is paved too, with the letters BRT raised in polished gold.",
+    line: "A 20 mm Cuban chain, densely paved, closed by a domed clasp.",
+    story: "A 20 mm Cuban chain in rose gold, each link densely paved with round diamonds, the back polished. The clasp is a paved dome, with the letters BRT raised in polished gold.",
     theme: { preset: "maison", tint: "#33171a", glow: "#f2b0a8", texture: "facets", font: "geometrie" },
     specs: [
       ["Type", "Chain"],
@@ -1673,7 +1673,7 @@ const COLLECTED: Piece[] = [
     slug: "two-tone-iced-cuban-chain",
     title: "Two-Tone Iced Cuban Chain",
     type: "chain",
-    line: "Rounded links, white and rose in turn.",
+    line: "Rounded links, alternating white and rose gold.",
     story: "A heavy Cuban chain whose rounded links alternate white and rose gold, each one fully paved with diamonds.",
     theme: { preset: "facettes", tint: "#2a1a16", glow: "#e8b4a0" },
     specs: [["Type", "Chain"]],
@@ -1685,8 +1685,8 @@ const COLLECTED: Piece[] = [
     order: ["p02", "p03", "p01"],
     title: "White Iced Cuban Chain",
     type: "chain",
-    line: "White links, paved, under a domed clasp.",
-    story: "A Cuban chain in white gold, each link paved with round diamonds. The domed clasp is paved too, with the letters BRT and the diamond of the house in rose gold.",
+    line: "White gold links in pavé, the clasp lettered BRT in rose gold.",
+    story: "A Cuban chain in white gold, each link paved with round diamonds. Its domed clasp, also paved, carries the letters BRT and the diamond of the house in rose gold.",
     theme: { preset: "facettes" },
     specs: [
       ["Type", "Chain"],
@@ -1746,7 +1746,7 @@ const COLLECTED: Piece[] = [
      lacks the meshes of its metal: not published. */
   piece({
     slug: INTER_PENDANT,
-    title: "Inter Milan — Campione d'Italia Pendant",
+    title: "Inter Milan · Campione d'Italia Pendant",
     type: "pendant",
     line: "The top of the Inter ring, worn as a pendant.",
     story:
@@ -1772,7 +1772,7 @@ const COLLECTED: Piece[] = [
      its texts say only what the photos show, no name of a player. All black, no universe for now. */
   piece({
     slug: BOSNIA,
-    title: "Bosnia and Herzegovina — World Cup 2026 Ring",
+    title: "Bosnia and Herzegovina · World Cup 2026 Ring",
     type: "ring",
     line: "The map of Bosnia in yellow enamel, framed by blue baguettes.",
     story:
@@ -1840,12 +1840,12 @@ export const BOXES: Box[] = ([
     slug: FEATURED_BOX,
     name: "Signature Trunk",
     description:
-      "A black trunk behind a lattice of metal, a portrait engraved on its doors. Inside, a screen plays a film, and the BRT mark rests on the velvet: the presentation becomes part of the creation.",
+      "A black trunk behind a lattice of metal, a portrait engraved on its doors. Inside, a screen plays a film and the BRT mark rests on the velvet; the presentation is part of the creation.",
     images: list(
       ...proImages(FEATURED_BOX, [
         at("The Signature Trunk closed, a portrait engraved on its doors", "Closed"),
         at("The version with a player engraved full length", "Full length"),
-        at("The trunk open on its screen", "Inside"),
+        at("The trunk open, showing its screen", "Inside"),
         at("The trunk open, the portrait on its door"),
       ]),
       T("p05", at("The engraved figure, up close")),
@@ -1861,7 +1861,7 @@ export const BOXES: Box[] = ([
     images: proImages("sirius", [
       at("The Sirius trunk, closed"),
       at("The horned mask on the trunk, beside its display"),
-      at("The Sirius trunk, opened on its red lining", "Opened"),
+      at("The Sirius trunk open, showing its red lining", "Opened"),
       at("The chain on its display, beside the open trunk"),
     ]),
     pieceSlug: "sirius",
@@ -1869,7 +1869,7 @@ export const BOXES: Box[] = ([
   {
     slug: "tulips-on-tour",
     name: "Tulips on Tour",
-    description: "A custom case with its own artwork, made for one piece and one story.",
+    description: "A case made for the Tulips on Tour medallion, with its own artwork.",
     images: proImages("tulips-on-tour", [
       at("The Tulips on Tour custom case"),
       at("The back of the case, with the BRT mark"),
@@ -1885,7 +1885,7 @@ export const BOXES: Box[] = ([
     images: proImages("dragon-ball-trunk", [
       at("The orange Dragon Ball trunk with its artwork"),
       at("The back of the trunk"),
-      at("The orange trunk open on the Dragon Ball pendant", "Opened"),
+      at("The orange trunk, open, with the Dragon Ball pendant inside", "Opened"),
       at("The trunk open, from another angle"),
     ]),
     pieceSlug: "kevin-schade-dragon-ball-pendant",
@@ -1898,7 +1898,7 @@ export const BOXES: Box[] = ([
     images: proImages("the-hand-cube", [
       at("The cube closed, its drawing in rose gold"),
       at("The cube from the side"),
-      at("The cube open on The Hand, lit from inside", "Opened"),
+      at("The cube opened, The Hand lit from inside", "Opened"),
       at("The cube folded into a display"),
     ]),
     pieceSlug: "the-hand",
@@ -1934,7 +1934,7 @@ export const BOXES: Box[] = ([
     // Its piece is not known yet; the player on its photograph is not named.
     slug: "photo-case",
     name: "Photo Case",
-    description: "A grey trunk in crocodile-textured leather, a photograph on its front and the BRT mark on its back. Inside, black suede and a tray with a round place.",
+    description: "A grey trunk in crocodile-textured leather, a photograph on its front and the BRT mark on its back. Inside, black suede and a tray with a round recess.",
     images: proImages("photo-case", [
       at("The trunk and its photograph"),
       at("Its other side, with the BRT mark"),
@@ -1950,7 +1950,7 @@ export const BOXES: Box[] = ([
     images: proImages("brt-coral-case", [
       at("The trunk closed, with the BRT mark"),
       at("The trunk from the side"),
-      at("The trunk open on its coral suede", "Opened"),
+      at("The trunk open, lined in coral suede", "Opened"),
       at("The trunk open, beside its round tray"),
     ]),
     pieceSlug: null,
@@ -1963,7 +1963,7 @@ export const BOXES: Box[] = ([
     images: proImages("trophy-trunk", [
       at("The trunk and its photograph"),
       at("Its other side, with the BRT mark"),
-      at("The trunk open on its black suede", "Opened"),
+      at("The trunk open, lined in black suede", "Opened"),
       at("The trunk open, from above"),
     ]),
     pieceSlug: null,
@@ -1990,7 +1990,7 @@ export const BOXES: Box[] = ([
   {
     slug: "butterfly-trunk",
     name: "Butterfly Trunk",
-    description: "A black trunk with rose gold corners, opened by Michy Batshuayi on his Butterfly chain.",
+    description: "A black trunk with rose gold corners, which Michy Batshuayi opened to find his Butterfly chain.",
     images: list(
       // Its real photos, open on the chain and its pendant (Yoni, 23/11/2026), the best first.
       extra("boxes/butterfly-trunk", "open-front", { ...at("The Butterfly trunk open, the chain and its pendant inside", "Opened"), onBlack: false }),
@@ -2020,11 +2020,11 @@ export const BOXES: Box[] = ([
     // profile of Malik Tillman (BOX_PEOPLE), not on the page of the trunks while it has no film of its opening.
     slug: "tillman-trunk",
     name: "Tillman Trunk",
-    description: "A trunk in grey python leather: on one face, his photograph and the letters USA; on the other, the BRT mark. Inside, black suede, the BRT mark in its lid and a round place held by straps.",
+    description: "A trunk in grey python leather: on one face, his photograph and the letters USA; on the other, the BRT mark. Inside, black suede, the BRT mark in its lid and a round recess fitted with straps.",
     images: list(
-      extra("boxes/tillman-trunk", "face", { ...at("The trunk and its photograph: USA"), onBlack: false }),
+      extra("boxes/tillman-trunk", "face", { ...at("The trunk and its photograph, with the letters USA"), onBlack: false }),
       extra("boxes/tillman-trunk", "brt", { ...at("Its other face in grey python leather, with the BRT mark"), onBlack: false }),
-      extra("boxes/tillman-trunk", "open", { ...at("The trunk open: black suede, the BRT mark in its lid, a round place held by straps", "Opened"), onBlack: false }),
+      extra("boxes/tillman-trunk", "open", { ...at("The trunk open: black suede, the BRT mark in its lid, a round recess fitted with straps", "Opened"), onBlack: false }),
       extra("boxes/tillman-trunk", "open-tray", { ...at("The trunk open, beside its tray"), onBlack: false }),
     ),
     pieceSlug: null,
@@ -2032,7 +2032,7 @@ export const BOXES: Box[] = ([
   {
     slug: "okafor-trunk",
     name: "Okafor Trunk",
-    description: "A trunk with a photograph set in its lid; inside, the tennis chains lie in their own fitted places.",
+    description: "A trunk with a photograph set in its lid; inside, each tennis chain lies in its own fitted recess.",
     images: list(still("boxes/okafor-trunk/01", at("The trunk with a photograph in its lid")), still("boxes/okafor-trunk/02", at("The tennis chains in the trunk", "Inside"))),
     pieceSlug: "noah-okafor-octagon-pendant",
   },

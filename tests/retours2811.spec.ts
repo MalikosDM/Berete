@@ -205,7 +205,7 @@ test("MT — NEXUS CROSS: its name, its words under it, its film, its words, its
   await expect(page.locator("#piece-title")).not.toContainText(/Infinity Chain/i);
   // Its name everywhere: the cards of The Creations.
   await page.goto("/creations");
-  await expect(page.locator("[data-piece-name]").filter({ hasText: /MT — NEXUS CROSS/i }).first()).toBeVisible();
+  await expect(page.locator("[data-piece-name]").filter({ hasText: /MT · NEXUS CROSS/i }).first()).toBeVisible();
 });
 
 test("the jersey of Noah Okafor: its new film plays from the piece; the FAM and the TM without their story photos", async ({ page }) => {
@@ -246,15 +246,16 @@ test("a composition that says almost nothing waits for its figures; the pieces a
   expect(shown.get(TILLMAN)).toContain("malik-tillman-tm-pendant");
 });
 
-test("every name of a piece in capitals; the long dash of the watches in the letters of the house", async ({ page }) => {
+test("every name of a piece in capitals; the name of the person on its own smaller line, never a long dash", async ({ page }) => {
   for (const slug of ["rose-iced-cuban-chain", "wide-rose-iced-cuban-chain", "the-safi-link", "marcus-thuram-skeleton-watch", "vfb-stuttgart-dfb-pokal-2025"]) {
     await open(page, slug);
     expect(await page.locator("#piece-title").evaluate((e) => getComputedStyle(e).textTransform), slug).toBe("uppercase");
   }
   await open(page, "marcus-thuram-skeleton-watch");
-  const dash = page.locator("#piece-title [data-title-dash]");
-  await expect(dash).toHaveText(" — ");
-  expect(await dash.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Cormorant/);
+  const lead = page.locator("#piece-title [data-title-lead]");
+  await expect(lead).toHaveText("Marcus Thuram");
+  await expect(page.locator("#piece-title [data-title-main]")).toHaveText(/Skeleton Watch/i);
+  expect(await page.locator("#piece-title").textContent()).not.toMatch(/[—–]/);
 });
 
 test("a profile: beside the portrait, who they are and the names of their pieces (no empty half)", async ({ page }, info) => {

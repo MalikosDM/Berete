@@ -1,7 +1,7 @@
 {
   "siteName": "Berete Jewellers",
   "language": "en",
-  "titleTemplate": "%s — Berete Jewellers",
+  "titleTemplate": "%s | Berete Jewellers",
   "description": "One-of-one high jewellery for those who define their own legacy: diamond pendants, chains, championship rings and watches, created in Dubai.",
   "image": "/media/share/brand.jpg",
   "imageWidth": 1200,
@@ -24,7 +24,7 @@
   },
   "pages": {
     "/": {
-      "title": "Berete Jewellers — The Art of Individuality, Dubai",
+      "title": "Berete Jewellers | The Art of Individuality, Dubai",
       "description": "One-of-one high jewellery for those who define their own legacy. Pendants, chains and championship rings created in Dubai. Made by us. Inspired by you."
     },
     "/creations": {
@@ -33,7 +33,7 @@
     },
     "/creations/pendants": {
       "title": "Pendants: Custom Diamond Pendants",
-      "description": "The pendants of Berete Jewellers: initials, emblems and celebrations sculpted in volume and set stone by stone for footballers and collectors, made in Dubai."
+      "description": "Initials, emblems and goal celebrations, sculpted in volume and set stone by stone. Diamond pendants by Berete Jewellers for footballers and collectors, made in Dubai."
     },
     "/creations/chains": {
       "title": "Chains: Custom Diamond Chains",
@@ -45,7 +45,7 @@
     },
     "/creations/watches": {
       "title": "Watches Set with Diamonds",
-      "description": "Watches set with diamonds from the case to the bracelet, worn by footballers: the watches of Berete Jewellers, Dubai."
+      "description": "Watches set with diamonds by Berete Jewellers in Dubai, from the case to the bracelet, and worn by footballers."
     },
     "/creations/pendants/jesus-pieces": {
       "title": "Jesus Pieces: Custom Diamond Jesus Pendants",
@@ -53,23 +53,23 @@
     },
     "/creations/pendants/celebration": {
       "title": "Celebration Pendants: Goal Celebrations in Diamonds",
-      "description": "The celebration pendants of Berete Jewellers: the goal celebrations of footballers sculpted in gold and diamonds, created in Dubai."
+      "description": "A footballer's goal celebration, sculpted in gold and diamonds. The celebration pendants of Berete Jewellers, created in Dubai."
     },
     "/creations/pendants/cross": {
       "title": "Cross Pendants in Diamonds",
-      "description": "The cross pendants of Berete Jewellers: crosses framed in baguettes or set stone by stone, created in Dubai."
+      "description": "Crosses framed in baguettes or set stone by stone, created in Dubai by Berete Jewellers."
     },
     "/creations/pendants/name": {
       "title": "Name and Initials Pendants",
-      "description": "The name pendants of Berete Jewellers: names and initials drawn in gold and set with diamonds, created in Dubai."
+      "description": "Names and initials drawn in gold and set with diamonds. Name pendants by Berete Jewellers, created in Dubai."
     },
     "/creations/pendants/letter": {
       "title": "Letter Pendants in Diamonds",
-      "description": "The letter pendants of Berete Jewellers: one letter sculpted and set with diamonds, created in Dubai."
+      "description": "A single letter, sculpted and set with diamonds by Berete Jewellers in Dubai."
     },
     "/creations/chains/signature": {
       "title": "Signature Chains: Safi Link and BRT Flowers",
-      "description": "The signature chains of Berete Jewellers, the Safi Link and BRT Flowers, drawn by the house and created in Dubai."
+      "description": "The Safi Link and BRT Flowers, the signature chains of Berete Jewellers, designed by the house and created in Dubai."
     },
     "/creations/chains/cuban": {
       "title": "Iced Cuban Chains",
@@ -77,7 +77,7 @@
     },
     "/creations/chains/infinity": {
       "title": "Infinity Chains",
-      "description": "The infinity chains of Berete Jewellers: links drawn in the shape of infinity, created in Dubai."
+      "description": "The infinity chains of Berete Jewellers, their links drawn in the shape of infinity and made in Dubai."
     },
     "/creations/bracelets": {
       "title": "Bracelets",
@@ -104,12 +104,12 @@
       "description": "Six chapters. One vision. From the private consultation to the final presentation, with every payment stage explained clearly from the start."
     },
     "/about": {
-      "title": "The House — Yoni Berete, Founder & Creative Director",
+      "title": "The House: Yoni Berete, Founder & Creative Director",
       "description": "An independent vision of contemporary high jewellery. The story of Yoni Berete, founder of Berete Jewellers: two worlds, one legacy, a singular vision."
     },
     "/press": {
       "title": "Press",
-      "description": "Berete Jewellers in the press: the championship rings of VfB Stuttgart and Inter Milan told by Goal.com Deutschland, the Stuttgarter Nachrichten and the Daily Mail."
+      "description": "Berete Jewellers in the press: the championship rings of VfB Stuttgart and Inter Milan, as covered by Goal.com Deutschland, the Stuttgarter Nachrichten and the Daily Mail."
     },
     "/contact": {
       "title": "Begin Your Creation",

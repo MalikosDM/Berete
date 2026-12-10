@@ -50,7 +50,7 @@ async function details(page: Page, key: string, photos: string[]) {
   await expect(shown).toHaveCount(blocks.length);
   for (const [i, [title, ...words]] of blocks.entries()) {
     const b = shown.nth(i);
-    expect(norm((await b.locator("h3").textContent()) ?? "")).toBe(norm(title!));
+    expect(norm((await b.locator("h3").textContent()) ?? "")).toBe(norm(title!).replace(/^(\d+) · /, "$1 "));
     expect(norm((await b.locator("[data-magazine-text] p").textContent()) ?? "")).toBe(norm(words.join("\n")));
     // Each beside the close-up that shows what it says (chosen photo by photo, src/data/magazine.ts).
     await expect(b.locator("[data-magazine-photo] img").first()).toHaveAttribute("src", new RegExp("/" + photos[i] + "[.]"));
@@ -107,7 +107,7 @@ test("the Inter ring: its name and every title of its sections in the first gold
 
 test("the AngeL Pendant: its name, its film and words, Every Angle, its composition, five details, Deniz Undav with it", async ({ page }) => {
   await open(page, ANGEL);
-  await expect(page.locator("#piece-title")).toHaveText("Deniz Undav — AngeL Pendant");
+  await expect(page.locator("#piece-title")).toHaveText("Deniz Undav AngeL Pendant");
   // « AngeL » keeps its capitals where the names are drawn in capitals.
   expect(await page.locator("#piece-title [data-own-case]").evaluate((e) => getComputedStyle(e).textTransform)).toBe("none");
   expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "circle", "atelier", "end"]);
@@ -134,13 +134,13 @@ test("the AngeL Pendant: its name, its film and words, Every Angle, its composit
   expect(body).not.toContain("cherub");
   // In French too, its capitals kept.
   await open(page, ANGEL, "fr");
-  await expect(page.locator("#piece-title")).toHaveText("Deniz Undav — Pendentif AngeL");
+  await expect(page.locator("#piece-title")).toHaveText("Deniz Undav Pendentif AngeL");
 });
 
 test("the AS Pendant: its universe, words, composition of the pendant and of its chain, three details, its tennis chain, the way to the Stuttgart ring", async ({ page }) => {
   await open(page, AS);
   await expect(page.locator(".universe")).toHaveAttribute("data-backdrop", "as-signature");
-  await expect(page.locator("#piece-title")).toHaveText("Angelo Stiller — AS Pendant");
+  await expect(page.locator("#piece-title")).toHaveText("Angelo Stiller AS Pendant");
   expect(await order(page)).toEqual(["opening", "film", "angles", "composition", "details", "chain", "as-victory", "circle", "atelier", "end"]);
   await vision(page, "as-vision");
   await composition(page, "as-composition");

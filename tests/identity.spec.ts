@@ -170,7 +170,7 @@ test("The House: Yoni Berete's story in chapters, his three quotes, the signatur
   await expect(page.locator("[data-house-chapter]")).toHaveCount(12);
   const quotes = page.locator("[data-house-quote]");
   await expect(quotes).toHaveCount(3);
-  for (const [i, label] of ["01 — The Identity", "02 — The Philosophy", "03 — The Journey"].entries()) {
+  for (const [i, label] of [/01\s+The Identity/, /02\s+The Philosophy/, /03\s+The Journey/].entries()) {
     await expect(quotes.nth(i)).toContainText(label);
     await expect(quotes.nth(i)).toContainText("Yoni Berete");
   }
@@ -188,7 +188,7 @@ test("The House: Yoni Berete's story in chapters, his three quotes, the signatur
   await page.waitForTimeout(800);
   const text = (await page.locator("[data-house]").textContent()) ?? "";
   for (const chapter of houseFr.chapters) {
-    expect(text).toContain(chapter.title);
+    expect(text).toContain(chapter.title.replace(" · ", " "));
     for (const paragraph of chapter.paragraphs) expect(text).toContain(paragraph);
   }
   for (const quote of houseFr.quotes) expect(text).toContain(quote.text);

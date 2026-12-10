@@ -1,3 +1,4 @@
+import { TitleLines } from "@/lib/pieceName";
 import { ATELIER_SCENE } from "@/components/AtelierHero";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
@@ -260,7 +261,7 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
               <span data-film-name>{filmName}</span>
             </p>
             <h2 id="atelier-room-title" className="title-caps tracking-[0.12em] mt-2 t-title leading-[1.1] break-words text-white lg:mt-4">
-              {title}
+              <TitleLines title={title} />
             </h2>
             {madeFor !== t.common.privateCollector ? <p className="mt-1 text-base text-bone lg:mt-3">{t.common.madeFor(madeFor, type)}</p> : null}
             {steps.length > 0 ? (
@@ -336,7 +337,7 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
               // The end of the film: its two ways on (27/11/2026): the page of its finished piece, the next making-of; "Watch again"
               // small under them. A film wider than tall (short on a phone): the two side by side, without the name.
               <div ref={endRef} data-atelier-end className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-black/85 px-4 py-4">
-                {wide ? null : <p className="title-caps mb-2 text-center t-lead tracking-[0.12em] text-white">{title}</p>}
+                {wide ? null : <p className="title-caps mb-2 text-center t-lead tracking-[0.12em] text-white"><TitleLines title={title} /></p>}
                 <div className={"flex w-full gap-3 " + (wide ? "max-w-md flex-row" : "max-w-xs flex-col")}>
                   {kind === "making" && atelier.reveal ? (
                     <button type="button" onClick={() => choose("reveal")} data-atelier-end-reveal className={endBtn + " border-rose-light/70 hover:bg-rose-light/10"}>
