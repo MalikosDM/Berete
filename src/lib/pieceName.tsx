@@ -73,7 +73,7 @@ export function Numbered({ title, className = "" }: { title: string; className?:
   if (!parts) return <>{title}</>;
   return (
     <>
-      <span data-title-number className={"mb-1.5 block text-[0.8em] tracking-[0.2em] text-rose-light " + className}>
+      <span data-title-number className={"mb-1.5 block text-[0.95em] tracking-[0.2em] text-rose-light [font-variant-numeric:lining-nums] " + className}>
         {parts[0]}
       </span>{" "}
       <span className="block">{parts[1]}</span>
