@@ -177,6 +177,23 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « des textes qui sonnent humain, plus un seul tiret long » (Yoni, 10/12) — état au 10/12/2026
+- [x] **Zéro tiret long** « — » / « – » visible (6 langues, base en ligne comprise) : nom d'une pièce « Personne · Pièce » (`NAME_SEP`,
+      `nameParts` de `src/lib/pieceName.tsx`), grand titre sur deux lignes (`TitleLines` : `data-title-lead` au-dessus, `data-title-main`),
+      intertitre numéroté « 01 · TITRE » rendu par `Numbered` (`data-title-number`, le numéro sur sa ligne) ; titre d'onglet
+      « … | Berete Jewellers » (`titleTemplate` de `seo.json`). Dans les tests, le texte d'un titre sur deux lignes se lit « Personne Pièce »
+      (« 01 TITRE » pour un intertitre). **Piège** : la traduction d'un texte du catalogue a pour clé le texte anglais exact
+      (`src/i18n/content/<langue>.ts`) : changer l'anglais = changer la clé dans les 5 langues (`.local/scripts/appliquer-1012.py` le fait
+      pour une liste ancien → nouveau, dans le code, les fichiers générés, les scripts et les tests).
+- [x] **147 de nos textes réécrits** (ton d'une maison de joaillerie, rien d'inventé) et retraduits : `docs/textes-reecrits-1012.md`.
+      Textes de Yoni : seuls les tirets retirés ; 135 propositions pour ses phrases qui sonnent « IA », rien changé sur le site :
+      `docs/propositions-textes-yoni-1012.md`.
+- Vérifié en ligne (pass de test) : `tests/tirets1012.spec.ts` (sitemap + /vip, 630 pages, ordinateur et iPhone, la porte) : avant 11 576
+      tirets, après 0 ; compte par page `docs/tirets-1012-compte.md` (`.local/scripts/compte-tirets-1012.py`). Captures
+      `~/Downloads/_verif-1012-textes/{avant,apres}/` (`.local/scripts/shots-1012-textes.mjs`). Registre : TXT-01 à TXT-04.
+- [ ] Yoni : choisir parmi les propositions pour ses phrases ; dire s'il veut garder « like a parcel you track » (The Bespoke Journey,
+      retiré : absent de ses textes écrits).
+
 ## Passe « accueil : l'ouverture plus sombre et nette, une section sur deux en plein écran » (demande de Malik, 09/12) — état au 09/12/2026
 - [x] **Ouverture (le musée) plus sombre** : la salle assombrie dans le décor lui-même (`darken()` de `scripts/musee-compose.py`, courbe de
       luminosité `DARK_K`, `DARK_LO`, `DARK_HI`, versions A et B, l'écrin de B posé après), plus le dégradé `.musee-dim` sous les socles ;

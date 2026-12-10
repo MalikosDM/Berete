@@ -1176,3 +1176,31 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
 - Vérifié en ligne (pass de test) : `tests/accueil0912.spec.ts` (ordinateur 1440, Retina 1920, iPhone), `grands-ecrans0912` (décors), le
   contrôle des images cassées sur l'accueil et /process ; captures `~/Downloads/_verif-0912-accueil/{avant,apres}/` (1440, 1920 Retina, 2560,
   iPad, iPhone), `.local/scripts/shots-0912-accueil.mjs`, `.local/scripts/planche-0912-accueil.py`
+
+## Retour de Yoni du 10/12 : des textes qui sonnent humain, et plus un seul tiret long
+
+- **TXT-01** — plus aucun tiret long « — » ni « – » sur le site — **FAIT** (10/12) — dans les 6 langues, partout où un visiteur lit :
+  textes, titres, noms des pièces, légendes, boutons, menus, pied de page, textes des images, titres d'onglet, balises Google et de
+  partage, messages WhatsApp, espace client, devis et reçus ; le contenu de la base en ligne aussi (0 tiret). Les traits d'union des mots
+  composés restent. Compté en ligne avec le pass de test (`tests/tirets1012.spec.ts`, toutes les pages jusqu'en bas) : **avant 11 576
+  tirets sur 630 pages, après 0** (ordinateur et iPhone). Le compte page par page : `docs/tirets-1012-compte.md`
+- **TXT-02** — les noms des pièces sans tiret — **FAIT** (10/12) — sur une ligne « Losene Keita · Black Panther » (cartes, menus, onglet,
+  aperçu de lien) ; dans le grand titre d'une pièce, la personne en petit au-dessus (« LOSENE KEITA » puis « BLACK PANTHER », « N°14 »
+  puis « ASTRALIS », « SKP » puis « THE BUTTERFLY EFFECT ») ; les intertitres numérotés ont leur numéro sur une petite ligne au-dessus
+  (« 01 » puis « THE SCULPTURAL LINK »). Adresses inchangées. Captures `~/Downloads/_verif-1012-textes/{avant,apres}/` (accueil,
+  Losene Keita · Black Panther, The Safi Link, l'Atelier, The House ; 1440 et iPhone)
+- **TXT-03** — nos textes réécrits dans le ton d'une vraie maison de joaillerie — **FAIT** (10/12) — 147 textes écrits par nous (pas par
+  Yoni) : phrases courtes, faits, ton calme, sans tournures « d'IA » (« raconte une histoire », slogans, deux-points avant une révélation,
+  « pas X mais Y »…), rien d'inventé ; retraduits en français, espagnol, allemand, néerlandais et arabe par des rédacteurs « natifs »
+  (ponctuation arabe juste). Avant / après : `docs/textes-reecrits-1012.md`
+- **TXT-04** — les textes de Yoni — **FAIT** (10/12) — ses mots gardés, seuls les tirets retirés (une virgule, un point ou une parenthèse) ;
+  135 de ses phrases qui sonnent « IA » ont une proposition plus naturelle, **rien changé sur le site** : `docs/propositions-textes-yoni-1012.md`
+  — **ATTEND YONI** (choisir les propositions qu'il veut)
+- Au passage : dans les traductions, une pierre de couleur n'est plus nommée là où l'anglais dit sa couleur (« La Main… qui tient une
+  pierre rouge ») ; l'allemand disait encore « Roségold-Ton » (ton or rose) à 21 endroits : « Roségold ». La ligne « Aquamarine » de la
+  composition de N°14 reste (chiffres de Yoni).
+- Vérifié en ligne (pass de test) : `tirets1012` 25 contrôles sur ordinateur, 24 sur iPhone (toutes les pages, 6 langues, la porte du
+  site en construction) ; la base en ligne (catalogue, textes de l'accueil, mannequins, The Safi Link) 0 tiret. Tests mis à jour pour les
+  titres sur deux lignes (`contenus2711`, `retours2711b`, `retours2811`, `identity`, `site`, `languages`, `universes`, `whatsapp`, `yoni2311`,
+  `accueil2811`). Trois vieux contrôles de `site.spec` (le lien du making-of du maillot, l'écrin de SKP, « Créé pour » du FAM) échouent
+  depuis les règles du 07/12, sans lien avec ce passage.
