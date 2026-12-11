@@ -36,6 +36,9 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   plein écran (fond IA, sinon composition), police du titre, entrée cinématique (une seule fois par visite), effets au
   scroll, filigrane. Ses couleurs vivent seulement dans le fond, le titre et les effets, toujours sombres derrière les
   textes (contraste AA) ; boutons et liens restent en or rose. L'univers Inter a un **fond bleu nuit** (stade de nuit).
+  **Depuis le 10/12/2026 (Yoni)** : tout bouton d'action est **plein** (dégradé or rose, mots foncés : `btn-primary` ; `btn-secondary` en
+  or rose profond, mots blancs ; « Enter the World » des cartes : `.card-enter`), et **WhatsApp est en vert WhatsApp #25D366** partout
+  (boutons, icône du haut `data-wa-header`, barre du téléphone `data-wa-button`) : seule couleur hors or rose admise dans l'interface.
 - Lisibilité mobile : texte ≥ 16 px, contrastes AA, boutons ≥ 48 px.
 - **Jamais de tiret long — ni – dans un texte visible ; écrire comme une vraie maison de joaillerie, sans tics d'IA.** (Yoni, 10/12/2026.)
   Le nom d'une pièce s'écrit « Personne · Pièce » sur une ligne (cartes, menus, onglet, partage) ; dans un grand titre, la personne
@@ -176,6 +179,45 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [ ] Yoni : fichiers 3D des pièces (.3dm de préférence), d'abord la bague Inter (ses 9 détails attendent leurs points) ;
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
+
+## Passe « retours de Yoni du 10/12 (deux appels) et brief Keita « Y copie 29 » » — état au 11/12/2026
+- [x] **Accueil en magazine** (`src/pages/Home.tsx`, `src/components/HomeFeature.tsx`, `HomeWorld.tsx` `layout="side"`,
+      `src/styles/home-1112.css`) : musée → la maison (« We don't begin… », le Butterfly en 3 temps) → Butterfly dans son univers (plein,
+      `#home-butterfly`) → The Safi Link (logo, photo p07 de face, `SAFE_LINK_HOME_FILE`) → Genki Dama dans son univers (plein, `#home-genki`)
+      → créations (une rangée de 6, `wrap-wide`) → les deux bagues (plein, inchangées) → Press → The House (plein). The Mechanism retiré
+      (`src/components/HouseMechanism.tsx`, montré dans l'Atelier). **Bustes** : la base à la largeur du haut de leur pilier
+      (`node scripts/scene-media.mjs --only=seats` écrit `seat` / `seatB` de chaque socle, A et B), le centre 12 % plus grand (`CENTRE_K`).
+- [x] **Boutons pleins et WhatsApp vert** (voir les règles de couleur) ; menu : The Berete Circle entre The Bespoke Journey et The House.
+- [x] **Atelier** (`AtelierHero.tsx`, `src/styles/atelier-1112.css`) : 5 portes (image + titre, `data-atelier-door`), chapitre plein écran,
+      « Back to the Atelier » (`data-atelier-back`). Engineering (`Mechanisms.tsx`) : 01 la sphère qui tourne (titre néon, `data-u-neon`),
+      02 le dessus qui se soulève (VfB p13, Inter p05), puis The Mechanism (`data-atelier-mechanism`). Making-of : le film du maillot
+      d'Okafor (`YONI_MEDIA.okaforMakingOf`, aussi sur sa page : `OWN_MAKING_OF` de `PiecePage.tsx`).
+- [x] **Pages des pièces** (`PiecePage.tsx`, `src/styles/piece-1112.css`, `RatioRows.tsx`) : texte au milieu à gauche, plus grand
+      (`data-piece-intro`) ; « Back to All Creations » en haut et en bas (`common.backToCreations`, 6 langues) ; seulement la flèche suivante
+      (`PieceNav`) ; « Watch the Making-of » seulement en bas, le film joue sur la page et se ferme sur la pièce ; chaque photo dans un cadre
+      à sa forme (`.ratio-frame`, jamais recadrée, plus de bandes noires) ; Composition compacte vers la fin (`data-composition-band`,
+      sauf Keita : 4e, « Y copie 29 »). Noms « Personne · Pièce » insécables avant le point (`keepDot`).
+- [x] **MacBook** (cause trouvée) : `html` était à 93,75 % de la taille du navigateur (Chrome « Grand » ou Safari agrandissaient tout) et le
+      site grandissait dès 1 920 px (MacBook 16 pouces « Plus d'espace » = 2 056 px). Maintenant 15 px fixes sur ordinateur, agrandissement
+      seulement au-delà de 2 056 px (`src/index.css`, `@layer base`).
+- [x] **Univers et pièces** : Dragon Ball revient à son univers du 20/11 (`genkidama-origine`, sphère bleue sous le menu, titre néon,
+      pendentif +39 %, `src/styles/universe-1112.css`) ; Tulips (`p22`, `tulips-face-detoure.png`) et Keita (`p10`, `keita-face-detoure.png`)
+      de face ; VfB `p13` refait depuis la photo HD de Press ; Inter sans p64, p65, p66, p69 (`INTER_WHITE_GLOVES`) ; Michy p48 et p41
+      seulement (`CIRCLE_MORE`, profil) ; Keita : film de la remise (`YONI_MEDIA.keitaHandover`, au clic, avec le son).
+- [x] **Écrins** (`src/pages/Boxes.tsx`, sorti d'`Atelier.tsx`) : malle Dragon Ball refaite entière (`trunk-media.mjs`), Tulips en rectangle
+      propre, puis les écrins qui ne s'ouvrent pas (`data-still-trunks` : Signature, Photo Case, Trophy, Campione, Keita, Tillman, et une
+      malle au portrait `portrait-trunk` des photos WhatsApp du 23/11, **montrée sans nom** : `UNNAMED`). `scripts/atelier-1112-media.mjs`.
+- [x] **The Bespoke Journey** (`src/pages/Process.tsx`) : grand titre ; zone du film d'une langue (`data-journey-zone="film"`), sinon les 6
+      étapes ; les textes mot pour mot dans une FAQ dépliable (`data-journey-faq`) ; Begin plein. **Déposer un film** :
+      `.local/journey-films/<en|fr|es|de|nl|ar>.mp4`, puis `npm run journey-film` (`src/data/journey-films.generated.json`).
+- Vérifié en ligne (pass de test) : `tests/yoni1012.spec.ts` réussi sur ordinateur (1440, et 1280, 1512, 1728, 2056, 1920, 2560 dans le
+      test), Safari (WebKit 1280, 1512, 1728) et iPhone. Captures `~/Downloads/_verif-1112-yoni/{avant,apres,planches}/` (18 pages, 8 tailles ;
+      `.local/scripts/shots-1112-yoni.mjs`, `.local/scripts/planche-1112-yoni.py`). Registre : ACC-28 à 32, NAV-03, ATE-23 à 27, BTN-01 à 03,
+      GEN-22 à 28, GKD-21, TUL-01, VFB-06, INT-17, SKP-06, KEI-08 à 10, TRK-05 à 07, JOU-01, JOU-02.
+- Anciens tests à mettre à jour (ils vérifient l'ancienne mise en page) : `accueil0912`, `taille0812`, `accueil2811`, `atelier0812`, ceux qui
+      attendent `data-crown` ou Tulips p21, le VfB de `cutouts2711`.
+- [ ] Yoni : le nom et la pièce de la malle au portrait ; noms, textes et films des écrins qui ne s'ouvrent pas ; les films de The Bespoke
+      Journey (un par langue) ; confirmer les moments de l'Inter ; droits Dragon Ball ; plus tard sa photo de profil et celle de Thuram.
 
 ## Passe « des textes qui sonnent humain, plus un seul tiret long » (Yoni, 10/12) — état au 10/12/2026
 - [x] **Zéro tiret long** « — » / « – » visible (6 langues, base en ligne comprise) : nom d'une pièce « Personne · Pièce » (`NAME_SEP`,

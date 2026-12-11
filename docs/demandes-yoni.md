@@ -1204,3 +1204,74 @@ Vérifié **en ligne** (commits e0efd24 et 74bf3ee, pass de test) : `tests/soir0
   titres sur deux lignes (`contenus2711`, `retours2711b`, `retours2811`, `identity`, `site`, `languages`, `universes`, `whatsapp`, `yoni2311`,
   `accueil2811`). Trois vieux contrôles de `site.spec` (le lien du making-of du maillot, l'écrin de SKP, « Créé pour » du FAM) échouent
   depuis les règles du 07/12, sans lien avec ce passage.
+
+## Retours de Yoni du 10/12 (deux appels vidéo, écrans partagés lus image par image) et brief de Losene Keita (« Y copie 29 »)
+
+Source : le prompt de Malik du 11/12 et les images des deux appels (`.local/fathom-1012/`). Vérifié **en ligne** (pass de test) avec
+`tests/yoni1012.spec.ts` : ordinateur 1440 (puis 1280, 1512, 1728, 2056, 1920, 2560 dans le test), Safari / WebKit 1280, 1512, 1728,
+iPhone : tout réussi. Captures avant / après : `~/Downloads/_verif-1112-yoni/{avant,apres}/` (18 pages × 1280, 1440, MacBook 1512,
+MacBook 1728 Safari, 1920, 2560, iPad, iPhone), planches `planches/<page>.jpg` (`.local/scripts/shots-1112-yoni.mjs`,
+`.local/scripts/planche-1112-yoni.py`).
+
+- **ACC-28** — bustes plus grands et plus proches, la base de chaque buste à la largeur du haut de son pilier, celui du milieu le plus
+  grand, rien qui déborde — **FAIT** (11/12) — `node scripts/scene-media.mjs --only=seats` mesure le haut de chaque pilier (versions A et B) ;
+  le buste central (The Safi Link) 12 % plus grand
+- **ACC-29** — « EXPLORE THE CREATIONS » en bouton plein — **FAIT** (11/12)
+- **ACC-30** — l'accueil en magazine : de vraies pages d'univers en couleur, gauche puis droite, en gardant l'alternance pleine / fond
+  logo BRT — **FAIT** (11/12) — le musée, la maison (« We don't begin… » gardé, le Butterfly en trois temps), le Butterfly dans son univers
+  (pleine), The Safi Link (logo), le Genki Dama dans son univers d'origine (pleine), les créations (une rangée de 6, plus large), les deux
+  bagues côte à côte (pleine, inchangées), Press, The House (pleine)
+- **ACC-31** — The Safi Link sur sa photo la plus de face (p06 ou p07) — **FAIT** (11/12) — p07 (p06 est de trois quarts), entière
+- **ACC-32** — « The Mechanism » retiré de l'accueil, mis dans l'Atelier — **FAIT** (11/12)
+- **NAV-03** — The Berete Circle entre The Bespoke Journey et The House — **FAIT** (11/12) — menu et pied de page (l'accueil n'a pas de
+  section du Cercle)
+- **ATE-23** — l'entrée de l'Atelier en 5 vraies portes (image + titre), on entre d'un clic, on ressort d'un geste (« Back to the Atelier »),
+  simple sur téléphone — **FAIT** (11/12)
+- **ATE-24** — Engineering 01 « The Spirit Bomb that rotates » : la même sphère qui tourne que l'accueil (sans la main), titre au néon
+  bleu de son univers — **FAIT** (11/12)
+- **ATE-25** — Engineering 02 « The Top Lifts Off » : le mécanisme (Stuttgart p13, Inter p05), titres des cartes dans la police de leur
+  univers — **FAIT** (11/12)
+- **ATE-26** — « The Mechanism » ajoutée telle quelle dans l'Atelier — **FAIT** (11/12) — chapitre Engineering
+- **ATE-27** — le making-of du pendentif maillot d'Okafor dans « Every Piece, its Making-of » et sur sa page — **FAIT** (11/12) — film
+  réencodé en H.264 (ordinateur et téléphone), image d'attente tirée du film
+- **BTN-01** — tous les boutons d'action pleins (Begin Your Creation, Explore the Creations, Enter the World, See More) — **FAIT** (11/12) —
+  or rose plein, mots foncés ; « Enter the World » des cartes aussi
+- **BTN-02** — WhatsApp en vert WhatsApp partout, l'icône en haut à droite comprise — **FAIT** (11/12) — #25D366
+- **BTN-03** — sur téléphone, Begin Your Creation plein dans la barre du bas — **FAIT** (11/12)
+- **GEN-22** — pages des pièces : le bloc de texte au milieu à gauche, beaucoup plus grand, boutons pleins, même place partout — **FAIT** (11/12)
+- **GEN-23** — plus les petits points de navigation, seulement la flèche de droite — **FAIT** (11/12)
+- **GEN-24** — bouton « Back to All Creations » (6 langues) — **FAIT** (11/12) — en haut du texte et en bas de chaque pièce
+- **GEN-25** — « Watch the Making-of » seulement en bas ; fermer le film ramène sur la pièce — **FAIT** (11/12)
+- **GEN-26** — galeries sans bandes noires, rien de zoomé ni recadré — **FAIT** (11/12) — chaque photo dans un cadre à sa forme, les photos
+  d'une rangée à la même hauteur ; un gros plan jamais plus haut que deux tiers de l'écran
+- **GEN-27** — « Composition & Craftsmanship » compacte, même format partout, vers la fin, les diamants l'un sous l'autre — **FAIT** (11/12) —
+  sauf Losene Keita, où « Y copie 29 » la met en 4e
+- **GEN-28** — MacBook : chez Yoni images et textes énormes, Composition du Butterfly décalée — **FAIT** (11/12) — deux causes : la taille du
+  texte suivait le réglage du navigateur (Chrome « Grand », Safari), et le site grandissait dès 1 920 px (un MacBook 16 pouces en « Plus
+  d'espace » fait 2 056 px). Texte fixé à 15 px sur ordinateur, agrandissement seulement au-delà de 2 056 px ; zoom de la page (⌘ +) intact.
+  Contrôlé en ligne à 1 512, 1 728 et 2 056 px, Chrome et Safari
+- **GKD-21** — Dragon Ball : l'univers d'avant la version jaune (grande sphère bleue en haut, éclairs, particules), le pendentif beaucoup plus
+  grand, le titre en néon bleu, pareil sur téléphone — **FAIT** (11/12) — retrouvé dans l'historique (version du 20/11), pendentif +39 %
+- **TUL-01** — Tulips : l'ouverture vue de face (moulins et texte gardés) — **FAIT** (11/12) — `tulips-face-detoure.png`
+- **VFB-06** — VfB : la bague floue remplacée par la même image que la page Press, entière — **FAIT** (11/12)
+- **INT-17** — Inter : p64, p65, p66, p69 retirées (galeries et moments) ; la photo de Marcus Thuram inchangée — **FAIT** (11/12) — les
+  moments du bas restent Yoni et les joueurs — **ATTEND YONI** (confirmer)
+- **SKP-06** — Michy Batshuayi : seulement p48 et p41 (section « Created exclusively for » et son profil) — **FAIT** (11/12)
+- **KEI-08** — Losene Keita : la vidéo de la remise dans « From Creation to Celebration » (lecture au clic, avec le son, image d'attente de
+  la remise), plus de bandes noires — **FAIT** (11/12)
+- **KEI-09** — Losene Keita : l'ouverture = `keita-face-detoure.png` entière et centrée, univers inchangé — **FAIT** (11/12)
+- **KEI-10** — « Y copie 29 » relu, structure finale : ouverture, Vision, Every Angle, Composition, The Art of Detail 01 à 06, Beyond the
+  Creation, The Berete Circle, The Making of a Masterpiece (ses vraies étapes : les pièces avant assemblage, l'assemblage), From Creation
+  to Celebration — **FAIT** (11/12) — contrôlé en ligne
+- **TRK-05** — la malle Dragon Ball coupée en bas (aussi à l'ouverture) — **FAIT** (11/12) — images et films refaits, la malle entière
+- **TRK-06** — Tulips : la zone vidéo en rectangle propre — **FAIT** (11/12)
+- **TRK-07** — toutes les photos d'écrins de Yoni pas encore sur la page, après ceux qui s'ouvrent, titre et texte seulement s'il en a
+  donné — **FAIT** (11/12) — ajoutés : Écrin Signature, Photo Case, Trophy Trunk, Campione, l'écrin de Keita (son texte), celui de Malik
+  Tillman, et une malle noire au portrait de ses photos WhatsApp du 23/11 (montrée **sans nom**) — **ATTEND YONI** (nom et pièce de cette
+  malle ; les films des écrins qui ne s'ouvrent pas)
+- **JOU-01** — The Bespoke Journey : grand titre, grande zone vidéo en haut (une vidéo par langue, voix off), en attendant les 6 étapes en
+  images avec un titre court — **FAIT** (11/12) — déposer `.local/journey-films/<langue>.mp4` (en, fr, es, de, nl, ar) puis
+  `npm run journey-film` : la page montre le film de sa langue — **ATTEND YONI** (les films)
+- **JOU-02** — les textes actuels mot pour mot dans une FAQ dépliable en bas, Begin Your Creation plein — **FAIT** (11/12) —
+  `/process#private-atelier` ouvre sa question
+- Pas fait, comme demandé : l'espace client VIP, la photo de profil de Yoni, la photo de Marcus Thuram de l'Inter.

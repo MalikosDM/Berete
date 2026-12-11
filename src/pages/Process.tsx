@@ -104,7 +104,7 @@ function JourneyZone({ steps }: { steps: ReturnType<typeof stepsOf> }) {
       <div className="wrap-wide">
         {film ? (
           <div data-journey-film className="mx-auto w-full max-w-[min(100%,calc((100svh-12rem)*1.7778))]">
-            <FilmFrame film={film} label={t.process.journeyFilm} manual tall="min(78svh, 56rem)" className="mx-auto" />
+            <FilmFrame film={film} label={t.process.journeyFilm} manual tall="min(78svh, 56rem" className="mx-auto" />
           </div>
         ) : (
           <ol data-timeline-list className="grid grid-cols-2 gap-x-4 gap-y-10 border-y border-white/10 py-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-5 lg:py-12 xl:gap-x-8">
