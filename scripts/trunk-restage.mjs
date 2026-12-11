@@ -21,7 +21,9 @@ const DATA = join(ROOT, "src", "data", "trunks.generated.json");
 const KEEP = join(ROOT, ".local", "trunks-prestaged");
 const TOOL = join(ROOT, ".local", "bin", "cutout-mask");
 const REFERENCE = "butterfly-trunk";
-const BOXES = ["dragon-ball-trunk", "the-hand-cube"];
+// (10/12/2026, Yoni: the Dragon Ball Trunk was cut at the bottom by this restaging; it is now made whole from its originals
+// by scripts/trunk-media.mjs, with its own frame, and is no longer restaged here.)
+const BOXES = ["the-hand-cube"];
 const WIDTHS = [720, 1080, 1440];
 const only = (process.argv.find((a) => a.startsWith("--only=")) ?? "").slice(7).split(",").filter(Boolean);
 

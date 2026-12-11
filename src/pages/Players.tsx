@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import ContactBlock from "@/components/ContactBlock";
 import { MediaView } from "@/components/Media";
+import { ratioRows, ratioStyle, rowsStyle } from "@/components/RatioRows";
+import { fileBase } from "@/data/pageMedia";
 import PieceThumb from "@/components/PieceThumb";
 import PageIntro from "@/components/PageIntro";
 import PlayerWall, { PlayerPortrait } from "@/components/PlayerWall";
@@ -14,14 +16,20 @@ import { defaultCatalogue } from "@/data/catalogue";
 import { boxesOf, findPerson, instagramOf, leftTheCircle, mediaOfPiece, membersOf, personHref, photosOf, pieceVisualFor, piecesOf, storiesOf } from "@/data/relations";
 import { BOX_PEOPLE } from "@/data/pieces";
 import BoxSection from "@/components/BoxSection";
-import type { PersonKind } from "@/data/types";
+import type { MediaItem, PersonKind } from "@/data/types";
 import { Link, Navigate, useI18n, useMadeFor } from "@/i18n";
 import { CardLine, EnterWorld } from "@/components/PieceGrid";
 import { useCatalogue } from "@/lib/catalogue";
 import NotFound from "@/pages/NotFound";
-import { KeepCase } from "@/lib/pieceName";
+import { KeepCase, keepDot } from "@/lib/pieceName";
 
 const GROUPS: PersonKind[] = ["player", "club", "personality"];
+
+/** The photos of a profile chosen by Yoni, by the folder and the files of their piece (10/12/2026, his call: of Michy Batshuayi
+ *  only p48, where he speaks, his hands open, and p41, his arms crossed, as in « Created exclusively for » of SKP). */
+const PROFILE_PHOTOS: Record<string, { folder: string; files: string[] }> = {
+  "michy-batshuayi": { folder: "michy-batshuayi-butterfly-chain", files: ["p48", "p41"] },
+};
 
 export default function Players() {
   const { t } = useI18n();
@@ -81,7 +89,13 @@ export function PlayerPage() {
   const stories = storiesOf(cat, person.slug);
   const pieces = piecesOf(cat, person.slug);
   const members = membersOf(cat, person);
-  const photos = photosOf(cat, person);
+  const chosen = PROFILE_PHOTOS[person.slug];
+  const all = chosen ? [...cat.pieces, ...defaultCatalogue.pieces].flatMap((p) => [p.cover, ...p.gallery]) : [];
+  const photos: MediaItem[] = chosen
+    ? chosen.files.map((f) => all.find((m) => m.src.includes("/" + chosen.folder + "/") && fileBase(m.src) === f)).filter((m): m is MediaItem => Boolean(m))
+    : photosOf(cat, person);
+  // (10/12/2026, Yoni: no black bands, nothing cropped) Each photo in its own shape, the photos of a row the same height.
+  const photoCells = ratioRows(photos, 2, 3, 74);
   const boxes = boxesOf(cat, person.slug, BOX_PEOPLE);
   const kindLabel = person.kind === "club" ? t.players.club : person.kind === "personality" ? t.players.personality : person.club;
   const instagram = instagramOf(person);
@@ -166,7 +180,7 @@ export function PlayerPage() {
                         </span>
                       )}
                     </span>
-                    <span data-piece-name className="title-caps mt-3 block text-base tracking-[0.08em] break-words text-white [text-wrap:balance] group-hover:text-rose-light lg:text-[1.0625rem]"><KeepCase title={p.title} /></span>
+                    <span data-piece-name className="title-caps mt-3 block text-base tracking-[0.08em] break-words text-white [text-wrap:balance] group-hover:text-rose-light lg:text-[1.0625rem]"><KeepCase title={p.title}>{keepDot}</KeepCase></span>
                     <CardLine piece={p} who={madeFor(cat, p)} />
                     <span data-enter-world data-cta className="card-enter group-hover:text-rose-light">
                       <EnterWorld text={t.common.enterWorld} />
@@ -186,10 +200,12 @@ export function PlayerPage() {
         <section aria-labelledby="player-photos" data-player-moments className="wrap pb-20 lg:pb-28">
           <h2 id="player-photos" className="title-caps tracking-[0.12em] t-title ">{t.players.photos}</h2>
           {photos.length > 0 ? (
-            <ul data-player-photos className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            <ul data-player-photos style={rowsStyle(2, 3)} className="ratio-rows mt-10 [--rg:0.75rem] sm:[--rg:1.5rem]">
               {photos.map((m, i) => (
-                <li key={m.src} className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-ink-soft">
-                  <MediaView item={m} alt={t.players.photoNamed[m.src.match(/\/media\/extra\/players\/[^/]+\/([a-z-]+)\./)?.[1] ?? ""] ?? t.players.photo(person.name, i + 1)} fit="cover" fade sizes="(max-width: 1023px) 50vw, 33vw" />
+                <li key={m.src} style={photoCells[i]!.style}>
+                  <span style={ratioStyle(m)} className="ratio-frame relative block overflow-hidden border border-white/10 bg-ink-soft">
+                    <MediaView item={m} alt={t.players.photoNamed[m.src.match(/\/media\/extra\/players\/[^/]+\/([a-z-]+)\./)?.[1] ?? ""] ?? m.alt ?? t.players.photo(person.name, i + 1)} fit={m.width && m.height ? "contain" : "cover"} fade sizes={photoCells[i]!.sizes} />
+                  </span>
                 </li>
               ))}
             </ul>

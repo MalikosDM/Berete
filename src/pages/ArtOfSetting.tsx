@@ -5,7 +5,7 @@ import PieceThumb from "@/components/PieceThumb";
 import Reveal from "@/components/Reveal";
 import { ALL_SETTINGS, ART_OF_SETTING_TITLE, CREATIONS_FEATURING, EXPLORE_CREATION, SELECT_SETTING, SETTINGS, creationsFeaturing, macroOf, settingBySlug, settingHref, type Setting } from "@/data/artOfSetting";
 import { defaultCatalogue } from "@/data/catalogue";
-import { KeepCase } from "@/lib/pieceName";
+import { KeepCase, keepDot } from "@/lib/pieceName";
 import { Link, Navigate, useContentText, useI18n } from "@/i18n";
 import { useCatalogue, useRawCatalogue } from "@/lib/catalogue";
 
@@ -108,7 +108,7 @@ export default function ArtOfSettingPage() {
                     <PieceThumb piece={p} sizes="(max-width: 1023px) 46vw, 18rem" />
                   </span>
                   <span className="title-caps mt-4 block text-[1.0625rem] leading-snug tracking-[0.08em] break-words text-white transition-colors group-hover:text-rose-light">
-                    <KeepCase title={p.title} />
+                    <KeepCase title={p.title}>{keepDot}</KeepCase>
                   </span>
                   <span className="btn-secondary mt-2 text-rose-light group-hover:text-white">
                     {tc(EXPLORE_CREATION)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />

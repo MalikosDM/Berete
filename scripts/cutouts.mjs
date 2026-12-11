@@ -151,8 +151,25 @@ const VIEWS = {
   // its height: from 33 %, the black of the background under the overhanging stars stayed stuck to its side). The polished
   // outside of the band mirrors the black studio: that black is metal, kept. The other photos (p17, p16, p14, p11, p06) leave the ring on the
   // right: not used.
+  // p13 redone on 10/12/2026 (Yoni: « la bague de l'ouverture est floue »): the same photo as its cover and the Press page, the
+  // whole jewel now (the ring open on its cup and its crowned top in front of it), no longer the top alone enlarged in the opening.
+  // From the HD original (2160 x 3240): the jewel about 2000 px wide there, so its 1600 px file is a reduction (sharp at 2560 and on
+  // a Retina screen). The ring behind is out of focus in the photo itself (its depth of field) and its shank in the shadow is as
+  // dark as the studio: macOS and the light alone tore it (holes, ragged pieces), so its body is solid (a rough polygon inside its
+  // outline, its edges still drawn by the light), and its shank, which goes on out of the right of the photo into the dark, melts
+  // there over the last tenth of its length (fadeAt, keepEdge: a dark blurred end, no straight cut on the universe).
   "vfb-stuttgart-dfb-pokal-2025": [
-    { id: "p13", kind: "face", from: "hd:29/p13", level: 0.12 },
+    {
+      id: "p13",
+      kind: "face",
+      from: "hd:29/p13",
+      whole: true,
+      solo: true,
+      holes: 0.05,
+      solid: [[[0.14, 0.22], [0.2, 0.13], [0.3, 0.105], [0.45, 0.115], [0.56, 0.13], [0.66, 0.155], [0.8, 0.2], [0.9, 0.235], [0.96, 0.27], [1, 0.3], [1, 0.43], [0.95, 0.46], [0.88, 0.45], [0.78, 0.47], [0.68, 0.5], [0.6, 0.47], [0.45, 0.45], [0.3, 0.45], [0.18, 0.42], [0.14, 0.33]]],
+      keepEdge: ["right"],
+      fadeAt: [[1, 0.24, 0.09], [1, 0.265, 0.09], [1, 0.29, 0.09], [1, 0.315, 0.09], [1, 0.34, 0.09], [1, 0.365, 0.09], [1, 0.39, 0.09], [1, 0.415, 0.09], [1, 0.44, 0.09], [1, 0.465, 0.09], [1, 0.49, 0.09]],
+    },
     { id: "p12", kind: "profile", from: "hd:29/p12", ring: true, solo: true, fill: 0.42 },
     { id: "p18", kind: "profile", from: "hd:29/p18", ring: true, solo: true, fill: 0.42 },
   ],
@@ -254,8 +271,11 @@ const VIEWS = {
     { id: "p07", kind: "face", from: "hd:12/p7", solo: true },
     { id: "p04", kind: "detail", from: "hd:12/p4" },
   ],
+  // 10/12/2026 (Yoni): the medallion opens face on, no longer from three quarters (p21, no longer listed: its files go). Its front
+  // view p22 cut out cleanly by hand from the HD photo (.local/corrections-1012/tulips-face/, 2700 x 4050, never in Git), kept as
+  // it is ("cut:"). Two views: the page shows the front alone (src/data/showcase.ts), its back stays in the admin.
   "tulips-on-tour-medallion": [
-    { id: "p21", kind: "face", from: "hd:24/p21" },
+    { id: "p22", kind: "face", from: "cut:.local/corrections-1012/tulips-face/tulips-face-detoure.png" },
     { id: "p06", kind: "back", from: "hd:24/p6" },
   ],
   // The whole necklace first (asked by Yoni, 20/11/2026), the T and its drop beside it. Its red pear-shaped stone is as
@@ -332,19 +352,11 @@ const VIEWS = {
   // under the paw, the bottom, the right end; the border of the polygon runs in the black or inside the panther, the paw and the
   // body of the panther keep the edge of the defringe. From the loupe copy of the site (2134 x 3200, the external disk was not
   // connected): "hd:19/p10" gives the same with the same fractions when the disk is there.
+  // 10/12/2026 (Yoni: the opening piece still badly cut out): p10 cut out again by hand from the same photo
+  // (.local/corrections-1012/keita-face/, 2700 x 3040, never in Git), kept as it is ("cut:"): the panther and its whole belt
+  // (its black enamel, the three plates), centred. Same id: the page and the admin keep pointing to it.
   "losene-keita-black-panther": [
-    {
-      id: "p10",
-      kind: "face",
-      from: "/media/hd/panther-champion-pendant/p10.loupe.c5a9fa410c.webp",
-      whole: true,
-      solo: true,
-      floor: 0.7435,
-      enamel: {
-        level: 0.025,
-        areas: [[[0.115, 0.76], [0.115, 0.622], [0.135, 0.622], [0.15, 0.605], [0.16, 0.57], [0.18, 0.535], [0.22, 0.51], [0.3, 0.495], [0.4, 0.5], [0.55, 0.5], [0.62, 0.5], [0.7, 0.505], [0.8, 0.512], [0.885, 0.527], [0.93, 0.533], [0.93, 0.76]]],
-      },
-    },
+    { id: "p10", kind: "face", from: "cut:.local/corrections-1012/keita-face/keita-face-detoure.png" },
     { id: "p09", kind: "back", from: "hd:19/p9", solo: true, floor: 0.8 },
   ],
   // The L of Deniz Undav (folder 38), cut out at last (27/11/2026): macOS lifts its cherub only, so the whole jewel is kept by

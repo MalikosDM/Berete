@@ -40,10 +40,10 @@ export default function Navbar() {
     ]),
   ];
   const MAIN_LINKS: NavLinkItem[] = [
-    { label: t.nav.players, to: "/players" },
     { label: t.nav.atelier, to: "/atelier" },
     { label: t.nav.boxes, to: "/boxes" },
     { label: t.nav.process, to: "/process" },
+    { label: t.nav.players, to: "/players" },
     { label: t.nav.about, to: "/about" },
     { label: t.nav.press, to: "/press" },
   ];
@@ -124,14 +124,15 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             aria-label={t.common.whatsapp}
-            className="hidden size-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-rose-light hover:text-rose-light md:inline-flex"
+            data-wa-header
+            className="hidden size-10 items-center justify-center rounded-full bg-[#25d366] text-ink shadow-[0_6px_18px_-8px_rgba(37,211,102,0.7)] transition-[filter] hover:brightness-110 md:inline-flex"
           >
             <BrandIcon name="whatsapp" className="size-4" />
           </a>
           <Link
             to="/contact"
             data-cta
-            className="hidden min-h-10 items-center gap-2 whitespace-nowrap border border-rose-light/55 px-4 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-bone transition-colors hover:border-rose-light hover:text-rose-light roomy:inline-flex"
+            className="hidden min-h-10 items-center gap-2 whitespace-nowrap bg-[linear-gradient(135deg,#f0c7b5_0%,#e8b4a0_38%,#b76e79_100%)] px-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink transition-[filter] hover:brightness-110 roomy:inline-flex"
           >
             {t.common.startPiece}
           </Link>

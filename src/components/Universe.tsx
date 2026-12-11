@@ -5,6 +5,8 @@ import { BACKDROPS, THEME_FONTS, isCodeScene, type BackdropSpot, type ResolvedTh
 import Monogram from "@/components/Monogram";
 import { SceneNear, SceneStage } from "@/components/universe/CodeScene";
 import { afterLoad } from "@/lib/idle";
+// The returns of Yoni of 10/12/2026: the blue neon of the Genki Dama, the Genkidama of 20/11 under the menu.
+import "@/styles/universe-1112.css";
 
 /*
  * The universe of a piece: the world the visitor enters (src/data/themes.ts), behind the content and never over it.
@@ -122,7 +124,7 @@ const SHOW_MARKS = false;
 const isBrush = (mark: string) => [...mark].some((c) => (c.codePointAt(0) ?? 0) >= 0x3040 && (c.codePointAt(0) ?? 0) <= 0x9fff);
 
 /** The CSS variables and attributes of a universe, for the page that holds it (its title takes the typography). */
-export function universeProps(theme: ResolvedTheme): { style: CSSProperties; "data-font": string } {
+export function universeProps(theme: ResolvedTheme): { style: CSSProperties; "data-font": string; "data-u-neon"?: string } {
   // The title of the piece in the typography of its universe (Yoni, 26/11/2026: « ça ajoute à l'univers »: Dragon Ball, the
   // gothic of Stuttgart, the gold of the champions…); every other title stays in the font of the house.
   const f = (THEME_FONTS[theme.font] ?? THEME_FONTS.maison) as ThemeFontSpec;
@@ -139,7 +141,9 @@ export function universeProps(theme: ResolvedTheme): { style: CSSProperties; "da
     "--u-font-tracking": f.tracking,
     "--u-font-scale": String(f.scale),
   } as CSSProperties;
-  return { style, "data-font": theme.font };
+  // (10/12/2026, Yoni) The title of a world of the Genkidama in blue neon (src/styles/universe-1112.css).
+  const neon = theme.effects.includes("genkidama") ? { "data-u-neon": "" } : {};
+  return { style, "data-font": theme.font, ...neon };
 }
 
 /**
@@ -294,6 +298,10 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
         const drop = (tall ? backdrop.drop?.[1] : backdrop.drop?.[0]) ?? 0;
         w = base * (backdrop.crown && tall ? CROWN_PHONE : 1);
         let imgTop = drop * sh;
+        // (10/12/2026, Yoni: the Genkidama of 20/11 back) From the bottom of the menu (fixed at the top of the screen): the sphere,
+        // cut by the top of its image, seems to rise behind the menu, never hidden under it.
+        // (Measured as if the page were at its top: the opening is the top of the page.)
+        if (backdrop.underMenu) imgTop += Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
         if (backdrop.crown && sphere) {
           // (28/11/2026) The sphere whole under the menu, the piece right under it: the bottom of the sphere a quarter of its size
           // into the room of the piece (the opening keeps it free, [data-crown] of src/index.css).

@@ -3,24 +3,26 @@ import { useNavigate } from "react-router";
 import type { Piece } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
-import { KeepCase } from "@/lib/pieceName";
+import { KeepCase, keepDot } from "@/lib/pieceName";
 
 /*
  * From one universe to the next (Yoni, 27/11/2026, his video on the Butterfly pendant): in the opening of every piece, a
- * discreet way to the piece before and the piece after, without leaving the universes.
+ * discreet way to the next piece, without leaving the universes.
+ * (10/12/2026, Yoni, his call: the two small discs at the foot of the jewel looked like the dots of a gallery, as if they changed
+ * the photo, and a swipe sent him to another piece by surprise. Only the way forward stays, always written: no arrow back, no
+ * swipe. The way back to all the creations is a button of its own on the page: src/pages/PiecePage.tsx.)
  * - The order is the one of The Creations (all of them): the published pieces as the catalogue gives them (the server's order,
  *   which follows the admin once Yoni has ordered them, `admin-ordered:pieces`), looping (after the last, the first).
- * - Computer: two fine rose-gold arrows on the sides of the opening, vertically centred, beside the jewel; the name of the
- *   piece shows on hover or focus. The arrow keys ← → too, while the opening is on screen and nothing else wants them (a
- *   field, a slider, a dialog, the lightbox, full screen, a modifier key).
- * - Phone: two arrows at the bottom of the jewel (48 px), and a swipe left / right on the opening (horizontal only, never
- *   holding the vertical scroll; not on a showcase of several views, which has its own swipe).
- * - In Arabic everything mirrors: the previous piece on the right.
+ * - Computer: one fine rose-gold arrow on the right side of the opening, vertically centred, beside the jewel; the name of the
+ *   piece shows on hover or focus. The arrow key → too (← in Arabic), while the opening is on screen and nothing else wants it
+ *   (a field, a slider, a dialog, the lightbox, full screen, a modifier key).
+ * - Phone: « Next creation » written with its arrow, at the foot of the jewel (48 px high), never a disc.
+ * - In Arabic everything mirrors: the next piece on the left.
  * - The passage is a client-side navigation (the language kept) with a crossfade: the View Transitions API where there is
  *   one, else a short fade of the page; nothing moves with "reduce motion". The next page plays its entrance as usual.
  */
 
-type Way = "prev" | "next";
+type Way = "next";
 
 /** One passage at a time (the page is remounted on the way: these live outside it). */
 let busy = false;
@@ -135,7 +137,7 @@ function FineArrow({ className }: { className: string }) {
   );
 }
 
-/** Previous and next piece, in the opening of a piece page (inside its section [data-piece-opening]). */
+/** The next piece, in the opening of a piece page (inside its section [data-piece-opening]). */
 export default function PieceNav({ slug }: { slug: string }) {
   const { t, path, dir } = useI18n();
   const { pieces } = useCatalogue();
@@ -144,7 +146,7 @@ export default function PieceNav({ slug }: { slug: string }) {
 
   const at = pieces.findIndex((p) => p.slug === slug);
   const count = pieces.length;
-  const ways: Record<Way, Piece> | null = at < 0 || count < 2 ? null : { prev: pieces[(at - 1 + count) % count]!, next: pieces[(at + 1) % count]! };
+  const ways: Record<Way, Piece> | null = at < 0 || count < 2 ? null : { next: pieces[(at + 1) % count]! };
 
   // The latest way to go, for the listeners set once.
   const goRef = useRef<(way: Way) => void>(() => undefined);
@@ -188,11 +190,11 @@ export default function PieceNav({ slug }: { slug: string }) {
         : null;
     if (opening) io?.observe(opening);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      // Only forward (10/12/2026): the arrow key of the reading direction (right; left in Arabic).
+      if (e.key !== (rtlRef.current ? "ArrowLeft" : "ArrowRight")) return;
       if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !seen || keysTaken()) return;
       e.preventDefault();
-      // The arrow keys follow the reading direction: right to left, the left arrow goes forward.
-      goRef.current((e.key === "ArrowRight") !== rtlRef.current ? "next" : "prev");
+      goRef.current("next");
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -201,69 +203,10 @@ export default function PieceNav({ slug }: { slug: string }) {
     };
   }, []);
 
-  // A swipe on the opening (touch screens): horizontal only, the listeners passive (the page always scrolls).
-  useEffect(() => {
-    const opening = rootRef.current?.closest<HTMLElement>("[data-piece-opening]");
-    if (!opening) return undefined;
-    let start: { x: number; y: number; at: number } | null = null;
-    let axis: "x" | "y" | null = null;
-    const onStart = (e: TouchEvent) => {
-      start = null;
-      axis = null;
-      const touch = e.touches[0];
-      if (e.touches.length !== 1 || !touch) return;
-      const target = e.target instanceof Element ? e.target : null;
-      // The edges of the screen belong to the system (the back gesture of Safari); a showcase of several views has its own swipe.
-      if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
-      if (target && (target.closest('[data-showcase="multi"], [data-piece-nav-link]') || scrollsSideways(target, opening))) return;
-      start = { x: touch.clientX, y: touch.clientY, at: performance.now() };
-    };
-    const onMove = (e: TouchEvent) => {
-      const touch = e.touches[0];
-      if (!start || !touch) return;
-      if (e.touches.length !== 1) {
-        start = null;
-        return;
-      }
-      if (axis === null) {
-        const dx = Math.abs(touch.clientX - start.x);
-        const dy = Math.abs(touch.clientY - start.y);
-        if (dx > 12 || dy > 12) axis = dx > dy * 1.2 ? "x" : "y";
-      }
-      if (axis === "y") start = null;
-    };
-    const onEnd = (e: TouchEvent) => {
-      const touch = e.changedTouches[0];
-      const from = start;
-      start = null;
-      if (!from || !touch || axis !== "x") return;
-      const dx = touch.clientX - from.x;
-      const dy = touch.clientY - from.y;
-      // A quick flick, or a long drag across the screen (slow, but clearly meant).
-      const quick = performance.now() - from.at <= 900;
-      if (Math.abs(dx) < Math.max(56, window.innerWidth * 0.16) || Math.abs(dy) > Math.abs(dx) * 0.6 || (!quick && Math.abs(dx) < window.innerWidth * 0.3)) return;
-      // Towards the start of the line (left, right in Arabic): the next piece, as a page turns.
-      goRef.current(dx < 0 !== rtlRef.current ? "next" : "prev");
-    };
-    const onCancel = () => {
-      start = null;
-    };
-    const passive = { passive: true } as const;
-    opening.addEventListener("touchstart", onStart, passive);
-    opening.addEventListener("touchmove", onMove, passive);
-    opening.addEventListener("touchend", onEnd, passive);
-    opening.addEventListener("touchcancel", onCancel, passive);
-    return () => {
-      opening.removeEventListener("touchstart", onStart);
-      opening.removeEventListener("touchmove", onMove);
-      opening.removeEventListener("touchend", onEnd);
-      opening.removeEventListener("touchcancel", onCancel);
-    };
-  }, []);
-
   if (!ways) return null;
 
-  const onClick = (way: Way) => (e: MouseEvent<HTMLAnchorElement>) => {
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    const way: Way = "next";
     // A new tab, a new window: the browser's own way.
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -272,56 +215,36 @@ export default function PieceNav({ slug }: { slug: string }) {
     goRef.current(way);
   };
 
-  const arrow = (way: Way) => {
-    const piece = ways[way];
-    const back = way === "prev";
-    return (
+  const piece = ways.next;
+  return (
+    // Phone: « Next creation » at the right of its own row, just under the room of the jewel (never over the jewel nor over the dots
+    // of a showcase). Computer: the whole opening, the arrow on its right side.
+    <nav ref={rootRef} aria-label={t.piece.navLabel} data-piece-nav className="pointer-events-none relative z-10 flex h-14 items-center justify-end px-3 sm:px-6 lg:absolute lg:inset-0 lg:block lg:h-auto lg:px-0">
       <Link
         to={"/pieces/" + piece.slug}
-        onClick={onClick(way)}
-        aria-label={back ? t.piece.prevCreation(piece.title) : t.piece.nextCreation(piece.title)}
-        data-piece-nav-link={way}
+        onClick={onClick}
+        aria-label={t.piece.nextCreation(piece.title)}
+        data-piece-nav-link="next"
         data-piece-nav-target={piece.slug}
-        className={
-          "group pointer-events-auto relative inline-flex size-12 shrink-0 items-center justify-center outline-offset-0 lg:absolute lg:top-1/2 lg:h-28 lg:w-14 lg:-translate-y-1/2 " +
-          (back ? "lg:start-2 xl:start-4" : "lg:end-2 xl:end-4")
-        }
+        className="group pointer-events-auto relative inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 outline-offset-0 lg:absolute lg:end-2 lg:top-1/2 lg:h-28 lg:min-h-0 lg:w-14 lg:-translate-y-1/2 xl:end-4"
       >
-        {/* Phone: a small dark disc, a fine chevron. */}
-        <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/45 backdrop-blur-sm transition-colors group-active:border-rose-light/70 lg:hidden">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" className={"text-rose-light " + (back ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}>
-            <path d="M10.5 2.5 5 8l5.5 5.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+        {/* Phone: the words and a fine arrow, in the rose gold of the house, readable on every world. */}
+        <span aria-hidden="true" data-piece-nav-words className="text-base font-medium uppercase tracking-[0.14em] text-rose-light [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] lg:hidden">
+          {t.piece.navNext}
         </span>
+        <FineArrow className="w-9 -scale-x-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] rtl:scale-x-100 lg:hidden" />
         {/* Computer: a fine arrow that leans out a little on hover. */}
-        <FineArrow
-          className={
-            "hidden opacity-70 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] transition-[opacity,translate] duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:block " +
-            (back ? "group-hover:-translate-x-1 rtl:-scale-x-100 rtl:group-hover:translate-x-1" : "-scale-x-100 group-hover:translate-x-1 rtl:scale-x-100 rtl:group-hover:-translate-x-1")
-          }
-        />
+        <FineArrow className="hidden -scale-x-100 opacity-70 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] transition-[opacity,translate] duration-500 ease-out group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 rtl:scale-x-100 rtl:group-hover:-translate-x-1 lg:block" />
         {/* Its name, on hover or focus (computer). */}
         <span
           aria-hidden="true"
           data-piece-nav-name
-          className={
-            "pointer-events-none invisible absolute top-1/2 hidden w-max max-w-[15rem] -translate-y-1/2 border border-white/10 bg-ink/85 px-4 py-3 opacity-0 backdrop-blur-md transition-[opacity,visibility] duration-500 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 lg:block " +
-            (back ? "start-full text-start" : "end-full text-end")
-          }
+          className="pointer-events-none invisible absolute end-full top-1/2 hidden w-max max-w-[15rem] -translate-y-1/2 border border-white/10 bg-ink/85 px-4 py-3 text-end opacity-0 backdrop-blur-md transition-[opacity,visibility] duration-500 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100 lg:block"
         >
-          <span className="block text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-rose-light">{back ? t.piece.navPrev : t.piece.navNext}</span>
-          <span className="title-caps mt-1.5 block text-[0.9375rem] leading-snug tracking-[0.06em] text-white [text-wrap:balance]"><KeepCase title={piece.title} /></span>
+          <span className="block text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-rose-light">{t.piece.navNext}</span>
+          <span className="title-caps mt-1.5 block text-[0.9375rem] leading-snug tracking-[0.06em] text-white [text-wrap:balance]"><KeepCase title={piece.title}>{keepDot}</KeepCase></span>
         </span>
       </Link>
-    );
-  };
-
-  return (
-    // Phone: a row laid over the bottom of the jewel (its corners: the dots of a showcase stay in the middle). Computer: the
-    // whole opening, the arrows on its sides.
-    <nav ref={rootRef} aria-label={t.piece.navLabel} data-piece-nav className="pointer-events-none relative z-10 -mt-14 flex h-14 items-center justify-between px-1.5 sm:px-4 lg:absolute lg:inset-0 lg:mt-0 lg:block lg:h-auto lg:px-0">
-      {arrow("prev")}
-      {arrow("next")}
     </nav>
   );
 }

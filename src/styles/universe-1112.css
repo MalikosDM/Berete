@@ -1,0 +1,65 @@
+/* The universes, returns of Yoni of 10/12/2026 (src/components/Universe.tsx). */
+
+/* The Genki Dama (Yoni, 10/12/2026: « GENKI DAMA » gets back its blue neon, as on the Genkidama of 20/11): white letters lit from
+   inside, a tight white core, then blue light spreading around them, breathing slowly with the sphere (4.8 s, u-genki-pulse). The
+   letters stay near white on the dark of the opening: AA kept whatever the glow. [data-u-neon]: set by universeProps when the
+   universe has the light of the Genkidama. */
+[data-u-neon][data-font] [data-u-title] {
+  color: #f6fbff;
+  text-shadow:
+    0 0 1px #fff,
+    0 0 6px rgb(205 238 255 / 0.95),
+    0 0 14px rgb(120 200 255 / 0.9),
+    0 0 28px rgb(60 160 255 / 0.75),
+    0 0 52px rgb(40 130 255 / 0.55),
+    0 0 90px rgb(30 110 255 / 0.35),
+    0 2px 22px rgb(0 0 0 / 0.85);
+  animation: u-neon-hum 4.8s ease-in-out infinite;
+}
+@keyframes u-neon-hum {
+  0%,
+  100% {
+    text-shadow:
+      0 0 1px #fff,
+      0 0 6px rgb(205 238 255 / 0.95),
+      0 0 14px rgb(120 200 255 / 0.9),
+      0 0 28px rgb(60 160 255 / 0.75),
+      0 0 52px rgb(40 130 255 / 0.55),
+      0 0 90px rgb(30 110 255 / 0.35),
+      0 2px 22px rgb(0 0 0 / 0.85);
+  }
+  50% {
+    text-shadow:
+      0 0 1px #fff,
+      0 0 7px rgb(215 242 255 / 1),
+      0 0 17px rgb(130 208 255 / 0.95),
+      0 0 34px rgb(70 168 255 / 0.85),
+      0 0 64px rgb(45 138 255 / 0.65),
+      0 0 110px rgb(30 110 255 / 0.42),
+      0 2px 22px rgb(0 0 0 / 0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-u-neon][data-font] [data-u-title] {
+    animation: none;
+  }
+}
+
+/* The Genkidama of 20/11 (« genkidama-origine », 10/12/2026): its image starts right under the menu, its sphere cut by the top of
+   the picture; a short fade at that top (instead of the 16 % of an image placed freely) so that the sphere seems to rise behind
+   the menu, bright up to it, never a line. */
+.universe[data-free][data-backdrop="genkidama-origine"] .u-backdrop img,
+.universe[data-free][data-backdrop="genkidama-origine"] .u-depth {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* No darker band under the menu on this sphere (as on the Genkidama of 20/11: its light is the heart of the image, and the menu of
+   the site is opaque since 23/11). The class written twice: stronger than the band of src/index.css whatever the order of the files. */
+@media (min-width: 64rem), (min-width: 56.25rem) and (hover: hover) and (pointer: fine) {
+  .universe.universe[data-backdrop="genkidama-origine"]:not([data-fixed]) .u-veil::before {
+    content: none;
+  }
+}

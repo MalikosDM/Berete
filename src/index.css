@@ -265,9 +265,11 @@ input[type="radio"] {
 }
 
 /*
- * The two buttons of the house (24/11/2026: "one main style, fine and elegant, and a secondary one"): btn-primary, a fine
- * outline in rose gold, the words in small capitals; btn-secondary, the words and a small arrow. Never a block of white.
- * On a phone, 48 px high and 16 px letters at least.
+ * The buttons of the house. Since 10/12/2026 (Yoni, two video calls: « tous les boutons d'action en plein, une couleur derrière,
+ * plus de fin contour ») every action button is filled: btn-primary in the metallic rose gold of the house (light to deep, the
+ * words in ink: AA on every point of the gradient), btn-secondary filled too, in the deep rose gold, the words in white (AA).
+ * A WhatsApp button is filled in WhatsApp green, the words in ink (src: any link to wa.me, see below). On a phone, 48 px high
+ * and 16 px letters at least.
  */
 @utility btn-primary {
   display: inline-flex;
@@ -275,23 +277,63 @@ input[type="radio"] {
   justify-content: center;
   gap: 0.625rem;
   min-height: 3rem;
-  padding-inline: 1.5rem;
-  border: 1px solid rgb(232 180 160 / 0.55);
-  background: transparent;
-  color: var(--color-white);
+  padding-inline: 1.75rem;
+  border: 0;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #f0c7b5 0%, #e8b4a0 38%, #b76e79 100%);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
+  box-shadow: 0 10px 30px -12px rgb(183 110 121 / 0.55);
   transition:
-    border-color 0.6s ease,
-    color 0.6s ease;
+    filter 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
   &:hover {
-    border-color: var(--color-rose-light);
-    color: var(--color-rose-light);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 36px -12px rgb(232 180 160 / 0.65);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  @media (min-width: 1024px) {
+    min-height: 2.875rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+  }
+}
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #a8665a 0%, #9c5b4f 55%, #84493f 100%);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 10px 28px -14px rgb(156 91 79 / 0.7);
+  transition:
+    filter 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+  &:hover {
+    filter: brightness(1.12);
+  }
+  &:active {
+    transform: translateY(1px);
   }
   @media (min-width: 1024px) {
     min-height: 2.75rem;
@@ -299,27 +341,11 @@ input[type="radio"] {
     letter-spacing: 0.2em;
   }
 }
-@utility btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  color: var(--color-white);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: color 0.6s ease;
-  &:hover {
-    color: var(--color-rose-light);
-  }
-  @media (min-width: 1024px) {
-    min-height: 2.75rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-  }
+/* WhatsApp in WhatsApp green everywhere (Yoni, 10/12/2026): every button that opens WhatsApp, the words and the icon in ink (AA). */
+@utility btn-whatsapp {
+  background: #25d366;
+  color: var(--color-ink);
+  box-shadow: 0 10px 28px -14px rgb(37 211 102 / 0.55);
 }
 /* One frame for every page: the same width, the same side margins (24/11/2026). */
 @utility wrap {
@@ -384,10 +410,13 @@ input[type="radio"] {
     overflow-x: clip;
   }
 
-  /* A computer: the whole site a little smaller (every size in rem follows), its text 15 px. Phones keep 16 px. */
+  /* A computer: the whole site a little smaller (every size in rem follows), its text 15 px. Phones keep 16 px.
+     (10/12/2026, Yoni: on his MacBook the texts and the photos were much larger than on Malik's.) 15 px written in pixels, no longer
+     93.75 % of the size the browser is set to: a browser whose text size is set larger (Chrome « Large », a size set in Safari)
+     made every size in rem of the site grow with it, the layout no longer the one approved. The zoom of the page (⌘ +) still works. */
   @media (min-width: 1024px) {
     html {
-      font-size: 93.75%;
+      font-size: 15px;
     }
   }
 
@@ -400,15 +429,18 @@ input[type="radio"] {
    * text is at most a sixtieth of the height of the window (as on a computer of 1 440 x 900), so a wide and low screen (2 560 x
    * 1 080) does not push the page out of it. Below 1 920 px nothing changes.
    */
+  /* (10/12/2026, Yoni) The growth starts above the widest MacBook (a 16-inch set to « More Space »: 2 056 × 1 329): a laptop is never
+     a large screen (its pixels are already smaller there), it keeps the size of every computer. 15 px up to 2 056 px, then the same
+     22.5 px at 2 560 and 30 px at 3 840 as before. */
   :root {
     --px: 1px;
   }
-  @media (width > 1920px) {
+  @media (width > 2056px) {
     :root {
       --px: calc(1rem / 15);
     }
     html {
-      font-size: min(calc(15px + (100vw - 1920px) * 0.01171875), max(15px, calc(100vh / 60)));
+      font-size: min(calc(15px + (100vw - 2056px) * 0.01488095), max(15px, calc(100vh / 60)));
     }
   }
   @media (width > 2560px) {
@@ -3710,11 +3742,12 @@ html[lang="ar"] [data-piece] [data-u-title] {
     top: auto;
     translate: none;
     width: auto;
-    /* (2/12/2026) Never so high that the middle of the room and the two busts behind it leave a narrow screen: the stage as high
-       as 1.36 times the width of the screen at most, centred in the height; the room above and below it still fills the screen
-       (only its sides are clipped: the swipe ends where the busts end). */
-    height: min(100%, 136cqw);
-    top: calc((100cqh - min(100cqh, 136cqw)) / 2);
+    /* (2/12/2026) Never so high that the middle of the room and the two busts behind it leave a narrow screen: the stage at most
+       --su widths of the screen high (10/12/2026: set by MuseumHero.tsx so the screen shows exactly the middle of the room and the
+       two busts behind it, whole, as large as they can be), centred in the height; the room above and below it still fills the
+       screen (only its sides are clipped: the swipe ends where the busts end). */
+    height: min(100%, calc(var(--su, 1.36) * 100cqw));
+    top: calc((100cqh - min(100cqh, calc(var(--su, 1.36) * 100cqw))) / 2);
     overflow-x: clip;
     overflow-y: visible;
   }
@@ -4208,21 +4241,42 @@ li:first-child > .atelier-station {
 /* « Enter the World → » of the cards (src/components/PieceGrid.tsx, EnterWorld, 25/11/2026): the look of the secondary button,
    its words in one piece so that its arrow stays held to its last word; on a phone 16 px (the rule of the house) in plain
    letters, so that it holds on one line in a card of two columns (a longer language may take two, its arrow with it). */
+/* « Enter the World » on every card: a filled button since 10/12/2026 (Yoni: every action button filled, a colour behind it),
+   the deep rose gold of btn-secondary, its words in white; as wide as its words, on two lines in a narrow card of a phone. */
 .card-enter {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  min-height: 3rem;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #a8665a 0%, #9c5b4f 55%, #84493f 100%);
+  color: var(--color-white);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  transition: color 0.6s ease;
+  transition: filter 0.4s ease;
+}
+.group:hover .card-enter {
+  color: var(--color-white);
+  filter: brightness(1.12);
+}
+@media (max-width: 1023px) {
+  .card-enter {
+    min-height: 3rem;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
 }
 @media (max-width: 639px) {
   .card-enter {
-    font-size: 1rem;
+    padding-inline: 0.75rem;
     letter-spacing: 0.01em;
     text-transform: none;
   }
@@ -4938,4 +4992,21 @@ li:first-child > .atelier-station {
     padding: 3rem 3% 3rem 6%;
     text-align: start;
   }
+}
+
+/*
+ * WhatsApp in WhatsApp green (Yoni, 10/12/2026): every button of the site that opens WhatsApp (a link to wa.me), whatever its
+ * style, is filled in green with its words and icon in ink; the plain links (foot of the page) keep their colour, their icon green.
+ */
+a[href^="https://wa.me/"]:is(.btn-primary, .btn-secondary, [data-wa-button]) {
+  background: #25d366;
+  color: var(--color-ink);
+  box-shadow: 0 10px 28px -14px rgb(37 211 102 / 0.55);
+}
+a[href^="https://wa.me/"]:is(.btn-primary, .btn-secondary, [data-wa-button]):hover {
+  color: var(--color-ink);
+  filter: brightness(1.06);
+}
+a[href^="https://wa.me/"]:not(.btn-primary, .btn-secondary, [data-wa-button], [data-wa-header]) [data-brand-icon="whatsapp"] {
+  color: #25d366;
 }

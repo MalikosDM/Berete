@@ -9,7 +9,7 @@ import { BACKDROPS } from "@/data/themes";
  * The card of a piece in its world (Yoni, 25/11/2026: the Dragon Ball pendant "with the earth and the lightning"): the image of
  * its universe behind the jewel, its sphere above it, its edges fading into the black of the page like every card.
  */
-const THUMB_DECOR: Record<string, string> = { "kevin-schade-dragon-ball-pendant": "genkidama" };
+const THUMB_DECOR: Record<string, string> = { "kevin-schade-dragon-ball-pendant": "genkidama-origine" };
 
 function Decor({ id, frame }: { id: string; frame: number }) {
   const b = BACKDROPS[id];

@@ -5,6 +5,7 @@
  * professional photos: scripts/trunk-media.mjs, src/data/trunks.generated.json (every name carries its version).
  */
 import generated from "./trunks.generated.json" with { type: "json" };
+import sent from "./atelier-1112.generated.json" with { type: "json" };
 
 export type TrunkPhoto = { src: string; width: number; height: number; file: string };
 
@@ -105,4 +106,12 @@ export function trunkImage(trunk: TrunkOpening, which: "closed" | "open", width:
 /** The professional photos of a box, in their order, or none. */
 export function trunkPhotos(slug: string): TrunkPhoto[] {
   return OPENINGS[slug]?.photos ?? [];
+}
+
+/**
+ * A trunk photo Yoni sent that was not on the site (10/12/2026, Yoni: "all the trunks, even those that do not open"), made
+ * whole by scripts/atelier-1112-media.mjs ("sirius", "workshop"), or null.
+ */
+export function sentTrunkPhoto(box: string, name: string): { src: string; width: number; height: number } | null {
+  return (sent as Record<string, Record<string, { src: string; width: number; height: number }>>)[box]?.[name] ?? null;
 }

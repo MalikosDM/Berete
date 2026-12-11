@@ -329,6 +329,85 @@
     "m": "5f6a2b5a22"
    }
   },
+  "genkidama-origine": {
+   "name": "Genkidama d'origine (20/11) : la grande sphère bleue en haut, ses éclairs, sur fond noir (Dragon Ball)",
+   "ratio": 1.792,
+   "focusX": 0.5,
+   "focusY": 0.42,
+   "anchor": [
+    0.5,
+    0.42
+   ],
+   "mobileAnchor": [
+    0.5,
+    0.5
+   ],
+   "widths": [
+    960,
+    1600,
+    2560
+   ],
+   "mobileWidths": [
+    720,
+    1080
+   ],
+   "portrait": true,
+   "core": [
+    0.5,
+    0.063,
+    0.153
+   ],
+   "mobileCore": [
+    0.5,
+    0.222,
+    0.255
+   ],
+   "regions": {
+    "bolts": {
+     "d": [
+      0.3,
+      0.16,
+      0.42,
+      0.62
+     ],
+     "m": [
+      0.14,
+      0.3,
+      0.34,
+      0.6
+     ]
+    },
+    "bolts2": {
+     "d": [
+      0.58,
+      0.16,
+      0.7,
+      0.62
+     ],
+     "m": [
+      0.66,
+      0.3,
+      0.86,
+      0.6
+     ]
+    }
+   },
+   "free": true,
+   "drop": [
+    0,
+    -0.1
+   ],
+   "underMenu": true,
+   "version": "a9df0f6957",
+   "depth": {
+    "d": "9e15732667",
+    "m": "665302ef41"
+   },
+   "below": [
+    0.26,
+    0.3
+   ]
+  },
   "arene": {
    "name": "Arène de combat, projecteur doré (Losene Keita)",
    "ratio": 1.778,

@@ -1,0 +1,119 @@
+/*
+ * The pages of the pieces after the two calls of Yoni (10/12/2026). Plain CSS (not in a layer): it is read after the utilities of the
+ * site, so a rule here wins over a utility class of the same element.
+ */
+
+/* ---------- 1. The words of the opening: in the middle of the left side, larger (Yoni, 10/12/2026) ---------- */
+
+/* The name of the piece, clearly larger than before (24-29 px before → 32-40 px on a phone, 45 px at 1440 × 900 on a computer), in the
+   typography of its universe (its scale kept). On a computer it is drawn in the unit of the opening (--ox of src/index.css): the
+   same share of the screen on every computer, whatever its height or its zoom. */
+[data-piece] [data-piece-intro] [data-u-title] {
+  font-size: calc(clamp(2rem, 8.6vw, 2.5rem) * var(--u-font-scale, 1));
+  line-height: 1.06;
+}
+html[lang="ar"] [data-piece] [data-piece-intro] [data-u-title] {
+  font-size: clamp(2rem, 8.6vw, 2.5rem);
+}
+@media (min-width: 1024px) {
+  [data-piece] [data-piece-intro] [data-u-title] {
+    font-size: calc(3 * var(--ox, 1rem) * var(--u-font-scale, 1));
+  }
+  html[lang="ar"] [data-piece] [data-piece-intro] [data-u-title] {
+    font-size: calc(3 * var(--ox, 1rem));
+  }
+  /* The block in the middle of the left side, between the menu and the foot of the screen (the same margins as the room of the
+     jewel beside it: 7 units above, 3 below). */
+  [data-piece-opening] > [data-piece-intro] {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(7 * var(--o, 1rem));
+    padding-bottom: calc(3 * var(--o, 1rem));
+  }
+}
+
+/* The way back to all the creations, at the top of the opening (computers; on a phone it closes the words of the opening). */
+.piece-back {
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);
+}
+
+/* ---------- 5. Photos in their own proportions (Yoni, 10/12/2026: no black bands, nothing cropped) ---------- */
+
+/*
+ * A row of photos, each in a frame of its own shape, all the photos of a row the same height: the width of each is its share of
+ * the row (its ratio over the sum of the ratios of its row: src/components/RatioRows.tsx). A last row with fewer photos keeps the
+ * size of a full row, centred. --n: photos in a row on a phone, --n-lg on a computer; --rg: the gap between two photos.
+ */
+.ratio-rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--rg, 0.75rem);
+  row-gap: var(--rg-y, 1.5rem);
+}
+.ratio-rows > * {
+  flex: none;
+  min-width: 0;
+  width: calc((100% - (var(--n, 2) - 1) * var(--rg, 0.75rem)) * var(--f, 0.5) - 0.5px);
+}
+@media (min-width: 1024px) {
+  .ratio-rows > * {
+    width: calc((100% - (var(--n-lg, 4) - 1) * var(--rg, 0.75rem)) * var(--f-lg, 0.25) - 0.5px);
+  }
+}
+.ratio-frame {
+  aspect-ratio: var(--r, 0.8);
+}
+
+/* A close-up beside its words (The Art of Detail): its own shape, never taller than two thirds of the screen (on a MacBook a
+   portrait close-up filled the whole screen, Yoni 10/12/2026). */
+.detail-frame {
+  aspect-ratio: var(--r, 0.8);
+  width: min(100%, calc(64svh * var(--r, 0.8)));
+}
+@media (min-width: 640px) {
+  .detail-frame {
+    width: min(100%, calc(68svh * var(--r, 0.8)));
+  }
+}
+
+/* ---------- 6. Composition & Craftsmanship: one thin band, the same on every piece (Yoni, 10/12/2026) ---------- */
+
+.comp-band {
+  display: grid;
+  gap: 2rem 3.5rem;
+}
+@media (min-width: 1024px) {
+  .comp-band[data-groups="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* One list of four lines or more: in two columns (the same band on every piece), read down the first then the second; the
+     stones always together. */
+  .comp-band[data-groups="1"] .comp-list[data-long] {
+    column-count: 2;
+    column-gap: 3.5rem;
+  }
+}
+.comp-list {
+  margin: 0;
+}
+.comp-row,
+.comp-stones {
+  break-inside: avoid;
+}
+.comp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding-block: 0.45rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+@media (min-width: 640px) {
+  .comp-row {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+  }
+}

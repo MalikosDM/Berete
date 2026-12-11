@@ -1,15 +1,15 @@
 {
  "vfb-stuttgart-dfb-pokal-2025": {
   "kind": "cutout",
-  "src": "/media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-1600.d279a94160.webp",
-  "srcSet": "/media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-480.d279a94160.webp 480w, /media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-960.d279a94160.webp 960w, /media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-1600.d279a94160.webp 1600w",
+  "src": "/media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-1600.a95803b744.webp",
+  "srcSet": "/media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-480.a95803b744.webp 480w, /media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-960.a95803b744.webp 960w, /media/cutouts/vfb-stuttgart-dfb-pokal-2025/p13-1600.a95803b744.webp 1600w",
   "width": 1600,
-  "height": 1667,
+  "height": 2316,
   "box": [
-   0.0469,
-   0.046,
-   0.9063,
-   0.908
+   0.0677,
+   0.0468,
+   0.8521,
+   0.9065
   ]
  },
  "campione-d-italia-2023-2024": {
@@ -251,15 +251,15 @@
  },
  "tulips-on-tour-medallion": {
   "kind": "cutout",
-  "src": "/media/cutouts/tulips-on-tour-medallion/p21-1600.5168a044cb.webp",
-  "srcSet": "/media/cutouts/tulips-on-tour-medallion/p21-480.5168a044cb.webp 480w, /media/cutouts/tulips-on-tour-medallion/p21-960.5168a044cb.webp 960w, /media/cutouts/tulips-on-tour-medallion/p21-1600.5168a044cb.webp 1600w",
+  "src": "/media/cutouts/tulips-on-tour-medallion/p22-1600.96b5ed337f.webp",
+  "srcSet": "/media/cutouts/tulips-on-tour-medallion/p22-480.96b5ed337f.webp 480w, /media/cutouts/tulips-on-tour-medallion/p22-960.96b5ed337f.webp 960w, /media/cutouts/tulips-on-tour-medallion/p22-1600.96b5ed337f.webp 1600w",
   "width": 1600,
-  "height": 2354,
+  "height": 2181,
   "box": [
-   0.0677,
-   0.046,
-   0.8656,
-   0.9087
+   0.0625,
+   0.0458,
+   0.874,
+   0.9076
   ]
  },
  "skp-the-butterfly-effect": {
@@ -422,15 +422,15 @@
  },
  "losene-keita-black-panther": {
   "kind": "cutout",
-  "src": "/media/cutouts/losene-keita-black-panther/p10-1600.d26de256a7.webp",
-  "srcSet": "/media/cutouts/losene-keita-black-panther/p10-480.d26de256a7.webp 480w, /media/cutouts/losene-keita-black-panther/p10-960.d26de256a7.webp 960w, /media/cutouts/losene-keita-black-panther/p10-1600.d26de256a7.webp 1600w",
+  "src": "/media/cutouts/losene-keita-black-panther/p10-1600.66404b6622.webp",
+  "srcSet": "/media/cutouts/losene-keita-black-panther/p10-480.66404b6622.webp 480w, /media/cutouts/losene-keita-black-panther/p10-960.66404b6622.webp 960w, /media/cutouts/losene-keita-black-panther/p10-1600.66404b6622.webp 1600w",
   "width": 1600,
-  "height": 1836,
+  "height": 1841,
   "box": [
    0.0521,
-   0.0454,
-   0.8958,
-   0.9092
+   0.0462,
+   0.8948,
+   0.9077
   ]
  },
  "celestial-initial-medallion": {

@@ -49,6 +49,7 @@ export const fr: Messages = {
     whatsapp: "WhatsApp",
     chatWhatsapp: "WhatsApp",
     allCreations: "Toutes les créations",
+    backToCreations: "Retour à toutes les créations",
     allPlayers: "Découvrir le Cercle",
     enterWorld: "Entrer dans l’univers",
     seePiece: "Entrer dans l’univers",
@@ -405,8 +406,8 @@ export const fr: Messages = {
       title: "L’ingénierie de l’extraordinaire",
       lead: "Certaines pièces tournent, d’autres s’ouvrent sur ce qu’elles cachent. Chaque mécanisme est mis au point avec les artisans de la maison.",
       sphereTitle: "Le Genkidama qui tourne",
-      sphereText: "Sur le pendentif Dragon Ball de Kevin Schade, la sphère sertie de diamants a été conçue pour tourner, et place le mouvement au cœur même de la création. Ici, elle est tournée à la main à l’établi, avant le sertissage.",
-      sphereFilm: "La sphère du pendentif Dragon Ball tournée à la main à l’établi, avant le sertissage",
+      sphereText: "Sur le pendentif Dragon Ball de Kevin Schade, la sphère sertie de diamants a été conçue pour tourner, et place le mouvement au cœur même de la création.",
+      sphereFilm: "La sphère sertie de diamants du pendentif Dragon Ball, qui tourne",
       liftTitle: "Le dessus se soulève",
       liftText: "Sur les bagues de champion de l’Inter Milan et du VfB Stuttgart, le dessus se soulève et révèle le trophée caché dessous. Celui de la bague de l’Inter se porte aussi seul, en pendentif.",
       crossTitle: "La croix tournante",
@@ -460,6 +461,8 @@ export const fr: Messages = {
   },
 
   process: {
+    faqTitle: "Questions fréquentes",
+    journeyFilm: "Le film de The Bespoke Journey",
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Photos et vidéos de l’avancement en direct sur WhatsApp et dans votre espace client privé.",

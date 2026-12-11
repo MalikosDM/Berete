@@ -37,6 +37,7 @@ export const nl: Messages = {
     whatsapp: "WhatsApp",
     chatWhatsapp: "WhatsApp",
     allCreations: "Alle creaties",
+    backToCreations: "Terug naar alle creaties",
     allPlayers: "Ontdek de Kring",
     enterWorld: "Betreed het universum",
     seePiece: "Betreed het universum",
@@ -392,8 +393,8 @@ export const nl: Messages = {
       title: "Het buitengewone, vakkundig gebouwd",
       lead: "Sommige stukken draaien, andere gaan open en tonen wat ze verbergen. Elk mechanisme wordt uitgewerkt met de ambachtslieden van het huis.",
       sphereTitle: "De Spirit Bomb die draait",
-      sphereText: "Bij de Dragon Ball-hanger van Kevin Schade werd de met diamanten bezette bol ontworpen om te draaien: beweging in het hart van de creatie. Hier wordt hij aan de werkbank met de hand gedraaid, vóór het zetten.",
-      sphereFilm: "De bol van de Dragon Ball-hanger, aan de werkbank met de hand gedraaid, vóór het zetten",
+      sphereText: "Bij de Dragon Ball-hanger van Kevin Schade werd de met diamanten bezette bol ontworpen om te draaien: beweging in het hart van de creatie.",
+      sphereFilm: "De met diamanten bezette bol van de Dragon Ball-hanger, die draait",
       liftTitle: "De bovenkant gaat eraf",
       liftText: "Bij de kampioensringen van Inter Milan en VfB Stuttgart gaat de bovenkant eraf en onthult de trofee die eronder verborgen zit. De bovenkant van de Inter-ring kan ook los worden gedragen, als hanger.",
       crossTitle: "Het draaiende kruis",
@@ -447,6 +448,8 @@ export const nl: Messages = {
   },
 
   process: {
+    faqTitle: "Veelgestelde vragen",
+    journeyFilm: "De film van The Bespoke Journey",
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Live foto’s en video’s van de voortgang via WhatsApp en in uw privé-klantenruimte.",

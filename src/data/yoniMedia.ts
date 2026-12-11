@@ -28,6 +28,10 @@ export type YoniMedia = {
   tillmanSpin?: YoniFilm;
   /** Stills of the film of the Jesus Piece of Samuel Ballet (it has no studio photo), each with what it shows. */
   balletStills?: YoniStill[];
+  /** (10/12/2026, Yoni) The real handover of the Black Panther pendant to Losene Keita, whole (26.6 s, vertical), with its music. */
+  keitaHandover?: YoniFilm;
+  /** (10/12/2026, Yoni) The making-of of Noah Okafor's jersey pendant, whole (53.1 s, vertical), with its music. */
+  okaforMakingOf?: YoniFilm;
 };
 
 /** What a still shows: the piece from the front, in three quarters, its crown, its face, the claws of its crown, crown and face together, or another view (See More). */

@@ -32,6 +32,7 @@ export const ar: Messages = {
     whatsapp: "WhatsApp",
     chatWhatsapp: "WhatsApp",
     allCreations: "جميع الإبداعات",
+    backToCreations: "العودة إلى جميع الإبداعات",
     allPlayers: "اكتشفوا دائرة Berete",
     enterWorld: "ادخلوا عالمها",
     seePiece: "ادخلوا عالمها",
@@ -387,8 +388,8 @@ export const ar: Messages = {
       title: "هندسة الاستثنائي",
       lead: "بعض القطع تدور، وبعضها ينفتح ليكشف ما يخفيه. وكل آلية تُصمَّم مع حرفيي الدار.",
       sphereTitle: "كرة «سبيريت بومب» التي تدور",
-      sphereText: "في قلادة دراغون بول التي صُنعت لكيفن شاده، صُمّمت الكرة المرصّعة بالألماس لتدور، فتضع الحركة في قلب الإبداع نفسه. وهنا تُدار باليد على طاولة العمل، قبل الترصيع.",
-      sphereFilm: "كرة قلادة دراغون بول تُدار باليد على طاولة العمل، قبل الترصيع",
+      sphereText: "في قلادة دراغون بول التي صُنعت لكيفن شاده، صُمّمت الكرة المرصّعة بالألماس لتدور، فتضع الحركة في قلب الإبداع نفسه.",
+      sphereFilm: "الكرة المرصّعة بالألماس في قلادة دراغون بول وهي تدور",
       liftTitle: "الجزء العلوي يُرفع",
       liftText: "في خواتم البطولة لإنتر ميلان وفي إف بي شتوتغارت، يُرفع الجزء العلوي فيكشف الكأس المخبّأة تحته. ويمكن ارتداء الجزء العلوي من خاتم إنتر وحده، كقلادة.",
       crossTitle: "الصليب الدوّار",
@@ -442,6 +443,8 @@ export const ar: Messages = {
   },
 
   process: {
+    faqTitle: "الأسئلة الشائعة",
+    journeyFilm: "فيلم The Bespoke Journey",
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "صور ومقاطع فيديو مباشرة لتقدّم العمل عبر WhatsApp وفي مساحتك الخاصة للعملاء.",

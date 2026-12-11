@@ -120,6 +120,13 @@ const REFERENCE = "butterfly-trunk";
 const STAGED = new Set(["dfb-pokal-2025-display", "world-cup-display"]);
 /** The least room above a box (a share of the square). */
 const HEADROOM = 0.05;
+/*
+ * A frame set by hand (10/12/2026, Yoni: "the Dragon Ball trunk is cut at the bottom, also while it opens"). Its camera moves
+ * in its films (a slow dolly), so neither the frame of the reference nor the restaging of 01/12 (a fixed cut under the box)
+ * kept it whole in every frame: the square below holds the whole trunk, handle to plinth, closed, open and in each frame of
+ * its two films (checked frame by frame on the originals of the disk), on its own staging, with no mirrored band.
+ */
+const FRAMES = { "dragon-ball-trunk": { x: 0.04, y: 0.075, size: 0.92 } };
 
 /** The marble base of a box, measured on its closed image (shares of the image). */
 async function measureBase(file, zone) {
@@ -244,7 +251,7 @@ for (const box of BOXES) {
     // A glass display stands on the plinth of the reference, pixel for pixel: it takes its measure, not a new one (the edge of
     // this plinth is soft enough for the refinement to fall a little elsewhere on a resampled copy).
     if (staged) marble = reference;
-    frame = frameOf(marble, reference, BASES[box.slug].top);
+    frame = FRAMES[box.slug] ? { ...FRAMES[box.slug], lowered: false } : frameOf(marble, reference, BASES[box.slug].top);
     if (frame.lowered) console.log("  ! " + box.slug + ": zoom lowered so that the whole box stays in the square (its base " + Math.round((marble.width / frame.size) * 100) + " % of the square instead of " + Math.round(reference.width * 100) + " %)");
   }
   for (const state of ["closed", "open"]) await writeSquare(join(src, state + ".jpg"), tmp, state, frame);

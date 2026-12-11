@@ -128,6 +128,12 @@ export const SAFE_LINK_DEFAULTS: SafeLinkSettings = { flower: "brt-flower-chain"
  * front).
  */
 export const SAFE_LINK_HOME_PHOTOS = ["flower", "clasp"] as const;
+/**
+ * (10/12/2026, Yoni) The home page shows the whole chain worn on the black bust instead of a close-up: its real photo from the
+ * front (p07 of its photos; p06 is turned to three quarters), whole, in its own proportions. The choice of « homePhoto » above is
+ * kept in the admin but no longer read by the home page.
+ */
+export const SAFE_LINK_HOME_FILE = "p07";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,118}$/;
 /** The settings as kept: a piece of the catalogue by its address, a photo among the ones allowed; else the default. */

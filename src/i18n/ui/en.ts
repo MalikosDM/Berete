@@ -38,6 +38,7 @@ export const en = {
     whatsapp: "WhatsApp",
     chatWhatsapp: "WhatsApp",
     allCreations: "All Creations",
+    backToCreations: "Back to All Creations",
     allPlayers: "Discover the Circle",
     /** The signature button that opens a piece, everywhere. */
     enterWorld: "Enter the World",
@@ -417,8 +418,8 @@ export const en = {
       title: "Engineering the Extraordinary",
       lead: "Some pieces turn, others open to reveal what they hide. Each mechanism is worked out with the artisans of the house.",
       sphereTitle: "The Spirit Bomb that rotates",
-      sphereText: "On Kevin Schade's Dragon Ball pendant, the diamond-set sphere was engineered to rotate, bringing movement to the very heart of the creation. Here it is turned by hand at the bench, before the setting.",
-      sphereFilm: "The sphere of the Dragon Ball pendant turned by hand at the bench, before the setting",
+      sphereText: "On Kevin Schade's Dragon Ball pendant, the diamond-set sphere was engineered to rotate, bringing movement to the very heart of the creation.",
+      sphereFilm: "The diamond-set sphere of the Dragon Ball pendant, turning",
       liftTitle: "The top lifts off",
       liftText: "On the championship rings of Inter Milan and VfB Stuttgart, the top lifts off and reveals the trophy hidden underneath. The top of the Inter ring can also be worn on its own, as a pendant.",
       crossTitle: "The Turning Cross",
@@ -473,6 +474,8 @@ export const en = {
   },
 
   process: {
+    faqTitle: "Frequently Asked Questions",
+    journeyFilm: "The film of The Bespoke Journey",
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Live progress photos and videos on WhatsApp and in your private client space.",

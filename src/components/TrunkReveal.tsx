@@ -5,6 +5,7 @@ import { cutoutSrc, cutoutSrcSet, type CutoutView } from "@/data/showcase";
 import { trunkImage, type Trunk } from "@/data/trunks";
 import { useI18n } from "@/i18n";
 import { useReducedMotion } from "@/lib/gsap";
+import "@/styles/atelier-1112.css";
 
 /**
  * Where a box is: closed; opening (its film); open (its piece above it, its buttons); lowering (its piece goes back into it,
@@ -132,10 +133,20 @@ export default function TrunkReveal({ name, trunk, piece, onOpen }: { slug: stri
   useEffect(() => {
     const done = phase === "open" ? openingRef.current : phase === "closed" ? closingRef.current : null;
     if (!done) return undefined;
-    const id = window.setTimeout(() => {
-      if (done.paused && done.currentTime !== 0) done.currentTime = 0;
-    }, FILM_FADE);
-    return () => window.clearTimeout(id);
+    // (10/12/2026, Yoni) Only once it is fully hidden: sent back while it still showed (a browser late with its fade), its first
+    // frame, the closed box, flashed over the open one.
+    const reset = () => {
+      if (done.paused && done.currentTime !== 0 && window.getComputedStyle(done).opacity === "0") done.currentTime = 0;
+    };
+    const faded = (e: TransitionEvent) => {
+      if (e.propertyName === "opacity") reset();
+    };
+    done.addEventListener("transitionend", faded);
+    const id = window.setTimeout(reset, FILM_FADE * 3);
+    return () => {
+      done.removeEventListener("transitionend", faded);
+      window.clearTimeout(id);
+    };
   }, [phase]);
 
   // The keyboard follows to the button of the new state.
@@ -228,7 +239,9 @@ export default function TrunkReveal({ name, trunk, piece, onOpen }: { slug: stri
 
   return (
     <div ref={rootRef} data-trunk-state={phase} data-trunk-fade={fade ? "" : undefined} className="trunk-reveal" style={style}>
-      <div className="relative aspect-square w-full overflow-hidden bg-[#050403]" onPointerEnter={() => setLoadOpening(true)} onFocusCapture={() => setLoadOpening(true)}>
+      {/* (10/12/2026, Yoni: "the video zone of the Tulips trunk is not rectangular") One clean square: its images and its two
+          films clipped to it (src/styles/atelier-1112.css), no dark disc behind the piece, no shaded bands over it. */}
+      <div data-trunk-square className="relative aspect-square w-full overflow-hidden bg-[#050403]" onPointerEnter={() => setLoadOpening(true)} onFocusCapture={() => setLoadOpening(true)}>
         {picture("closed")}
         {picture("open")}
         {film("opening")}
@@ -257,14 +270,14 @@ export default function TrunkReveal({ name, trunk, piece, onOpen }: { slug: stri
           <>
             {/* Watch the opening again: discreet, in its corner (no film when less motion is asked). */}
             {reduced ? null : (
-            <p key={"replay" + round} className="trunk-links absolute inset-x-0 top-0 flex justify-end bg-linear-to-b from-black/60 to-transparent px-3 pt-1 pb-8" data-leaving={leaving ? "" : undefined}>
-              <button type="button" onClick={replay} disabled={phase !== "open"} data-trunk-replay className="inline-flex min-h-12 items-center gap-2 px-1 text-base text-bone hover:text-rose-light">
+            <p key={"replay" + round} className="trunk-links absolute top-2 right-2 flex" data-leaving={leaving ? "" : undefined}>
+              <button type="button" onClick={replay} disabled={phase !== "open"} data-trunk-replay className="inline-flex min-h-12 items-center gap-2 bg-ink/60 px-3 text-base text-bone backdrop-blur-sm hover:text-rose-light">
                 <RotateCcw className="size-4" aria-hidden="true" /> {t.boxes.replay}
               </button>
             </p>
             )}
             {/* Close: where "Open" was. */}
-            <p key={"close" + round} className="trunk-links absolute inset-x-0 bottom-0 flex justify-center bg-linear-to-t from-black/70 to-transparent px-3 pt-10 pb-5" data-leaving={leaving ? "" : undefined}>
+            <p key={"close" + round} className="trunk-links absolute inset-x-0 bottom-0 flex justify-center px-3 pb-5" data-leaving={leaving ? "" : undefined}>
               <button
                 ref={closeButtonRef}
                 type="button"

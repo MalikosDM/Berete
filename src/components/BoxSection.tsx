@@ -77,8 +77,9 @@ export default function BoxSection({ boxes, title, id, first, subtitle, text }: 
               </button>
             </div>
           ) : null}
-          {onTrunksPage(box) || first ? (
-            <Link to={onTrunksPage(box) ? "/boxes#box-" + box.slug : "/boxes"} data-box-section-link={box.slug} data-cta className="btn-secondary mt-6">
+          {/* (10/12/2026, Yoni) Every trunk with photos is on the page of the trunks now, those that do not open after the others. */}
+          {box.published !== false ? (
+            <Link to={"/boxes#box-" + box.slug} data-box-section-link={box.slug} data-cta className="btn-secondary mt-6">
               {t.nav.boxes} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
               <span className="sr-only"> · {box.name}</span>
             </Link>

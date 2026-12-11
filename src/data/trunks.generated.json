@@ -150,56 +150,55 @@
   "dragon-ball-trunk": {
    "base": "/media/trunks/dragon-ball-trunk",
    "set": "v3",
-   "version": "28222bc193",
+   "version": "5032371e4f",
    "widths": [
     720,
     1080,
     1440
    ],
    "size": 1440,
-   "opening": "/media/trunks/dragon-ball-trunk/opening.28222bc193.mp4",
-   "closing": "/media/trunks/dragon-ball-trunk/closing.28222bc193.mp4",
+   "opening": "/media/trunks/dragon-ball-trunk/opening.5032371e4f.mp4",
+   "closing": "/media/trunks/dragon-ball-trunk/closing.5032371e4f.mp4",
    "duration": 6.04,
    "closingDuration": 6.04,
    "marble": {
-    "left": 0.13,
-    "right": 0.8604,
-    "top": 0.745,
-    "width": 0.7304,
-    "center": 0.4952
+    "left": 0.1973,
+    "right": 0.8027,
+    "top": 0.84,
+    "width": 0.6055,
+    "center": 0.5
    },
    "frame": {
-    "x": 0.0307,
-    "y": 0.1235,
-    "size": 0.9419
+    "x": 0.04,
+    "y": 0.075,
+    "size": 0.92
    },
    "photos": [
     {
-     "src": "/media/trunks/dragon-ball-trunk/photo-01.28222bc193.webp",
+     "src": "/media/trunks/dragon-ball-trunk/photo-01.5032371e4f.webp",
      "width": 1126,
      "height": 1600,
      "file": "01-fermee"
     },
     {
-     "src": "/media/trunks/dragon-ball-trunk/photo-02.28222bc193.webp",
+     "src": "/media/trunks/dragon-ball-trunk/photo-02.5032371e4f.webp",
      "width": 1067,
      "height": 1600,
      "file": "02-fermee-dos"
     },
     {
-     "src": "/media/trunks/dragon-ball-trunk/photo-03.28222bc193.webp",
+     "src": "/media/trunks/dragon-ball-trunk/photo-03.5032371e4f.webp",
      "width": 1600,
      "height": 1067,
      "file": "03-ouverte"
     },
     {
-     "src": "/media/trunks/dragon-ball-trunk/photo-04.28222bc193.webp",
+     "src": "/media/trunks/dragon-ball-trunk/photo-04.5032371e4f.webp",
      "width": 1600,
      "height": 1067,
      "file": "04-ouverte-2"
     }
-   ],
-   "staged": "butterfly-trunk"
+   ]
   },
   "the-hand-cube": {
    "base": "/media/trunks/the-hand-cube",

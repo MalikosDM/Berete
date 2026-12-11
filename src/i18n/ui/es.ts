@@ -39,6 +39,7 @@ export const es: Messages = {
     whatsapp: "WhatsApp",
     chatWhatsapp: "WhatsApp",
     allCreations: "Todas las creaciones",
+    backToCreations: "Volver a todas las creaciones",
     allPlayers: "Descubrir el Círculo",
     enterWorld: "Entrar en el universo",
     seePiece: "Entrar en el universo",
@@ -394,8 +395,8 @@ export const es: Messages = {
       title: "La ingeniería de lo extraordinario",
       lead: "Algunas piezas giran; otras se abren para revelar lo que esconden. Cada mecanismo se estudia con los artesanos de la casa.",
       sphereTitle: "La Spirit Bomb que gira",
-      sphereText: "En el colgante Dragon Ball de Kevin Schade, la esfera engastada de diamantes se diseñó para girar, y lleva el movimiento al corazón mismo de la creación. Aquí se gira a mano en el banco de trabajo, antes del engaste.",
-      sphereFilm: "La esfera del colgante Dragon Ball girada a mano en el banco de trabajo, antes del engaste",
+      sphereText: "En el colgante Dragon Ball de Kevin Schade, la esfera engastada de diamantes se diseñó para girar, y lleva el movimiento al corazón mismo de la creación.",
+      sphereFilm: "La esfera engastada de diamantes del colgante Dragon Ball, girando",
       liftTitle: "La parte superior se levanta",
       liftText: "En los anillos de campeón del Inter de Milán y del VfB Stuttgart, la parte superior se levanta y revela el trofeo escondido debajo. La del anillo del Inter también se lleva sola, como colgante.",
       crossTitle: "La cruz giratoria",
@@ -449,6 +450,8 @@ export const es: Messages = {
   },
 
   process: {
+    faqTitle: "Preguntas frecuentes",
+    journeyFilm: "La película de The Bespoke Journey",
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Fotos y vídeos del avance en directo por WhatsApp y en su espacio privado de cliente.",

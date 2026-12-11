@@ -18,11 +18,12 @@ export type MuseeBust = { ratio: number; footW: number; webp: { w: number; src: 
 /**
  * A plinth: x (centre) and y (its top) as shares of the decor, w: a measure of its depth (scripts/musee-compose.py), depth: -1 the
  * central plinth, 0 front, 1 middle, 2 back. (08/12/2026, Malik) top: the width of its top as seen in the room of version A (topB in
- * the room of version B, darker: a side of a plinth that goes into its black is not seen), measured in the decor; bust (bustB): the
- * width of a bust on it, 1.17 times that (the two plinths at the same depth: the mean of their two tops; the Safi Link 1.08 times
- * more), shares of the width of the decor (scripts/scene-media.mjs).
+ * the room of version B, darker: a side of a plinth that goes into its black is not seen), measured in the decor. (10/12/2026, Yoni:
+ * « la base du buste a la largeur du haut de la colonne ») seat (seatB): the width the foot of a bust takes on it, its top (the two
+ * plinths at the same depth: the mean of their two tops), shares of the width of the decor (scripts/scene-media.mjs); the page draws
+ * the bust on it as wide as seat / the share of its own foot (src/components/MuseumHero.tsx).
  */
-export type MuseePlinth = { x: number; y: number; w: number; depth: number; top: number; bust: number; topB?: number; bustB?: number };
+export type MuseePlinth = { x: number; y: number; w: number; depth: number; top: number; seat: number; topB?: number; seatB?: number };
 export type MuseeScene = {
   version: string;
   /** The version of the files of the busts (made apart from the room). */

@@ -1,12 +1,18 @@
 
+import type { ReactNode } from "react";
+import { useLocation } from "react-router";
+import { ChevronDown } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
+import { FilmFrame } from "@/components/FeatureFilm";
 import { MediaView } from "@/components/Media";
 import { media } from "@/data/catalogue";
 import pages from "@/data/pages.generated.json" with { type: "json" };
 import stills from "@/data/mechanisms.generated.json" with { type: "json" };
 import { trunkPhotos } from "@/data/trunks";
 import type { MediaItem } from "@/data/types";
-import { Link, useContentText, useI18n, type Messages } from "@/i18n";
+import type { FeatureFilmData } from "@/data/featureFilms";
+import journeyFilms from "@/data/journey-films.generated.json" with { type: "json" };
+import { Link, useContentText, useI18n, useLocale, type Messages } from "@/i18n";
 import { HAS_SERVER, waLink } from "@/lib/site";
 import { useAtelierPublic } from "@/lib/atelierPublic";
 import { PRIVATE_ATELIER, PRIVATE_JOURNEY } from "@/data/yoni2711";
@@ -55,144 +61,157 @@ const TIMELINE_IMAGES: (MediaItem | null)[] = [
  */
 const TIMELINE_LINKS: (string | null)[] = [null, "/atelier", "/atelier", "/atelier", "/creations", "/boxes"];
 
+/** The film of the whole journey, one per language of the site (scripts/journey-film.mjs → journey-films.generated.json). */
+type JourneyFilms = Partial<Record<string, FeatureFilmData>>;
+const FILMS = journeyFilms as JourneyFilms;
+
 /**
- * The Bespoke Journey (Yoni, 24/11/2026): its name and one sentence, the six steps on a fine line (each with its image, its
- * number, its title, one line and what is paid by then), then how to order and how long it takes. One version of the payment
- * and of the time everywhere: the design deposit starts the design; 50% of production at the approval of the design; the
- * balance before the handover; around ten weeks on average.
- * On a computer (6/12/2026, Malik: everything in a column of 760 px, the right half of the screen empty; Yoni: « compris en 5
- * secondes, en images »), the page fills the screen like the others: the six steps as a frieze with larger images (one line from
- * 1280 px, three by three below), « Follow your piece, live » under steps 03 and 04, the three questions on one line, The Private
- * Atelier in two columns. On a phone, the same column as before.
+ * The Bespoke Journey (Yoni, two video calls of 10/12/2026: « beaucoup trop de texte »): a big title, then a big zone for the film
+ * of the whole journey (a voice-over film, up to the client space where the client receives the 3D and approves it, made apart in
+ * several languages: scripts/journey-film.mjs, one file per language dropped in .local/journey-films/). Until that film exists
+ * the zone shows the six steps in images, a short title each, without the long paragraphs. The texts of the page do not go away:
+ * they are, word for word, in the questions at the bottom (Frequently Asked Questions), each one opened by a click. Then
+ * « Begin Your Creation », filled.
  */
 export default function Process() {
   const { t } = useI18n();
   return (
     <>
-      <section aria-labelledby="journey-title" data-journey className="bg-ink pt-24 pb-4 desk:pt-28">
-        {/* One centred column of about 760 px on a phone or a tablet (25/11/2026); the width of the page on a computer (6/12/2026). */}
-        <div className="wrap">
-          <div className="mx-auto max-w-[760px] lg:max-w-none">
-            <h1 id="journey-title" className="title-caps tracking-[0.12em] t-hero text-white">{t.process.title}</h1>
-            <p className="mt-3 text-base text-bone">{t.process.quick.lead}</p>
-          </div>
+      <section aria-labelledby="journey-title" data-journey className="bg-ink pt-24 pb-6 desk:pt-28">
+        <div className="wrap text-center">
+          <h1 id="journey-title" className="title-caps tracking-[0.12em] t-hero text-white">{t.process.title}</h1>
+          <p className="piece-lead mx-auto mt-4 max-w-2xl">{t.process.quick.lead}</p>
         </div>
       </section>
-      <Timeline steps={stepsOf(t)} />
-      <Questions />
-      <PrivateAtelier />
+      <JourneyZone steps={stepsOf(t)} />
+      <Faq steps={stepsOf(t)} />
       <Closing />
     </>
   );
 }
 
-function Timeline({ steps }: { steps: ReturnType<typeof stepsOf> }) {
+/**
+ * The big zone at the top: the film of the journey in the language of the page (else in English), played on a click with its
+ * voice; without a film, the six steps in images, each with its number and its short title (its image leads where more of it is
+ * seen). Every image whole, in its own proportions, on the black of the page (no frame, so no band around it).
+ */
+function JourneyZone({ steps }: { steps: ReturnType<typeof stepsOf> }) {
   const { t } = useI18n();
+  const locale = useLocale();
+  const film = FILMS[locale] ?? FILMS.en ?? null;
   return (
-    <section aria-label={t.process.overviewTitle} data-timeline className="bg-ink pt-8 pb-14 lg:pt-10 lg:pb-16">
-      <div className="wrap">
-        {/* A phone, a tablet: the steps under each other on a fine vertical line. A computer: a frieze, the fine line across the
-            top joining their points, three steps a line, six from 1280 px; « Follow your piece, live » between 03 and 04 (centred
-            under them on one line). */}
-        <ol data-timeline-list className="relative mx-auto max-w-[760px] lg:grid lg:max-w-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 xl:grid-cols-6 xl:gap-x-6 xl:gap-y-10">
-          {/* The fine line that joins the steps. */}
-          <span aria-hidden="true" className="absolute top-2 bottom-2 start-[0.6875rem] w-px bg-white/15 lg:hidden" />
-          {steps.map((s, i) => {
-            const image = TIMELINE_IMAGES[i];
-            const live = i === 2 ? <LiveStep key="live" /> : null;
-            const to = TIMELINE_LINKS[i];
-            const text = i === 3 && HAS_SERVER ? t.process.liveWithSpace : s.text;
-            const frame = image ? <MediaView item={image} alt={s.title} fit="cover" sizes="(min-width: 1280px) 24rem, (min-width: 1024px) 30vw, 11rem" /> : null;
-            // On a computer, the fine line from its point to the next step (none after the last of a line).
-            const across = i === 5 ? "" : i === 2 ? " xl:block" : " lg:block";
-            return [
-              <li key={s.n} data-timeline-step={s.n} className="relative grid grid-cols-[1.375rem_1fr] gap-x-5 pb-10 last:pb-0 sm:gap-x-7 lg:block lg:self-start lg:pb-0">
-                <span aria-hidden="true" className={"absolute top-[0.6875rem] start-[1.375rem] end-[-2rem] hidden h-px bg-white/15 xl:end-[-1.5rem]" + across} />
-                <span aria-hidden="true" className="relative z-10 mt-1.5 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light/70 bg-ink lg:mt-0">
-                  <span className="bg-rose-gold block size-1.5 rounded-full" />
+    <section aria-label={film ? t.process.journeyFilm : t.process.overviewTitle} data-journey-zone={film ? "film" : "steps"} className="bg-ink pb-16 lg:pb-20">
+      <div className="wrap-wide">
+        {film ? (
+          <div data-journey-film className="mx-auto w-full max-w-[min(100%,calc((100svh-12rem)*1.7778))]">
+            <FilmFrame film={film} label={t.process.journeyFilm} manual tall="min(78svh, 56rem)" className="mx-auto" />
+          </div>
+        ) : (
+          <ol data-timeline-list className="grid grid-cols-2 gap-x-4 gap-y-10 border-y border-white/10 py-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-5 lg:py-12 xl:gap-x-8">
+            {steps.map((s, i) => {
+              const image = TIMELINE_IMAGES[i];
+              const to = TIMELINE_LINKS[i];
+              const picture = image ? (
+                <span className="relative block h-40 w-full sm:h-48 lg:h-[min(17rem,30svh)] xl:h-[min(20rem,32svh)]">
+                  <MediaView item={{ ...image, onBlack: false }} alt={s.title} fit="contain" sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 45vw" className="object-bottom" />
                 </span>
-                <div className="grid gap-4 sm:grid-cols-[9rem_1fr] sm:gap-6 lg:mt-6 lg:grid-cols-1 lg:gap-5">
+              ) : null;
+              return (
+                <li key={s.n} data-timeline-step={s.n} className="flex flex-col items-center text-center">
                   {to ? (
-                    <Link to={to} data-timeline-link={to} aria-label={s.title} className="relative block aspect-[4/3] w-36 overflow-hidden border border-white/10 bg-ink-soft transition-opacity duration-500 hover:opacity-85 sm:w-full xl:aspect-[4/5]">
-                      {frame}
+                    <Link to={to} data-timeline-link={to} aria-label={s.title} className="block w-full transition-opacity duration-500 hover:opacity-85">
+                      {picture}
                     </Link>
                   ) : (
-                    <div className="relative aspect-[4/3] w-36 overflow-hidden border border-white/10 bg-ink-soft sm:w-full xl:aspect-[4/5]">{frame}</div>
+                    picture
                   )}
-                  <div>
-                    <h2 className="flex items-baseline gap-3">
-                      <span className="text-rose-gold font-display text-xl leading-none">{pad(s.n)}</span>
-                      <span className="title-caps t-sub tracking-[0.1em] text-white lg:[text-wrap:balance]">{s.title}</span>
-                    </h2>
-                    <p className="mt-2 text-base leading-relaxed text-bone">{text}</p>
-                    {i === 1 && HAS_SERVER ? <p data-timeline-space className="mt-1.5 text-base leading-relaxed text-bone">{t.process.spaceAfterDeposit}</p> : null}
-                    <p className="mt-2 flex items-center gap-3 text-base text-rose-light">
-                      <span className="inline-block h-px w-6 bg-rose-light" aria-hidden="true" />
-                      {s.payNote}
-                    </p>
-                  </div>
-                </div>
-              </li>,
-            ].concat(live ? [live] : []);
-          })}
-        </ol>
+                  <span aria-hidden="true" className="mt-5 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light/70">
+                    <span className="bg-rose-gold block size-1.5 rounded-full" />
+                  </span>
+                  <h2 className="mt-3 flex flex-col items-center gap-1">
+                    <span className="text-rose-gold font-display text-2xl leading-none [font-variant-numeric:lining-nums]">{pad(s.n)}</span>
+                    <span className="title-caps t-sub tracking-[0.1em] text-white [text-wrap:balance]">{s.title}</span>
+                  </h2>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </div>
     </section>
   );
 }
 
-/**
- * The client space set apart in the timeline (Yoni, 25/11/2026): a signature of the house, in a plain frame — the client sees the
- * design of the piece in 3D, approves it, then follows every step of its making in photos and videos, without having to ask.
- */
-function LiveStep() {
-  const { t } = useI18n();
+/** One question of the page: its answer opens under it (a plain <details>: it works before the page is alive, and by keyboard). */
+function Question({ q, id, data, open = false, children }: { q: string; id?: string; data: string; open?: boolean; children: ReactNode }) {
   return (
-    // A computer: a whole line between the two lines of steps; on one line of six, under 03 and 04 (after them in the grid).
-    <li data-timeline-live className="relative grid grid-cols-[1.375rem_1fr] gap-x-5 pb-10 sm:gap-x-7 lg:col-span-3 lg:block lg:pb-0 xl:order-1 xl:col-span-2 xl:col-start-3">
-      <span aria-hidden="true" className="relative z-10 mt-6 flex size-[1.375rem] items-center justify-center rounded-full border border-rose-light bg-ink lg:hidden">
-        <span className="bg-rose-gold block size-2 rounded-full" />
-      </span>
-      <div className="border border-rose-light/40 bg-ink-soft/60 p-5 sm:p-6 lg:px-8 xl:px-6 xl:text-center">
-        <p className="eyebrow">{t.common.signature}</p>
-        <h2 className="title-caps mt-2 t-sub tracking-[0.1em] text-white">{t.process.live.title}</h2>
-        <p className="mt-2 text-base leading-relaxed text-bone">{t.process.live.text}</p>
-      </div>
-    </li>
+    <details id={id} data-faq={data} open={open || undefined} className="group scroll-mt-28 border-b border-white/10">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-start [&::-webkit-details-marker]:hidden">
+        <span className="title-caps t-sub tracking-[0.1em] text-white">{q}</span>
+        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-rose-light transition-transform duration-500 group-open:rotate-180" />
+      </summary>
+      <div className="pb-6">{children}</div>
+    </details>
   );
 }
 
-/** How to order, how long it takes: one answer each, the same everywhere. */
-function Questions() {
+/**
+ * Frequently Asked Questions: every text the page had, word for word, one question each (how to order, how long, how the price is
+ * set, the six steps with what is paid by then, the client space, The Private Atelier of Yoni). The Private Atelier keeps its
+ * address (/process#private-atelier, from the home page): it opens by itself when the page is reached by it.
+ */
+function Faq({ steps }: { steps: ReturnType<typeof stepsOf> }) {
   const { t } = useI18n();
+  const { hash } = useLocation();
+  const text = "text-base leading-relaxed text-bone";
   return (
-    <section aria-label={t.process.quick.orderQ} data-journey-questions className="bg-ink pb-14 lg:pb-16">
-      <div className="wrap">
-        {/* The three questions on one line on a computer (6/12/2026). */}
-        <dl className="mx-auto grid max-w-[760px] gap-px border border-white/10 bg-white/10 md:grid-cols-2 lg:max-w-none lg:grid-cols-3">
-          <div data-journey-order className="bg-ink p-6">
-            <dt className="title-caps t-sub tracking-[0.1em] text-white">{t.process.quick.orderQ}</dt>
-            <dd className="mt-2 text-base leading-relaxed text-bone">{t.process.quick.orderA}</dd>
-          </div>
-          <div data-journey-time className="bg-ink p-6">
-            <dt className="title-caps t-sub tracking-[0.1em] text-white">{t.process.quick.timeQ}</dt>
-            <dd className="mt-2 text-base leading-relaxed text-bone">{t.process.quick.timeA}</dd>
-          </div>
-          {/* How the price is set (Yoni, 25/11/2026): what it depends on, never a figure. */}
-          <div data-journey-price className="bg-ink p-6 md:col-span-2 lg:col-span-1">
-            <dt className="title-caps t-sub tracking-[0.1em] text-white">{t.process.price.title}</dt>
-            <dd className="mt-2">
-              <ul className="grid gap-2">
+    <section aria-labelledby="journey-faq-title" data-journey-faq className="border-t border-white/10 bg-ink">
+      <div className="wrap py-16 lg:py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="journey-faq-title" className="title-caps text-center tracking-[0.12em] t-title text-white">{t.process.faqTitle}</h2>
+          <div data-journey-questions className="mt-10 border-t border-white/10">
+            <Question q={t.process.quick.orderQ} data="order">
+              <p data-journey-order className={text}>{t.process.quick.orderA}</p>
+            </Question>
+            <Question q={t.process.quick.timeQ} data="time">
+              <p data-journey-time className={text}>{t.process.quick.timeA}</p>
+            </Question>
+            {/* How the price is set (Yoni, 25/11/2026): what it depends on, never a figure. */}
+            <Question q={t.process.price.title} data="price">
+              <ul data-journey-price className="grid gap-2">
                 {t.process.price.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-base leading-relaxed text-bone">
+                  <li key={item} className={"flex gap-3 " + text}>
                     <span aria-hidden="true" className="mt-[0.7em] inline-block h-px w-4 shrink-0 bg-rose-light" />
                     {item}
                   </li>
                 ))}
               </ul>
-            </dd>
+            </Question>
+            <Question q={t.process.overviewTitle} data="steps">
+              <ol className="grid gap-5">
+                {steps.map((s, i) => (
+                  <li key={s.n} data-faq-step={s.n}>
+                    <p className="flex items-baseline gap-3">
+                      <span className="text-rose-gold font-display text-lg leading-none [font-variant-numeric:lining-nums]">{pad(s.n)}</span>
+                      <span className="title-caps t-sub tracking-[0.1em] text-white">{s.title}</span>
+                    </p>
+                    <p className={"mt-1.5 " + text}>{i === 3 && HAS_SERVER ? t.process.liveWithSpace : s.text}</p>
+                    {i === 1 && HAS_SERVER ? <p data-timeline-space className={"mt-1.5 " + text}>{t.process.spaceAfterDeposit}</p> : null}
+                    <p className="mt-1.5 flex items-center gap-3 text-base text-rose-light">
+                      <span className="inline-block h-px w-6 bg-rose-light" aria-hidden="true" />
+                      {s.payNote}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Question>
+            {/* The client space (Yoni, 25/11/2026): a signature of the house. */}
+            <Question q={t.process.live.title} data="live">
+              <p data-timeline-live className={text}>{t.process.live.text}</p>
+            </Question>
+            <PrivateAtelier open={hash === "#private-atelier"} />
           </div>
-        </dl>
+        </div>
       </div>
     </section>
   );
@@ -201,53 +220,45 @@ function Questions() {
 /**
  * The Private Atelier (Yoni, 27/11/2026, his words): the private space where a client follows his commission, then the whole
  * journey in short, each step only when it really works (its switch in the admin). Hidden without the server, or when Berete
- * switches the texts off.
+ * switches the texts off. One question of the page since 10/12/2026, its words unchanged.
  */
-function PrivateAtelier() {
+function PrivateAtelier({ open }: { open: boolean }) {
   const { t } = useI18n();
   const tc = useContentText();
   const pub = useAtelierPublic();
   if (!pub.server || !pub.siteTexts) return null;
   const steps = PRIVATE_JOURNEY.filter((j) => !j.when || pub[j.when]);
   return (
-    <section id="private-atelier" aria-labelledby="private-atelier-title" data-private-atelier className="scroll-mt-28 border-t border-white/10 bg-ink">
-      <div className="wrap py-16 lg:py-20">
-        {/* A computer: his words on the left, the journey in short on the right (6/12/2026). */}
-        <div className="mx-auto max-w-[760px] lg:grid lg:max-w-none lg:grid-cols-12 lg:items-center lg:gap-x-16">
-          <div className="lg:col-span-7">
-            <h2 id="private-atelier-title" className="title-caps tracking-[0.12em] t-title text-white">{tc(PRIVATE_ATELIER.title)}</h2>
-            <p data-private-atelier-lead className="piece-lead mt-5">{tc(PRIVATE_ATELIER.lead)}</p>
-            {PRIVATE_ATELIER.paragraphs.map((p) => (
-              <p key={p} data-private-atelier-text className="piece-text mt-5">{tc(p)}</p>
-            ))}
-            <p data-private-atelier-closing className="piece-lead mt-8">{tc(PRIVATE_ATELIER.closing)}</p>
-          </div>
-          <div className="lg:col-span-5">
-          <ol data-private-journey className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-0 lg:grid-cols-1">
-            {steps.map((j, i) => (
-              <li key={j.key} data-private-step={j.key} className={"bg-ink p-5" + (steps.length % 2 === 1 && i === steps.length - 1 ? " sm:col-span-2 lg:col-span-1" : "")}>
-                <p className="flex items-baseline gap-3">
-                  <span aria-hidden="true" className="font-display text-rose-light">{pad(i + 1)}</span>
-                  <span className="title-caps t-sub tracking-[0.1em] text-white">{tc(j.title)}</span>
-                </p>
-                <p className="mt-2 text-base leading-relaxed text-bone">{tc(j.text)}</p>
-                {j.key === "inspiration" ? (
-                  <Link to="/create" data-private-studio-link className="btn-secondary mt-3">
-                    {t.studio.title} <span aria-hidden="true">→</span>
-                  </Link>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-          {pub.clientAccess ? (
-            <Link to="/vip" data-cta data-private-atelier-access className="btn-secondary mt-8">
-              {t.privateAtelier.nav}
-            </Link>
-          ) : null}
-          </div>
-        </div>
+    <Question q={tc(PRIVATE_ATELIER.title)} id="private-atelier" data="private-atelier" open={open}>
+      <div data-private-atelier>
+        <p data-private-atelier-lead className="piece-lead">{tc(PRIVATE_ATELIER.lead)}</p>
+        {PRIVATE_ATELIER.paragraphs.map((p) => (
+          <p key={p} data-private-atelier-text className="piece-text mt-4">{tc(p)}</p>
+        ))}
+        <p data-private-atelier-closing className="piece-lead mt-6">{tc(PRIVATE_ATELIER.closing)}</p>
+        <ol data-private-journey className="mt-8 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+          {steps.map((j, i) => (
+            <li key={j.key} data-private-step={j.key} className={"bg-ink p-5" + (steps.length % 2 === 1 && i === steps.length - 1 ? " sm:col-span-2" : "")}>
+              <p className="flex items-baseline gap-3">
+                <span aria-hidden="true" className="font-display text-rose-light">{pad(i + 1)}</span>
+                <span className="title-caps t-sub tracking-[0.1em] text-white">{tc(j.title)}</span>
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-bone">{tc(j.text)}</p>
+              {j.key === "inspiration" ? (
+                <Link to="/create" data-private-studio-link className="btn-secondary mt-3">
+                  {t.studio.title} <span aria-hidden="true">→</span>
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+        {pub.clientAccess ? (
+          <Link to="/vip" data-cta data-private-atelier-access className="btn-secondary mt-8">
+            {t.privateAtelier.nav}
+          </Link>
+        ) : null}
       </div>
-    </section>
+    </Question>
   );
 }
 

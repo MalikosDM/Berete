@@ -1,0 +1,21 @@
+{
+  "sirius": {
+    "workshop": {
+      "src": "/media/atelier-1112/boxes/sirius-workshop.19a555857f.webp",
+      "width": 1200,
+      "height": 1600
+    }
+  },
+  "portrait-trunk": {
+    "front": {
+      "src": "/media/atelier-1112/boxes/portrait-trunk-front.d35fd36a2c.webp",
+      "width": 1080,
+      "height": 1440
+    },
+    "open": {
+      "src": "/media/atelier-1112/boxes/portrait-trunk-open.aaa9c76960.webp",
+      "width": 599,
+      "height": 777
+    }
+  }
+}

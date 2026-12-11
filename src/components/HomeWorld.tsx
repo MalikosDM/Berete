@@ -65,9 +65,11 @@ function useAnchored(panel: React.RefObject<HTMLElement | null>, target: React.R
 
 /**
  * One world: the decor of the universe of the piece, the piece in it (its whole cut-out, else its photo on black), its words under
- * it. `words`: its title, its texts, its way in (written by the page, word for word).
+ * it. `words`: its title, its texts, its way in (written by the page, word for word). `layout="side"` (10/12/2026, Yoni: « a lot
+ * of black, a lot of the same »): a world as wide as the page, its piece on one side and its words on the other from 1 024 px
+ * (`data-home-side` of `data`: "start" or "end", mirrored in Arabic), the piece then its words on a phone.
  */
-export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes }: { piece: Piece; words: ReactNode; data?: Record<string, string>; id?: string; pieceSizes: string }) {
+export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes, layout = "column" }: { piece: Piece; words: ReactNode; data?: Record<string, string>; id?: string; pieceSizes: string; layout?: "column" | "side" }) {
   const panel = useRef<HTMLDivElement>(null);
   const jewel = useRef<HTMLDivElement>(null);
   const theme = resolveTheme(piece.theme);
@@ -78,11 +80,13 @@ export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes }
   // The width of the decor as drawn: at least the panel (half of a computer screen, the whole width of a phone), as high as it
   // (the screen under the header), and more: its anchor stands under the piece, high in the panel (its words under it), which
   // enlarges it about one and a half times (measured at 1440 × 900: 2 223 px for a panel of 720), and its depth.
-  const sizes = "(max-aspect-ratio: 4/5) 115vw, max(55vw, calc((100vh - 6rem) * " + ((b?.ratio ?? 1.78) * 1.6).toFixed(2) + "))";
+  // (10/12/2026, Yoni) A world across the whole width (`layout="side"`): its piece in one half, so its anchor stands a quarter in
+  // from an edge and the decor is drawn up to one and a half times the width of the screen (src/styles/home-1112.css).
+  const sizes = "(max-aspect-ratio: 4/5) 115vw, " + (layout === "side" ? "max(150vw, calc((100vh - 6rem) * " + ((b?.ratio ?? 1.78) * 1.2).toFixed(2) + "))" : "max(55vw, calc((100vh - 6rem) * " + ((b?.ratio ?? 1.78) * 1.6).toFixed(2) + "))");
   const view = wholeView(piece.slug, piece.showcase);
   const href = "/pieces/" + piece.slug;
   return (
-    <div ref={panel} id={anchor} data-home-world={piece.slug} {...data} className="home-world" style={{ backgroundColor: theme.base }}>
+    <div ref={panel} id={anchor} data-home-world={piece.slug} data-home-world-layout={layout} {...data} className="home-world" style={{ backgroundColor: theme.base }}>
       {id && b && phone ? (
         <div aria-hidden="true" className="home-world-depth home-depth">
           <picture className="home-world-decor">

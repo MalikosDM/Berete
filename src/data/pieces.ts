@@ -12,7 +12,7 @@ import type { PieceAtelier } from "./atelier.js";
 import type { PieceDetailPoints } from "./details3d.js";
 import type { PieceShowcase } from "./showcase.js";
 import type { PieceTheme } from "./themes.js";
-import { trunkPhotos } from "./trunks.js";
+import { sentTrunkPhoto, trunkPhotos } from "./trunks.js";
 import { SAFE_LINK_HERO, safeLinkCrop } from "./safeLink.js";
 import { YONI } from "./yoni2711.js";
 import type { Box, Making, MakingKey, MediaItem, Piece, PieceType, Press } from "./types.js";
@@ -28,6 +28,8 @@ export const RUBY_T_UNIVERSE: "gothique" | "noir" = "gothique";
 
 export const VFB = "vfb-stuttgart-dfb-pokal-2025";
 export const INTER = "campione-d-italia-2023-2024";
+/** The photos of the Inter ring at the atelier, on white, in white gloves: never on the site (Yoni, 10/12/2026). */
+export const INTER_WHITE_GLOVES: readonly string[] = ["p64", "p65", "p66", "p69"];
 export const DAILY_MAIL_ARTICLE =
   "https://www.dailymail.co.uk/sport/football/article-13472573/Marko-Arnautovic-Marcus-Thuram-Hakan-Calhanoglu-commission-diamond-rings-Inter-Milan-teammates-clubs-20th-Scudetto-title.html";
 
@@ -241,6 +243,11 @@ function yoniTexts(slug: string, photos: Maybe[] = []): Pick<PieceInput, "story"
  */
 const proImages = (slug: string, texts: Partial<MediaItem>[]): MediaItem[] =>
   trunkPhotos(slug).map((p, i) => ({ type: "image", src: p.src, width: p.width, height: p.height, onBlack: false, ...texts[i] }));
+/** A trunk photo Yoni sent that was not on the site (10/12/2026: scripts/atelier-1112-media.mjs), whole; null when missing. */
+const sentImage = (box: string, name: string, texts: Partial<MediaItem>): MediaItem | null => {
+  const p = sentTrunkPhoto(box, name);
+  return p ? { type: "image", ...p, onBlack: false, ...texts } : null;
+};
 
 /** The photos of the FAM medallion sent by Yoni on 28/11/2026 (src/data/yoni2811.generated.json): worn ones go to « Worn by ». */
 const famPhotos: MediaItem[] = (yoni2811.fam as (MediaItem & { kind: string })[]).map(({ kind, ...m }) => ({ ...m, ...(kind === "worn" ? { view: "worn" as const } : {}) }));
@@ -416,7 +423,9 @@ const SITE_PIECES: Piece[] = [
     // Its film of the finished piece (25/v01) is a 3D animation, never shown as the finished piece (Yoni, 24/11/2026).
     atelier: { reveal: null },
     // Its photos, the most striking first (23/11/2026): its face (p08, Yoni), the ring whole on black, then the details.
-    ...sorted(INTER, [inter.ring, inter.emblem, inter.stars, inter.flag, inter.side, inter.serieA, inter.cup, inter.pendant, inter.brt, inter.squad, inter.glove], firsts(INTER, ["p08", "p55", "p13", "p54", "p56", "p57", "p49", "p01", "p41", "p02", "v10", "p14", "p52", "p53", "p48", "p06", "p12", "p15", "p46", "p47", "p50", "p51", "p43", "p45", "p03", "p04", "p05", "p44", "p42", "p40"])),
+    // (10/12/2026, Yoni, his call) Never the photos of the atelier on a white background, the ring in white gloves (p64, p65, p66,
+    // p69): neither in its galleries nor among its moments.
+    ...sorted(INTER, [inter.ring, inter.emblem, inter.stars, inter.flag, inter.side, inter.serieA, inter.cup, inter.pendant, inter.brt, inter.squad], firsts(INTER, ["p08", "p55", "p13", "p54", "p56", "p57", "p49", "p01", "p41", "p02", "v10", "p14", "p52", "p53", "p48", "p06", "p12", "p15", "p46", "p47", "p50", "p51", "p43", "p45", "p03", "p04", "p05", "p44", "p42", "p40"]).filter((f) => !INTER_WHITE_GLOVES.includes(f))),
     // Yoni with the players and their rings (24/11/2026: the stories 21 Inter Squad all in "Worn by"; 01 and 06 from their
     // originals, without the mention of the story).
     handover: [
@@ -487,7 +496,10 @@ const SITE_PIECES: Piece[] = [
     // from the fires.
     // Back to the blue Genkidama on 26/11/2026 (the choice of Yoni's wife; the v2 of the canyon kept: backdrop "genkidama"): its
     // sphere above the piece, a little lower in the frame, the image moved to the right with the piece.
-    theme: { preset: "energie", base: "#020407", tint: "#061624", glow: "#bfe6ff", backdrop: "genkidama-v1", effects: ["genkidama", "impact"] },
+    // 10/12/2026 (Yoni, call: « l'ancien univers, celui fait juste après la version jaune »): the Genkidama of 20/11 again (its
+    // own image, « genkidama-origine »; the crowned sphere of 28/11, « genkidama-v1 », kept in the admin): the big blue sphere at
+    // the top, its lightning, the light rising to it, the pendant much larger in front of it, its title in blue neon.
+    theme: { preset: "energie", base: "#020407", tint: "#061624", glow: "#bfe6ff", backdrop: "genkidama-origine", effects: ["genkidama", "lightning", "impact"] },
     // Its main view much larger at the opening (feedback of Yoni, 21/11/2026), whole, on a computer and on a phone.
     // 23/11/2026 (Yoni): the view with its chain alone and larger at the opening; its back no longer first (at the end of
     // its photos).
@@ -1858,12 +1870,16 @@ export const BOXES: Box[] = ([
     slug: "sirius",
     name: "Sirius",
     description: "A trunk made to measure for the Sirius chain, lined in red to hold the piece like a trophy.",
-    images: proImages("sirius", [
-      at("The Sirius trunk, closed"),
-      at("The horned mask on the trunk, beside its display"),
-      at("The Sirius trunk open, showing its red lining", "Opened"),
-      at("The chain on its display, beside the open trunk"),
-    ]),
+    images: list(
+      ...proImages("sirius", [
+        at("The Sirius trunk, closed"),
+        at("The horned mask on the trunk, beside its display"),
+        at("The Sirius trunk open, showing its red lining", "Opened"),
+        at("The chain on its display, beside the open trunk"),
+      ]),
+      // (10/12/2026, Yoni: every trunk photo he sent) The real trunk, closed, in the workshop.
+      sentImage("sirius", "workshop", at("The Sirius trunk closed, its horned mask, in the workshop")),
+    ),
     pieceSlug: "sirius",
   },
   {
@@ -2026,6 +2042,19 @@ export const BOXES: Box[] = ([
       extra("boxes/tillman-trunk", "brt", { ...at("Its other face in grey python leather, with the BRT mark"), onBlack: false }),
       extra("boxes/tillman-trunk", "open", { ...at("The trunk open: black suede, the BRT mark in its lid, a round recess fitted with straps", "Opened"), onBlack: false }),
       extra("boxes/tillman-trunk", "open-tray", { ...at("The trunk open, beside its tray"), onBlack: false }),
+    ),
+    pieceSlug: null,
+  },
+  {
+    // (10/12/2026, Yoni: "add all the trunks, even those that do not open") A trunk of his WhatsApp photos of 23/11/2026, not on
+    // the site before: its name is a plain description (Yoni gave none), no text, its piece and the person on its photograph
+    // are not known (not named).
+    slug: "portrait-trunk",
+    name: "Portrait Trunk",
+    description: "",
+    images: list(
+      sentImage("portrait-trunk", "front", at("A black trunk with rose gold corners, a photograph on its front")),
+      sentImage("portrait-trunk", "open", at("The trunk open: black suede, the BRT mark and Berete Jewellers in its lid, a round recess", "Opened")),
     ),
     pieceSlug: null,
   },

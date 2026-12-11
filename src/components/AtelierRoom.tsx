@@ -429,8 +429,10 @@ export default function AtelierRoom({ title, madeFor, type, slug, atelier, world
           </div>
         </div>
 
-        {/* Leave (computers), then "Up next": beside the film on a computer, under it on a phone (the room scrolls down to it). */}
-        <div className={"ar-side lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:items-end lg:self-stretch lg:justify-self-end lg:py-8 " + (list ? "" : "hidden")}>
+        {/* Leave (computers), then "Up next": beside the film on a computer, under it on a phone (the room scrolls down to it).
+            (10/12/2026, Yoni: the making-of now plays on the page of its piece, without "Up next": the way to leave stays on a
+            computer; a phone has its cross at the top.) */}
+        <div className={"ar-side lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:items-end lg:self-stretch lg:justify-self-end lg:py-8 " + (list ? "" : "hidden lg:flex")}>
           <div className="hidden lg:flex lg:flex-col lg:items-end">
             <button type="button" onClick={close} data-atelier-close className="inline-flex min-h-12 items-center gap-3 border border-white/35 bg-black/40 px-5 text-base font-medium uppercase tracking-[0.12em] text-white transition-colors hover:border-rose-light hover:text-rose-light lg:min-h-11 lg:text-[0.75rem]">
               <X className="size-5" aria-hidden="true" /> {t.films.leave}

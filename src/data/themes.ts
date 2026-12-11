@@ -154,6 +154,11 @@ export type Backdrop = {
    * sphere, its chain melting into the bottom of its light (the opening keeps the room for it, [data-crown] of src/index.css).
    */
   crown?: boolean;
+  /**
+   * With `free` (10/12/2026, Yoni: the Genkidama of 20/11 back, « genkidama-origine »): `drop` counts from the bottom of the menu,
+   * so that the top of the image (its sphere, cut by the top of the picture) starts right under the menu at every size of screen.
+   */
+  underMenu?: boolean;
   /** The share of the height of the opening kept free above the piece, for what the image holds there (the sphere): computer, phone. */
   below?: [number, number];
   /** Its depth maps (scripts/universe-depth.py): their versions, computer (d) and phone (m), "<id>-depth.<v>.webp". */

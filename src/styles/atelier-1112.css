@@ -1,0 +1,194 @@
+/*
+ * The Atelier and the Signature Trunks after Yoni's calls of 10/12/2026 (src/components/AtelierHero.tsx,
+ * src/components/Mechanisms.tsx, src/components/TrunkReveal.tsx, src/pages/Boxes.tsx).
+ */
+
+/* A trunk is one clean square (10/12/2026, Yoni: the video zone of the Tulips trunk "is not rectangular"): its two images and
+   its two films are clipped to it, in their own layer (a film composited by the browser never leaks out of it); the light
+   behind its piece is a warm glow only, never a dark disc on its lid. */
+.trunk-reveal [data-trunk-square] {
+  isolation: isolate;
+  clip-path: inset(0);
+}
+.trunk-reveal [data-trunk-square] > .trunk-film,
+.trunk-reveal [data-trunk-square] > .trunk-image {
+  clip-path: inset(0);
+}
+.trunk-reveal .trunk-jewel-glow {
+  background: radial-gradient(circle, rgb(255 214 170 / 0.3) 0%, rgb(232 180 160 / 0.1) 30%, transparent 52%);
+}
+
+/* The entry of The Atelier: five doors (10/12/2026, Yoni: « a child must be able to walk around it »). The dark atelier dimmed
+   behind them; each door its image and its title, large, the whole door one link; no zoom, no point to find. */
+.atelier-doors-entry {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ink);
+  padding-bottom: 3.5rem;
+}
+.atelier-doors-room {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  filter: blur(6px) saturate(0.8);
+  pointer-events: none;
+}
+.atelier-doors-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(10 10 10 / 0.2), var(--color-ink) 92%);
+}
+.atelier-doors-words {
+  padding-top: 2.25rem;
+  text-align: center;
+}
+.atelier-doors-words > p {
+  margin-inline: auto;
+}
+.atelier-doors {
+  margin-top: 2rem;
+}
+.atelier-doors ol {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.atelier-door {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(10 10 10 / 0.7);
+  color: var(--color-white, #fff);
+  transition: border-color 0.4s ease;
+}
+.atelier-door:hover,
+.atelier-door:focus-visible {
+  border-color: var(--color-rose-light);
+}
+.atelier-door:focus-visible {
+  outline: 2px solid var(--color-rose-light);
+  outline-offset: 3px;
+}
+.atelier-door-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+.atelier-door-img {
+  transition: transform 1.2s ease-out;
+}
+.atelier-door:hover .atelier-door-img {
+  transform: scale(1.04);
+}
+.atelier-door-words {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.875rem 1rem;
+}
+.atelier-door-num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-rose-light);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.atelier-door-name {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.atelier-door-go {
+  color: var(--color-rose-light);
+}
+@media (min-width: 640px) {
+  .atelier-doors ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .atelier-doors li:first-child {
+    grid-column: span 2;
+  }
+  .atelier-doors li:first-child .atelier-door-frame {
+    aspect-ratio: 21 / 9;
+  }
+}
+@media (min-width: 1024px) {
+  .atelier-doors-words {
+    padding-top: 2.5rem;
+  }
+  .atelier-doors {
+    margin-top: 2.5rem;
+  }
+  .atelier-doors ol {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .atelier-doors li:first-child {
+    grid-column: auto;
+  }
+  .atelier-doors li:first-child .atelier-door-frame,
+  .atelier-door-frame {
+    aspect-ratio: auto;
+    height: clamp(12rem, 44svh, 34rem);
+  }
+  .atelier-door-words {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-height: 7.5rem;
+    padding: 1rem 1.125rem 1.25rem;
+  }
+  .atelier-door-name {
+    font-size: 1.125rem;
+  }
+  .atelier-door-go {
+    margin-top: auto;
+  }
+}
+@media (min-width: 1440px) {
+  .atelier-door-name {
+    font-size: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-door-img,
+  .atelier-door:hover .atelier-door-img {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* The titles of the mechanisms in the art direction of their universe (10/12/2026, Yoni: the blue neon of the Genki Dama, the gothic
+   of Stuttgart, the gold of the Inter): the font of the universe (its variables, set by universeProps on the card); its colours and
+   its light come from the rules of the titles of the universes ([data-font] [data-u-title] in src/index.css, [data-u-neon] in
+   src/styles/universe-1112.css). Arabic keeps the font of the house (the fonts of the universes have no Arabic letters). */
+[data-mech-title][data-u-title] {
+  font-family: var(--u-font-family, var(--font-display));
+  font-weight: var(--u-font-weight, 400);
+  font-style: var(--u-font-style, normal);
+  text-transform: var(--u-font-case, uppercase);
+  letter-spacing: var(--u-font-tracking, 0.06em);
+  font-size: calc(clamp(1.5rem, 2.1vw, 2.25rem) * var(--u-font-scale, 1));
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h4[data-mech-title][data-u-title] {
+  font-size: calc(clamp(1.35rem, 1.7vw, 1.875rem) * var(--u-font-scale, 1));
+}
+html[lang="ar"] [data-mech-title][data-u-title] {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0;
+}

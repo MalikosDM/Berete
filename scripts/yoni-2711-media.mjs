@@ -41,6 +41,20 @@
  *   Made from them: the three films whole, stills of the Jesus Piece (it has no studio photo: BALLET_STILLS) and a silent loop
  *   of the spinning centre of the cross (SPIN).
  *
+ * The two films of Yoni's calls of 10/12/2026, read from .local/corrections-1012/ (shared iCloud albums, original quality):
+ *   - Losene Keita, the real handover of the Black Panther pendant (album « Mar 19, 2025 »): keita-handover/
+ *     keita-handover-1080x1920.mp4, 1080 x 1920 H.264 at 45 Mbit/s, 30 im/s, 26.6 s, with music. Looked at frame by frame
+ *     (10/12/2026): the trunk on black, its photo of Keita (0-2.5 s), the trunk opened on marble (2.5-6 s), the pendant on black
+ *     (6-9 s), the pendant in a gloved hand (9-9.8 s), the chain fastened around his neck (9.8-11 s), close-ups of the panther
+ *     and its belt, the pendant worn, Keita with his belts and the trunk beside a man in a grey roll-neck (22.4-24 s), the BRT
+ *     card from 24 s.
+ *   - Noah Okafor, the making-of of the jersey pendant (album « Nov 27, 2026 »): okafor-making-of/
+ *     okafor-tshirt-making-of-2160x3840.mp4, 2160 x 3840 HEVC, 30 im/s (true, no repeated pictures), 53.1 s, with music: its
+ *     design in 3D (0-5 s), the setting of the stones by hand (5-25 s: tweezers, the jersey held in the hand, the green
+ *     baguettes of the sleeve), the finished jersey in the dark, on its chain on a black bust (34 s), close-ups, the jersey
+ *     whole (48 s), the BRT card from 49.5 s.
+ *   Both whole, never shortened, re-encoded to H.264 (the Keita film is far above the rate of the site).
+ *
  * Read first from "$BERETE_DISK/Berete - Dossiers icloud/00 Contexte Yoni/Yoni 27-11/" when that folder exists, else from
  * .local/yoni-2711/ (same layout: icloud-inter-film/, icloud-inter-livraison/, okafor-dubai/, inter/, angel-film/, worn/; the originals never go in
  * Git and are never modified); the films of 28/11 from ".../Yoni 28-11/" else .local/yoni-2811/ (ballet-film/, tillman-film/,
@@ -55,6 +69,7 @@
  *   node scripts/yoni-2711-media.mjs
  *   node scripts/yoni-2711-media.mjs --only=inter-film,inter-handover,inter-photos,inter,okafor-dubai,angel-film,worn
  *   node scripts/yoni-2711-media.mjs --only=ballet-film,tillman-film,jersey-film,tillman-spin,ballet-stills
+ *   node scripts/yoni-2711-media.mjs --only=keita-handover,okafor-making-of
  *
  * The films keep their sound track (music): the site never plays a film with its sound before a click.
  */
@@ -109,6 +124,10 @@ const WORN = {
 const BALLET_FILM = join(SRC_2811, "ballet-film", "ballet-jesus-piece-film-original.mov");
 const TILLMAN_FILM = join(SRC_2811, "tillman-film", "tillman-nexus-cross-film-original.mp4");
 const JERSEY_FILM = join(SRC_2811, "jersey-film", "okafor-jersey-pendant-film-original.mp4");
+/** The two films of 10/12/2026 (header): never in Git, never modified. */
+const SRC_1012 = join(ROOT, ".local", "corrections-1012");
+const KEITA_HANDOVER = join(SRC_1012, "keita-handover", "keita-handover-1080x1920.mp4");
+const OKAFOR_MAKING_OF = join(SRC_1012, "okafor-making-of", "okafor-tshirt-making-of-2160x3840.mp4");
 const OKAFOR = {
   film: join(SRC, "okafor-dubai", "okafor-dubai-reveal-film.mp4"),
   portrait: join(SRC, "okafor-dubai", "okafor-dubai-portrait-pendant.jpeg"),
@@ -188,6 +207,11 @@ const POSTERS = {
   // The jersey whole, three quarters, arms crossed, the Swiss flag and the green sleeve (mean luminance 0.27); its other
   // whole views (20.5-22 s) are darker (0.15).
   jersey: 19.5,
+  // (10/12/2026, Yoni) The handover itself: the man in black gloves fastens the chain around Losene Keita's neck, the panther
+  // on his chest, in the BRT showroom (never the black trunk or the black card).
+  keitaHandover: 10.6,
+  // (10/12/2026, Yoni) The making visible: the jersey held in a hand, its stones set one by one with tweezers.
+  okaforMakingOf: 16.8,
 };
 
 /**
@@ -262,6 +286,10 @@ const ALT = {
   jerseyFilm:
     "Film of Noah Okafor's jersey pendant: the jersey set with diamonds in the dark, the pendant on its chain on a black bust, the green sleeve, the Swiss flag and OKA in close-up, then the jersey turning on black",
   tillmanSpin: "The centre of Malik Tillman's cross: its round disc spinning between the diamond-set arms",
+  keitaHandover:
+    "The handover of the Black Panther pendant to Losene Keita: the Berete trunk with his photo, the pendant on black, its chain fastened around his neck, then Losene Keita with his belts and the trunk",
+  okaforMakingOf:
+    "The making of Noah Okafor's jersey pendant: its design in 3D, the stones set by hand one by one on the jersey and its green sleeve, then the finished jersey on its chain on a black bust",
 };
 /** The captions of Yoni, word for word. */
 const CAPTION = { jlCuban: "JL + 14 mm Cuban" };
@@ -685,6 +713,22 @@ const GROUPS = {
       await writePoster(f.poster);
       return ({ filmItem }) => ({ jerseyFilm: filmItem("jersey", { alt: ALT.jerseyFilm }) });
     }),
+  // (10/12/2026, Yoni) The real handover of the Black Panther to Losene Keita, whole, with its music.
+  "keita-handover": async () =>
+    need(KEITA_HANDOVER) &&
+    group("keita-handover", async (tmp) => {
+      const f = wholeFilm(KEITA_HANDOVER, tmp, "handover", POSTERS.keitaHandover);
+      await writePoster(f.poster);
+      return ({ filmItem }) => ({ keitaHandover: filmItem("handover", { alt: ALT.keitaHandover }) });
+    }),
+  // (10/12/2026, Yoni) The making-of of Noah Okafor's jersey pendant, whole, with its music.
+  "okafor-making-of": async () =>
+    need(OKAFOR_MAKING_OF) &&
+    group("okafor-making-of", async (tmp) => {
+      const f = wholeFilm(OKAFOR_MAKING_OF, tmp, "making-of", POSTERS.okaforMakingOf);
+      await writePoster(f.poster);
+      return ({ filmItem }) => ({ okaforMakingOf: filmItem("making-of", { alt: ALT.okaforMakingOf }) });
+    }),
   "tillman-spin": async () =>
     need(TILLMAN_FILM) &&
     group("tillman-spin", async (tmp) => {
@@ -692,7 +736,7 @@ const GROUPS = {
       await writePoster(f.poster);
       return ({ filmItem }) => {
         // One copy only (720 px), for computers and phones alike.
-        const { mobile, ...item } = filmItem("spin", { alt: ALT.tillmanSpin });
+        const { mobile: _mobile, ...item } = filmItem("spin", { alt: ALT.tillmanSpin });
         return { tillmanSpin: item };
       };
     }),
@@ -739,7 +783,7 @@ for (const [key, makeGroup] of Object.entries(GROUPS)) {
   for (const [k, value] of made.loupes) loupes.set(k, value);
   prefixes.push(made.prefix);
 }
-const ORDER = ["interFilm", "interHandoverFull", "interHandoverEdit", "interPhotos", "okaforReveal", "angelFilm", "worn", "balletFilm", "tillmanFilm", "jerseyFilm", "tillmanSpin", "balletStills"];
+const ORDER = ["interFilm", "interHandoverFull", "interHandoverEdit", "interPhotos", "okaforReveal", "angelFilm", "worn", "balletFilm", "tillmanFilm", "jerseyFilm", "tillmanSpin", "balletStills", "keitaHandover", "okaforMakingOf"];
 // A key written by someone else (not in ORDER) is kept, after the others.
 const keys = [...ORDER.filter((k) => data[k]), ...Object.keys(data).filter((k) => !ORDER.includes(k))];
 await writeFile(DATA, JSON.stringify(Object.fromEntries(keys.map((k) => [k, data[k]])), null, 1) + "\n");

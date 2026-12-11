@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { Play, ZoomIn } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
 import { MediaView } from "@/components/Media";
+import { ratioOf, ratioRows, ratioStyle, rowsStyle } from "@/components/RatioRows";
 import { strongestFirst } from "@/components/EveryAngle";
 import { angleOf, ownCaption } from "@/data/angles";
 import { pointsFor } from "@/data/details3d";
@@ -125,7 +126,9 @@ export default function MagazineGallery({
                 // (27/11/2026: the close-ups larger again, the words centred on their height, less air between the blocks.)
                 // A wide close-up (the belt of the Black Panther, its three plates side by side; Malik, 07/12/2026: small in a tall black
                 // frame, a claw cut) in a frame of its own proportions, which it fills whole, wider.
-                const ratio = b.item.width && b.item.height ? b.item.width / b.item.height : 0;
+                // (10/12/2026, Yoni: no black bands, nothing cropped) Every close-up in a frame of its own shape, never taller than
+                // most of the screen (`.detail-frame` of src/styles/piece-1112.css).
+                const ratio = ratioOf(b.item);
                 const wide = ratio >= 1.45 && !b.inset && !b.sequence && !loops[fileBase(b.item.src)];
                 const big = b.big || wide;
                 // A gesture told in several photos (the Safi Link, 07/12/2026): side by side, whole, in a wider column still (two
@@ -136,7 +139,7 @@ export default function MagazineGallery({
                     {b.sequence ? (
                     <div data-detail-sequence className={"w-full " + photoCols + (flip ? "sm:order-2 sm:col-start-6 lg:col-start-5" : "sm:order-1 sm:col-start-1")}>
                       {/* On a phone the photos slide (each large enough to read); from a tablet on, the three side by side. */}
-                      <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 lg:gap-4 [&::-webkit-scrollbar]:hidden">
+                      <ol className="-mx-5 flex snap-x snap-mandatory items-end gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 lg:gap-4 [&::-webkit-scrollbar]:hidden">
                         {b.sequence.map((m, k) => (
                           <li key={m.src} className="w-[64%] shrink-0 snap-center sm:w-auto">
                             <button
@@ -144,11 +147,12 @@ export default function MagazineGallery({
                               onClick={(e) => show(m, e)}
                               data-sequence-step={k + 1}
                               data-sequence-photo={fileBase(m.src)}
-                              className="group relative block aspect-[2/3] w-full cursor-zoom-in overflow-hidden bg-ink"
+                              style={ratioStyle(m, 2 / 3)}
+                              className="ratio-frame group relative block w-full cursor-zoom-in overflow-hidden bg-ink"
                               aria-label={t.gallery.open(nameOf(m))}
                             >
                               <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-                                <MediaView item={m} alt={nameOf(m)} fit="contain" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 18vw, 22rem" frame={2 / 3} />
+                                <MediaView item={m} alt={nameOf(m)} fit="contain" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 18vw, 22rem" />
                               </span>
                             </button>
                             <span aria-hidden="true" className="mt-2 block text-center text-xs tracking-[0.2em] text-rose-light/80">{String(k + 1).padStart(2, "0")}</span>
@@ -157,7 +161,8 @@ export default function MagazineGallery({
                       </ol>
                     </div>
                     ) : (
-                    <div style={wide ? { aspectRatio: b.item.width + " / " + b.item.height } : undefined} className={"relative sm:w-full " + (wide ? "" : "aspect-[4/5] ") + (big ? "w-full " : "w-3/4 ") + photoCols + (flip ? "justify-self-end sm:order-2 " + (big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}>
+                    <div className={"relative w-full " + photoCols + (flip ? "justify-self-end sm:order-2 " + (big ? "sm:col-start-6" : "sm:col-start-7") : "sm:order-1 sm:col-start-1")}>
+                    <div data-detail-frame style={ratioStyle(b.item)} className={"detail-frame relative " + (flip ? "ms-auto" : "")}>
                     <button
                       type="button"
                       onClick={(e) => show(b.item, e)}
@@ -166,7 +171,7 @@ export default function MagazineGallery({
                       aria-label={t.gallery.open(nameOf(b.item))}
                     >
                       <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-                        <MediaView item={b.item} alt={nameOf(b.item)} fit={wide ? "cover" : b.item.onBlack !== false ? "contain" : "cover"} sizes={big ? "(max-width: 639px) 92vw, (max-width: 1023px) 56vw, 44rem" : "(max-width: 639px) 75vw, (max-width: 1023px) 48vw, 38rem"} frame={wide ? ratio : 4 / 5} />
+                        <MediaView item={b.item} alt={nameOf(b.item)} fit="contain" sizes={big ? "(max-width: 639px) 92vw, (max-width: 1023px) 56vw, 44rem" : "(max-width: 639px) 92vw, (max-width: 1023px) 48vw, 38rem"} />
                       </span>
                       {loops[fileBase(b.item.src)] ? (
                         <span data-detail-loop className="absolute start-3 bottom-3 block aspect-square w-[38%] overflow-hidden rounded-full border border-rose-light/40 bg-ink shadow-[0_0_24px_rgba(0,0,0,0.6)]">
@@ -184,12 +189,14 @@ export default function MagazineGallery({
                         type="button"
                         onClick={(e) => show(b.inset!, e)}
                         data-detail-inset={fileBase(b.inset.src)}
-                        className={"absolute top-3 block aspect-square w-[34%] cursor-zoom-in overflow-hidden border border-rose-light/45 bg-ink shadow-[0_0_28px_rgba(0,0,0,0.7)] transition-colors hover:border-rose-light " + (flip ? "start-3" : "end-3")}
+                        style={ratioStyle(b.inset, 1)}
+                        className={"ratio-frame absolute top-3 block w-[34%] cursor-zoom-in overflow-hidden border border-rose-light/45 bg-ink shadow-[0_0_28px_rgba(0,0,0,0.7)] transition-colors hover:border-rose-light " + (flip ? "start-3" : "end-3")}
                         aria-label={t.gallery.open(nameOf(b.inset))}
                       >
-                        <MediaView item={b.inset} alt={nameOf(b.inset)} fit="cover" sizes="(max-width: 639px) 26vw, 14rem" frame={1} />
+                        <MediaView item={b.inset} alt={nameOf(b.inset)} fit="contain" sizes="(max-width: 639px) 26vw, 14rem" />
                       </button>
                     ) : null}
+                    </div>
                     </div>
                     )}
                     <div data-magazine-text className={"self-center " + (b.sequence ? "sm:col-span-5 lg:col-span-4 " + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end" : "sm:order-2 sm:col-start-8 lg:col-start-9") : (big ? "sm:col-span-5 " : "sm:col-span-6 lg:col-span-5 ") + (flip ? "sm:order-1 sm:col-start-1 sm:justify-self-end " + (big ? "" : "lg:col-start-2") : "sm:order-2 " + (big ? "sm:col-start-8" : "sm:col-start-7 lg:col-start-8")))}>
@@ -234,18 +241,20 @@ export default function MagazineGallery({
   );
 }
 
-/** A row of four on a computer, two by two on a phone; a film plays silently only while it is on screen. */
+/** A row of four on a computer, two by two on a phone, each photo in its own shape; a film plays silently only while it is on screen. */
 function Grid({ items, first, onOpen, nameOf, captionOf, rest = false }: { items: MediaItem[]; first: number; onOpen: (m: MediaItem, e: { clientX: number; clientY: number }) => void; nameOf: (m: MediaItem) => string; captionOf: (m: MediaItem) => string; rest?: boolean }) {
   const { t } = useI18n();
+  // Every Angle, on every page the same (28/11/2026): four photos in a row. (10/12/2026, Yoni: no black bands, nothing cropped) Each
+  // in a frame of its own shape, the four of a row the same height; fewer than four keep that size, centred. Behind See More: the
+  // same rows.
+  const cells = ratioRows(items, 2, 4);
   return (
-    // Every Angle, on every page the same (28/11/2026): four photos of the same size in a row; fewer than four keep that size,
-    // centred, never larger nor stretched. Behind See More: the grid of four.
-    <ol data-angle-rest={rest ? "" : undefined} className={rest ? "grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-8" : "mt-8 flex flex-wrap justify-center gap-x-3 gap-y-6 sm:gap-x-4 lg:mt-10 lg:gap-x-5 lg:gap-y-8"}>
+    <ol data-angle-rest={rest ? "" : undefined} style={rowsStyle(2, 4)} className={"ratio-rows [--rg-y:1.5rem] [--rg:0.75rem] sm:[--rg:1rem] lg:[--rg-y:2rem] lg:[--rg:1.25rem]" + (rest ? "" : " mt-8 lg:mt-10")}>
       {items.map((item, k) => (
-        <li key={item.src} data-angle={first + k} data-angle-type={item.type} className={"min-w-0" + (rest ? "" : " w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.75rem)/4)]")}>
-          <button type="button" onClick={(e) => onOpen(item, e)} className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-ink" aria-label={t.gallery.open(nameOf(item))}>
+        <li key={item.src} data-angle={first + k} data-angle-type={item.type} style={cells[k]!.style}>
+          <button type="button" onClick={(e) => onOpen(item, e)} className="ratio-frame group relative block w-full cursor-zoom-in overflow-hidden bg-ink" aria-label={t.gallery.open(nameOf(item))}>
             <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-              <MediaView item={item} alt={nameOf(item)} sizes="(max-width: 1023px) 46vw, 18rem" frame={4 / 5} />
+              <MediaView item={item} alt={nameOf(item)} fit="contain" sizes={cells[k]!.sizes} />
             </span>
             {item.type === "video" ? (
               <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-ink/60 px-3 py-1 text-sm text-white">

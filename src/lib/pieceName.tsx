@@ -25,6 +25,9 @@ export function nameParts(title: string): [string, string] | null {
   return i < 0 ? null : [title.slice(0, i), title.slice(i + NAME_SEP.length)];
 }
 
+/** A name that wraps never starts its second line with « · » (« Bosnia and Herzegovina · World Cup 2026 Ring »): the dot stays with the word before it. */
+export const keepDot = (text: string): string => text.replace(/ · /g, "\u00a0· ");
+
 export function KeepCase({ title, children }: { title: string; children?: (text: string) => ReactNode }) {
   const draw = children ?? ((text: string) => text);
   if (!hasOwnCase(title)) return <>{draw(title)}</>;

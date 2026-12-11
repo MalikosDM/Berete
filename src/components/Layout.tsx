@@ -60,7 +60,8 @@ export default function Layout() {
             target="_blank"
             rel="noreferrer"
             data-cta
-            className="flex min-h-[52px] items-center justify-center gap-2 px-3 text-base font-normal text-white transition-colors active:text-rose-light"
+            data-wa-button
+            className="flex min-h-[52px] items-center justify-center gap-2 px-4 text-base font-semibold text-ink"
           >
             <BrandIcon name="whatsapp" className="size-5 shrink-0" />
             {t.common.whatsapp}
@@ -68,7 +69,7 @@ export default function Layout() {
           <Link
             to="/contact"
             data-cta
-            className="flex min-h-[52px] items-center justify-center gap-2 border border-rose-light/55 px-3 py-1 text-center text-base leading-tight font-normal uppercase tracking-[0.08em] text-white transition-colors active:border-rose-light"
+            className="btn-primary !min-h-[52px] !px-3 !py-1 !text-base !leading-tight !tracking-[0.08em]"
           >
             {t.common.startPiece}
           </Link>

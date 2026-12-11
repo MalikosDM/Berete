@@ -25,10 +25,10 @@ export default function Footer() {
     ]),
   ];
   const house = [
-    { label: t.nav.players, to: "/players" },
     { label: t.nav.atelier, to: "/atelier" },
     { label: t.nav.boxes, to: "/boxes" },
     { label: t.nav.process, to: "/process" },
+    { label: t.nav.players, to: "/players" },
     { label: t.nav.about, to: "/about" },
     { label: t.nav.press, to: "/press" },
   ];

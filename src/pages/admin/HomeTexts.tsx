@@ -283,11 +283,6 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
   );
 }
 
-const HOME_PHOTO_NAMES: Record<string, string> = {
-  flower: "Une fleur de près, entière (pierres poire et marquise dans leurs halos)",
-  clasp: "Le fermoir de près, entier (la connexion amovible, la marque BRT)",
-};
-
 /**
  * The signature chain (brief of Yoni, 2/12/2026; src/data/safeLink.ts): the pieces of the cards of The Language of Links, the photo of
  * its block on the home page. (Its name is no longer a choice: « The Safi Link », Malik, 2/12/2026.)
@@ -296,7 +291,6 @@ function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; 
   type S = { flower: string; butterfly: string; homePhoto: string };
   const [form, setForm] = useState<S | null>(null);
   const [saved, setSaved] = useState<S | null>(null);
-  const [photos, setPhotos] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   useEffect(() => {
@@ -307,7 +301,6 @@ function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; 
         const v: S = { flower: String(json.flower), butterfly: String(json.butterfly), homePhoto: String(json.homePhoto) };
         setForm(v);
         setSaved(v);
-        setPhotos((json.homePhotos as string[]) ?? []);
       },
       (x: unknown) => {
         if (alive && x instanceof Error && x.message === "expired") onExpired();
@@ -357,12 +350,10 @@ function SafeLinkChoice({ token, onExpired, titleOf, pieces }: { token: string; 
             {pieces.map((slug) => <option key={slug} value={slug}>{titleOf(slug)}</option>)}
           </select>
         </label>
-        <label className="block text-base text-bone sm:col-span-2">
-          Photo du bloc sur l'accueil
-          <select value={form.homePhoto} onChange={(e) => { setMsg(""); setForm({ ...form, homePhoto: e.target.value }); }} className={select} data-safe-link-home-photo>
-            {photos.map((name) => <option key={name} value={name}>{HOME_PHOTO_NAMES[name] ?? name}</option>)}
-          </select>
-        </label>
+        {/* (10/12/2026, Yoni) The home page shows the whole chain worn on the black bust (p07): no choice here any more. */}
+        <p className="text-base text-mist sm:col-span-2" data-safe-link-home-photo-note>
+          Photo du bloc sur l'accueil : la chaîne entière portée sur le buste noir (choix de Yoni, 10/12/2026).
+        </p>
       </div>
       {msg ? <p role="status" className="text-base text-white">{msg}</p> : null}
       <button type="submit" disabled={busy || JSON.stringify(form) === JSON.stringify(saved)} className={btnMain + " justify-self-start"} data-safe-link-save>

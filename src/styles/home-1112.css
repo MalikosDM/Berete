@@ -1,0 +1,140 @@
+/*
+ * The home page after the two calls of Yoni (10/12/2026). Plain CSS (not in a layer), imported by src/pages/Home.tsx: it is read
+ * after the utilities of the site, so a rule here wins over a utility class of the same element.
+ */
+
+/* ---------- 1. The museum: « EXPLORE THE CREATIONS » that nobody misses (Yoni, 10/12/2026) ----------
+   The filled button of the house (btn-primary), larger than the other buttons of the site: 52 px high and 16 px words on a phone,
+   56 px and 15 px words on a computer (it was 45 px and 12 px). */
+[data-home-musee] .musee-caption .musee-explore {
+  min-height: 3.25rem;
+  padding-inline: 2.25rem;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  gap: 0.75rem;
+}
+[data-home-musee] .musee-caption .musee-explore svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (min-width: 1024px) {
+  [data-home-musee] .musee-caption .musee-explore {
+    min-height: 3.75rem;
+    padding-inline: 3rem;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* ---------- 2. The worlds (src/components/HomeWorld.tsx, layout="side") ----------
+   A full section in the decor of the universe of its piece. On a phone, as the champion rings: the piece, then its words over the
+   veil at the foot. From 1 024 px the piece in one half (data-home-side: "start" left, "end" right, mirrored in Arabic), its words
+   in the other, the veil dark on the side of the words only (contrast AA), the decor in colour around the piece. */
+.home-universe {
+  display: flex;
+}
+.home-universe > .home-world {
+  flex: 1 1 auto;
+}
+@media (min-width: 64rem) {
+  .home-world[data-home-world-layout="side"] .home-world-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2rem, 5vw, 6rem);
+    padding: clamp(1.5rem, 4svh, 3rem) clamp(2rem, 5vw, 6rem);
+    text-align: start;
+  }
+  .home-world[data-home-world-layout="side"][data-home-side="end"] .home-world-inner {
+    flex-direction: row-reverse;
+  }
+  .home-world[data-home-world-layout="side"] .home-world-piece {
+    flex: 0 1 50%;
+    max-width: none;
+    min-height: 0;
+    height: calc((100svh - 6.25rem) * 0.78);
+  }
+  .home-world[data-home-world-layout="side"] .home-world-words {
+    flex: 0 1 32rem;
+    align-items: flex-start;
+    max-width: 32rem;
+    margin-top: 0;
+  }
+  /* The veil: a little shade under the header and at the foot, dark only behind the words. */
+  .home-world[data-home-world-layout="side"] .home-world-veil {
+    background:
+      linear-gradient(to bottom, rgb(10 10 10 / 0.35) 0%, rgb(10 10 10 / 0) 14%, rgb(10 10 10 / 0) 82%, rgb(10 10 10 / 0.4) 100%),
+      linear-gradient(to left, rgb(10 10 10 / 0.9) 0%, rgb(10 10 10 / 0.82) 34%, rgb(10 10 10 / 0.35) 50%, rgb(10 10 10 / 0) 60%);
+  }
+  .home-world[data-home-world-layout="side"][data-home-side="end"] .home-world-veil {
+    background:
+      linear-gradient(to bottom, rgb(10 10 10 / 0.35) 0%, rgb(10 10 10 / 0) 14%, rgb(10 10 10 / 0) 82%, rgb(10 10 10 / 0.4) 100%),
+      linear-gradient(to right, rgb(10 10 10 / 0.9) 0%, rgb(10 10 10 / 0.82) 34%, rgb(10 10 10 / 0.35) 50%, rgb(10 10 10 / 0) 60%);
+  }
+  [dir="rtl"] .home-world[data-home-world-layout="side"] .home-world-veil {
+    background:
+      linear-gradient(to bottom, rgb(10 10 10 / 0.35) 0%, rgb(10 10 10 / 0) 14%, rgb(10 10 10 / 0) 82%, rgb(10 10 10 / 0.4) 100%),
+      linear-gradient(to right, rgb(10 10 10 / 0.9) 0%, rgb(10 10 10 / 0.82) 34%, rgb(10 10 10 / 0.35) 50%, rgb(10 10 10 / 0) 60%);
+  }
+  [dir="rtl"] .home-world[data-home-world-layout="side"][data-home-side="end"] .home-world-veil {
+    background:
+      linear-gradient(to bottom, rgb(10 10 10 / 0.35) 0%, rgb(10 10 10 / 0) 14%, rgb(10 10 10 / 0) 82%, rgb(10 10 10 / 0.4) 100%),
+      linear-gradient(to left, rgb(10 10 10 / 0.9) 0%, rgb(10 10 10 / 0.82) 34%, rgb(10 10 10 / 0.35) 50%, rgb(10 10 10 / 0) 60%);
+  }
+}
+
+/* ---------- 3. The Safi Link (src/pages/Home.tsx, SafeLinkFeature) ----------
+   Its whole chain on the black bust, in the frame of its own proportions (--home-sig-r): never cut, never enlarged, no bands. On a
+   phone the photo across the width, then its words; from 1 024 px the photo as high as a full section against the edge of the
+   page (data-home-side="end": the right, the left in Arabic), its words in the rest, on the monogram. */
+.home-signature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.home-signature-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--home-sig-r, 2 / 3);
+}
+.home-signature-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-signature-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.25rem 3.5rem;
+  text-align: center;
+}
+@media (min-width: 64rem) {
+  .home-signature {
+    flex-direction: row-reverse;
+    align-items: center;
+    min-height: calc(100svh - 6.25rem - 1px);
+  }
+  .home-signature-photo {
+    flex: none;
+    width: auto;
+    height: calc(100svh - 6.25rem - 1px);
+  }
+  /* Its words in the middle of the rest of the section, on the monogram. */
+  .home-signature-words {
+    flex: 1 1 auto;
+    padding: 3rem 5%;
+  }
+}
+
+/* ---------- 4. The making of the piece of the house (House: « We don't begin with what has been done… ») ----------
+   Its three moments whole, each in its own proportions, sharing one height: the picture of the section. */
+.home-making {
+  gap: 0.75rem;
+}
+@media (min-width: 64rem) {
+  .home-making {
+    gap: 1rem;
+  }
+}

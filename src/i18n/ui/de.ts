@@ -47,6 +47,7 @@ export const de: Messages = {
     whatsapp: "WhatsApp",
     chatWhatsapp: "WhatsApp",
     allCreations: "Alle Kreationen",
+    backToCreations: "Zurück zu allen Kreationen",
     allPlayers: "Den Kreis entdecken",
     enterWorld: "In die Welt eintauchen",
     seePiece: "In die Welt eintauchen",
@@ -405,8 +406,8 @@ export const de: Messages = {
       title: "Die Kunst des Außergewöhnlichen",
       lead: "Manche Stücke drehen sich, andere öffnen sich und zeigen, was sie verbergen. Jeder Mechanismus wird mit den Kunsthandwerkern des Hauses ausgearbeitet.",
       sphereTitle: "Die drehbare Spirit Bomb",
-      sphereText: "Am Dragon-Ball-Anhänger von Kevin Schade wurde die mit Diamanten besetzte Kugel drehbar konstruiert und so Bewegung ins Herz der Kreation gebracht. Hier wird sie an der Werkbank von Hand gedreht, vor dem Fassen.",
-      sphereFilm: "Die Kugel des Dragon-Ball-Anhängers, an der Werkbank von Hand gedreht, vor dem Fassen",
+      sphereText: "Am Dragon-Ball-Anhänger von Kevin Schade wurde die mit Diamanten besetzte Kugel drehbar konstruiert und so Bewegung ins Herz der Kreation gebracht.",
+      sphereFilm: "Die mit Diamanten besetzte Kugel des Dragon-Ball-Anhängers, die sich dreht",
       liftTitle: "Das Oberteil lässt sich abheben",
       liftText: "Bei den Meisterringen von Inter Mailand und des VfB Stuttgart lässt sich das Oberteil abheben und gibt die darunter verborgene Trophäe frei. Das Oberteil des Inter-Rings lässt sich auch allein als Anhänger tragen.",
       crossTitle: "Das drehbare Kreuz",
@@ -460,6 +461,8 @@ export const de: Messages = {
   },
 
   process: {
+    faqTitle: "Häufige Fragen",
+    journeyFilm: "Der Film von The Bespoke Journey",
     /** The journey in five seconds (23/11/2026): four steps, how to order, how long. */
     /** With the server only (the client space): step 04 and step 02 of the timeline (24/11/2026). */
     liveWithSpace: "Fotos und Videos vom Fortschritt live auf WhatsApp und in Ihrem privaten Kundenbereich.",

@@ -117,6 +117,36 @@ const BACKDROPS = [
     free: true,
     crown: true,
   },
+  // 10/12/2026 (Yoni, call: « l'ancien univers, celui fait juste après la version jaune »): the Genkidama of 20/11/2026 as it was,
+  // the one that followed the yellow lightning of the universe « Énergie » (backdrop "dragon"): the original computer image (the
+  // big blue sphere at the top, cut by the top of the image, its lightning-like filaments falling from it, the stars) and its own
+  // phone portrait (the sphere whole at the top). Its own id, so that the canyon (genkidama) and the crowned sphere (genkidama-v1)
+  // stay in the admin. core: measured on the files (a median filter removes the stars): computer, the centre 0.063 of the height
+  // (the top of the sphere out of the image), its radius 0.153 of the width; phone, the centre 0.222 of the height, the radius
+  // 0.255 of the width. free + underMenu: placed above the piece, the top of the image right under the menu at every size (the
+  // sphere seems to rise behind it); drop: on a phone the image a tenth of the screen higher (the whole sphere at the top, its
+  // edge just under the menu). below: the piece starts that far down the opening (a share of the screen, computer then phone,
+  // [data-below] of src/index.css), its chain melting into the lower half of the sphere as on 20/11, the pendant much larger than
+  // under the crowned sphere. regions: where its lightning leaves the sphere, on both sides of the piece
+  // (src/components/universe/fx.ts, "lightning").
+  {
+    id: "genkidama-origine",
+    file: "dragon-ball-genkidama-desktop.jpg",
+    mobileFile: "dragon-ball-genkidama-mobile.jpg",
+    name: "Genkidama d'origine (20/11) : la grande sphère bleue en haut, ses éclairs, sur fond noir (Dragon Ball)",
+    focus: [0.5, 0.42],
+    mobile: [0.5, 0.5],
+    core: [0.5, 0.063, 0.153],
+    mobileCore: [0.5, 0.222, 0.255],
+    free: true,
+    underMenu: true,
+    drop: [0, -0.1],
+    below: [0.26, 0.3],
+    regions: {
+      bolts: { d: [0.3, 0.16, 0.42, 0.62], m: [0.14, 0.3, 0.34, 0.6] },
+      bolts2: { d: [0.58, 0.16, 0.7, 0.62], m: [0.66, 0.3, 0.86, 0.6] },
+    },
+  },
 ];
 
 /**
@@ -492,7 +522,7 @@ async function backdropFiles(b) {
     for (const mw of MOBILE_WIDTHS) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
     console.log("  + " + b.id + " (" + width + " x " + height + ", its own portrait)");
     // portrait: made for a whole phone screen, it also surrounds the stories of its piece (src/components/stories/StoryViewer.tsx).
-    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
   }
   // The portrait of the phones: 9:16, the heart of the image a third from the top.
   const [fx, fy] = b.mobile;
@@ -552,7 +582,7 @@ if (meta) {
       crop = { left: Math.min(width - w, Math.max(0, fx * width - w / 2)), top: Math.min(height - h, Math.max(0, fy * height - MOBILE_AT_Y * h)), w, h };
     }
     Object.assign(e, { name: b.name, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, crop) });
-    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown"]) if (b[k] !== undefined) e[k] = b[k];
+    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu"]) if (b[k] !== undefined) e[k] = b[k];
   }
 }
 for (const b of meta ? [] : BACKDROPS) if (!only || only.includes(b.id) || SEQUENCES.some((q) => only.includes(q.id) && q.frames.includes(b.id))) backdrops[b.id] = await backdrop(b);

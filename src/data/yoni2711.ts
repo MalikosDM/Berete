@@ -529,8 +529,13 @@ export type PageSection =
   | "celebration"
   | "real-life";
 
+/**
+ * (10/12/2026, Yoni, his call) « Composition & Craftsmanship » near the end of every page, a thin band of its figures just before the
+ * closing block: the story and the photos first. Losene Keita · Black Panther keeps it fourth, as his brief (Y copie 29) writes its
+ * « FINAL PAGE STRUCTURE ».
+ */
 /** The order of every page (the house, 24/11/2026): its vision beside its film, its photos, its composition, for whom, its trunk… */
-export const DEFAULT_ORDER: PageSection[] = ["vision", "angles", "details", "model3d", "part", "composition", "created-for", "trunk", "atelier", "press"];
+export const DEFAULT_ORDER: PageSection[] = ["vision", "angles", "details", "model3d", "part", "created-for", "trunk", "atelier", "press", "composition"];
 
 /**
  * The final order of Yoni's pages (26-27/11/2026). The Inter ring: its vision, its photos, then the story behind it, the
@@ -543,29 +548,29 @@ export const DEFAULT_ORDER: PageSection[] = ["vision", "angles", "details", "mod
  */
 export const PAGE_ORDER: Record<string, PageSection[]> = {
   // Its details back between its composition and the rest (27/11/2026).
-  "kevin-schade-dragon-ball-pendant": ["vision", "angles", "composition", "details", "model3d", "created-for", "trunk", "atelier", "press"],
-  "campione-d-italia-2023-2024": ["vision", "angles", "composition", "details", "model3d", "story-ring", "champions", "presentation", "atelier", "press"],
+  "kevin-schade-dragon-ball-pendant": ["vision", "angles", "details", "model3d", "created-for", "trunk", "atelier", "press", "composition"],
+  "campione-d-italia-2023-2024": ["vision", "angles", "details", "model3d", "story-ring", "champions", "presentation", "atelier", "press", "composition"],
   // (27/11/2026, Yoni: on every page, without exception, the universe, then « The Vision Behind the Creation », then Every Angle.)
-  "noah-okafor-oka-pendant": ["vision", "angles", "composition", "details", "model3d", "worn-with", "atelier", "press"],
-  "noah-okafor-jersey-pendant": ["vision", "angles", "composition", "details", "model3d", "worn-with", "reveal", "atelier", "press"],
-  "noah-okafor-octagon-pendant": ["vision", "angles", "composition", "details", "model3d", "part", "circle", "atelier", "press"],
-  "marcus-thuram-t-serpent-pendant": ["vision", "angles", "composition", "details", "model3d", "evolution", "circle", "atelier", "press"],
+  "noah-okafor-oka-pendant": ["vision", "angles", "details", "model3d", "worn-with", "atelier", "press", "composition"],
+  "noah-okafor-jersey-pendant": ["vision", "angles", "details", "model3d", "worn-with", "reveal", "atelier", "press", "composition"],
+  "noah-okafor-octagon-pendant": ["vision", "angles", "details", "model3d", "part", "circle", "atelier", "press", "composition"],
+  "marcus-thuram-t-serpent-pendant": ["vision", "angles", "details", "model3d", "evolution", "circle", "atelier", "press", "composition"],
   // The AngeL Pendant and the AS Pendant (Yoni, 27/11/2026).
-  "deniz-undav-l-pendant": ["vision", "angles", "composition", "details", "model3d", "circle", "atelier", "press"],
-  "angelo-stiller-as-pendant": ["vision", "angles", "composition", "details", "model3d", "chain", "as-victory", "circle", "atelier", "press"],
-  "samuel-ballet-jesus-piece": ["vision", "angles", "composition", "details", "model3d", "circle", "atelier", "press"],
-  "malik-tillman-cross-pendant": ["vision", "angles", "composition", "details", "model3d", "circle", "atelier", "press"],
+  "deniz-undav-l-pendant": ["vision", "angles", "details", "model3d", "circle", "atelier", "press", "composition"],
+  "angelo-stiller-as-pendant": ["vision", "angles", "details", "model3d", "chain", "as-victory", "circle", "atelier", "press", "composition"],
+  "samuel-ballet-jesus-piece": ["vision", "angles", "details", "model3d", "circle", "atelier", "press", "composition"],
+  "malik-tillman-cross-pendant": ["vision", "angles", "details", "model3d", "circle", "atelier", "press", "composition"],
   // The signature chain (brief « The Safe Link » of Yoni, 2/12/2026), in the order of the brief: its vision beside a real photo,
   // Every Angle, its composition, its four details, The Language of Links, A Signature in Motion; then the jersey of Noah Okafor
   // it is also worn with; its call to action closes the page (src/pages/PiecePage.tsx).
-  "the-safi-link": ["vision", "angles", "composition", "details", "model3d", "language", "motion", "worn-with", "atelier", "press"],
+  "the-safi-link": ["vision", "angles", "details", "model3d", "language", "motion", "worn-with", "atelier", "press", "composition"],
   // Yoni's written messages (07/12/2026), each in the « FINAL PAGE STRUCTURE » of its document: SKP — The Butterfly Effect (Y copie
   // 32), N°14 — Astralis (Y copie 30: its attribution, no circle), Losene Keita — Black Panther (Y copie 29: his box, his circle, the
   // Atelier, his handover last), FAM 1 (Y copie 28: no Atelier, no circle without the client's permission).
-  "skp-the-butterfly-effect": ["vision", "angles", "composition", "details", "model3d", "beyond-pendant", "circle", "atelier", "press"],
-  "celestial-initial-medallion": ["vision", "angles", "composition", "details", "model3d", "attribution", "atelier", "press"],
+  "skp-the-butterfly-effect": ["vision", "angles", "details", "model3d", "beyond-pendant", "circle", "atelier", "press", "composition"],
+  "celestial-initial-medallion": ["vision", "angles", "details", "model3d", "attribution", "atelier", "press", "composition"],
   "losene-keita-black-panther": ["vision", "angles", "composition", "details", "model3d", "custom-box", "circle", "atelier", "celebration", "press"],
-  "tanguy-nianzou-fam-medallion": ["vision", "angles", "composition", "details", "model3d", "real-life", "press"],
+  "tanguy-nianzou-fam-medallion": ["vision", "angles", "details", "model3d", "real-life", "press", "composition"],
 };
 
 /** The four photos of the Inter case shown first in « The Art of Presentation »: its lid, open, the ring in it, its card. */
@@ -637,8 +642,9 @@ export const CIRCLE_PHOTO: Record<string, string> = {
   "skp-the-butterfly-effect": "p48",
 };
 
-/** More photos of the client wearing it, small, in The Berete Circle (Yoni: « may be included »), by file. */
-export const CIRCLE_MORE: Record<string, string[]> = { "skp-the-butterfly-effect": ["p17", "p22", "p41", "p20"] };
+/** More photos of the client wearing it, small, in The Berete Circle (Yoni: « may be included »), by file. (10/12/2026, Yoni, his
+ *  call: of Michy Batshuayi only two photos, p48 where he speaks, his hands open, and p41, his arms crossed.) */
+export const CIRCLE_MORE: Record<string, string[]> = { "skp-the-butterfly-effect": ["p41"] };
 
 /** The name of the chain a pendant is worn on, as Yoni writes it (« Worn on / The Two-Tone Baguette Cuban »). */
 export const WORN_ON_NAME: Record<string, string> = {

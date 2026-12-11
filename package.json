@@ -27,6 +27,7 @@
     "universes": "node scripts/universe-media.mjs",
     "universes:depth": ".local/venv-cutout/bin/python scripts/universe-depth.py",
     "trunks": "node scripts/trunk-media.mjs",
+    "journey-film": "node scripts/journey-film.mjs",
     "cutouts": "node scripts/cutouts.mjs",
     "vps": "bash deploy/vps.sh",
     "brand": "node scripts/brand-media.mjs",

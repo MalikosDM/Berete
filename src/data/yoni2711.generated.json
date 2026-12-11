@@ -402,5 +402,29 @@
    "kind": "other",
    "onBlack": false
   }
- ]
+ ],
+ "keitaHandover": {
+  "type": "video",
+  "src": "/media/yoni-2711/keita-handover/handover.6649d6f6cb.mp4",
+  "mobile": "/media/yoni-2711/keita-handover/handover-mobile.6649d6f6cb.mp4",
+  "poster": "/media/yoni-2711/keita-handover/handover-poster.6649d6f6cb.webp",
+  "width": 1080,
+  "height": 1920,
+  "duration": 26.57,
+  "audio": true,
+  "alt": "The handover of the Black Panther pendant to Losene Keita: the Berete trunk with his photo, the pendant on black, its chain fastened around his neck, then Losene Keita with his belts and the trunk",
+  "onBlack": false
+ },
+ "okaforMakingOf": {
+  "type": "video",
+  "src": "/media/yoni-2711/okafor-making-of/making-of.127acef5ce.mp4",
+  "mobile": "/media/yoni-2711/okafor-making-of/making-of-mobile.127acef5ce.mp4",
+  "poster": "/media/yoni-2711/okafor-making-of/making-of-poster.127acef5ce.webp",
+  "width": 1080,
+  "height": 1920,
+  "duration": 53.13,
+  "audio": true,
+  "alt": "The making of Noah Okafor's jersey pendant: its design in 3D, the stones set by hand one by one on the jersey and its green sleeve, then the finished jersey on its chain on a black bust",
+  "onBlack": false
+ }
 }

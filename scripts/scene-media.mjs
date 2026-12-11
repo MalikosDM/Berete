@@ -13,7 +13,8 @@
  *            blurred, darkened copy behind every film that plays (the window of The Atelier), a frame of its bench for the pages
  *            of the pieces beside the way to The Atelier.
  *
- *   node scripts/scene-media.mjs [--only=musee,atelier]   (or --only=room: the room of the home page alone, its measures kept)
+ *   node scripts/scene-media.mjs [--only=musee,atelier]   (or --only=room: the room of the home page alone, its measures kept;
+ *                                                         --only=seats: the seats of its plinths alone, no file made)
  *
  * Masters (never in Git): .local/yoni-0212/ia/musee-socles-fins-ia.jpg and atelier-sombre-ia.jpg (MUSEE_DECOR, ATELIER_DECOR),
  * the photo of the Sirius trunk (the disk, else HERO_SOURCE), the busts of Malik (.local/hero-bustes-0712/, BUSTS_DIR: each its
@@ -32,7 +33,6 @@ import sharp from "sharp";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DISK = process.env.BERETE_DISK ?? "/Volumes/Disque externe";
-const IA = join(ROOT, ".local", "yoni-2811", "ia");
 // (2/12/2026) The room with the thin plinths Yoni asked for (« les socles doivent être beaucoup plus fins »).
 const MUSEE_DECOR = process.env.MUSEE_DECOR ?? join(ROOT, ".local", "yoni-0212", "ia", "musee-socles-fins-ia.jpg");
 const ATELIER_DECOR = process.env.ATELIER_DECOR ?? join(ROOT, ".local", "yoni-0212", "ia", "atelier-sombre-ia.jpg");
@@ -71,15 +71,15 @@ const DECOR_ENCODING = { webpOptions: { quality: 95, smartSubsample: true }, avi
 // (07/12/2026) Sharp on a Retina screen and a large screen: up to 1280 px wide (the bust of the middle, on a 5K screen).
 const BUST_WIDTHS = [320, 640, 960, 1280];
 /**
- * The size of the busts in the room (08/12/2026, Malik: « des bustes plus petits, à la taille de leur socle »; before, a bust was as
- * high as the room under its lamp, the Safi Link 1.45 times the busts in front: 2.1 times as wide as its plinth). Now one rule for
- * every bust: as wide as BUST_K times the top of its own plinth, as it is seen in the room (measured in the decor of each version,
- * plinthTops; the two plinths at the same depth on the mean of their two measures): the shoulders just over the plinth, like a real
- * display bust on its column; the depth comes by itself (the farther the plinth, the narrower, the smaller its bust). The Safi Link
- * in the middle CENTRE_K times more, never more than 1.3 times its plinth.
+ * The size of the busts in the room. (08/12/2026, Malik) Each bust took its size from the top of its own plinth as seen in the room
+ * (1.17 times its width). (10/12/2026, Yoni, two video calls: « la base du buste a la largeur du haut de la colonne, le buste
+ * continue la colonne », everything bigger so the pieces read) Now the FOOT of each bust is exactly as wide as the top of its plinth:
+ * each plinth keeps its seat (`seat`, `seatB` in the room of B: the width of its top as seen in the room, measured in the decor of
+ * each version by plinthTops; the two plinths at the same depth on the mean of their two measures), and the page draws the bust that
+ * stands on it as wide as seat / the share of its foot (src/components/MuseumHero.tsx: every bust has its own foot). The Safi Link
+ * in the middle is drawn the largest of all there (its plinth seen narrower than the front ones).
+ * `--only=seats` writes the seats again from the measures kept, without making any file.
  */
-const BUST_K = 1.17;
-const CENTRE_K = 1.08;
 /** The frame of the bench and the craftsmen behind it (shares of the image), shown small on the pages of the pieces. */
 const BENCH = [0.3, 0.3, 0.92, 0.94];
 const ATELIER_WIDTHS = [960, 1600, 2560, 3200];
@@ -234,6 +234,27 @@ async function plinthTops(file, plinths, roomWidth) {
   });
 }
 
+const r5 = (x) => Math.round(x * 1e5) / 1e5;
+/**
+ * The seats of the plinths (see « The size of the busts » above): the room is symmetric, the two plinths at the same depth, mirror images of each
+ * other, seat busts of the same size, on the mean of their two measures (in B, the side of one may be lost in the black and not the
+ * other's: never one bust smaller than its twin across the room). The central plinth: its own top.
+ */
+function seated(musee, topsA, topsB) {
+  const pair = (tops, i) => {
+    const twin = musee.plinths.findIndex((q, j) => j !== i && q.depth === musee.plinths[i].depth);
+    return (tops[i] + tops[twin]) / 2;
+  };
+  // (Their old sizes, 1.17 times the top, are gone: the page sizes each bust on its seat and its own foot.)
+  const plain = ({ bust: _b, bustB: _bb, ...p }) => p;
+  const plinths = musee.plinths.map((p, i) => ({ ...plain(p), top: r5(topsA[i]), topB: r5(topsB[i]), seat: r5(pair(topsA, i)), seatB: r5(pair(topsB, i)) }));
+  const ct = topsA.at(-1);
+  const { topB: _t, seatB: _s, ...centreOf } = plain(musee.centre);
+  const centre = { ...centreOf, top: r5(ct), seat: r5(ct) };
+  for (const p of [...plinths, centre]) console.log("    plinth " + p.depth + " at " + p.x + ": top " + p.top + (p.topB ? " (B " + p.topB + ")" : "") + ", seat " + p.seat + (p.seatB ? " (B " + p.seatB + ")" : ""));
+  return { plinths, centre };
+}
+
 if (want("musee") || want("busts")) {
   const musee = data.musee;
   if (!musee?.decor) throw new Error("No room yet: run with the master of the room first");
@@ -265,21 +286,14 @@ if (want("musee") || want("busts")) {
   const kept = !process.argv.includes("--measure") && [...musee.plinths, musee.centre].every((p) => p.top) && musee.plinths.every((p) => p.topB);
   const topsA = kept ? [...musee.plinths, musee.centre].map((p) => p.top) : await plinthTops(roomOf("a"), [...musee.plinths, musee.centre], musee.width);
   const topsB = kept ? musee.plinths.map((p) => p.topB) : await plinthTops(roomOf("b"), musee.plinths, musee.width);
-  const r5 = (x) => Math.round(x * 1e5) / 1e5;
-  // The room is symmetric: the two plinths at the same depth, mirror images of each other, carry busts of the same size, on the
-  // mean of their two measures (in B, the side of one may be lost in the black and not the other's: never one bust smaller than its
-  // twin across the room).
-  const pair = (tops, i) => {
-    const twin = musee.plinths.findIndex((q, j) => j !== i && q.depth === musee.plinths[i].depth);
-    return (tops[i] + tops[twin]) / 2;
-  };
-  const plinths = musee.plinths.map((p, i) => ({ ...p, top: r5(topsA[i]), topB: r5(topsB[i]), bust: r5(pair(topsA, i) * BUST_K), bustB: r5(pair(topsB, i) * BUST_K) }));
-  const ct = topsA.at(-1);
-  const { topB: _t, bustB: _b, ...centreOf } = musee.centre;
-  const centre = { ...centreOf, top: r5(ct), bust: r5(ct * BUST_K * CENTRE_K) };
-  for (const p of [...plinths, centre]) console.log("    plinth " + p.depth + " at " + p.x + ": top " + p.top + (p.topB ? " (B " + p.topB + ")" : "") + ", bust " + p.bust + (p.bustB ? " (B " + p.bustB + ")" : ""));
-  data.musee = { ...musee, plinths, centre, bustVersion: v, busts };
+  data.musee = { ...musee, ...seated(musee, topsA, topsB), bustVersion: v, busts };
   console.log("  + public/media/pages/musee (" + Object.keys(busts).length + " busts)");
+} else if (ONLY?.has("seats")) {
+  // The seats alone, from the measures kept (10/12/2026): no file made.
+  const musee = data.musee;
+  if (!musee?.plinths?.every((p) => p.top && p.topB) || !musee.centre?.top) throw new Error("No measures kept: run --only=busts --measure");
+  data.musee = { ...musee, ...seated(musee, [...musee.plinths, musee.centre].map((p) => p.top), musee.plinths.map((p) => p.topB)) };
+  console.log("  + the seats of the plinths");
 }
 
 /** The large files of the atelier (see BIG). */
@@ -360,7 +374,7 @@ if (ONLY?.has("room") && !want("musee")) {
   const { tmp, meta, v } = await composeMusee();
   const kept = data.musee ?? {};
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const plain = (ps) => (ps ?? []).map(({ top: _t, topB: _tb, bust: _b, bustB: _bb, ...p }) => p);
+  const plain = (ps) => (ps ?? []).map(({ top: _t, topB: _tb, bust: _b, bustB: _bb, seat: _s, seatB: _sb, ...p }) => p);
   if (meta.width !== kept.width || meta.height !== kept.height || !same(meta.trunk, kept.trunk) || !same(plain(meta.plinths), plain(kept.plinths)) || !same(plain([meta.centre]), plain([kept.centre]))) {
     rmSync(tmp, { recursive: true, force: true });
     throw new Error("The room composed again is not the one on the site: run --only=musee (then check the busts).");
@@ -377,5 +391,10 @@ if (ONLY?.has("big") && !want("atelier") && existsSync(ATELIER_DECOR) && data.at
   console.log("  + public/media/pages/atelier (the large files)");
 }
 
-await writeFile(DATA, JSON.stringify(data, null, 1) + "\n");
+// Written over the file as it is now, only the scenes this run made (10/12/2026: the room of the home page and the atelier are made
+// by different passes; the one never rewrites the other).
+const fresh = existsSync(DATA) ? JSON.parse(readFileSync(DATA, "utf8")) : {};
+const made = ["musee", "atelier"].filter((k) => (k === "musee" ? want("musee") || want("busts") || ONLY?.has("seats") || ONLY?.has("room") : want("atelier") || want("stations") || ONLY?.has("big")));
+for (const k of made) if (data[k]) fresh[k] = data[k];
+await writeFile(DATA, JSON.stringify(fresh, null, 1) + "\n");
 console.log("  = src/data/scenes.generated.json");

@@ -197,13 +197,13 @@
     "id": "p13",
     "kind": "face",
     "width": 1600,
-    "height": 1667,
+    "height": 2316,
     "widths": [
      480,
      960,
      1600
     ],
-    "version": "d279a94160",
+    "version": "a95803b744",
     "cut": null,
     "clean": true,
     "source": "Dossiers icloud/29 Bagues VfB Stuttgart/29 Bagues VfB Stuttgart - 13.jpg",
@@ -589,19 +589,19 @@
   ],
   "tulips-on-tour-medallion": [
    {
-    "id": "p21",
+    "id": "p22",
     "kind": "face",
     "width": 1600,
-    "height": 2354,
+    "height": 2181,
     "widths": [
      480,
      960,
      1600
     ],
-    "version": "5168a044cb",
+    "version": "96b5ed337f",
     "cut": null,
     "clean": true,
-    "source": "Dossiers icloud/24 Bague rubis et baguettes/24 Bague rubis et baguettes - 21.jpg",
+    "source": ".local/corrections-1012/tulips-face/tulips-face-detoure.png",
     "note": ""
    },
    {
@@ -1456,16 +1456,16 @@
     "id": "p10",
     "kind": "face",
     "width": 1600,
-    "height": 1836,
+    "height": 1841,
     "widths": [
      480,
      960,
      1600
     ],
-    "version": "d26de256a7",
+    "version": "66404b6622",
     "cut": null,
     "clean": true,
-    "source": "site /media/hd/panther-champion-pendant/p10.loupe.c5a9fa410c.webp",
+    "source": ".local/corrections-1012/keita-face/keita-face-detoure.png",
     "note": ""
    },
    {
