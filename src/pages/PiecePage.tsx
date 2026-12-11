@@ -16,6 +16,7 @@ import PieceNav from "@/components/PieceNav";
 import AtelierRoom from "@/components/AtelierRoom";
 import { ratioOf, ratioRows, ratioStyle, rowsStyle } from "@/components/RatioRows";
 import "@/styles/piece-1112.css";
+import { useFitIntro } from "@/lib/fitIntro";
 import { FilmFrame } from "@/components/FeatureFilm";
 import { featureFilmOf, PLAY_FROM, type FeatureFilmData } from "@/data/featureFilms";
 import { AS_VICTORY, CELEBRATION_TITLE, CHAIN_PHOTOS, CIRCLE_EARLIER, CIRCLE_MADE_FOR, CIRCLE_MORE, CIRCLE_PHOTO, CUSTOM_BOX, EARLIER_LABEL, DEFAULT_ORDER, HERO_LINES, INTER_BEHIND, INTER_STORY, JERSEY_REVEAL, PAGE_ORDER, PRESENTATION_FIRST, REAL_LIFE_TITLE, SKP_BEYOND, T_EVOLUTION, VISION_PHOTO, VISION_QUOTE, WORN_ON_NAME, YONI, type PageSection } from "@/data/yoni2711";
@@ -63,6 +64,10 @@ const shadow = "[text-shadow:0_2px_30px_rgba(0,0,0,0.8)]";
 /** The pages whose only photo where the piece is worn is a selfie of a phone (Kenan Yıldız, 28/11/2026): kept, small, until a
  *  better one comes. */
 const SMALL_WORN = new Set(["kenan-yildiz-celebration-pendant"]);
+// (11/12/2026, Yoni: on its opening the VfB ring had become small, lost in its stadium) On a computer its main view (p13: the ring,
+// its top lifted, the closed top with the crest in front) takes the whole height under the menu ([data-cover-full] of
+// src/index.css, `full` of src/components/Showcase.tsx): the crest at least as large as the ring of its former opening.
+const FULL_HEIGHT_OPENING = new Set(["vfb-stuttgart-dfb-pokal-2025"]);
 // The making-of films Yoni sent apart from the films of the pieces (10/12/2026, his call): the jersey of Noah Okafor, whose
 // « WATCH THE MAKING OF » led to the steps of its making in The Atelier (Y copie 19, 07/12/2026), now plays its own film.
 const OWN_MAKING_OF: Record<string, () => YoniFilmLike | undefined> = {
@@ -98,6 +103,8 @@ export default function PiecePage() {
   const madeFor = useMadeFor();
   const cat = useCatalogue();
   const raw = useRawCatalogue();
+  // Its words on a computer, a little smaller only where they would not hold (src/lib/fitIntro.ts).
+  const introRef = useFitIntro<HTMLDivElement>(slug + ":" + locale);
   const found = findPiece(cat, slug);
   // (10/12/2026, Yoni) Its photos without those the house never shows here (also left out of its galleries in src/data/pieces.ts;
   // here too for a gallery written in the admin before).
@@ -141,6 +148,8 @@ export default function PiecePage() {
   // A crowned universe (the Genki Dama, 28/11/2026): the piece under its whole sphere ([data-crown] of src/index.css).
   const crownOf = theme.backdrop ? BACKDROPS[theme.backdrop] : undefined;
   const crown = crownOf?.free && crownOf.crown && crownOf.core ? crownOf : undefined;
+  // (11/12/2026) The sphere whole under the menu and the pendant under it, on a computer ([data-sphere-top] of src/index.css).
+  const sphereTop = crownOf?.free && crownOf.core ? crownOf.sphereTop : undefined;
   // The effect of its universe on the piece itself (a reflection, sparkles, a halo...).
   const jewel = jewelOf(theme.effects);
   // The jewel of the opening: cut out, in one view or a showcase of several; else its photo (with its soft outline, if made).
@@ -544,7 +553,7 @@ export default function PiecePage() {
       <section aria-labelledby="piece-title" data-piece-opening data-piece-section="opening" className="relative flex flex-col overflow-hidden lg:grid lg:min-h-svh lg:grid-cols-12 lg:items-end">
         {/* The jewel: the top of the screen on phones, the right of the screen on computers; behind it a calm dark light
             (.piece-calm): its universe never takes over the piece (Yoni, 23/11/2026). */}
-        <div data-piece-cover data-below={below ? "" : undefined} data-crown={crown ? "" : undefined} style={below ? ({ "--u-below": below[0], "--u-below-m": below[1] } as CSSProperties) : crown ? ({ "--crown-r": crown.core![2], "--crown-rm": (crown.mobileCore ?? crown.core)![2], "--crown-ratio": crown.ratio } as CSSProperties) : undefined} className={"piece-calm relative shrink-0 px-6 pt-20 sm:px-12 lg:order-2 lg:col-span-7 lg:h-svh lg:px-16 desk:pt-28 lg:pb-12 xl:col-span-8 " + (opening.large && opening.mode !== "photo" ? "h-[62svh] sm:h-[66svh]" : "h-[52svh] sm:h-[58svh]")}>
+        <div data-piece-cover data-below={below ? "" : undefined} data-crown={crown ? "" : undefined} data-sphere-top={sphereTop ? "" : undefined} data-cover-full={FULL_HEIGHT_OPENING.has(piece.slug) && opening.mode === "multi" ? "" : undefined} style={below ? ({ "--u-below": below[0], "--u-below-m": below[1], ...(sphereTop ? { "--st-d": sphereTop[0], "--st-g": sphereTop[1], "--st-o": sphereTop[2], "--st-a": sphereTop[3] } : {}) } as CSSProperties) : crown ? ({ "--crown-r": crown.core![2], "--crown-rm": (crown.mobileCore ?? crown.core)![2], "--crown-ratio": crown.ratio } as CSSProperties) : undefined} className={"piece-calm relative shrink-0 px-6 pt-20 sm:px-12 lg:order-2 lg:col-span-7 lg:h-svh lg:px-16 desk:pt-28 lg:pb-12 " + (opening.large && opening.mode !== "photo" ? "h-[62svh] sm:h-[66svh]" : "h-[52svh] sm:h-[58svh]")}>
           {opening.mode === "photo" ? (
             <>
               {/* A photo on black (no clean cut-out of the jewel): whole, its edges faded into the black (25/11/2026). A photo
@@ -572,7 +581,7 @@ export default function PiecePage() {
               ) : null}
             </>
           ) : (
-            <Showcase slug={piece.slug} title={piece.title} views={opening.views} jewel={jewel} large={opening.large} xl={opening.xl} kind={piece.type} />
+            <Showcase slug={piece.slug} title={piece.title} views={opening.views} jewel={jewel} large={opening.large} xl={opening.xl} full={FULL_HEIGHT_OPENING.has(piece.slug)} kind={piece.type} />
           )}
         </div>
         {/* (10/12/2026, Yoni) « Watch the Making Of » no longer here, at the top: only at the foot of the page (section atelier). */}
@@ -581,7 +590,7 @@ export default function PiecePage() {
         {/* Its words (10/12/2026, Yoni, his call: from the foot of the left side to its middle, much larger: its name clearly larger,
             its sentence larger, its buttons filled), the same place and the same size on every piece (src/styles/piece-1112.css):
             the way back to all the creations, one small label (its collection), its name, its sentence, the two buttons. */}
-        <div data-piece-intro className="w-full px-5 pt-2 pb-8 sm:px-8 lg:order-1 lg:col-span-5 lg:pr-0 lg:pl-12 xl:col-span-4">
+        <div ref={introRef} data-piece-intro className="w-full px-5 pt-2 pb-8 sm:px-8 lg:order-1 lg:col-span-5 lg:pr-0 lg:pl-12">
           <div className="flex max-w-[28rem] flex-col gap-7 lg:max-w-none">
             {/* (10/12/2026, Yoni) A clear way back to all the creations, at the top of the words (and at the foot of the page). */}
             <Link to="/creations" data-back-creations="top" className="piece-back -mb-3 inline-flex min-h-12 w-fit items-center gap-2.5 text-base font-medium uppercase tracking-[0.14em] text-rose-light transition-colors hover:text-white lg:min-h-10 lg:text-[0.8125rem]">
@@ -614,7 +623,7 @@ export default function PiecePage() {
               {/* For whom, when no one can be shown below (a private collector): a fine line under its name, never a section. */}
               {!showsPerson && !signature && !HERO_LINES[piece.slug] && !safeLink ? <p data-made-for-line className="mt-3 text-lg text-mist">{t.common.madeFor(who, piece.type)}</p> : null}
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
+            <div data-cta-row className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
               <Link to={"/contact?piece=" + piece.slug} data-cta data-want-piece className="btn-primary">
                 {safeLink ? tc(SAFE_LINK_CTA.label) : t.common.startPiece}
               </Link>

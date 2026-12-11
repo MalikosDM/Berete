@@ -126,7 +126,8 @@ test.describe("Retours de Yoni du 10/12", () => {
   test("2. accueil : ordre des sections, The Safi Link de face, plus de Mechanism", async ({ page }, info) => {
     await open(page, "/");
     const order = await page.evaluate(() => {
-      const ids = ["[data-home-musee]", "#home-next", "#home-butterfly", "#home-safe-link", "#home-genki", "[data-home-selection]", "[data-home-champions]", "[data-home-press]", "#home-house"];
+      // (11/12/2026) Losene Keita in his world after The Creations, then Press, then the two rings (full and on the logo in turn).
+      const ids = ["[data-home-musee]", "#home-next", "#home-butterfly", "#home-safe-link", "#home-genki", "[data-home-selection]", "#home-keita", "[data-home-press]", "[data-home-champions]", "#home-house"];
       const els = ids.map((s) => document.querySelector(s));
       const missing = ids.filter((_, i) => !els[i]);
       let sorted = true;

@@ -1,10 +1,11 @@
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useLocation } from "react-router";
 import { ChevronDown } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import { FilmFrame } from "@/components/FeatureFilm";
 import { MediaView } from "@/components/Media";
+import "@/styles/journey-1112.css";
 import { media } from "@/data/catalogue";
 import pages from "@/data/pages.generated.json" with { type: "json" };
 import stills from "@/data/mechanisms.generated.json" with { type: "json" };
@@ -107,17 +108,20 @@ function JourneyZone({ steps }: { steps: ReturnType<typeof stepsOf> }) {
             <FilmFrame film={film} label={t.process.journeyFilm} manual tall="min(78svh, 56rem" className="mx-auto" />
           </div>
         ) : (
-          <ol data-timeline-list className="grid grid-cols-2 gap-x-4 gap-y-10 border-y border-white/10 py-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-5 lg:py-12 xl:gap-x-8">
+          // (11/12/2026, Yoni) One line, every photo the same height and whole in its own shape, the titles aligned under them
+          // (src/styles/journey-1112.css); on a phone a clean swipe.
+          <ol data-timeline-list className="journey-strip border-y border-white/10 py-10 lg:py-12">
             {steps.map((s, i) => {
               const image = TIMELINE_IMAGES[i];
               const to = TIMELINE_LINKS[i];
+              const ratio = image?.width && image.height ? image.width / image.height : 1;
               const picture = image ? (
-                <span className="relative block h-40 w-full sm:h-48 lg:h-[min(17rem,30svh)] xl:h-[min(20rem,32svh)]">
-                  <MediaView item={{ ...image, onBlack: false }} alt={s.title} fit="contain" sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 45vw" className="object-bottom" />
+                <span data-timeline-frame className="relative block overflow-hidden">
+                  <MediaView item={{ ...image, onBlack: false }} alt={s.title} fit="contain" sizes="(min-width: 1024px) 20vw, 60vw" />
                 </span>
               ) : null;
               return (
-                <li key={s.n} data-timeline-step={s.n} className="flex flex-col items-center text-center">
+                <li key={s.n} data-timeline-step={s.n} style={{ "--r": ratio.toFixed(4) } as CSSProperties} className="flex flex-col items-center text-center">
                   {to ? (
                     <Link to={to} data-timeline-link={to} aria-label={s.title} className="block w-full transition-opacity duration-500 hover:opacity-85">
                       {picture}
@@ -130,7 +134,7 @@ function JourneyZone({ steps }: { steps: ReturnType<typeof stepsOf> }) {
                   </span>
                   <h2 className="mt-3 flex flex-col items-center gap-1">
                     <span className="text-rose-gold font-display text-2xl leading-none [font-variant-numeric:lining-nums]">{pad(s.n)}</span>
-                    <span className="title-caps t-sub tracking-[0.1em] text-white [text-wrap:balance]">{s.title}</span>
+                    <span data-timeline-title className="title-caps t-sub tracking-[0.1em] text-white [text-wrap:balance]">{s.title}</span>
                   </h2>
                 </li>
               );

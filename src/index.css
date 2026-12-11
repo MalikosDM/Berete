@@ -4581,6 +4581,28 @@ li:first-child > .atelier-station {
     padding-top: max(calc(7 * var(--o)), calc(var(--u-below, 0.3) * 100svh));
   }
 }
+/* (11/12/2026, Yoni: the big blue sphere of the Genki Dama cut by the menu, the pendant touching the bottom of some screens) On a
+   computer the sphere is whole right under the menu, sized on the screen under it, and the pendant stands right under it, whole,
+   with air under it, at every size: the room of the piece starts under the menu, the dark sky above the sphere and the sphere less
+   what the top of the chain comes up into it (--st-g, --st-d, --st-o of src/pages/PiecePage.tsx; the same numbers place the image,
+   src/components/Universe.tsx), and ends --st-a of the screen above its bottom. Phones and tall screens: [data-below] as before. */
+@media (min-width: 1024px) and (min-aspect-ratio: 4/5) {
+  [data-piece-cover][data-below][data-sphere-top] {
+    padding-top: calc(6.25rem + (100svh - 6.25rem) * (var(--st-g) + var(--st-d) * (1 - var(--st-o))));
+    padding-bottom: calc(var(--st-a) * 100svh);
+  }
+}
+/* (11/12/2026, Yoni: the VfB ring small and lost in its stadium) Its main view takes the whole height under the menu, a few pixels
+   under it and a little air above the bottom of the screen (the transparent margins of its cut-out, 4.7 % above and 4.6 % below,
+   out of sight): the box of the views starts so high that the view, 1.03 times its box (MAIN_FULL of src/components/Showcase.tsx,
+   0.6 % lower than centred), shows from 6 px under the menu (its visible top: P + 0.0424 x (screen - P), P the room above the box)
+   to about 2 % above the bottom, at every height: P = (100 px - 0.0424 x screen) / 0.9576. */
+@media (min-width: 1024px) {
+  [data-piece-cover][data-cover-full] {
+    padding-top: calc(6.25rem + 10.6px - 4.43svh);
+    padding-bottom: 0;
+  }
+}
 /* A crowned universe (the Genki Dama, 28/11/2026, Yoni: the sphere seen whole and breathing, the piece whole under it): the room of
    the piece starts under the menu plus the whole sphere and a little more (1/12/2026: 1.08 times its size) (its diameter: 2 x its radius, a share of the width of the image,
    drawn as wide as the screen or as 1.792 times its height; on a phone its portrait at 0.72 of the screen, 9:16):

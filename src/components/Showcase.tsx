@@ -31,6 +31,16 @@ const SINGLE_LARGE = { ...SINGLE, s: 0.94 };
 // "xl" (Dragon Ball with its chain, Yoni 23/11/2026): a fifth larger again, a little higher, the jewel itself whole above the
 // bottom of the screen. Smaller since 24/11/2026 (the whole piece in the first screen of a laptop).
 const SINGLE_XL = { x: 0, y: -0.02, s: 1.04, d: 12 };
+// "full" (the VfB ring, 11/12/2026): the main view among several takes the whole height under the menu ([data-cover-full] of
+// src/index.css gives its box): a little larger than its box and a little lower, its transparent margins out of sight.
+const MAIN_FULL = { x: 0, y: 0.009, s: 1.03, d: 16 };
+// Around it, the other views smaller and further out, never over it.
+const AROUND_FULL = [
+  { x: -0.47, y: 0.36, s: 0.2, d: 7 },
+  { x: 0.47, y: -0.36, s: 0.2, d: 6 },
+  { x: 0.47, y: 0.37, s: 0.19, d: 8 },
+  { x: -0.47, y: -0.36, s: 0.18, d: 5 },
+];
 // (A view cut at the top of its image, whose chain leaves the photo, was drawn from the top of the screen from 27/11/2026: since the
 // call of 28/11/2026 every piece is whole in its frame, its chain melting into its world above the bail: fadeTop of
 // src/data/showcase.ts, [data-fade-top] of src/index.css.)
@@ -47,7 +57,7 @@ const AROUND = [
  * main view much larger (the whole box).
  */
 
-export default function Showcase({ slug, title, views, jewel = null, large = false, xl = false, kind }: { slug: string; title: string; views: CutoutView[]; jewel?: JewelEffect | null; large?: boolean; xl?: boolean; kind?: string }) {
+export default function Showcase({ slug, title, views, jewel = null, large = false, xl = false, full = false, kind }: { slug: string; title: string; views: CutoutView[]; jewel?: JewelEffect | null; large?: boolean; xl?: boolean; full?: boolean; kind?: string }) {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   // A click on the main view (a touch on a phone) opens the views full screen, where the magnifying glass lives (Yoni,
@@ -256,7 +266,7 @@ export default function Showcase({ slug, title, views, jewel = null, large = fal
       <div className="absolute inset-0 hidden lg:block" role={multi ? "group" : undefined} aria-label={multi ? t.piece.viewsLabel : undefined}>
         {places.map((viewIndex, place) => {
           const v = views[viewIndex]!;
-          const spot = !multi ? (xl ? SINGLE_XL : large ? SINGLE_LARGE : SINGLE) : place === 0 ? (large ? MAIN_LARGE : MAIN) : AROUND[(place - 1) % AROUND.length]!;
+          const spot = !multi ? (xl ? SINGLE_XL : large ? SINGLE_LARGE : SINGLE) : place === 0 ? (full ? MAIN_FULL : large ? MAIN_LARGE : MAIN) : (full ? AROUND_FULL : AROUND)[(place - 1) % AROUND.length]!;
           const main = place === 0;
           const style = {
             transform: "translate(" + spot.x * 100 + "%, " + spot.y * 100 + "%) scale(" + spot.s + ")",

@@ -9,14 +9,14 @@ import PieceCard from "@/components/PieceCard";
 import Reveal from "@/components/Reveal";
 import ScrollVideo, { type ScrollStep } from "@/components/ScrollVideo";
 import { media } from "@/data/catalogue";
-import { HOUSE_PIECE, MECHANISM_PIECE, type HomeLang } from "@/data/homeTexts";
+import { HOUSE_PIECE, KEITA_PIECE, MECHANISM_PIECE, TULIPS_PIECE, type HomeLang } from "@/data/homeTexts";
 import { housePhoto, housePhotoKey } from "@/data/house";
 import { HOUSE_SUMMARY } from "@/data/houseSummary";
 import { SPECIAL_PROJECT } from "@/data/pieces";
 import { publishedPress } from "@/data/press";
 import type { MediaItem, Piece } from "@/data/types";
 import { YONI_MEDIA } from "@/data/yoniMedia";
-import { Link, useContentText, useI18n, useLocale } from "@/i18n";
+import { Link, useContentText, useI18n, useLocale, useMadeFor } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { loupeOf, useLoupes } from "@/lib/loupe";
 import { bigSizes, srcSetOf } from "@/lib/responsive";
@@ -55,7 +55,14 @@ const SELECTION = ["baguette-cuban-chain", "the-hand", "oval-eternity-band", "tu
 const WORLDS = {
   butterfly: { slug: HERO_PIECE, block: "house", id: "home-butterfly", side: "end" },
   genki: { slug: MECHANISM_PIECE, block: "mechanism", id: "home-genki", side: "start" },
+  // (11/12/2026, Malik) Two more worlds asked for, Losene Keita and Tulips on Tour, « garde-en une seule » if the page grows too long
+  // or repetitive: Keita is shown (its opening of face, in the KO of its universe); Tulips on Tour is already in The Creations just
+  // above and a fourth world would break the turn of full sections and sections on the logo. It stays ready (SHOW_TULIPS).
+  keita: { slug: KEITA_PIECE, block: "world-" + KEITA_PIECE, id: "home-keita", side: "end" },
+  tulips: { slug: TULIPS_PIECE, block: "world-" + TULIPS_PIECE, id: "home-tulips", side: "start" },
 } as const;
+/** Tulips on Tour in its world on the home page (between the two rings and Press): off, see WORLDS. */
+const SHOW_TULIPS = false;
 
 /** Scrolls smoothly to an element (through Lenis when it runs). */
 function scrollToId(id: string) {
@@ -117,9 +124,12 @@ function Universe({ world }: { world: (typeof WORLDS)[keyof typeof WORLDS] }) {
   const tc = useContentText();
   const cat = useCatalogue();
   const textOf = useBlockText();
+  const madeFor = useMadeFor();
   const piece = cat.pieces.find((p) => p.slug === world.slug);
   if (!piece) return null;
   const lines = HERO_LINES[piece.slug];
+  // Its dedication: the one of its opening, else the line of its page « Created exclusively for … » (Keita, Tulips on Tour).
+  const dedication = lines?.dedication ? tc(lines.dedication) : t.common.madeFor(madeFor(cat, piece), piece.type);
   const text = textOf(world.block, piece);
   const tagline = lines ? tc(lines.tagline) : "";
   // The line of the Butterfly is its tagline: said once.
@@ -144,10 +154,10 @@ function Universe({ world }: { world: (typeof WORLDS)[keyof typeof WORLDS] }) {
                 {lead}
               </p>
             ) : null}
-            {lines?.dedication ? (
+            {dedication ? (
               <>
                 <span aria-hidden="true" className="bg-rose-gold mt-6 block h-px w-12 lg:mt-5" />
-                <p data-home-dedication className="mt-5 text-base leading-snug tracking-[0.04em] text-bone lg:mt-4">{tc(lines.dedication)}</p>
+                <p data-home-dedication className="mt-5 text-base leading-snug tracking-[0.04em] text-bone lg:mt-4">{dedication}</p>
               </>
             ) : null}
             {body ? (
@@ -188,9 +198,13 @@ function SafeLinkFeature() {
   const srcSet = [srcSetOf(photo.src, photo.width), big ? big.src + " " + big.width + "w" : null].filter(Boolean).join(", ") || undefined;
   return (
     <section id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-side="end" style={{ "--home-sig-r": ratio.toFixed(4) } as CSSProperties} className="home-signature">
-      <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={photo.src} className="home-signature-photo">
-        <img src={photo.src} srcSet={srcSet} sizes={"(min-width: 1024px) calc((100vh - 100px) * " + ratio.toFixed(3) + "), 100vw"} alt={photo.alt ?? piece.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-      </Link>
+      {/* (11/12/2026, Yoni: « mes photos ne sont jamais zoomées ni recadrées ») The photo whole and smaller than the screen, never against
+          an edge of the section or of the screen: air all around it, a fine frame, on every screen. */}
+      <div className="home-signature-media">
+        <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={photo.src} className="home-signature-photo">
+          <img src={photo.src} srcSet={srcSet} sizes={"(min-width: 1024px) calc((86vh - 100px) * " + ratio.toFixed(3) + "), min(calc(100vw - 40px), calc((100vh - 208px) * " + ratio.toFixed(3) + "))"} alt={photo.alt ?? piece.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+        </Link>
+      </div>
       <div data-home-safe-link-words className="home-signature-words">
         <h2 id="home-safe-link-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
           {SAFE_LINK_HOME.title}
@@ -474,10 +488,13 @@ export default function Home() {
       <SafeLinkFeature />
       <Universe world={WORLDS.genki} />
       <Selection />
-      <Champions />
+      {/* (11/12/2026) Full, on the logo, in turn: Keita, Press, the two rings, Beyond the Creation, The House. */}
+      <Universe world={WORLDS.keita} />
       <PressBand />
-      <HouseSummary />
+      <Champions />
+      {SHOW_TULIPS ? <Universe world={WORLDS.tulips} /> : null}
       <Beyond />
+      <HouseSummary />
       <Begin />
     </>
   );

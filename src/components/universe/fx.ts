@@ -168,6 +168,8 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
   };
   resize();
 
+  // The sphere whole above the pendant (11/12/2026, a computer: [data-sphere-top] of its universe, src/components/Universe.tsx).
+  const sphereTop = () => Boolean(opts.core && canvas.closest(".universe")?.hasAttribute("data-sphere-top"));
   // The sphere of the Genkidama, in the coordinates of the canvas (read again now and then: it moves with the scroll).
   const sphere = { x: 0.5 * w, y: 0.15 * h, r: Math.min(w, h) * 0.12 };
   const readSphere = () => {
@@ -395,6 +397,22 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
       }
       pts.push(seg);
     };
+    // (11/12/2026, Yoni: the lightning of the Genkidama of 20/11 well seen) The sphere whole above the pendant ([data-sphere-top]):
+    // its lightning leaves its rim, outwards, on its sides and above (never straight down, where the chain is), often.
+    if (sphereTop() && sphere.r > 4) {
+      readSphere();
+      const strike = () => {
+        let a = rand(-0.3 * Math.PI, 1.3 * Math.PI);
+        if (Math.abs(a - Math.PI / 2) < 0.45) a += a < Math.PI / 2 ? -0.9 : 0.9;
+        const x = sphere.x + Math.cos(a) * sphere.r * 0.96;
+        const y = sphere.y + Math.sin(a) * sphere.r * 0.96;
+        branch(x, y, a + rand(-0.25, 0.25), sphere.r * rand(1.1, 2), 0);
+      };
+      strike();
+      if (Math.random() < 0.35) strike();
+      bolt = { pts, life: 0 };
+      return;
+    }
     // In the sky of the image when it has one (regions "bolts", "bolts2": the lightning of the Genkidama v2): from the clouds
     // down, now and then, never a flash of the whole screen.
     const sky = [boxes.bolts, boxes.bolts2].filter((b): b is Box => Boolean(b));
@@ -817,15 +835,18 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
     if (has("lightning")) {
       if (!bolt && now > nextBolt) {
         makeBolt();
-        nextBolt = now + (phone ? rand(5000, 9000) : rand(2600, 6000));
+        nextBolt = now + (phone ? rand(5000, 9000) : sphereTop() ? rand(1100, 2800) : rand(2600, 6000));
       }
       if (bolt) {
         bolt.life++;
-        const a = bolt.life < 3 ? 1 : bolt.life < 6 ? 0.35 : bolt.life < 9 ? 0.85 : Math.max(0, 1 - (bolt.life - 9) / 10);
+        // Around the whole sphere (11/12/2026): brighter, a wider glow, seen longer (it flickers twice, then fades).
+        const bk = sphereTop() ? 2 : 1;
+        const t = bk > 1 ? bolt.life / 1.6 : bolt.life;
+        const a = t < 3 ? 1 : t < 6 ? 0.35 : t < 9 ? 0.85 : Math.max(0, 1 - (t - 9) / 10);
         for (const pass of [
-          { width: 7, alpha: 0.12 * a, color: glow },
-          { width: 2.6, alpha: 0.35 * a, color: light },
-          { width: 1, alpha: 0.9 * a, color: white },
+          { width: 7 * bk, alpha: Math.min(1, 0.12 * bk * a), color: glow },
+          { width: 2.6 * bk, alpha: Math.min(1, 0.35 * bk * a), color: light },
+          { width: 1 * bk, alpha: 0.9 * a, color: white },
         ]) {
           ctx.strokeStyle = rgba(pass.color, pass.alpha);
           ctx.lineWidth = pass.width;
@@ -837,7 +858,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
             ctx.stroke();
           }
         }
-        if (bolt.life > 20) bolt = null;
+        if (bolt.life > (bk > 1 ? 32 : 20)) bolt = null;
       }
     }
 

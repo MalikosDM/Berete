@@ -136,15 +136,26 @@ const BACKDROPS = [
     name: "Genkidama d'origine (20/11) : la grande sphère bleue en haut, ses éclairs, sur fond noir (Dragon Ball)",
     focus: [0.5, 0.42],
     mobile: [0.5, 0.5],
-    core: [0.5, 0.063, 0.153],
+    // 11/12/2026 (Yoni: the big blue sphere cut by the menu, it must be seen whole above the pendant): the computer image made
+    // taller at the top (scripts/universe-mirror-top.py: 1000 px more at its width of 5504, the rows above the centre of the sphere,
+    // 193.5 px from its top, those below it in a mirror, melted over 260 px), so the whole sphere and its rays are in the image:
+    // 5504 x 4072, the centre of the sphere at (193.5 + 1000) / 4072 of the height, its radius 842 / 5504 of the width. Its
+    // lightning regions moved with it (y' = (y x 3072 + 1000) / 4072).
+    mirrorTop: { centre: 193.5, extra: 1000, band: 260 },
+    core: [0.5, 0.2931, 0.153],
     mobileCore: [0.5, 0.222, 0.255],
     free: true,
     underMenu: true,
     drop: [0, -0.1],
     below: [0.26, 0.3],
+    // On a computer (a screen wider than 4:5), the sphere whole under the menu and the pendant right under it, at every size
+    // (src/components/Universe.tsx, [data-sphere-top] of src/index.css): the size of the sphere (a share of the screen under the
+    // menu), the dark sky above it (the same share), how far the top of the chain comes up into it (a share of its size), the air
+    // under the pendant (a share of the screen).
+    sphereTop: [0.3, 0.025, 0.38, 0.015],
     regions: {
-      bolts: { d: [0.3, 0.16, 0.42, 0.62], m: [0.14, 0.3, 0.34, 0.6] },
-      bolts2: { d: [0.58, 0.16, 0.7, 0.62], m: [0.66, 0.3, 0.86, 0.6] },
+      bolts: { d: [0.3, 0.366, 0.42, 0.713], m: [0.14, 0.3, 0.34, 0.6] },
+      bolts2: { d: [0.58, 0.366, 0.7, 0.713], m: [0.66, 0.3, 0.86, 0.6] },
     },
   },
 ];
@@ -414,6 +425,19 @@ async function taller(b) {
   return file;
 }
 
+/** The computer image made whole at its top (b.mirrorTop: the sphere cut by its top completed in a mirror): made once, kept with the masters. */
+async function mirroredTop(b) {
+  const src = join(SOURCE, b.file);
+  if (!existsSync(src)) throw new Error("AI background not found: " + src);
+  const file = join(MASTERS, b.id + "-mirror-top.png");
+  if (existsSync(file)) return file;
+  await mkdir(MASTERS, { recursive: true });
+  const { centre, extra, band } = b.mirrorTop;
+  const r = spawnSync("python3", ["-I", join(ROOT, "scripts", "universe-mirror-top.py"), src, file, String(centre), String(extra), String(band)], { stdio: "inherit" });
+  if (r.status !== 0) throw new Error("completing the top failed: " + b.file);
+  return file;
+}
+
 /** The computer image without the sails of its windmills (b.sails): a copy made once, kept with the masters. */
 async function withoutSails(b) {
   const src = join(SOURCE, b.file);
@@ -494,7 +518,7 @@ async function calmFiles(b) {
 
 async function backdropFiles(b) {
   if (b.calmOf) return calmFiles(b);
-  const file = b.tall ? await taller(b) : b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : await master(b);
+  const file = b.tall ? await taller(b) : b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : b.mirrorTop ? await mirroredTop(b) : await master(b);
   const { width, height } = await sharp(file).metadata();
   for (const w of WIDTHS) await write(sharp(file).resize({ width: w, kernel: "lanczos3" }), join(OUT, b.id + "-" + w));
   if (b.mobileRect) {
@@ -522,7 +546,7 @@ async function backdropFiles(b) {
     for (const mw of MOBILE_WIDTHS) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
     console.log("  + " + b.id + " (" + width + " x " + height + ", its own portrait)");
     // portrait: made for a whole phone screen, it also surrounds the stories of its piece (src/components/stories/StoryViewer.tsx).
-    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
   }
   // The portrait of the phones: 9:16, the heart of the image a third from the top.
   const [fx, fy] = b.mobile;
@@ -582,7 +606,7 @@ if (meta) {
       crop = { left: Math.min(width - w, Math.max(0, fx * width - w / 2)), top: Math.min(height - h, Math.max(0, fy * height - MOBILE_AT_Y * h)), w, h };
     }
     Object.assign(e, { name: b.name, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, crop) });
-    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu"]) if (b[k] !== undefined) e[k] = b[k];
+    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu", "sphereTop"]) if (b[k] !== undefined) e[k] = b[k];
   }
 }
 for (const b of meta ? [] : BACKDROPS) if (!only || only.includes(b.id) || SEQUENCES.some((q) => only.includes(q.id) && q.frames.includes(b.id))) backdrops[b.id] = await backdrop(b);

@@ -20,6 +20,9 @@ export type HomeTexts = Record<string, Partial<Record<HomeLang, string>>>;
 /** The piece of the house (the Butterfly pendant on its chain, on the black bust) and the piece of The Mechanism. */
 export const HOUSE_PIECE = "skp-the-butterfly-effect";
 export const MECHANISM_PIECE = "kevin-schade-dragon-ball-pendant";
+/** (11/12/2026) The worlds added after the two rings: Losene Keita (shown) and Tulips on Tour (ready, off: src/pages/Home.tsx). */
+export const KEITA_PIECE = "losene-keita-black-panther";
+export const TULIPS_PIECE = "tulips-on-tour-medallion";
 
 export type HomeBlock = {
   /** Its name in the base and on the page (data-home-text). */
@@ -77,6 +80,7 @@ export const HOME_BLOCKS: HomeBlock[] = [
   { id: "opening-button", defaults: OPENING_BUTTON, max: 40, rows: 1, reset: "Revenir au bouton de Yoni", label: "Ouverture : le bouton (vers The Creations)" },
   { id: "house", piece: HOUSE_PIECE, label: "La Maison (en haut de la page)" },
   { id: "mechanism", piece: MECHANISM_PIECE, label: "Le mécanisme" },
+  { id: "world-" + KEITA_PIECE, piece: KEITA_PIECE, label: "Univers : Losene Keita · Black Panther" },
   ...SPECIAL_PROJECT.map((r, i) => ({ id: "ring-" + r.slug, piece: r.slug, label: "Grande commande " + (i + 1) })),
   // (28/11/2026) After Press: a short summary of the story of Yoni (src/data/houseSummary.ts), beside his portrait.
   { id: "house-summary", defaults: HOUSE_SUMMARY, max: 1200, label: "The House (résumé, après Press)" },

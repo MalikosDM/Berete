@@ -161,6 +161,14 @@ export type Backdrop = {
   underMenu?: boolean;
   /** The share of the height of the opening kept free above the piece, for what the image holds there (the sphere): computer, phone. */
   below?: [number, number];
+  /**
+   * With `free` and `core` (11/12/2026, Yoni: the big blue sphere whole above the pendant, never cut by the menu), on a computer:
+   * the sphere sized on the screen under the menu, whole right under it, the pendant right under the sphere and whole above the
+   * bottom of the screen ([data-sphere-top] of src/index.css, src/components/Universe.tsx): [the size of the sphere, the dark
+   * sky above it, both as shares of the screen under the menu; how far the top of the chain comes up into the sphere, a share of
+   * its size; the air under the pendant, a share of the screen].
+   */
+  sphereTop?: [number, number, number, number];
   /** Its depth maps (scripts/universe-depth.py): their versions, computer (d) and phone (m), "<id>-depth.<v>.webp". */
   depth?: { d: string; m?: string };
   /** The widths of the files, landscape ("<id>-<w>") and portrait for phones ("<id>-m-<w>"), each in AVIF and WebP. */

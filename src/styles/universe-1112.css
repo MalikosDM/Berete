@@ -56,6 +56,14 @@
   mask-composite: intersect;
 }
 
+/* (11/12/2026) The sphere whole under the menu ([data-sphere-top]): the image completed above it fades softly into the black at
+   its top and its sides (its whole sphere and its rays inside), never a line. */
+.universe[data-free][data-sphere-top][data-backdrop="genkidama-origine"] .u-backdrop img,
+.universe[data-free][data-sphere-top][data-backdrop="genkidama-origine"] .u-depth {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
 /* No darker band under the menu on this sphere (as on the Genkidama of 20/11: its light is the heart of the image, and the menu of
    the site is opaque since 23/11). The class written twice: stronger than the band of src/index.css whatever the order of the files. */
 @media (min-width: 64rem), (min-width: 56.25rem) and (hover: hover) and (pointer: fine) {

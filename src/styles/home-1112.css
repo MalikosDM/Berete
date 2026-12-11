@@ -87,16 +87,25 @@
    Its whole chain on the black bust, in the frame of its own proportions (--home-sig-r): never cut, never enlarged, no bands. On a
    phone the photo across the width, then its words; from 1 024 px the photo as high as a full section against the edge of the
    page (data-home-side="end": the right, the left in Arabic), its words in the rest, on the monogram. */
+/* (11/12/2026, Yoni: p07 seemed zoomed and cut, the top of the bust and the bottom of the chain out of the screen) The photo whole and
+   smaller than the screen on every device, never against an edge: air all around it and a fine frame, the bust and the whole chain
+   always in sight (on a phone, under the menu and above the bar of the buttons). */
 .home-signature {
   position: relative;
   display: flex;
   flex-direction: column;
 }
+.home-signature-media {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 0;
+}
 .home-signature-photo {
   position: relative;
   display: block;
-  width: 100%;
+  width: min(100%, calc((100svh - 13rem) * var(--home-sig-r, 2 / 3)));
   aspect-ratio: var(--home-sig-r, 2 / 3);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 .home-signature-photo img {
   display: block;
@@ -116,14 +125,21 @@
     align-items: center;
     min-height: calc(100svh - 6.25rem - 1px);
   }
+  /* The photo in the middle of its half, 7 % of the screen of air above and under it. */
+  .home-signature-media {
+    flex: 1 1 50%;
+    align-items: center;
+    padding: 7svh 4%;
+  }
   .home-signature-photo {
     flex: none;
     width: auto;
-    height: calc(100svh - 6.25rem - 1px);
+    height: calc(86svh - 6.25rem - 1px);
+    max-width: 100%;
   }
-  /* Its words in the middle of the rest of the section, on the monogram. */
+  /* Its words in the middle of the other half, on the monogram. */
   .home-signature-words {
-    flex: 1 1 auto;
+    flex: 1 1 50%;
     padding: 3rem 5%;
   }
 }

@@ -302,6 +302,27 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
         // cut by the top of its image, seems to rise behind the menu, never hidden under it.
         // (Measured as if the page were at its top: the opening is the top of the page.)
         if (backdrop.underMenu) imgTop += Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
+        if (!tall && backdrop.sphereTop && sphere) {
+          // (11/12/2026) The sphere whole under the menu, sized on the screen under it, the pendant right under it: the cover keeps
+          // the same room ([data-sphere-top] of src/index.css). The image is as large as its sphere asks, its edges fading into the
+          // black of the page.
+          const [share, gap] = backdrop.sphereTop;
+          const below = Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
+          const area = sh - below;
+          const d = share * area;
+          w = d / (2 * sphere[2]);
+          imgTop = below + gap * area + d / 2 - sphere[1] * (w / ratio);
+          el.style.setProperty("--u-img-w", w.toFixed(1) + "px");
+          el.style.setProperty("--u-img-l", (px - sphere[0] * w).toFixed(1) + "px");
+          el.style.setProperty("--u-img-t", imgTop.toFixed(1) + "px");
+          el.style.setProperty("--u-img-ratio", String(ratio));
+          el.setAttribute("data-anchored", "wide");
+          el.setAttribute("data-free", "");
+          el.setAttribute("data-sphere-top", "");
+          el.removeAttribute("data-crown");
+          return;
+        }
+        el.removeAttribute("data-sphere-top");
         if (backdrop.crown && sphere) {
           // (28/11/2026) The sphere whole under the menu, the piece right under it: the bottom of the sphere a quarter of its size
           // into the room of the piece (the opening keeps it free, [data-crown] of src/index.css).
@@ -349,6 +370,7 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
       el.removeAttribute("data-anchored");
       el.removeAttribute("data-free");
       el.removeAttribute("data-crown");
+      el.removeAttribute("data-sphere-top");
     };
   }, [preview, fixed, backdrop]);
 

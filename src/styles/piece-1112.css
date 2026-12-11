@@ -34,6 +34,83 @@ html[lang="ar"] [data-piece] [data-piece-intro] [data-u-title] {
   }
 }
 
+/* (11/12/2026, Yoni: the words of the opening still too small on a computer) From 1200 px wide (every computer, never a phone nor an
+   iPad held upright), the whole block about 40 % larger, the same on every piece: its name (45 → 63 px at 1440 × 900), its sentence
+   (28 → 39 px), its lines for whom (17 → 24 px), its label and its way back, its buttons taller and wider (43 → 61 px high). Its
+   column is 5 of the 12 of the opening (the jewel the other 7, src/pages/PiecePage.tsx), so that a long word of a name never breaks.
+   The name in the unit of the opening (--ox, as before: 40 % more on every computer), the rest in rem (40 % more, fixed). */
+@media (min-width: 1200px) {
+  /* --fit (src/pages/PiecePage.tsx, useFitIntro): below 1 only when the whole block would not stand between the menu and the
+     foot of the screen (a long name and three lines under it on a laptop); --title-fit only when a word of the name would be wider
+     than the column (a long German word). Else every piece the same size. */
+  [data-piece-intro] {
+    /* The name grows with the opening, as it always did (its unit, --ox); the rest stays the same size up to the MacBooks of
+       2 056 px (in rem: the site grows only beyond, src/index.css), never twice its old size on a large screen. */
+    --ix: calc(var(--ox, 1rem) * var(--fit, 1));
+    --iy: calc(1rem * var(--fit, 1));
+  }
+  [data-piece] [data-piece-intro] [data-u-title] {
+    font-size: calc(4.2 * var(--ix) * var(--title-fit, 1) * var(--u-font-scale, 1));
+    overflow-wrap: normal;
+    word-break: normal;
+    /* Never a word of the name cut with a hyphen (German): too long, the name alone is made smaller (src/lib/fitIntro.ts). */
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+  html[lang="ar"] [data-piece] [data-piece-intro] [data-u-title] {
+    font-size: calc(4.2 * var(--ix) * var(--title-fit, 1));
+  }
+  [data-piece-intro] > div {
+    gap: calc(2.3 * var(--iy));
+  }
+  [data-piece-intro] .piece-back {
+    min-height: calc(3 * var(--iy));
+    font-size: calc(1.14 * var(--iy));
+    gap: calc(0.9 * var(--iy));
+  }
+  [data-piece-intro] .piece-back svg {
+    width: calc(1.4 * var(--iy));
+    height: calc(1.4 * var(--iy));
+  }
+  [data-piece-intro] [data-piece-eyebrow] {
+    min-height: calc(2.6 * var(--iy));
+    font-size: calc(1.05 * var(--iy));
+  }
+  [data-piece-intro] [data-hero-tagline] {
+    font-size: calc(2.6 * var(--iy));
+    margin-top: calc(1.4 * var(--iy));
+  }
+  [data-piece-intro] [data-hero-rule] {
+    width: calc(5.6 * var(--iy));
+    margin-top: calc(1.4 * var(--iy));
+  }
+  [data-piece-intro] :is([data-hero-dedication], [data-hero-technical], [data-made-for-line], [data-hero-chapter]) {
+    font-size: calc(1.6 * var(--iy));
+    line-height: 1.4;
+  }
+  [data-piece-intro] [data-hero-dedication] {
+    margin-top: calc(1.4 * var(--iy));
+  }
+  [data-piece-intro] [data-made-for-line] {
+    margin-top: calc(1 * var(--iy));
+  }
+  [data-piece-intro] :is(.btn-primary, .btn-secondary) {
+    min-height: calc(4.1 * var(--iy));
+    padding-inline: calc(2.3 * var(--iy));
+    font-size: calc(1.1 * var(--iy));
+    letter-spacing: 0.16em;
+    gap: calc(0.8 * var(--iy));
+  }
+  [data-piece-intro] :is(.btn-primary, .btn-secondary) svg {
+    width: calc(1.4 * var(--iy));
+    height: calc(1.4 * var(--iy));
+  }
+  [data-piece-intro] [data-cta-row] {
+    column-gap: calc(1.6 * var(--iy));
+    row-gap: calc(1 * var(--iy));
+  }
+}
+
 /* The way back to all the creations, at the top of the opening (computers; on a phone it closes the words of the opening). */
 .piece-back {
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);

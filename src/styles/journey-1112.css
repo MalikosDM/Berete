@@ -1,0 +1,61 @@
+/*
+ * The six steps of The Bespoke Journey (11/12/2026, Yoni: « des images de tailles différentes, 01 et 06 petites, 02 et 04 grandes »).
+ * Plain CSS, read after the utilities of the site (src/pages/Process.tsx).
+ *
+ * On a computer the six photos on one line, all the same height, aligned, each whole in its own shape (nothing cropped): each step
+ * takes of the line the share of its ratio (--r: its width over its height), so the line is filled and every photo is as high as
+ * the others; the titles all start on the same line under them. On a phone and a tablet: a clean swipe from one step to the next,
+ * the photos the same height, each in its own shape.
+ */
+.journey-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: 1.25rem;
+  padding-inline: 1.25rem;
+  margin-inline: -1.25rem;
+}
+.journey-strip::-webkit-scrollbar {
+  display: none;
+}
+.journey-strip > li {
+  flex: none;
+  scroll-snap-align: start;
+  width: max(calc(13rem * var(--r, 1)), 9.5rem);
+}
+.journey-strip [data-timeline-frame] {
+  display: block;
+  height: 13rem;
+  width: calc(13rem * var(--r, 1));
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .journey-strip {
+    gap: 1.25rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+  .journey-strip > li {
+    flex: var(--r, 1) 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .journey-strip [data-timeline-frame] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--r, 1);
+  }
+  /* A title may be a little wider than a narrow (upright) photo, centred under it: never a word broken. */
+  .journey-strip [data-timeline-title] {
+    min-width: 9.5rem;
+  }
+}
+.journey-strip [data-timeline-title] {
+  overflow-wrap: normal;
+  hyphens: none;
+}

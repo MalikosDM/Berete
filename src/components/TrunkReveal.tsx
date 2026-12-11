@@ -261,7 +261,8 @@ export default function TrunkReveal({ name, trunk, piece, onOpen }: { slug: stri
         ) : null}
         {phase === "closed" ? (
           <button ref={openButtonRef} type="button" onClick={open} data-trunk-open aria-label={t.boxes.openTrunk(name)} className="group absolute inset-0 flex cursor-pointer items-end justify-center pb-5 text-white">
-            <span className="trunk-button inline-flex min-h-12 items-center gap-2 border border-rose-light/60 bg-ink/55 px-6 text-base font-medium uppercase tracking-[0.16em] backdrop-blur-sm transition-colors group-hover:border-rose-light group-hover:text-rose-light lg:min-h-11 lg:text-[0.75rem]">
+            {/* (11/12/2026, Yoni) Filled like every action button of the site (btn-primary), never an outline. */}
+            <span className="trunk-button btn-primary group-hover:brightness-110">
               {t.boxes.openHint}
             </span>
           </button>
@@ -285,7 +286,7 @@ export default function TrunkReveal({ name, trunk, piece, onOpen }: { slug: stri
                 disabled={phase !== "open"}
                 data-trunk-close
                 aria-label={t.boxes.closeTrunk(name)}
-                className="trunk-button inline-flex min-h-12 items-center gap-2 border border-rose-light/60 bg-ink/55 px-6 text-base font-medium uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-colors hover:border-rose-light hover:text-rose-light lg:min-h-11 lg:text-[0.75rem]"
+                className="trunk-button btn-primary"
               >
                 <X className="size-4" aria-hidden="true" /> {t.boxes.closeHint}
               </button>

@@ -73,7 +73,11 @@ export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes, 
   const panel = useRef<HTMLDivElement>(null);
   const jewel = useRef<HTMLDivElement>(null);
   const theme = resolveTheme(piece.theme);
-  const id = theme.backdrop && BACKDROPS[theme.backdrop] ? theme.backdrop : undefined;
+  // A universe in a sequence (Losene Keita: the KO, the open cage, the celebration) has no image of its own: its first one, the one
+  // its page opens on (11/12/2026).
+  const named = theme.backdrop && BACKDROPS[theme.backdrop] ? theme.backdrop : undefined;
+  const first = named ? BACKDROPS[named]?.sequence?.[0] : undefined;
+  const id = first && BACKDROPS[first] ? first : named;
   const b = id ? BACKDROPS[id] : undefined;
   useAnchored(panel, jewel, id);
   const phone = b?.mobileFrom && BACKDROPS[b.mobileFrom] ? b.mobileFrom : id;
