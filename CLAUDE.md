@@ -180,6 +180,37 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « finitions des retours de Yoni du 10/12 » (prompt de Malik du 11/12) — état au 11/12/2026
+- [x] **The Safi Link sur l'accueil** (`SafeLinkFeature` de `Home.tsx`, `.home-signature` de `src/styles/home-1112.css`) : p07 entière, à sa
+      forme, plus petite que l'écran, cadre fin, de l'air tout autour (avant : bord à bord sur ordinateur, plus haute que l'écran sur iPad
+      et iPhone, la chaîne coupée en bas).
+- [x] **Accueil : l'univers de Losene Keita** (`WORLDS.keita`, `#home-keita`) : son ouverture de face dans le KO de son univers (une
+      séquence prend sa 1re image : `HomeWorld.tsx`), son nom, sa phrase, « Created exclusively for Losene Keita » (la ligne de sa page,
+      `t.common.madeFor`), texte modifiable dans l'admin (bloc `world-losene-keita-black-panther`). **Tulips on Tour prêt mais pas montré**
+      (`SHOW_TULIPS`) : déjà dans la rangée des créations, et une 4e page d'univers casserait l'alternance. Ordre : musée, la maison,
+      Butterfly, The Safi Link, Genki Dama, créations, Keita, Press, les deux bagues, Beyond the Creation (au logo, allumé en ligne), The House.
+- [x] **Pages des pièces, les mots de l'ouverture ~40 % plus grands dès 1 200 px** (`src/styles/piece-1112.css`, `src/lib/fitIntro.ts`) :
+      nom +40 % (suit l'ouverture, `--ox`, comme avant), phrase 28 → 39 px, « Created exclusively for » 17 → 24 px, boutons 43 → 61 px (en
+      rem : jamais deux fois plus grands sur un MacBook 2 056) ; texte sur 5 colonnes, pièce sur 7 (`PiecePage.tsx`). `useFitIntro` rapetisse
+      seulement si besoin : le nom seul quand un mot est plus large que sa colonne (`--title-fit`, plus de coupure à trait d'union :
+      `hyphens: manual`), tout le bloc quand il dépasse la hauteur de l'écran (`--fit`). iPhone et iPad identiques (mesurés en ligne avant /
+      après : `.local/scripts/intro-sizes.mjs`). `.local/scripts/intro-check.mjs` : les 43 pièces, rien sur la pièce (gauche à droite et
+      arabe), rien sous l'écran, aucun mot du nom coupé (en ligne : anglais, français, allemand, arabe ; 1280 à 2056, Safari 1512 et 1728).
+- [x] **Dragon Ball** (`genkidama-origine`, nouvelle version) : le ciel du décor prolongé vers le haut (`scripts/universe-mirror-top.py`,
+      `mirrorTop` de `scripts/universe-media.mjs`, puis `npm run universes:depth -- --only=genkidama-origine`) ; placement `sphereTop`
+      (`Universe.tsx`, `[data-sphere-top]` de `src/index.css`) : la sphère entière sous le menu, le pendentif juste dessous, de l'air en bas,
+      à toutes les tailles ; éclairs plus épais qui partent du bord de la sphère (`fx.ts`) ; titre néon gardé. Téléphone inchangé.
+- [x] **VfB** : la bague p13 sur toute la hauteur sous le menu (`FULL_HEIGHT_OPENING` de `PiecePage.tsx`, `full` de `Showcase.tsx` :
+      `MAIN_FULL`, `AROUND_FULL` ; `[data-cover-full]` de `src/index.css`), 6 px sous le menu, à toutes les tailles.
+- [x] **The Bespoke Journey** (`.journey-strip`, `src/styles/journey-1112.css`) : les 6 images sur une ligne, même hauteur, chacune entière à
+      sa forme, titres alignés ; téléphone et iPad debout : une ligne qui glisse de côté. **Écrins** : « Open » et « Refermer » pleins.
+- Vérifié en ligne (pass de test) : `tests/finitions1112.spec.ts` et `tests/yoni1012.spec.ts` réussis sur ordinateur (1440, et 1280, 1512,
+      1728, 1920, 2056, 2560, iPad 810 × 1080 et 1080 × 810 dans le test), Safari (WebKit 1280, 1512, 1728) et iPhone. Captures
+      `~/Downloads/_verif-1112-finitions/{avant,apres,planches,mesures}/` (`.local/scripts/shots-1112-finitions.mjs`,
+      `.local/scripts/planche-1112-finitions.py`). Registre : ACC-33, ACC-34, GEN-29, GKD-22, VFB-07, JOU-03, TRK-08.
+- [ ] Malik / Yoni : dire si Tulips on Tour doit aussi avoir sa page d'univers sur l'accueil (passer `SHOW_TULIPS` à `true`, entre les deux
+      bagues et Beyond the Creation ; l'alternance pleine / logo ne tiendrait plus à cet endroit).
+
 ## Passe « retours de Yoni du 10/12 (deux appels) et brief Keita « Y copie 29 » » — état au 11/12/2026
 - [x] **Accueil en magazine** (`src/pages/Home.tsx`, `src/components/HomeFeature.tsx`, `HomeWorld.tsx` `layout="side"`,
       `src/styles/home-1112.css`) : musée → la maison (« We don't begin… », le Butterfly en 3 temps) → Butterfly dans son univers (plein,

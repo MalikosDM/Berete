@@ -1275,3 +1275,41 @@ MacBook 1728 Safari, 1920, 2560, iPad, iPhone), planches `planches/<page>.jpg` (
 - **JOU-02** — les textes actuels mot pour mot dans une FAQ dépliable en bas, Begin Your Creation plein — **FAIT** (11/12) —
   `/process#private-atelier` ouvre sa question
 - Pas fait, comme demandé : l'espace client VIP, la photo de profil de Yoni, la photo de Marcus Thuram de l'Inter.
+
+## Finitions des retours de Yoni du 10/12 (prompt de Malik du 11/12)
+
+Source : le prompt de Malik du 11/12 (« Finitions des retours de Yoni du 10/12 », 7 points). Ce qui marchait est gardé tel quel
+(boutons pleins, WhatsApp vert, Back to All Creations, flèche suivante seule, Making-of en bas, 5 portes de l'Atelier, Composition
+compacte, Michy p48 et p41, Keita, Tulips de face, malle Dragon Ball entière, FAQ de The Bespoke Journey, ordre du menu, MacBook).
+Vérifié **en ligne** (pass de test) : `tests/finitions1112.spec.ts` et `tests/yoni1012.spec.ts` (ordre de l'accueil mis à jour), tout réussi, (1440, et 1280, 1512, 1728, 1920, 2056, 2560 et l'iPad
+810 × 1080 et 1080 × 810 dans le test), Safari (WebKit 1280, 1512, 1728) et iPhone. Captures avant / après :
+`~/Downloads/_verif-1112-finitions/{avant,apres,planches}/` (`.local/scripts/shots-1112-finitions.mjs`, `.local/scripts/planche-1112-finitions.py`) ;
+tailles des mots relevées en ligne avant et après : `~/Downloads/_verif-1112-finitions/mesures/` (`.local/scripts/intro-sizes.mjs`).
+
+- **ACC-33** — accueil, The Safi Link : p07 avait l'air zoomée et coupée (le haut du buste et le bas de la chaîne sortaient du cadre) ;
+  ses photos ne sont jamais zoomées ni recadrées : p07 entière, à sa forme, dans une section qui lui laisse de la place — **FAIT** (11/12) —
+  la photo plus petite que l'écran, dans un cadre fin, de l'air tout autour sur chaque écran (avant : bord à bord sur ordinateur, plus
+  haute que l'écran sur iPad et iPhone, d'où la chaîne coupée en bas)
+- **ACC-34** — accueil : deux pages pleines d'univers en plus, Losene Keita · Black Panther et Tulips on Tour, mêmes règles gauche /
+  droite, en gardant l'alternance pleine / fond au logo ; « si l'accueil devient trop long ou répétitif, garde-en une seule » — **FAIT**
+  (11/12) — **Keita gardé** (son ouverture de face dans le KO de son univers ; nom, « The strength of a champion. The love of a father. »,
+  « Created exclusively for Losene Keita », Enter the World). Tulips on Tour prêt mais pas montré : il est déjà dans la rangée des
+  Créations juste au-dessus, et une 4e page d'univers casserait l'alternance (`SHOW_TULIPS` de `src/pages/Home.tsx`). Ordre : musée,
+  la maison, Butterfly, The Safi Link, Genki Dama, les créations, **Keita**, Press, les deux bagues, Beyond the Creation, The House
+- **GEN-29** — pages des pièces, le bloc de texte sur ordinateur (1280 à 2056) environ 40 % plus grand (nom, phrase, ligne « Created
+  exclusively for », boutons plus hauts et plus larges), jamais sur la pièce, le même sur chaque pièce ; téléphone et iPad inchangés —
+  **FAIT** (11/12) — boutons 43 → 61 px, phrase 28 → 39 px, ligne « Created exclusively for » 17 → 24 px, nom +40 % ; le texte prend
+  5 colonnes sur 12, la pièce 7 ; un nom trop long (allemand) seul un peu plus petit, jamais coupé ; mesuré sur les 43 pièces (anglais,
+  français, allemand, arabe) : rien ne touche la pièce, rien sous l'écran ; iPhone et iPad identiques à avant (mesurés en ligne)
+- **GKD-22** — Dragon Ball : la grande sphère bleue coupée par le menu ; elle doit être entière au-dessus du pendentif, éclairs bien
+  visibles comme le 20/11 ; à 1280 et 1920 le bas du pendentif touche le bas de l'écran — **FAIT** (11/12) — le ciel du décor prolongé
+  vers le haut (au-dessus de la sphère), la sphère entière sous le menu et le pendentif juste dessous avec de l'air en bas, à toutes les
+  tailles ; éclairs plus épais qui partent du bord de la sphère ; pendentif aussi grand que possible ; titre néon gardé
+- **VFB-07** — VfB : bonne image (p13) mais la bague rapetissée et perdue dans le décor : au moins la taille de l'ancienne, entière,
+  nette, la bague fermée bien lisible devant — **FAIT** (11/12) — la bague sur toute la hauteur sous le menu (6 px sous le menu, un peu
+  d'air en bas), à toutes les tailles ; les deux petites vues dans les coins
+- **JOU-03** — The Bespoke Journey, les 6 étapes : images de tailles différentes ; sur une ligne, même hauteur, alignées, chaque photo
+  entière à sa forme, titres alignés dessous ; téléphone : une par ligne ou un défilement de côté propre — **FAIT** (11/12) — ordinateur :
+  une ligne, même hauteur ; téléphone et iPad debout : une ligne qui glisse de côté
+- **TRK-08** — Signature Trunks : les petits boutons « OPEN » encore à contour ; pleins comme les autres — **FAIT** (11/12) — « Open » et
+  « Refermer »
