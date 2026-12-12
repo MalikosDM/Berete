@@ -1313,3 +1313,47 @@ tailles des mots relevées en ligne avant et après : `~/Downloads/_verif-1112-f
   une ligne, même hauteur ; téléphone et iPad debout : une ligne qui glisse de côté
 - **TRK-08** — Signature Trunks : les petits boutons « OPEN » encore à contour ; pleins comme les autres — **FAIT** (11/12) — « Open » et
   « Refermer »
+
+## Suite des retours de Yoni du 11/12 : l'Atelier sur son MacBook, et « tout aligné, tout au carré » (prompt de Malik du 12/12)
+
+Source : le prompt de Malik du 12/12 (2 points) et la photo de Yoni (MacBook Pro 13", Safari, l'Atelier : WhatsApp du 11/12, 09 h 18). Les
+finitions du 11/12 gardées telles quelles. Vérifié **en ligne** (pass de test) : `tests/alignment1212.spec.ts` (Chrome et Safari) et les
+anciens tests touchés. Captures avant / après : `~/Downloads/_verif-1212-alignement/{avant,apres,planches}/`
+(`.local/scripts/shots-1212-alignement.mjs`, `.local/scripts/planche-1212-alignement.py`) ; audit de toutes les pages avant et après :
+`.local/scripts/alignment-probe.mjs`.
+
+- **ATE-28** — Atelier sur le MacBook Pro 13" de Yoni (Safari) : la rangée des 5 portes déborde, la 1re coupée à gauche (« EYOND THE
+  XPECTED ») ; les portes pas alignées (02 plus haute, numéros, titres et flèches pas sur les mêmes lignes) ; toujours entières dans
+  l'écran, centrées, même marge à gauche et à droite, 3 + 2 centrées ou plus petites si elles ne tiennent pas, jamais coupées — **FAIT**
+  (12/12) — ne se reproduit pas en ligne (Safari 1280 × 800, 1280 × 690, 1440 × 900, 1440 × 790, 1512 × 982 : les 5 entières, 45 px de
+  marge de chaque côté) : la photo est prise de biais, le bord gauche de l'écran sort du cadre de la photo ; la porte 02 paraît plus haute
+  parce que son image claire remplit son cadre. Rendu sûr quand même : 5 cartes identiques (même largeur, même hauteur, photos, numéros,
+  noms et flèches sur les mêmes lignes) ; 5 de front sur ordinateur, 3 puis 2 centrées sur tablette (avant : une porte large puis 2 + 2),
+  une par ligne sur téléphone ; testé de 390 à 2 560 px, en anglais, français et arabe
+- **ALI-01** — une seule grille pour tout le site : mêmes marges gauche et droite, mêmes colonnes ; titres, textes, photos et boutons
+  d'une section partent du même bord — **FAIT** (12/12) — un seul cadre (celui du menu et du pied de page) pour toutes les pages : à
+  1 440 px tout part à 45 px du bord (avant : 80 px pour la plupart des pages, 45 px pour le menu, l'Atelier et les créations de
+  l'accueil) ; le menu a les mêmes marges que les pages
+- **ALI-02** — rangées de cartes (« Your Vision. Your Universe. », The Creations, l'accueil, The Making of a Masterpiece, les portes de
+  l'Atelier) : même hauteur, images de même hauteur, titres sur la même ligne, boutons collés en bas, quelle que soit la longueur du nom
+  — **FAIT** (12/12) — Créations, accueil, « Your Vision. Your Universe. » de chaque pièce, pièces des pages du Cercle, écrins (les
+  écrins qui ne s'ouvrent pas dans des cadres de même forme), The Art of Setting, les étapes de fabrication ; les deux bagues de
+  l'accueil (titres, petites photos et boutons sur les mêmes lignes) ; les deux bagues qui se soulèvent dans Engineering
+- **ALI-03** — boutons d'un même type : même hauteur, même texte, même marge intérieure ; deux boutons côte à côte (Begin Your
+  Creation + WhatsApp) même hauteur, alignés en haut et en bas — **FAIT** (12/12) — le bouton or rose profond à la taille du bouton or
+  rose sur ordinateur (43 px, avant 41) ; mesuré au pixel sur toutes les pages. Plus grands par choix et à part : les boutons de
+  l'ouverture d'une pièce (11/12), « EXPLORE THE CREATIONS » du musée (10/12) et la barre du bas du téléphone
+- **ALI-04** — texte et image côte à côte : le même alignement partout — **FAIT** (12/12) — centré sur la photo (le choix de Yoni du
+  27/11 pour The Art of Detail), appliqué aux chapitres de l'artisanat de l'Atelier (numéro, titre et texte sur les mêmes lignes d'une
+  carte à l'autre)
+- **ALI-05** — vérifier en anglais, français, allemand, néerlandais et arabe ; un texte plus long ne décale jamais un bouton ; un test
+  automatique en ligne (pas de défilement de côté, rien de coupé, boutons et cartes d'une rangée au pixel, même bord gauche) — **FAIT**
+  (12/12) — `tests/alignment1212.spec.ts`
+- **ALI-06** — (relevé pendant la vérification) les photos des grilles un peu floues sur MacBook Retina et en 4K depuis le cadre élargi
+  (le navigateur prenait un fichier de 640 px pour 682 dessinés), et les images des portes de l'Atelier (480 px pour 700, depuis le 10/12)
+  — **FAIT** (12/12) — chaque grille annonce sa vraie largeur ; mesuré en ligne sur toutes les pages (1440, MacBook 1512 Retina, 4K) :
+  76 vues fautives avant, aucune après (un écart de 3 px sur une vignette)
+
+Vérifié en ligne le 12/12 : audit avant 290 vues fautives sur 336 (Chrome et Safari, 1280, 1440, iPhone) ; après, `alignment1212` réussi
+en Chrome et en Safari (36 tests : toutes les pages en anglais à 1280, 1440, 1728, 1920 et iPhone ; français, allemand, néerlandais, arabe ;
+les 5 portes de 390 à 2 560 px). Planches : `~/Downloads/_verif-1212-alignement/planches/{atelier-portes,cartes,sections}.jpg`.

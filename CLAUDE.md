@@ -180,6 +180,52 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « tout aligné, tout au carré » (suite des retours de Yoni du 11/12, prompt de Malik du 12/12) — état au 12/12/2026
+- [x] **Atelier sur le MacBook Pro 13" de Yoni (Safari)** : le défaut ne se reproduit pas en ligne (Safari / WebKit 1280 × 800,
+      1280 × 690, 1440 × 900, 1440 × 790, 1512 × 982 : les 5 portes entières, 45 px de marge de chaque côté) : sa photo est prise de
+      biais, le bord gauche de l'écran sort du cadre de la photo (« EYOND THE XPECTED »), et la porte 02 paraît plus haute parce que son
+      image claire remplit son cadre. Rendu sûr quand même (`.atelier-doors` de `src/styles/atelier-1112.css`) : 5 cartes identiques
+      (même largeur, même hauteur, photos, numéros, noms et flèches sur les mêmes lignes) ; 5 de front dès 1 024 px, **3 puis 2 centrées**
+      de 640 à 1 023 px (avant : la 1re porte large en 21:9 puis 2 + 2, hauteurs différentes), une par ligne sur téléphone ; un nom trop long
+      passe à la ligne, jamais coupé.
+- [x] **Une seule grille** (`wrap` = `wrap-wide` = le cadre du menu et du pied de page, `--container-frame` : 1 600 px, 1 760 px dès
+      1 920 px ; marges 20 px téléphone, 32 px tablette, 3rem dès 1 024 px ; `src/index.css`) : logo, titres, textes, photos, boutons et pied
+      de page partent du même bord (45 px à 1 440 ; avant : 80 px pour les pages en `wrap`, 45 px pour le menu). Menu : mêmes marges
+      (`Navbar.tsx`). Étapes de fabrication en bas des pièces : au bord du cadre, sous leur titre (`MakingSteps.tsx`).
+- [x] **Cartes** (`src/styles/align-1212.css`, `data-card-row` sur la rangée, `data-card` sur la carte) : même hauteur, photos de même
+      hauteur, titres sur une ligne, bouton collé en bas (avant : la marge de `.card-enter`, hors des couches, battait `mt-auto` : le bouton
+      suivait le nom). Créations, accueil, « Your Vision. Your Universe. », pages du Cercle, écrins (`STILL_FRAME` 3:4 des écrins qui ne
+      s'ouvrent pas, `Boxes.tsx`), The Art of Setting. Accueil, les deux bagues : leurs mots de même hauteur (`--champ-words` mesuré,
+      `Champions` de `Home.tsx`), petites photos d'une même hauteur (`rowHeight` de `Thumbs`). Atelier : chapitres de l'artisanat en
+      sous-grille dès 1 440 px (numéro, titre, texte sur les mêmes lignes, texte centré sur la photo : le choix du site pour un texte à
+      côté d'une photo) ; les deux bagues qui se soulèvent : photos d'une hauteur, boutons en bas (`Mechanisms.tsx`).
+- [x] **Boutons** : btn-secondary à la taille de btn-primary sur ordinateur (43 px, mots 12 px ; avant 41 px) ; sur téléphone il garde sa
+      marge intérieure (« DIE ENTSTEHUNG ANSEHEN » sur une ligne à côté de sa photo). Plus grands par choix : l'ouverture d'une pièce
+      (`data-piece-intro`, 11/12), « EXPLORE THE CREATIONS » du musée (`data-opening-ctas`, 10/12), la barre du bas du téléphone (52 px).
+- [x] **Test en ligne** `tests/alignment1212.spec.ts` (projets `desktop` = Chrome et `safari` = WebKit) avec `tests/support/alignment-audit.js`
+      (mesures dans la page : défilement de côté, rien de coupé, deux boutons côte à côte au pixel, boutons d'un type d'une hauteur, rangées
+      de cartes, bords d'une section) : toutes les pages (accueil, Créations, les 43 pièces, l'Atelier et ses chapitres, écrins, The Bespoke
+      Journey, Cercle, The House, Press) en anglais à 1280 × 800, 1440 × 900, 1728 × 1117, 1920 × 1080 et iPhone ; français, allemand,
+      néerlandais, arabe sur une page de chaque sorte (1280, 1440, iPhone) ; les 5 portes de 390 à 2 560 px (anglais, français, arabe).
+      Sonde rapide : `.local/scripts/alignment-probe.mjs` (`SIZES`, `ENGINES`, `LANGS`, `ONLY`, `BASE_URL`).
+- [x] **Photos nettes dans le cadre élargi** : les `sizes` écrits pour l'ancien cadre (18rem, 74rem : 1 184 px) donnaient sur MacBook
+      Retina et en 4K un fichier un peu trop petit (640 px pour 682). `frameSizes(part, gaps)` de `src/lib/responsive.ts` (l'écran moins ses
+      marges jusqu'au cadre, puis 1 600 / 1 760 px) : `ratioRows` sans largeur, Every Angle, écrins, Cercle, The Art of Setting, étapes de
+      fabrication (`MakingSteps`), The Evolution of a Signature. Portes de l'Atelier : leur image remplit un cadre haut de 44svh, donc
+      `sizes` en vh (`doorSizes` de `AtelierHero.tsx` ; avant : le fichier de 480 px pour 700 dessinés, déjà depuis le 10/12). Sonde :
+      `.local/scripts/sharp-probe.mjs` (`SIZES=1440x900@1,1512x982@2,3840x2160@1`) : 76 vues fautives → 0 (un écart de 3 px restant).
+- [x] Deux étapes de fabrication côte à côte en bas d'une pièce (`data-making-pair`) : texte centré sur sa photo, les deux titres sur une
+      ligne (rangées partagées en sous-grille, `align-1212.css`).
+- Vérifié en ligne (commits c8dd058b, f9ca5c99, 0dfaadfd, pass de test) : audit avant (Chrome et Safari, 1280, 1440, iPhone, 336 vues) :
+      290 vues fautives (cartes 700, paires de boutons 416, boutons d'un type 116, bords 32 ; ni défilement de côté ni coupure) ; après :
+      `alignment1212` 36 réussis (18 Chrome, 18 Safari), netteté de `grands-ecrans0912` réussie. Captures
+      `~/Downloads/_verif-1212-alignement/{avant,apres,planches}/` (16 vues : l'Atelier en Safari 1280 × 800, 1440 × 900, 1512 × 982,
+      Chrome 1728, iPad, iPhone ; cartes ; sections ; planches `atelier-portes.jpg`, `cartes.jpg`, `sections.jpg`). Registre : ATE-28, ALI-01 à 05.
+- Anciens tests à mettre à jour (ils vérifient une mise en page d'avant le 10/12, échecs déjà là) : `grands-ecrans0912` « rooms » (l'Atelier
+      est en portes) et « proportion » (largeur des mots de l'ouverture, agrandis le 11/12) ; `finitions0612` n° 3 (`[data-timeline] .wrap`).
+- **Piège** : une règle de `src/styles/align-1212.css` ou de `src/styles/*-1112.css` (hors des couches) bat toujours une classe Tailwind du
+      même élément ; une marge écrite là ne se corrige pas par une classe. Une grille du cadre a ses photos en `frameSizes`, jamais en rem.
+
 ## Passe « finitions des retours de Yoni du 10/12 » (prompt de Malik du 11/12) — état au 11/12/2026
 - [x] **The Safi Link sur l'accueil** (`SafeLinkFeature` de `Home.tsx`, `.home-signature` de `src/styles/home-1112.css`) : p07 entière, à sa
       forme, plus petite que l'écran, cadre fin, de l'air tout autour (avant : bord à bord sur ordinateur, plus haute que l'écran sur iPad
