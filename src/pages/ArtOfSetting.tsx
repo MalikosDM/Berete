@@ -8,6 +8,7 @@ import { defaultCatalogue } from "@/data/catalogue";
 import { KeepCase, keepDot } from "@/lib/pieceName";
 import { Link, Navigate, useContentText, useI18n } from "@/i18n";
 import { useCatalogue, useRawCatalogue } from "@/lib/catalogue";
+import { frameSizes } from "@/lib/responsive";
 
 /*
  * The Art of Setting (Yoni, Y copie 31, 07/12/2026): « a gallery of craftsmanship, not a technical dictionary ». The twelve in The
@@ -105,7 +106,7 @@ export default function ArtOfSettingPage() {
               <li key={p.slug} data-setting-creation={p.slug}>
                 <Link to={"/pieces/" + p.slug} data-cta className="group block">
                   <span data-thumb-frame className="relative block aspect-[4/5] overflow-hidden bg-ink transition-colors">
-                    <PieceThumb piece={p} sizes="(max-width: 1023px) 46vw, 18rem" />
+                    <PieceThumb piece={p} sizes={"(max-width: 1023px) 46vw, " + frameSizes(0.25, 90)} />
                   </span>
                   <span className="title-caps mt-4 block text-[1.0625rem] leading-snug tracking-[0.08em] break-words text-white transition-colors group-hover:text-rose-light">
                     <KeepCase title={p.title}>{keepDot}</KeepCase>

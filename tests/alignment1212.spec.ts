@@ -92,10 +92,12 @@ async function sweep(page: Page, baseURL: string, paths: string[], lang: string)
 }
 
 test.describe("Everything aligned, everything square (12/12/2026)", () => {
-  test.skip(({ browserName }, info) => !["desktop", "safari"].includes(info.project.name) || (browserName !== "chromium" && browserName !== "webkit"), "Chromium (desktop) and WebKit (safari) only");
+  // Chromium (project "desktop") and WebKit (project "safari") only: each test makes its own sizes.
+  const only = () => test.skip(!["desktop", "safari"].includes(test.info().project.name), "Chromium (desktop) and WebKit (safari) only");
 
   for (const size of SIZES) {
     test("every page in English at " + size.name, async ({ browser, browserName, baseURL }) => {
+      only();
       test.setTimeout(40 * 60_000);
       const context = await open(browser, baseURL!, size, browserName === "webkit");
       const page = await context.newPage();
@@ -110,6 +112,7 @@ test.describe("Everything aligned, everything square (12/12/2026)", () => {
   for (const lang of LANGS) {
     for (const size of [SIZES[0]!, SIZES[1]!, SIZES[4]!]) {
       test("the pages of every kind in " + lang + " at " + size.name, async ({ browser, browserName, baseURL }) => {
+        only();
         test.setTimeout(30 * 60_000);
         const context = await open(browser, baseURL!, size, browserName === "webkit");
         const page = await context.newPage();
@@ -137,6 +140,7 @@ test.describe("Everything aligned, everything square (12/12/2026)", () => {
     { name: "2560x1440", width: 2560, height: 1440 },
   ];
   test("the five doors of The Atelier: whole, centred, one size, on one line", async ({ browser, browserName, baseURL }) => {
+    only();
     test.setTimeout(20 * 60_000);
     const problems: string[] = [];
     for (const size of DOOR_SIZES) {

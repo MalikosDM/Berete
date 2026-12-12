@@ -6,6 +6,7 @@ import { MediaView } from "@/components/Media";
 import { angleOf } from "@/data/angles";
 import type { MediaItem, Piece } from "@/data/types";
 import { useI18n } from "@/i18n";
+import { frameSizes } from "@/lib/responsive";
 
 /** The photos shown before "See more": one row on a computer, two by two on a phone (Yoni, 24/11/2026). */
 const FIRST = 4;
@@ -64,7 +65,7 @@ export default function EveryAngle({ piece, items: given }: { piece: Piece; item
                 aria-label={t.gallery.open(name)}
               >
                 <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-                  <MediaView item={item} alt={name} sizes="(max-width: 1023px) 46vw, 18rem" frame={4 / 5} />
+                  <MediaView item={item} alt={name} sizes={"(max-width: 1023px) 46vw, " + frameSizes(0.25, 68)} frame={4 / 5} />
                 </span>
                 {item.type === "video" ? (
                   <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-ink/60 px-3 py-1 text-sm text-white">

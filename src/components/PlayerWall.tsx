@@ -4,7 +4,7 @@ import { initials, instagramOf, personHref, portraitOf } from "@/data/relations"
 import type { Catalogue, Person } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
-import { coverSrcSet } from "@/lib/responsive";
+import { coverSrcSet, frameSizes } from "@/lib/responsive";
 
 /**
  * The photo of a person (4:5): their profile photo (by default their photo in their jersey), else the best photo of them
@@ -53,7 +53,7 @@ export default function PlayerWall({ people, compact = false }: { people: Person
   const houseClubs = new Set(cat.people.filter((x) => x.kind === "club").map((x) => x.name));
   // Four on a row on a computer, smaller (Yoni, 24/11/2026).
   const columns = compact ? "grid-cols-3 gap-x-3 gap-y-8 sm:grid-cols-4 sm:gap-x-5 lg:grid-cols-7 lg:gap-x-6" : "grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6";
-  const sizes = compact ? "(max-width: 639px) 31vw, (max-width: 1023px) 23vw, 13vw" : "(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 18rem";
+  const sizes = compact ? "(max-width: 639px) 31vw, (max-width: 1023px) 23vw, 13vw" : "(max-width: 639px) 46vw, (max-width: 1023px) 31vw, " + frameSizes(0.25, 68);
   return (
     <ul data-player-wall className={"grid " + columns}>
       {people.map((p) => {

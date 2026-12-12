@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import { makingSteps } from "@/data/making";
 import type { MakingStep, MediaItem, Piece } from "@/data/types";
 import { useI18n } from "@/i18n";
+import { frameSizes } from "@/lib/responsive";
 
 /**
  * "The Making of a Masterpiece": only the real steps of a piece (src/data/making.ts), each with its own photo or film; a step
@@ -63,6 +64,9 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
   // At the foot of a page, one or two steps (1/12/2026, Yoni: an image alone on the left, nothing on the right): each photo beside
   // its words, from the left edge of the frame of the site, under the title (12/12/2026, one grid for the whole site).
   const few = compact && count <= 2;
+  // Their photos on a computer: one column of the frame of the site (12/12/2026: the steps span the frame, wider than 20vw).
+  const n = Number(/\d+/.exec(columns)![0]);
+  const photoSizes = "(max-width: 639px) 72vw, (max-width: 1023px) 44vw, " + (few ? "20vw" : frameSizes(1 / n, Math.round((n - 1) * 22.5)));
   return (
     // compact: at the foot of the page of its piece (28/11/2026), a sober row inside the section of The Atelier.
     <section ref={ref} aria-labelledby={id} data-making data-making-compact={compact ? "" : undefined} className={compact ? "py-12 lg:py-14" : "border-y border-white/10 py-16 lg:py-20"}>
@@ -86,7 +90,7 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
                 className={"group relative block w-full cursor-zoom-in overflow-hidden border border-white/10 bg-ink-soft text-start " + (compact ? "aspect-[4/5]" : "aspect-[3/4]")}
               >
                 {/* Inside its button, the photo is named by the button. */}
-                <MediaView item={item} alt="" fit="cover" sizes="(max-width: 639px) 72vw, (max-width: 1023px) 44vw, 20vw" />
+                <MediaView item={item} alt="" fit="cover" sizes={photoSizes} frame={compact ? 4 / 5 : 3 / 4} />
                 <span className="absolute bottom-3 start-3 bg-ink/75 px-3 py-1 text-base text-bone backdrop-blur-sm">{item.caption ?? t.piece.thisPiece}</span>
                 <span className="absolute end-3 bottom-3 inline-flex size-12 items-center justify-center rounded-full border border-white/30 bg-ink/60 text-white transition-colors group-hover:border-rose-light group-hover:text-rose-light">
                   <ZoomIn className="size-5" aria-hidden="true" />
@@ -108,7 +112,7 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
               <div>
                 <p className={(few ? "" : "mt-5 ") + "flex items-baseline gap-3"}>
                   <span className="text-rose-gold font-display text-xl">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="title-caps text-2xl tracking-[0.12em] text-white">{STEPS[step].title}</span>
+                  <span data-card-name className="title-caps text-2xl tracking-[0.12em] text-white">{STEPS[step].title}</span>
                 </p>
                 <p className="mt-3 text-base text-bone">{STEPS[step].text}</p>
               </div>

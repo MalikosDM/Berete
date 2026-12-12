@@ -83,13 +83,17 @@ const DOOR_IMAGES: Partial<Record<StationKey, DoorImage>> = {
   // Engineering the Extraordinary: the Spirit Bomb that rotates, its first mechanism (src/components/Mechanisms.tsx).
   ...(SPHERE ? { engineering: { src: SPHERE.poster, srcSet: srcSetOf(SPHERE.poster, SPHERE.width), width: SPHERE.width, height: SPHERE.height } } : {}),
 };
-const DOOR_SIZES = "(max-width: 639px) 92vw, (max-width: 1023px) 31vw, 20vw";
+/**
+ * The `sizes` of a door. On a computer its frame takes its height from the screen (44svh, `.atelier-door-frame`) and the image
+ * fills it: drawn as wide as that height times its own shape (12/12/2026: a place of 16:9 was taken from a copy of 480 px for 700).
+ */
+const doorSizes = (ratio: number) => "(max-width: 639px) 92vw, (max-width: 1023px) 31vw, " + Math.ceil(44 * Math.max(ratio, 0.7)) + "vh";
 
 function DoorPicture({ station }: { station: Station }): ReactNode {
   const own = DOOR_IMAGES[station.key];
   const cls = "atelier-door-img absolute inset-0 h-full w-full object-cover";
-  if (own) return <img src={own.src} srcSet={own.srcSet} sizes={bigSizes(DOOR_SIZES)} alt="" width={own.width} height={own.height} loading="eager" decoding="async" data-door-image={station.key} className={cls} />;
-  return <StationImage station={station} sizes={DOOR_SIZES} priority className={cls} />;
+  if (own) return <img src={own.src} srcSet={own.srcSet} sizes={doorSizes(own.width / own.height)} alt="" width={own.width} height={own.height} loading="eager" decoding="async" data-door-image={station.key} className={cls} />;
+  return <StationImage station={station} sizes={doorSizes(16 / 9)} priority className={cls} />;
 }
 
 export default function AtelierHero() {

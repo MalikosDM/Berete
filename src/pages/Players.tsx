@@ -22,6 +22,7 @@ import { CardLine, EnterWorld } from "@/components/PieceGrid";
 import { useCatalogue } from "@/lib/catalogue";
 import NotFound from "@/pages/NotFound";
 import { KeepCase, keepDot } from "@/lib/pieceName";
+import { frameSizes } from "@/lib/responsive";
 
 const GROUPS: PersonKind[] = ["player", "club", "personality"];
 
@@ -95,7 +96,7 @@ export function PlayerPage() {
     ? chosen.files.map((f) => all.find((m) => m.src.includes("/" + chosen.folder + "/") && fileBase(m.src) === f)).filter((m): m is MediaItem => Boolean(m))
     : photosOf(cat, person);
   // (10/12/2026, Yoni: no black bands, nothing cropped) Each photo in its own shape, the photos of a row the same height.
-  const photoCells = ratioRows(photos, 2, 3, 74);
+  const photoCells = ratioRows(photos, 2, 3);
   const boxes = boxesOf(cat, person.slug, BOX_PEOPLE);
   const kindLabel = person.kind === "club" ? t.players.club : person.kind === "personality" ? t.players.personality : person.club;
   const instagram = instagramOf(person);
@@ -172,11 +173,11 @@ export function PlayerPage() {
                     <span data-thumb-frame className="relative block aspect-[4/5] overflow-hidden bg-ink">
                       {visual === p.cover ? (
                         <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
-                          <PieceThumb piece={p} sizes="(max-width: 1023px) 46vw, 18rem" />
+                          <PieceThumb piece={p} sizes={"(max-width: 1023px) 46vw, " + frameSizes(0.25, 68)} />
                         </span>
                       ) : (
                         <span className="thumb-fade absolute inset-0 p-[14%] transition-opacity duration-700 group-hover:opacity-90">
-                          <MediaView item={visual} alt={visual.alt ?? p.title} fit="contain" sizes="(max-width: 1023px) 46vw, 18rem" />
+                          <MediaView item={visual} alt={visual.alt ?? p.title} fit="contain" sizes={"(max-width: 1023px) 46vw, " + frameSizes(0.25, 68)} />
                         </span>
                       )}
                     </span>

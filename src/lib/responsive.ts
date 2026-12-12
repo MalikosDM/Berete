@@ -49,6 +49,18 @@ export function scaleSizes(sizes: string, k: number): string {
     .join(",");
 }
 
+/**
+ * (12/12/2026) The `sizes` on a computer of a photo that takes `share` of the page frame (`wrap`, `src/index.css`): the screen less
+ * its two margins (3rem of 15 px) up to the frame, 1 600 px, then 1 760 px from 1 920 px. Since all the pages share the frame of the
+ * menu, a grid is wider than the 1 184 px a `sizes` of 18rem or 74rem was written for: on a Retina screen the browser took a copy a
+ * little too small (640 px for 682). `gaps`: the px of the gaps of the row, taken out before sharing.
+ */
+export function frameSizes(share: number, gaps = 0): string {
+  const k = Math.round(share * 10000) / 10000;
+  const at = (frame: number) => Math.round((frame - 90 - gaps) * k) + "px";
+  return "(max-width: 1599px) calc((100vw - " + (90 + gaps) + "px) * " + k + "), (max-width: 1919px) " + at(1600) + ", " + at(1760);
+}
+
 /*
  * The `sizes` of a photo on a screen wider than 1 920 px (09/12/2026): there the whole site grows with the screen (src/index.css:
  * the size of the text 15 px up to 1 920 px, 22.5 px at 2 560, 30 px at 3 840), but a `sizes` written in rem or in px does not

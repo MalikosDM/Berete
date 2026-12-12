@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { MediaItem } from "@/data/types";
+import { frameSizes } from "@/lib/responsive";
 import "@/styles/piece-1112.css";
 
 /*
@@ -43,16 +44,16 @@ export type RatioCell = {
 
 /**
  * The cells of a row layout: `phone` photos in a row on a phone, `desktop` on a computer. `desk`: the width of the row on a
- * computer, in rem of 16 px as `sizes` counts them (the frame of the pages, 1 184 px: 74).
+ * computer, in rem of 16 px as `sizes` counts them; none: the whole page frame (`frameSizes`, 12/12/2026).
  */
-export function ratioRows(items: Sized[], phone = 2, desktop = 4, desk = 74): RatioCell[] {
+export function ratioRows(items: Sized[], phone = 2, desktop = 4, desk?: number): RatioCell[] {
   const ratios = items.map((m) => ratioOf(m));
   const p = shares(ratios, phone);
   const d = shares(ratios, desktop);
   return ratios.map((r, i) => ({
     r,
     style: { "--r": String(r), "--f": String(p[i]), "--f-lg": String(d[i]) } as CSSProperties,
-    sizes: "(max-width: 1023px) " + Math.max(20, Math.round(p[i]! * 96)) + "vw, " + Math.max(6, Math.round(d[i]! * desk * 10) / 10) + "rem",
+    sizes: "(max-width: 1023px) " + Math.max(20, Math.round(p[i]! * 96)) + "vw, " + (desk ? Math.max(6, Math.round(d[i]! * desk * 10) / 10) + "rem" : frameSizes(d[i]!)),
   }));
 }
 

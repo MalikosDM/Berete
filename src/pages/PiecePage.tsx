@@ -7,7 +7,7 @@ import MagazineGallery from "@/components/MagazineGallery";
 import { Lightbox } from "@/components/HorizontalGallery";
 import BoxSection from "@/components/BoxSection";
 import { Img, MediaView } from "@/components/Media";
-import { bigSizes, coverSrcSet } from "@/lib/responsive";
+import { bigSizes, coverSrcSet, frameSizes } from "@/lib/responsive";
 import PieceCard from "@/components/PieceCard";
 import Piece3D from "@/components/Piece3D";
 import Reveal from "@/components/Reveal";
@@ -488,7 +488,7 @@ export default function PiecePage() {
                 <img
                   src={ATELIER_SCENE.bench.src}
                   srcSet={ATELIER_SCENE.bench.webp.map((x) => x.src + " " + x.w + "w").join(", ")}
-                  sizes={bigSizes("7rem")}
+                  sizes={bigSizes("14rem")}
                   alt=""
                   width={ATELIER_SCENE.bench.width}
                   height={ATELIER_SCENE.bench.height}
@@ -703,7 +703,7 @@ function WornAs({ piece, photos, anchor, title, words: withWords = true }: { pie
   // On Yoni's pages its words are already told in the details (the tennis chains of the octagon): its photos only.
   const words = withWords ? storyBlocks(piece.story).filter((b) => b.kind === "paragraph") : [];
   const shownPhotos = expanded ? photos : photos.slice(0, 4);
-  const cells = ratioRows(shownPhotos, 2, photos.length > 2 ? 4 : 2);
+  const cells = ratioRows(shownPhotos, 2, photos.length > 2 ? 4 : 2, photos.length > 2 ? undefined : 42);
   return (
     <section id={anchor} aria-labelledby={anchor + "-title"} data-worn-as={piece.slug} data-piece-section="worn-as" className="wrap scroll-mt-28 border-t border-white/10 py-14 lg:py-16">
       <h2 id={anchor + "-title"} className="title-caps tracking-[0.12em] t-title ">{title}</h2>
@@ -1199,7 +1199,7 @@ function Evolution({ piece }: { piece: Piece }) {
           <li key={step} data-evolution-step={i + 1} data-current={i === last ? "" : undefined} data-has-photo="" className="w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
             {/* (10/12/2026, Yoni) Each photo in its own shape: no black bands, nothing cropped. */}
             <button type="button" onClick={() => setOpen(photos.indexOf(photo))} style={ratioStyle(photo)} className={"ratio-frame group block w-full cursor-zoom-in overflow-hidden border bg-ink " + (i === last ? "border-rose-light/70" : "border-white/12 hover:border-rose-light/60")} aria-label={t.gallery.open(tc(step))}>
-              <MediaView item={photo} alt={tc(step)} fit={photo.width && photo.height ? "contain" : "cover"} sizes="(max-width: 639px) 44vw, (max-width: 1023px) 30vw, 20rem" frame={4 / 5} />
+              <MediaView item={photo} alt={tc(step)} fit={photo.width && photo.height ? "contain" : "cover"} sizes={"(max-width: 639px) 44vw, (max-width: 1023px) 30vw, " + frameSizes(1 / Math.min(cards.length, 5), Math.round((Math.min(cards.length, 5) - 1) * 22.5))} frame={4 / 5} />
             </button>
             <p className="piece-text mt-4">
               {/* Its number in Yoni's text (Y copie 22): the place of the pendant in the evolution of the T. */}

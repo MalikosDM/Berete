@@ -8,6 +8,7 @@ import { fileBase } from "@/data/pageMedia";
 import { onTrunksPage as onPage, trunkImage, trunkOf } from "@/data/trunks";
 import type { Box } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
+import { frameSizes } from "@/lib/responsive";
 
 /**
  * Whether a trunk is on the page of the trunks: only those that open in their film, in the staging of the page (every trunk
@@ -64,7 +65,7 @@ export default function BoxSection({ boxes, title, id, first, subtitle, text }: 
                     aria-label={t.gallery.open(m.alt ?? box.name)}
                   >
                     {/* Whole: a trunk is never cut (its artwork, its photograph). */}
-                    <MediaView item={m} fit="contain" sizes="(max-width: 1023px) 46vw, 18rem" />
+                    <MediaView item={m} fit="contain" sizes={"(max-width: 1023px) 46vw, " + frameSizes(0.25, 68)} />
                   </button>
                 </Reveal>
               </li>
