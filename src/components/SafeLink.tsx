@@ -9,6 +9,7 @@ import type { MediaItem, Piece } from "@/data/types";
 import { Link, useContentText, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { afterLoad } from "@/lib/idle";
+import { frameSizes } from "@/lib/responsive";
 import { HAS_SERVER } from "@/lib/site";
 
 /*
@@ -64,7 +65,7 @@ function LinkCard({ name, item, piece, here }: { name: string; item: MediaItem |
   const body = (
     <>
       <span className="block aspect-[4/5] overflow-hidden border border-white/10 bg-black transition-colors duration-500 group-hover:border-rose-light/60">
-        <MediaView item={item} alt={item.alt ?? name} fit="cover" sizes="(max-width: 639px) 72vw, (max-width: 1023px) 40vw, 24rem" frame={4 / 5} />
+        <MediaView item={item} alt={item.alt ?? name} fit="cover" sizes={"(max-width: 639px) 72vw, (max-width: 1023px) 40vw, " + frameSizes(1 / 3, 60)} frame={4 / 5} />
       </span>
       <span data-link-card-name className="title-caps mt-4 block text-lg leading-snug tracking-[0.08em] text-white">
         {name}
