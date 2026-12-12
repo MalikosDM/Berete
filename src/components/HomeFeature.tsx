@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
@@ -33,16 +33,18 @@ export function photoOf(piece: Piece | undefined, file: string): MediaItem | nul
  * (10/12/2026, Yoni: « no black bands, nothing zoomed ») Each frame in the shape of its photo (a film: of its first image), the row
  * sharing one height: each takes of the row the share of its ratio, so no photo is ever cut. `sizes`: the width of the whole row.
  */
-export function Thumbs({ items, label, className = "mt-7 max-w-[24rem] lg:mt-6", sizes = "(max-width: 1023px) 90vw, 24rem" }: { items: Thumb[]; label: string; className?: string; sizes?: string }) {
+/* (12/12/2026, Yoni: « tout aligné ») `rowHeight`: from 1 024 px the row takes this height whatever its photos, each its width from
+ * its ratio (src/styles/align-1212.css), so two rows side by side (the two rings of the home page) are the same height. */
+export function Thumbs({ items, label, className = "mt-7 max-w-[24rem] lg:mt-6", sizes = "(max-width: 1023px) 90vw, 24rem", rowHeight }: { items: Thumb[]; label: string; className?: string; sizes?: string; rowHeight?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   if (items.length === 0) return null;
   const ratios = items.map((th) => ratioOf(th.item));
   const sum = ratios.reduce((a, b) => a + b, 0);
   return (
     <>
-      <ul data-home-thumbs aria-label={label} className={"flex w-full items-start gap-3 text-start " + className}>
+      <ul data-home-thumbs aria-label={label} data-thumbs-fixed={rowHeight ? "" : undefined} style={rowHeight ? ({ "--th-h": rowHeight } as CSSProperties) : undefined} className={"flex w-full items-start gap-3 text-start " + className}>
         {items.map((th, i) => (
-          <li key={th.item.src} data-home-thumb-r={ratios[i]!.toFixed(3)} className="flex min-w-0 flex-col" style={{ flex: ratios[i]!.toFixed(4) + " 1 0%" }}>
+          <li key={th.item.src} data-home-thumb-r={ratios[i]!.toFixed(3)} className="flex min-w-0 flex-col" style={{ flex: ratios[i]!.toFixed(4) + " 1 0%", "--th-r": ratios[i]!.toFixed(4) } as CSSProperties}>
             {/* The button and its photo named alike (its description, else its step, else the section): before the photo loads too.
                 Its fine frame drawn outside it (a shadow), never over the photo. */}
             <button type="button" onClick={() => setOpen(i)} data-home-thumb={th.item.src} aria-label={th.item.alt || th.caption || label} style={{ aspectRatio: ratios[i]!.toFixed(4) }} className="group relative block w-full cursor-zoom-in overflow-hidden bg-ink shadow-[0_0_0_1px_rgb(255_255_255/0.1)]">

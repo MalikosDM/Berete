@@ -356,7 +356,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
             the title larger and a notch heavier, the sentence larger in off-white; their size follows the height of the opening (never
             over a bust, nor over the trunk of B). (10/12/2026, Yoni) The button filled in rose gold and larger than any other of the
             site, impossible to miss (src/styles/home-1112.css). */}
-        <div className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
+        <div data-opening-ctas className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
           <p data-home-tagline className="musee-tagline font-display font-normal uppercase text-balance text-white sm:whitespace-nowrap">
             {homeText(texts, "opening-title", locale, OPENING_TITLE[locale as HomeLang] ?? OPENING_TITLE.en)}
           </p>

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import HomeWorld from "@/components/HomeWorld";
 import { Feature, photoOf, Thumbs, useBlockText, type Thumb } from "@/components/HomeFeature";
 import "@/styles/home-1112.css";
@@ -276,7 +276,10 @@ function Champion({ piece, index }: { piece: Piece; index: number }) {
               {tc(sentence)}
             </p>
           ) : null}
-          <Thumbs items={photos} label={piece.title} className="mt-6 max-w-[21rem] lg:mt-5 lg:max-w-[16rem]" />
+          {/* (12/12/2026, Yoni: « tout aligné ») Side by side, the two words share one height (Champions): the photos and the button
+              at its foot, level in both halves whatever the length of the text. */}
+          <span aria-hidden="true" data-words-spacer className="block flex-1" />
+          <Thumbs items={photos} label={piece.title} rowHeight="7.25rem" className="mt-6 max-w-[21rem] lg:mt-5 lg:max-w-[16rem]" />
           <div className="mt-6 flex justify-center lg:mt-5">
             <Link to={"/pieces/" + slug} data-cta className="btn-secondary">
               {t.common.enterWorld} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
@@ -291,9 +294,26 @@ function Champion({ piece, index }: { piece: Piece; index: number }) {
 function Champions() {
   const cat = useCatalogue();
   const rings = SPECIAL_PROJECT.map((r) => cat.pieces.find((p) => p.slug === r.slug)).filter((p): p is Piece => p !== undefined);
+  const ref = useRef<HTMLElement>(null);
+  // The two words as high as the taller (12/12/2026, Yoni: the titles, the photos and the buttons of the two rings on the same lines):
+  // measured without the shared height, in every language and at every width (a change of one of their lines measured again).
+  useLayoutEffect(() => {
+    const section = ref.current;
+    if (!section || typeof ResizeObserver === "undefined") return undefined;
+    const words = [...section.querySelectorAll<HTMLElement>("[data-home-words]")];
+    const level = () => {
+      section.style.removeProperty("--champ-words");
+      const tallest = Math.max(...words.map((w) => w.getBoundingClientRect().height));
+      if (tallest > 0) section.style.setProperty("--champ-words", Math.ceil(tallest) + "px");
+    };
+    const watch = new ResizeObserver(level);
+    for (const w of words) for (const child of w.children) watch.observe(child);
+    level();
+    return () => watch.disconnect();
+  }, [rings.length]);
   if (rings.length === 0) return null;
   return (
-    <section data-home-champions="" data-home-full="" className="home-full home-champions">
+    <section ref={ref} data-home-champions="" data-home-full="" className="home-full home-champions">
       {rings.map((piece, i) => (
         <Champion key={piece.slug} piece={piece} index={i + 1} />
       ))}
@@ -313,7 +333,7 @@ function Selection() {
           frame of the site: one screen, a strip of the house between two full sections. */}
       <div className="wrap-wide flex flex-col items-center py-20 text-center lg:py-24">
         <h2 id="selection-title" className="title-caps tracking-[0.12em] t-title ">{t.nav.creations}</h2>
-        <ul data-home-selection-row className="mt-12 grid w-full grid-cols-2 gap-x-3 gap-y-10 text-start sm:gap-x-5 lg:grid-cols-3 lg:gap-x-8 xl:grid-cols-6 xl:gap-x-6">
+        <ul data-home-selection-row data-card-row className="mt-12 grid w-full grid-cols-2 gap-x-3 gap-y-10 text-start sm:gap-x-5 lg:grid-cols-3 lg:gap-x-8 xl:grid-cols-6 xl:gap-x-6">
           {pieces.map((p, i) => (
             <li key={p.slug}>
               <Reveal delay={(i % 3) * 0.06} className="h-full">

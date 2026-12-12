@@ -11,9 +11,11 @@ type RevealProps = {
   as?: RevealTag;
   /** Only a fade, never hidden (still reachable by the keyboard and found by a link to it): the trunks. */
   soft?: boolean;
+  /** A card of a row (src/styles/align-1212.css): a column, its button at its foot. */
+  card?: boolean;
 };
 
-export default function Reveal({ children, className = "", mask = false, delay = 0, as = "div", soft = false }: RevealProps) {
+export default function Reveal({ children, className = "", mask = false, delay = 0, as = "div", soft = false, card = false }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
@@ -41,7 +43,7 @@ export default function Reveal({ children, className = "", mask = false, delay =
 
   const Tag = as;
   return (
-    <Tag ref={ref as Ref<never>} className={className}>
+    <Tag ref={ref as Ref<never>} className={className} data-card={card ? "" : undefined}>
       {children}
     </Tag>
   );

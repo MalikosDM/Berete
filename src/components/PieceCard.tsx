@@ -21,7 +21,7 @@ export default function PieceCard({ piece, eager = false, priority = false, clas
   const in3d = Boolean(usePieceModels()?.[piece.slug]);
   if (compact) {
     return (
-      <Link to={"/pieces/" + piece.slug} data-piece-card={piece.slug} data-compact className={"group block " + className}>
+      <Link to={"/pieces/" + piece.slug} data-piece-card={piece.slug} data-compact data-card className={"group flex flex-col " + className}>
         <span data-thumb-frame className="relative block aspect-[4/5] overflow-hidden bg-ink">
           <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
             <PieceThumb piece={piece} eager={eager} priority={priority} sizes={SIZES_FOR.grid6} />
@@ -34,19 +34,17 @@ export default function PieceCard({ piece, eager = false, priority = false, clas
             </span>
           ) : null}
         </span>
-        <span className="mt-3 block">
-          <span data-piece-name className="title-caps block text-base leading-snug tracking-[0.05em] break-words text-white [text-wrap:balance] transition-colors duration-500 group-hover:text-rose-light lg:text-[1.0625rem]"><KeepCase title={piece.title}>{keepDot}</KeepCase></span>
-          <CardLine piece={piece} who={madeFor(cat, piece)} />
-          {/* The signature button of every piece. */}
-          <span data-enter-world data-cta className="card-enter text-rose-light group-hover:text-white">
-            <EnterWorld text={t.common.enterWorld} />
-          </span>
+        <span data-piece-name className="title-caps mt-3 block text-base leading-snug tracking-[0.05em] break-words text-white [text-wrap:balance] transition-colors duration-500 group-hover:text-rose-light lg:text-[1.0625rem]"><KeepCase title={piece.title}>{keepDot}</KeepCase></span>
+        <CardLine piece={piece} who={madeFor(cat, piece)} />
+        {/* The signature button of every piece, at the foot of the card. */}
+        <span data-enter-world data-cta className="card-enter text-rose-light group-hover:text-white">
+          <EnterWorld text={t.common.enterWorld} />
         </span>
       </Link>
     );
   }
   return (
-    <Link to={"/pieces/" + piece.slug} data-piece-card={piece.slug} className={"group block " + className}>
+    <Link to={"/pieces/" + piece.slug} data-piece-card={piece.slug} data-card className={"group flex flex-col " + className}>
       <span data-thumb-frame className="relative block aspect-[4/5] overflow-hidden bg-ink">
         <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
           <PieceThumb piece={piece} eager={eager} priority={priority} sizes={SIZES_FOR.grid3} />
@@ -60,13 +58,11 @@ export default function PieceCard({ piece, eager = false, priority = false, clas
           </span>
         ) : null}
       </span>
-      <span className="mt-4 block">
-        <span data-piece-name className="title-caps block text-base tracking-[0.06em] break-words text-white [text-wrap:balance] transition-colors duration-500 group-hover:text-rose-light lg:text-[1.0625rem]"><KeepCase title={piece.title}>{keepDot}</KeepCase></span>
-        <CardLine piece={piece} who={madeFor(cat, piece)} />
-        {/* The signature button of every piece. */}
-        <span data-enter-world data-cta className="card-enter text-white group-hover:text-rose-light">
-          <EnterWorld text={t.common.enterWorld} />
-        </span>
+      <span data-piece-name className="title-caps mt-4 block text-base tracking-[0.06em] break-words text-white [text-wrap:balance] transition-colors duration-500 group-hover:text-rose-light lg:text-[1.0625rem]"><KeepCase title={piece.title}>{keepDot}</KeepCase></span>
+      <CardLine piece={piece} who={madeFor(cat, piece)} />
+      {/* The signature button of every piece, at the foot of the card (src/styles/align-1212.css). */}
+      <span data-enter-world data-cta className="card-enter text-white group-hover:text-rose-light">
+        <EnterWorld text={t.common.enterWorld} />
       </span>
     </Link>
   );

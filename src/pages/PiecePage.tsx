@@ -667,7 +667,7 @@ export default function PiecePage() {
           </div>
           {similar.length > 0 ? (
             <div data-similar className="mt-14 border-t border-white/10 pt-12 lg:mt-16">
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
+              <ul data-card-row className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
                 {similar.map((p, i) => (
                   <li key={p.slug}>
                     <Reveal delay={i * 0.08}>

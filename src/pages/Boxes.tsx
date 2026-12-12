@@ -39,7 +39,7 @@ function BoxPhotos({ box, piece, open: boxOpen, start }: { box: Box; piece: Trun
     // Its photos first (Yoni, 24/11/2026: his wife did not see there were more photos): one plain button that opens them all,
     // large (its professional photos, then the real photos and films of its handover); the way to its piece then, small,
     // once the box is open. The filled buttons of the house (10/12/2026, Yoni): white words on the rose gold, some air between.
-    <div data-box-gallery={box.slug} className="mt-4 flex flex-col items-start gap-2">
+    <div data-box-gallery={box.slug} data-card-foot className="mt-4 flex flex-col items-start gap-2">
       {box.images.length > 0 ? (
         <button type="button" onClick={() => setOpen(0)} data-box-photos={box.slug} data-cta className="btn-primary">
           {t.boxes.discoverPhotos}
@@ -62,7 +62,7 @@ function TrunkCard({ box, piece }: { box: Box; piece: TrunkPiece | null }) {
   const trunk = trunkOf(box.slug);
   return (
     // The selection appears as the page scrolls; every card the same: the same square, the same spaces.
-    <Reveal soft className="flex w-full flex-col">
+    <Reveal soft card className="flex w-full flex-col">
       {trunk ? (
         <TrunkReveal slug={box.slug} name={box.name} trunk={trunk} piece={piece} onOpen={setOpen} />
       ) : (
@@ -80,17 +80,23 @@ function TrunkCard({ box, piece }: { box: Box; piece: TrunkPiece | null }) {
  * its first photo whole, in its own proportions (never cropped); its name; Yoni's own words for it when he gave some (only the
  * trunk of Losene Keita), never ours; its photos full screen; the way to its piece when it has its page.
  */
+const STILL_FRAME = 3 / 4;
+
 function StillTrunkCard({ box, piece }: { box: Box; piece: TrunkPiece | null }) {
   const { t } = useI18n();
   const tc = useContentText();
   const [open, setOpen] = useState<number | null>(null);
   const cover = box.images[0];
   if (!cover) return null;
-  const ratio = cover.width && cover.height ? cover.width / cover.height : 1;
+  const ratio = cover.width && cover.height ? cover.width / cover.height : STILL_FRAME;
+  // (12/12/2026, Yoni: « tout au carré ») Every trunk of the row in the same frame (3:4, the shape of most of their photos): a photo
+  // close to it fills it (a 2:3 photo loses only the black above and under its trunk), a much wider one (the Photo Case) stands whole
+  // in it, on the black of the house.
+  const fills = Math.abs(ratio / STILL_FRAME - 1) <= 0.15;
   return (
-    <Reveal soft className="flex w-full flex-col">
-      <button type="button" onClick={() => setOpen(0)} data-still-trunk-photo={box.slug} aria-label={t.boxes.discoverPhotos + " · " + box.name} className="relative block w-full cursor-zoom-in overflow-hidden bg-ink-soft" style={{ aspectRatio: String(ratio) }}>
-        <MediaView item={cover} fit="cover" frame={ratio} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" />
+    <Reveal soft card className="flex w-full flex-col">
+      <button type="button" onClick={() => setOpen(0)} data-still-trunk-photo={box.slug} data-card-media aria-label={t.boxes.discoverPhotos + " · " + box.name} className="relative block w-full cursor-zoom-in overflow-hidden bg-ink" style={{ aspectRatio: String(STILL_FRAME) }}>
+        <MediaView item={cover} fit={fills ? "cover" : "contain"} frame={STILL_FRAME} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" />
       </button>
       {/* A trunk Yoni has not named yet keeps no title on the page (« titre et texte seulement si Yoni en a donné », 10/12/2026). */}
       <h3 className={UNNAMED.has(box.slug) ? "sr-only" : "title-caps mt-4 t-sub tracking-[0.1em] text-white"}>{box.name}</h3>
@@ -164,7 +170,7 @@ export default function Boxes() {
 
       <section aria-labelledby="boxes-list-title" className="wrap">
         <h2 id="boxes-list-title" className="sr-only uppercase">{t.boxes.listLabel}</h2>
-        <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+        <ul data-card-row className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
           {boxes.map((box) => {
             return (
               <li key={box.slug} id={"box-" + box.slug} data-box={box.slug} className="flex scroll-mt-36">
@@ -176,7 +182,7 @@ export default function Boxes() {
         {still.length > 0 ? (
           <>
             <div className="rule-rose my-14" aria-hidden="true" />
-            <ul data-still-trunks className="grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+            <ul data-still-trunks data-card-row className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
               {still.map((box) => (
                 <li key={box.slug} id={"box-" + box.slug} data-box={box.slug} data-box-still className="flex scroll-mt-36">
                   <StillTrunkCard box={box} piece={pieceOf(box)} />

@@ -60,8 +60,8 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
   const count = steps.length;
   // One row up to six cards; more (since 21/11/2026, up to ten steps): two rows.
   const columns = ["lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-3", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-6", "lg:grid-cols-4", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-5", "lg:grid-cols-6"][Math.min(count, 11)]!;
-  // At the foot of a page, one or two steps (1/12/2026, Yoni: an image alone on the left, nothing on the right): centred, each
-  // photo beside its words.
+  // At the foot of a page, one or two steps (1/12/2026, Yoni: an image alone on the left, nothing on the right): each photo beside
+  // its words, from the left edge of the frame of the site, under the title (12/12/2026, one grid for the whole site).
   const few = compact && count <= 2;
   return (
     // compact: at the foot of the page of its piece (28/11/2026), a sober row inside the section of The Atelier.
@@ -72,7 +72,7 @@ export default function MakingSteps({ piece, boxImage, title, id = "making-title
           {title ? <TitleLines title={title} /> : t.piece.makingTitle}
         </h2>
       </div>
-      <ol data-making-few={few ? "" : undefined} className={few ? "mt-8 grid gap-8 px-5 sm:px-8 lg:mx-auto lg:max-w-page lg:px-12 " + (count === 2 ? "lg:grid-cols-2" : "lg:mx-auto lg:max-w-[52rem]") : "no-scrollbar " + (compact ? "mt-8" : "mt-10") + " flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:gap-6 lg:overflow-visible " + (compact ? "lg:max-w-page lg:px-12 " : "lg:max-w-frame lg:px-12 ") + columns}>
+      <ol data-making-few={few ? "" : undefined} className={few ? "mt-8 grid gap-8 px-5 sm:px-8 lg:mx-auto lg:max-w-frame lg:px-12 " + (count === 2 ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,52rem)]") : "no-scrollbar " + (compact ? "mt-8" : "mt-10") + " flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:mx-auto lg:grid lg:gap-6 lg:overflow-visible " + "lg:max-w-frame lg:px-12 " + columns}>
         {steps.map(({ step, item, more }, i) => (
           <li key={step} data-making-step={step} className={few ? "" : (compact ? "w-[58vw] sm:w-[36vw]" : "w-[72vw] sm:w-[44vw]") + " shrink-0 snap-start lg:w-auto"}>
             <Reveal delay={i * 0.08} className={few ? "grid items-center gap-6 sm:grid-cols-[minmax(0,15rem)_1fr]" : "relative"}>

@@ -161,12 +161,12 @@ export function PlayerPage() {
       {pieces.length > 0 ? (
         <section aria-labelledby="player-pieces" data-player-pieces className="wrap scroll-mt-32 pb-16  lg:pb-20">
           <h2 id="player-pieces" className="title-caps tracking-[0.12em] t-title ">{person.kind === "club" ? t.players.clubPieces(pieces.length) : t.players.pieces(pieces.length)}</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
+          <ul data-card-row className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
             {pieces.map((p) => {
               const visual = pieceVisualFor(p, person);
               return (
                 <li key={p.slug}>
-                  <Link to={"/pieces/" + p.slug} data-player-piece={p.slug} className="group block">
+                  <Link to={"/pieces/" + p.slug} data-player-piece={p.slug} data-card className="group flex flex-col">
                     {/* The same card as everywhere (25/11/2026): the jewel on the black, at the same share of its frame; their own
                         ring (a photo of it), its edges fading into the page. */}
                     <span data-thumb-frame className="relative block aspect-[4/5] overflow-hidden bg-ink">

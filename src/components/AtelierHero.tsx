@@ -83,7 +83,7 @@ const DOOR_IMAGES: Partial<Record<StationKey, DoorImage>> = {
   // Engineering the Extraordinary: the Spirit Bomb that rotates, its first mechanism (src/components/Mechanisms.tsx).
   ...(SPHERE ? { engineering: { src: SPHERE.poster, srcSet: srcSetOf(SPHERE.poster, SPHERE.width), width: SPHERE.width, height: SPHERE.height } } : {}),
 };
-const DOOR_SIZES = "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 20vw";
+const DOOR_SIZES = "(max-width: 639px) 92vw, (max-width: 1023px) 31vw, 20vw";
 
 function DoorPicture({ station }: { station: Station }): ReactNode {
   const own = DOOR_IMAGES[station.key];
@@ -121,7 +121,7 @@ export default function AtelierHero() {
                     <span className="atelier-door-num" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="atelier-door-name">{name(s.key)}</span>
+                    <span data-card-name className="atelier-door-name">{name(s.key)}</span>
                     <ArrowRight aria-hidden="true" className="atelier-door-go size-5 shrink-0 rtl:-scale-x-100" />
                   </span>
                 </Link>

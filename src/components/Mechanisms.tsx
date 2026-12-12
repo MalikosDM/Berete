@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { photoOf } from "@/components/HomeFeature";
 import Mechanism from "@/components/HouseMechanism";
@@ -26,18 +27,23 @@ const universeOf = (piece: Piece) => universeProps(resolveTheme(piece.theme));
  * "The top lifts off": a championship ring, its photo whole in its own proportions (never cropped, never zoomed), its trophy in the
  * letters of its universe, the way to its world.
  */
+const ratioOfPhoto = (photo: MediaItem) => (photo.width && photo.height ? photo.width / photo.height : 2 / 3);
+
 function LiftingRing({ piece, trophy, photo }: { piece: Piece; trophy: string; photo: MediaItem }) {
   const { t } = useI18n();
-  const ratio = photo.width && photo.height ? photo.width / photo.height : 2 / 3;
+  const ratio = ratioOfPhoto(photo);
+  // (12/12/2026, Yoni: « tout aligné ») The two photos one height (the widest as wide as its column, the other narrower: both whole),
+  // so the two titles start on one line, and the two buttons stand at the foot, on one line (src/styles/align-1212.css).
   return (
-    <li data-lifting-ring={piece.slug} className="flex flex-col" {...universeOf(piece)}>
-      <Link to={"/pieces/" + piece.slug} tabIndex={-1} aria-hidden="true" data-lift-photo={piece.slug} className="relative block w-full overflow-hidden border border-white/10 bg-ink" style={{ aspectRatio: String(ratio) }}>
+    <li data-lifting-ring={piece.slug} data-card className="flex flex-col" {...universeOf(piece)}>
+      <Link to={"/pieces/" + piece.slug} tabIndex={-1} aria-hidden="true" data-lift-photo={piece.slug} data-card-media className="relative block w-full overflow-hidden border border-white/10 bg-ink" style={{ aspectRatio: String(ratio), "--lift-r": ratio.toFixed(4) } as CSSProperties}>
         <MediaView item={{ ...photo, onBlack: false }} alt={piece.title} fit="cover" frame={ratio} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, (max-width: 1919px) 28vw, 560px" />
       </Link>
       <p className="eyebrow mt-4">{piece.client ?? piece.title}</p>
       <h4 data-u-title data-mech-title className="mt-2 text-white">
         {trophy}
       </h4>
+      <span aria-hidden="true" className="block flex-1" />
       <Link to={"/pieces/" + piece.slug} data-cta className="btn-secondary mt-3 self-start">
         {t.common.enterWorld} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
         <span className="sr-only"> · {piece.title}</span>
@@ -120,7 +126,7 @@ export default function Mechanisms({ heading = "h2" }: { heading?: "h1" | "h2" }
               <h3 className="title-caps mt-3 t-lead leading-[1.15] tracking-[0.08em] text-white">{t.atelier.engineering.liftTitle}</h3>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-bone">{t.atelier.engineering.liftText}</p>
             </div>
-            <ul className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:gap-6">
+            <ul data-lift-row style={{ "--lift-rmax": Math.max(...rings.map((r) => ratioOfPhoto(r.photo))).toFixed(4) } as CSSProperties} className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:gap-6">
               {rings.map((r) => (
                 <LiftingRing key={r.slug} piece={r.piece} trophy={r.trophy} photo={r.photo} />
               ))}

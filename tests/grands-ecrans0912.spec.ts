@@ -196,13 +196,17 @@ test.describe("computers", () => {
         wrong.push(
           width + ": " + m.columns + " columns instead of " + ref.columns,
         );
+      // (12/12/2026, one grid for the whole site) The grids of the pages take the frame of the menu: as at 1 440, the same share of
+      // the width of the screen (at 1 440 the frame is the screen less its margins); the menu and the words grow with the text.
+      for (const key of ["grid", "card", "journey"] as const) {
+        const r = m[key] / width / (ref[key] / 1440);
+        if (Math.abs(r - 1) > 0.08)
+          wrong.push(width + ": " + key + " " + ((m[key] / width) * 100).toFixed(1) + " % of the screen (at 1 440: " + ((ref[key] / 1440) * 100).toFixed(1) + " %)");
+      }
       for (const key of [
-        "grid",
-        "card",
         "menu",
         "header",
         "width",
-        "journey",
       ] as const) {
         const r = m[key] / ref[key];
         if (Math.abs(r / k - 1) > 0.08)

@@ -95,6 +95,13 @@
     }
   }
 }
+/* From 1 920 px the frame a little wider (1 760 px: nothing small, lost in the black, at 2 560; the wide frame of the Atelier since
+   07/12/2026, the frame of every page since 12/12/2026). */
+@media (min-width: 1920px) {
+  :root {
+    --container-frame: calc(1760 * var(--px));
+  }
+}
 
 /*
  * Arabic, right to left. Its letters are joined: no letter spacing (it would
@@ -347,11 +354,15 @@ input[type="radio"] {
   color: var(--color-ink);
   box-shadow: 0 10px 28px -14px rgb(37 211 102 / 0.55);
 }
-/* One frame for every page: the same width, the same side margins (24/11/2026). */
+/* One frame for every page: the same width, the same side margins (24/11/2026). Since 12/12/2026 (Yoni, « tout aligné, tout au
+   carré »: one grid for the whole site) the frame of the menu and of the foot of the page (--container-frame: 1 600 px, 1 760 px from
+   1 920 px) with their margins (20 px on a phone, 32 px on a tablet, 3rem from 1 024 px): the logo, the titles, the texts, the photos
+   and the buttons of every section start from one left edge and end on one right edge. (Before: 1 280 px, its edge 35 px inside the
+   logo at 1 440 px, while the Atelier and the creations of the home page took the frame of the menu.) */
 @utility wrap {
   margin-inline: auto;
   width: 100%;
-  max-width: calc(1280 * var(--px));
+  max-width: var(--container-frame);
   padding-inline: 1.25rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
@@ -361,26 +372,19 @@ input[type="radio"] {
   }
 }
 /*
- * The wide frame of the page The Atelier (07/12/2026, Malik: « une vraie mise en page éditoriale qui occupe l'écran »): the
- * same as `wrap` on a phone, a tablet and a small computer; from 1 280 px the width of the menu and of the foot of the page
- * (1 600 px), so its photos are large; from 1 920 px a little wider still (1 760 px: nothing small, lost in the black, at 2 560).
+ * The wide frame of the page The Atelier (07/12/2026, Malik: « une vraie mise en page éditoriale qui occupe l'écran »): since
+ * 12/12/2026 the one frame of the site (`wrap`), kept by its name.
  */
 @utility wrap-wide {
   margin-inline: auto;
   width: 100%;
-  max-width: calc(1280 * var(--px));
+  max-width: var(--container-frame);
   padding-inline: 1.25rem;
   @media (min-width: 640px) {
     padding-inline: 2rem;
   }
   @media (min-width: 1024px) {
     padding-inline: 3rem;
-  }
-  @media (min-width: 1280px) {
-    max-width: calc(1600 * var(--px));
-  }
-  @media (min-width: 1920px) {
-    max-width: calc(1760 * var(--px));
   }
 }
 

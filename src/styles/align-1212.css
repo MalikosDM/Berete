@@ -1,0 +1,83 @@
+/*
+ * Everything aligned, everything square (Yoni, 11/12/2026, prompt of Malik of 12/12: « tout aligné, tout au carré »). Plain CSS (not in
+ * a layer), imported by src/main.tsx after src/index.css: a rule here wins over a utility class of the same element. Measured on every
+ * page by tests/alignment1212.spec.ts (tests/support/alignment-audit.js).
+ */
+
+/* ---------- 1. The buttons of the house: one size per kind ----------
+   btn-primary (filled rose gold) and btn-secondary (filled deep rose gold, WhatsApp in green): the same height, the same words, the
+   same space inside on a computer (43 px, 12 px words); on a phone both 48 px high with 16 px words (btn-secondary keeps its narrower
+   space inside: « DIE ENTSTEHUNG ANSEHEN » on one line beside its photo). Two of them side by
+   side stand on one line, the same height, aligned at the top and at the bottom; a word that takes two lines in a longer language
+   makes both of them taller, never one. (Before: btn-secondary was 2 px lower on a computer and a little narrower inside.) */
+@media (min-width: 1024px) {
+  .btn-secondary {
+    gap: 0.625rem;
+    padding-inline: 1.75rem;
+    min-height: 2.875rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* ---------- 2. A card: a column, its button at its foot ----------
+   A card (data-card: a piece of a grid of creations, of « Your Vision. Your Universe. », of the home page, of a page of the Circle; a
+   trunk; a door of the Atelier) is as tall as the tallest card of its row (a grid stretches its items), its photo in a frame of the same
+   shape, its title just under the photo, and its button at its foot: whatever the length of a name or of a line, in any language, the
+   buttons of a row stand on one line. (Before: the margin of .card-enter, written outside the layers, beat the class mt-auto: the button
+   followed the name, a name on two lines pushed it down.) */
+[data-card] {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+[data-card] > .card-enter,
+[data-card] > [data-card-foot] {
+  margin-top: auto;
+}
+[data-card] > [data-card-line] {
+  margin-bottom: 0.75rem;
+}
+/* The wrappers between a grid (data-card-row) and its card stretch with it: the list item, the fade of Reveal around a card. */
+[data-card-row] > * {
+  display: flex;
+  flex-direction: column;
+}
+[data-card-row] > * > :not([data-card]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* ---------- The two rings of the home page (src/pages/Home.tsx, Champions), side by side from 1 024 px ----------
+   Their words as high as the taller (--champ-words, measured), the photos and the button at their foot: the titles, the photos and
+   the buttons of the two halves on the same lines. A row of photos with a height of its own (Thumbs `rowHeight`): each photo its
+   width from its ratio, the row centred. */
+@media (min-width: 64rem) {
+  .home-champions .home-world-words {
+    flex: 0 0 auto;
+    min-height: var(--champ-words, auto);
+  }
+  [data-thumbs-fixed] {
+    justify-content: center;
+    width: auto;
+    max-width: none;
+  }
+  [data-thumbs-fixed] > li {
+    flex: 0 0 auto !important;
+    width: calc(var(--th-h) * var(--th-r));
+  }
+}
+
+/* ---------- The two rings whose top lifts off (The Atelier, Engineering: src/components/Mechanisms.tsx) ----------
+   Side by side from 640 px: the two photos one height (the widest as wide as its column, the other narrower, both whole in their own
+   proportions), so the two titles start on one line; each button at the foot of its column. */
+@media (min-width: 640px) {
+  [data-lift-row] > li {
+    container-type: inline-size;
+  }
+  [data-lift-row] [data-lift-photo] {
+    align-self: flex-start;
+    width: calc(100cqi / var(--lift-rmax) * var(--lift-r));
+  }
+}
