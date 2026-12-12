@@ -162,13 +162,20 @@ export type Backdrop = {
   /** The share of the height of the opening kept free above the piece, for what the image holds there (the sphere): computer, phone. */
   below?: [number, number];
   /**
-   * With `free` and `core` (11/12/2026, Yoni: the big blue sphere whole above the pendant, never cut by the menu), on a computer:
-   * the sphere sized on the screen under the menu, whole right under it, the pendant right under the sphere and whole above the
-   * bottom of the screen ([data-sphere-top] of src/index.css, src/components/Universe.tsx): [the size of the sphere, the dark
+   * With `free` and `core` (11/12/2026), on a computer: the sphere sized on the screen under the menu, its top where the second
+   * number says (since the morning of 11/12, above the menu: only its lower part shows), the pendant right under the sphere and
+   * whole above the bottom of the screen ([data-sphere-top] of src/index.css, src/components/Universe.tsx): [the size of the sphere, the dark
    * sky above it, both as shares of the screen under the menu; how far the top of the chain comes up into the sphere, a share of
    * its size; the air under the pendant, a share of the screen].
    */
   sphereTop?: [number, number, number, number];
+  /**
+   * The same on a phone and an upright tablet (11/12/2026, Yoni: the sphere risen, the pendant larger, as far as the room allows):
+   * [the diameter of the sphere, a share of the height of the room of the pendant; how far the top of the chain comes up into it,
+   * a share of its size]. The room of the pendant starts just under the menu ([data-sphere-top] of src/index.css): only the lower
+   * part of the sphere shows.
+   */
+  mobileSphereTop?: [number, number];
   /** Its depth maps (scripts/universe-depth.py): their versions, computer (d) and phone (m), "<id>-depth.<v>.webp". */
   depth?: { d: string; m?: string };
   /** The widths of the files, landscape ("<id>-<w>") and portrait for phones ("<id>-m-<w>"), each in AVIF and WebP. */

@@ -12,7 +12,10 @@ export type TrunkPhoto = { src: string; width: number; height: number; file: str
 export type TrunkOpening = {
   /** "/media/trunks/<box>": its images "<base>/closed-<w>.<version>" and "<base>/open-<w>.<version>", AVIF and WebP, square. */
   base: string;
-  /** Its staging: "v3" (23/11/2026: a black marble base, a golden light from above, its real piece inside), "v2" (older). */
+  /**
+   * Its staging: "v3" (23/11/2026: a black marble base, a golden light from above, its real piece inside), "v2" (older), "v1"
+   * (the first opening of the Signature Trunk, 21/11/2026, back on the page since 11/12/2026).
+   */
   set?: string;
   /** The fingerprint of its files, in every name. */
   version: string;
@@ -63,8 +66,9 @@ const PLACES: Record<string, { light: [number, number]; float?: [number, number,
   // of its compartments, among the tennis chains; it rises from there.
   "okafor-trunk": { light: [0.5, 0.57], float: [0.5, 0.33, 0.36] },
   "butterfly-trunk": { light: [0.46, 0.58], float: [0.5, 0.33, 0.38] },
+  // Its first opening (21/11/2026, brought back on 11/12/2026): its doors open on an empty, lit inside (no piece rises from it).
+  "signature-trunk": { light: [0.53, 0.5] },
   // Still in their v2 images (off the page of the trunks until their v3 files arrive).
-  "signature-trunk": { light: [0.5, 0.52] },
   "photo-case": { light: [0.38, 0.66] },
   "trophy-trunk": { light: [0.5, 0.63] },
   "campione-d-italia-case": { light: [0.5, 0.66], float: [0.5, 0.36, 0.4] },
@@ -95,8 +99,14 @@ export function trunkOf(slug: string): Trunk | null {
   return { ...opening, light: at(light[0], light[1]), float: [fx, Math.max(fy, size / 2 + 0.04), size] };
 }
 
+/**
+ * The stagings shown on the page of the trunks: the v3, and the first trunk that ever opened on the site (Yoni, 11/12/2026: « la
+ * première boîte qu'on avait réussi à ouvrir, c'était celle-là »), already on a black marble base under a golden light.
+ */
+const PAGE_SETS = new Set([TRUNK_SET, "v1"]);
+
 /** Whether a box is on the page of the trunks: it opens in its film, in the staging of the page. */
-export const onTrunksPage = (slug: string): boolean => OPENINGS[slug]?.set === TRUNK_SET;
+export const onTrunksPage = (slug: string): boolean => PAGE_SETS.has(OPENINGS[slug]?.set ?? "");
 
 /** One of its two images, at one width ("closed", 720, "webp" -> "/media/trunks/<box>/closed-720.<version>.webp"). */
 export function trunkImage(trunk: TrunkOpening, which: "closed" | "open", width: number, ext: "avif" | "webp"): string {

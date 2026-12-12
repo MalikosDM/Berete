@@ -61,7 +61,7 @@ export default function Layout() {
             rel="noreferrer"
             data-cta
             data-wa-button
-            className="flex min-h-[52px] items-center justify-center gap-2 px-4 text-base font-semibold text-ink"
+            className="flex min-h-[52px] items-center justify-center gap-2 px-4 text-base font-semibold text-rose-light"
           >
             <BrandIcon name="whatsapp" className="size-5 shrink-0" />
             {t.common.whatsapp}

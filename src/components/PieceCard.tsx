@@ -14,6 +14,8 @@ type Props = { piece: Piece; eager?: boolean; priority?: boolean; showType?: boo
  * the page Créations (six on a row on a computer, two on a phone): its name, the name of the one it was made for, and its
  * way in, in smaller letters (never under 16 px).
  */
+// (Yoni, 11/12/2026: « la ligne est partie, mais quand je refresh… ») No more thin rose-gold line growing under the photo at the
+// hover: it came and went on reload (the pointer resting on one card). Nowhere, on every card.
 export default function PieceCard({ piece, eager = false, priority = false, className = "", compact = false }: Props) {
   const cat = useCatalogue();
   const { t } = useI18n();
@@ -26,7 +28,6 @@ export default function PieceCard({ piece, eager = false, priority = false, clas
           <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
             <PieceThumb piece={piece} eager={eager} priority={priority} sizes={SIZES_FOR.grid6} />
           </span>
-          <span aria-hidden="true" className="bg-rose-gold absolute bottom-0 start-0 h-px w-0 transition-[width] duration-700 ease-out group-hover:w-full" />
           {in3d ? (
             <span data-card-3d className="absolute end-2 top-2 border border-rose-light/60 bg-ink/70 px-2 py-0.5 text-base font-medium tracking-[0.16em] text-white backdrop-blur-sm">
               <span aria-hidden="true">3D</span>
@@ -49,7 +50,6 @@ export default function PieceCard({ piece, eager = false, priority = false, clas
         <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
           <PieceThumb piece={piece} eager={eager} priority={priority} sizes={SIZES_FOR.grid3} />
         </span>
-        <span aria-hidden="true" className="bg-rose-gold absolute bottom-0 start-0 h-px w-0 transition-[width] duration-700 ease-out group-hover:w-full" />
         {/* The pieces the jeweller attached a 3D model to. */}
         {in3d ? (
           <span data-card-3d className="absolute end-3 top-3 border border-rose-light/60 bg-ink/70 px-3 py-1 text-base font-medium tracking-[0.16em] text-white backdrop-blur-sm">

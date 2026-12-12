@@ -125,7 +125,7 @@ export default function Navbar() {
             rel="noreferrer"
             aria-label={t.common.whatsapp}
             data-wa-header
-            className="hidden size-10 items-center justify-center rounded-full bg-[#25d366] text-ink shadow-[0_6px_18px_-8px_rgba(37,211,102,0.7)] transition-[filter] hover:brightness-110 md:inline-flex"
+            className="hidden size-10 items-center justify-center rounded-full border border-rose-light/80 text-rose-light transition-colors hover:bg-rose-light/10 md:inline-flex"
           >
             <BrandIcon name="whatsapp" className="size-4" />
           </a>

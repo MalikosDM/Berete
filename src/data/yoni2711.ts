@@ -553,7 +553,9 @@ export const PAGE_ORDER: Record<string, PageSection[]> = {
   // (27/11/2026, Yoni: on every page, without exception, the universe, then « The Vision Behind the Creation », then Every Angle.)
   "noah-okafor-oka-pendant": ["vision", "angles", "details", "model3d", "worn-with", "atelier", "press", "composition"],
   "noah-okafor-jersey-pendant": ["vision", "angles", "details", "model3d", "worn-with", "reveal", "atelier", "press", "composition"],
-  "noah-okafor-octagon-pendant": ["vision", "angles", "details", "model3d", "part", "circle", "atelier", "press", "composition"],
+  // Its trunk after The Berete Circle, as in Yoni's order above (11/12/2026, Yoni looked for it there: « la boîte, elle n'est même pas
+  // dans l'univers de là-bas »).
+  "noah-okafor-octagon-pendant": ["vision", "angles", "details", "model3d", "part", "circle", "trunk", "atelier", "press", "composition"],
   "marcus-thuram-t-serpent-pendant": ["vision", "angles", "details", "model3d", "evolution", "circle", "atelier", "press", "composition"],
   // The AngeL Pendant and the AS Pendant (Yoni, 27/11/2026).
   "deniz-undav-l-pendant": ["vision", "angles", "details", "model3d", "circle", "atelier", "press", "composition"],

@@ -303,9 +303,9 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
         // (Measured as if the page were at its top: the opening is the top of the page.)
         if (backdrop.underMenu) imgTop += Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
         if (!tall && backdrop.sphereTop && sphere) {
-          // (11/12/2026) The sphere whole under the menu, sized on the screen under it, the pendant right under it: the cover keeps
-          // the same room ([data-sphere-top] of src/index.css). The image is as large as its sphere asks, its edges fading into the
-          // black of the page.
+          // (11/12/2026) The sphere sized on the screen under the menu, its top where `gap` puts it (since the morning of 11/12 above
+          // the menu: only its lower part shows), the pendant right under it: the cover keeps the same room ([data-sphere-top] of
+          // src/index.css). The image is as large as its sphere asks, its edges fading into the black of the page.
           const [share, gap] = backdrop.sphereTop;
           const below = Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
           const area = sh - below;
@@ -317,6 +317,25 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
           el.style.setProperty("--u-img-t", imgTop.toFixed(1) + "px");
           el.style.setProperty("--u-img-ratio", String(ratio));
           el.setAttribute("data-anchored", "wide");
+          el.setAttribute("data-free", "");
+          el.setAttribute("data-sphere-top", "");
+          el.removeAttribute("data-crown");
+          return;
+        }
+        if (tall && backdrop.mobileSphereTop && sphere) {
+          // (11/12/2026, morning) On a phone and an upright tablet: the room of the pendant starts just under the menu
+          // ([data-sphere-top] of src/index.css); the sphere is sized on that room and its bottom comes down into the top of the
+          // chain by its share, so that only its lower part shows under the menu, its top hidden behind it and out of the screen.
+          const [k, o] = backdrop.mobileSphereTop;
+          const ct = c.top - u.top + pt;
+          const d = k * Math.max(0, c.height - pt - pb);
+          w = d / (2 * sphere[2]);
+          imgTop = ct + o * d - d / 2 - sphere[1] * (w / ratio);
+          el.style.setProperty("--u-img-w", w.toFixed(1) + "px");
+          el.style.setProperty("--u-img-l", (px - sphere[0] * w).toFixed(1) + "px");
+          el.style.setProperty("--u-img-t", imgTop.toFixed(1) + "px");
+          el.style.setProperty("--u-img-ratio", String(ratio));
+          el.setAttribute("data-anchored", "tall");
           el.setAttribute("data-free", "");
           el.setAttribute("data-sphere-top", "");
           el.removeAttribute("data-crown");

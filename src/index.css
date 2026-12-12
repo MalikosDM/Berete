@@ -275,8 +275,9 @@ input[type="radio"] {
  * The buttons of the house. Since 10/12/2026 (Yoni, two video calls: « tous les boutons d'action en plein, une couleur derrière,
  * plus de fin contour ») every action button is filled: btn-primary in the metallic rose gold of the house (light to deep, the
  * words in ink: AA on every point of the gradient), btn-secondary filled too, in the deep rose gold, the words in white (AA).
- * A WhatsApp button is filled in WhatsApp green, the words in ink (src: any link to wa.me, see below). On a phone, 48 px high
- * and 16 px letters at least.
+ * A WhatsApp button (any link to wa.me, see below) is no longer green since 11/12/2026 (Yoni: « le vert ici, ça fait tache »): the
+ * secondary style of the house, a fine rose-gold outline, its words and its icon in rose gold. On a phone, 48 px high and 16 px
+ * letters at least.
  */
 @utility btn-primary {
   display: inline-flex;
@@ -347,12 +348,6 @@ input[type="radio"] {
     font-size: 0.75rem;
     letter-spacing: 0.2em;
   }
-}
-/* WhatsApp in WhatsApp green everywhere (Yoni, 10/12/2026): every button that opens WhatsApp, the words and the icon in ink (AA). */
-@utility btn-whatsapp {
-  background: #25d366;
-  color: var(--color-ink);
-  box-shadow: 0 10px 28px -14px rgb(37 211 102 / 0.55);
 }
 /* One frame for every page: the same width, the same side margins (24/11/2026). Since 12/12/2026 (Yoni, « tout aligné, tout au
    carré »: one grid for the whole site) the frame of the menu and of the foot of the page (--container-frame: 1 600 px, 1 760 px from
@@ -3635,6 +3630,44 @@ html[lang="ar"] [data-piece] [data-u-title] {
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.3) 60%, transparent);
 }
+/* (11/12/2026, Yoni: « les lumières de quand ils étaient petits, ici c'est caché ; un plus gros spot, sur chaque pièce ») Each bust
+   lower on its column (MuseumHero.tsx, SINK): under its foot a thin lit edge, as the top of a plinth in the room. */
+.musee-edge {
+  position: absolute;
+  left: calc((1 - var(--foot, 0.5)) * 50%);
+  right: calc((1 - var(--foot, 0.5)) * 50%);
+  bottom: -0.35%;
+  height: max(1px, 0.7%);
+  background: linear-gradient(to right, rgb(196 162 140 / 0) 0%, rgb(206 176 156 / 0.78) 12%, rgb(214 186 166 / 0.85) 50%, rgb(206 176 156 / 0.78) 88%, rgb(196 162 140 / 0) 100%);
+  pointer-events: none;
+}
+/* The spot of each bust (MuseumHero.tsx, beamOf): from its lamp (lit a little larger) a cone of warm light down onto the bust and
+   its piece, drawn in the bust over its image (the light on the velvet and the jewel, and on the air around), soft on its edges at
+   any size (a conic mask from the lamp, its half angle --half), brightest near the lamp. */
+.musee-beam {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(to bottom, rgb(255 218 180 / 0.3) 0%, rgb(255 210 168 / 0.2) 22%, rgb(255 204 160 / 0.14) 50%, rgb(255 198 150 / 0.07) 80%, rgb(255 198 150 / 0) 100%);
+  mask-image: conic-gradient(from calc(180deg - var(--half, 20deg)) at 50% 0%, transparent 0deg, rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 0.5), #000 var(--half, 20deg), rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 1.5), transparent calc(var(--half, 20deg) * 2), transparent 360deg);
+  -webkit-mask-image: conic-gradient(from calc(180deg - var(--half, 20deg)) at 50% 0%, transparent 0deg, rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 0.5), #000 var(--half, 20deg), rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 1.5), transparent calc(var(--half, 20deg) * 2), transparent 360deg);
+}
+.musee-lamp {
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 3.2;
+  translate: 0 -50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 210 / 0.95) 0%, rgb(255 214 170 / 0.5) 26%, rgb(255 196 146 / 0.15) 60%, rgb(255 196 146 / 0) 100%);
+}
+.musee-lamp[data-depth="1"] {
+  opacity: 0.85;
+}
+.musee-lamp[data-depth="2"] {
+  opacity: 0.72;
+}
 /* The bubble over a bust: the image of its universe and its name. */
 .musee-bubble {
   position: absolute;
@@ -4589,11 +4622,29 @@ li:first-child > .atelier-station {
    computer the sphere is whole right under the menu, sized on the screen under it, and the pendant stands right under it, whole,
    with air under it, at every size: the room of the piece starts under the menu, the dark sky above the sphere and the sphere less
    what the top of the chain comes up into it (--st-g, --st-d, --st-o of src/pages/PiecePage.tsx; the same numbers place the image,
-   src/components/Universe.tsx), and ends --st-a of the screen above its bottom. Phones and tall screens: [data-below] as before. */
+   src/components/Universe.tsx), and ends --st-a of the screen above its bottom. Since the morning of 11/12 (Yoni) the top of the
+   sphere stands above the menu (--st-g below 0): only its lower part shows, and the pendant takes almost the whole screen. */
 @media (min-width: 1024px) and (min-aspect-ratio: 4/5) {
   [data-piece-cover][data-below][data-sphere-top] {
     padding-top: calc(6.25rem + (100svh - 6.25rem) * (var(--st-g) + var(--st-d) * (1 - var(--st-o))));
     padding-bottom: calc(var(--st-a) * 100svh);
+  }
+}
+/* (11/12/2026, morning, Yoni: the sphere risen, only its lower part seen, the pendant much larger) On a phone and an upright tablet
+   the same as far as the room allows: the opening taller (76 % of the screen, before 62 to 66 %), the room of the pendant from a
+   little under the menu (the lower part of the sphere, about a third of it, seen there) to a little above the foot of the opening;
+   the sphere is placed on that room (mobileSphereTop, src/components/Universe.tsx): its bottom a tenth of it into the top of the
+   chain, its top hidden behind the menu. */
+@media (max-width: 1023px) and (max-aspect-ratio: 4/5) {
+  [data-piece-cover][data-below][data-sphere-tall] {
+    height: 76svh;
+    padding-top: calc(4rem + 6.3svh);
+    padding-bottom: 2svh;
+  }
+  @media (min-width: 56.25rem) and (hover: hover) and (pointer: fine) {
+    [data-piece-cover][data-below][data-sphere-tall] {
+      padding-top: calc(6.25rem + 6.3svh);
+    }
   }
 }
 /* (11/12/2026, Yoni: the VfB ring small and lost in its stadium) Its main view takes the whole height under the menu, a few pixels
@@ -5021,18 +5072,19 @@ li:first-child > .atelier-station {
 }
 
 /*
- * WhatsApp in WhatsApp green (Yoni, 10/12/2026): every button of the site that opens WhatsApp (a link to wa.me), whatever its
- * style, is filled in green with its words and icon in ink; the plain links (foot of the page) keep their colour, their icon green.
+ * WhatsApp in the secondary style of the house (Yoni, 11/12/2026, after trying green for a day: « le vert ici, ça fait tache ; par
+ * contre ça [Begin Your Creation plein], je pense qu'on peut garder ça »): every button of the site that opens WhatsApp (a link to
+ * wa.me), whatever its class, has no fill, a fine rose-gold outline (drawn inside its box: exactly the height of the filled button
+ * beside it), its words and its icon in rose gold (AA on the black of the site and of every universe). The plain links (foot of the
+ * page) keep their colour and their icon.
  */
 a[href^="https://wa.me/"]:is(.btn-primary, .btn-secondary, [data-wa-button]) {
-  background: #25d366;
-  color: var(--color-ink);
-  box-shadow: 0 10px 28px -14px rgb(37 211 102 / 0.55);
+  background: transparent;
+  color: var(--color-rose-light);
+  box-shadow: inset 0 0 0 1px var(--color-rose-light);
 }
 a[href^="https://wa.me/"]:is(.btn-primary, .btn-secondary, [data-wa-button]):hover {
-  color: var(--color-ink);
-  filter: brightness(1.06);
-}
-a[href^="https://wa.me/"]:not(.btn-primary, .btn-secondary, [data-wa-button], [data-wa-header]) [data-brand-icon="whatsapp"] {
-  color: #25d366;
+  background: rgb(232 180 160 / 0.1);
+  color: var(--color-rose-light);
+  filter: none;
 }

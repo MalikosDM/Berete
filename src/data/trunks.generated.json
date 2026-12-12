@@ -2,39 +2,51 @@
  "trunks": {
   "signature-trunk": {
    "base": "/media/trunks/signature-trunk",
-   "set": "v2",
-   "version": "4c743185c9",
+   "set": "v1",
+   "version": "8a5a8af4f9",
    "widths": [
     720,
     1080,
     1440
    ],
    "size": 1440,
-   "opening": "/media/trunks/signature-trunk/opening.4c743185c9.mp4",
-   "closing": "/media/trunks/signature-trunk/closing.4c743185c9.mp4",
+   "opening": "/media/trunks/signature-trunk/opening.8a5a8af4f9.mp4",
+   "closing": "/media/trunks/signature-trunk/closing.8a5a8af4f9.mp4",
    "duration": 6.04,
    "closingDuration": 6.04,
+   "marble": {
+    "left": 0.209,
+    "right": 0.793,
+    "top": 0.8281,
+    "width": 0.584,
+    "center": 0.501
+   },
+   "frame": {
+    "x": -0.0229,
+    "y": 0.0476,
+    "size": 1.0477
+   },
    "photos": [
     {
-     "src": "/media/trunks/signature-trunk/photo-01.4c743185c9.webp",
+     "src": "/media/trunks/signature-trunk/photo-01.8a5a8af4f9.webp",
      "width": 1067,
      "height": 1600,
      "file": "01-fermee-portrait"
     },
     {
-     "src": "/media/trunks/signature-trunk/photo-02.4c743185c9.webp",
+     "src": "/media/trunks/signature-trunk/photo-02.8a5a8af4f9.webp",
      "width": 1067,
      "height": 1600,
      "file": "02-fermee-en-pied"
     },
     {
-     "src": "/media/trunks/signature-trunk/photo-03.4c743185c9.webp",
+     "src": "/media/trunks/signature-trunk/photo-03.8a5a8af4f9.webp",
      "width": 1067,
      "height": 1600,
      "file": "03-ouverte"
     },
     {
-     "src": "/media/trunks/signature-trunk/photo-04.4c743185c9.webp",
+     "src": "/media/trunks/signature-trunk/photo-04.8a5a8af4f9.webp",
      "width": 1067,
      "height": 1600,
      "file": "04-ouverte-porte-portrait"

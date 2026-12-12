@@ -6,7 +6,8 @@
 //    for … »), full sections and sections on the logo in turn; Tulips on Tour kept off (one world only, Malik's choice to us);
 // 3. the pages of the pieces, the block of words about 40 % larger on a computer (name, line, buttons), the same on every piece,
 //    never over the piece nor out of the screen, no word of the name cut; phone and iPad unchanged;
-// 4. Dragon Ball: the big blue sphere whole under the menu, the pendant whole above the foot of the screen, the neon title;
+// 4. Dragon Ball: the big blue sphere (since 11/12 only its lower part under the menu), the pendant whole above the foot of the
+//    screen, the neon title;
 // 5. VfB: its main view the whole height under the menu, whole;
 // 6. The Bespoke Journey: its 6 images on one line, the same height, each whole in its shape, the titles aligned;
 // 7. Signature Trunks: every « Open » filled.
@@ -267,8 +268,10 @@ test.describe("Finitions des retours de Yoni du 10/12", () => {
       });
       const where = size.join("x") + " " + JSON.stringify(r);
       expect(r.sphereTop, where).toBe(true);
-      // The sphere whole under the menu, a large one (at least a fifth of the height under the menu).
-      expect(r.core[1], "sphère entière sous le menu " + where).toBeGreaterThanOrEqual(r.header + 4);
+      // (11/12/2026, Yoni: « c'était une erreur », Malik) The sphere only by its lower part: its top above the menu, out of the screen,
+      // its lower part seen under it; a large one (at least a fifth of the height under the menu). (tests/yoni1112-videos.spec.ts)
+      expect(r.core[1], "le haut de la sphère au-dessus du menu " + where).toBeLessThan(r.header);
+      expect(r.core[3], "le bas de la sphère sous le menu " + where).toBeGreaterThan(r.header + (r.vh - r.header) * 0.05);
       expect(r.core[3] - r.core[1], "grande sphère " + where).toBeGreaterThanOrEqual((r.vh - r.header) * 0.2);
       // The pendant under the sphere, whole, with air at the bottom (its cut-out ends 4.7 % above the foot of its file).
       expect(r.jewelBottom - r.drawn * 0.047, "air sous le pendentif " + where).toBeLessThanOrEqual(r.vh - 16);

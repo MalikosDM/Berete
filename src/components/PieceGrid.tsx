@@ -26,7 +26,6 @@ export default function PieceGrid({ pieces }: { pieces: Piece[]; showType?: bool
               <span className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90">
                 <PieceThumb piece={p} eager={i < 4} priority={i === 0} sizes="(max-width: 767px) 46vw, (max-width: 1023px) 30vw, 22vw" />
               </span>
-              <span aria-hidden="true" className="bg-rose-gold absolute bottom-0 start-0 h-px w-0 transition-[width] duration-700 ease-out group-hover:w-full" />
             </span>
             {/* Its whole name, never cut (24/11/2026). */}
             <span data-card-title data-piece-name className="title-caps mt-4 block text-base leading-[1.25] tracking-[0.06em] text-white [text-wrap:balance] transition-colors duration-500 group-hover:text-rose-light lg:text-[1.0625rem]">

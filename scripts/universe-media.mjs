@@ -148,11 +148,19 @@ const BACKDROPS = [
     underMenu: true,
     drop: [0, -0.1],
     below: [0.26, 0.3],
-    // On a computer (a screen wider than 4:5), the sphere whole under the menu and the pendant right under it, at every size
-    // (src/components/Universe.tsx, [data-sphere-top] of src/index.css): the size of the sphere (a share of the screen under the
-    // menu), the dark sky above it (the same share), how far the top of the chain comes up into it (a share of its size), the air
-    // under the pendant (a share of the screen).
-    sphereTop: [0.3, 0.025, 0.38, 0.015],
+    // On a computer (a screen wider than 4:5), the sphere and the pendant right under it, at every size (src/components/Universe.tsx,
+    // [data-sphere-top] of src/index.css): the size of the sphere (a share of the screen under the menu), where its top stands from
+    // the menu (the same share; below 0: above the menu, out of sight), how far the top of the chain comes up into it (a share of its
+    // size), the air under the pendant (a share of the screen). 11/12/2026, morning (Yoni: « fais en sorte que la boule remonte un peu
+    // plus, qu'on voit ça de la boule, juste ça ; la pièce doit être plus grande »; Malik: the whole sphere of the day before was his
+    // mistake): the sphere risen, only its lower 40 % under the menu, its top out of the screen; the pendant from the bottom of the
+    // sphere (the top of its chain 8 % of the sphere into it: the lower part of the sphere seen whole above the chain) to the
+    // bottom of the screen, whole, a little air under it (its room 0.9 of the screen under the menu, before 0.77).
+    sphereTop: [0.32, -0.192, 0.08, 0.02],
+    // On a phone and an upright tablet the same, as far as the room allows: the diameter of the sphere a share of the room of the
+    // pendant, how far the top of the chain comes up into it (a share of its size); the room of the pendant starts just under the
+    // menu ([data-sphere-top] of src/index.css, tall screens), so only the lower part of the sphere shows.
+    mobileSphereTop: [0.4, 0.1],
     regions: {
       bolts: { d: [0.3, 0.366, 0.42, 0.713], m: [0.14, 0.3, 0.34, 0.6] },
       bolts2: { d: [0.58, 0.366, 0.7, 0.713], m: [0.66, 0.3, 0.86, 0.6] },
@@ -546,7 +554,7 @@ async function backdropFiles(b) {
     for (const mw of MOBILE_WIDTHS) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
     console.log("  + " + b.id + " (" + width + " x " + height + ", its own portrait)");
     // portrait: made for a whole phone screen, it also surrounds the stories of its piece (src/components/stories/StoryViewer.tsx).
-    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileSphereTop: b.mobileSphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
   }
   // The portrait of the phones: 9:16, the heart of the image a third from the top.
   const [fx, fy] = b.mobile;
@@ -606,7 +614,7 @@ if (meta) {
       crop = { left: Math.min(width - w, Math.max(0, fx * width - w / 2)), top: Math.min(height - h, Math.max(0, fy * height - MOBILE_AT_Y * h)), w, h };
     }
     Object.assign(e, { name: b.name, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, crop) });
-    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu", "sphereTop"]) if (b[k] !== undefined) e[k] = b[k];
+    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu", "sphereTop", "mobileSphereTop"]) if (b[k] !== undefined) e[k] = b[k];
   }
 }
 for (const b of meta ? [] : BACKDROPS) if (!only || only.includes(b.id) || SEQUENCES.some((q) => only.includes(q.id) && q.frames.includes(b.id))) backdrops[b.id] = await backdrop(b);

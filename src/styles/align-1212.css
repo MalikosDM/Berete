@@ -5,7 +5,7 @@
  */
 
 /* ---------- 1. The buttons of the house: one size per kind ----------
-   btn-primary (filled rose gold) and btn-secondary (filled deep rose gold, WhatsApp in green): the same height, the same words, the
+   btn-primary (filled rose gold) and btn-secondary (filled deep rose gold; WhatsApp outlined in rose gold since 11/12): the same height, the same words, the
    same space inside on a computer (43 px, 12 px words); on a phone both 48 px high with 16 px words (btn-secondary keeps its narrower
    space inside: « DIE ENTSTEHUNG ANSEHEN » on one line beside its photo). Two of them side by
    side stand on one line, the same height, aligned at the top and at the bottom; a word that takes two lines in a longer language
@@ -109,4 +109,11 @@
     grid-row: 2;
     align-self: start;
   }
+}
+
+/* ---------- No light line at the edge of a film (Yoni, 11/12/2026) ----------
+   The poster drawn behind a film (posterBehind) is taken away once the film plays (src/lib/videoEdge.ts): its picture, snapped to
+   whole device pixels, no longer lets a bright edge of the poster show through on one side. */
+video[data-played] {
+  background-image: none !important;
 }

@@ -18,6 +18,7 @@ import type { MediaItem, Piece } from "@/data/types";
 import { YONI_MEDIA } from "@/data/yoniMedia";
 import { Link, useContentText, useI18n, useLocale, useMadeFor } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
+import { useLoadNear } from "@/lib/loadNear";
 import { loupeOf, useLoupes } from "@/lib/loupe";
 import { bigSizes, srcSetOf } from "@/lib/responsive";
 import { getLenis } from "@/lib/gsap";
@@ -189,6 +190,9 @@ function SafeLinkFeature() {
   const tc = useContentText();
   const cat = useCatalogue();
   const loupes = useLoupes();
+  // (11/12/2026) Its photo asked for before the section arrives: there, drawn, when it shows (Safari asked for it late).
+  const section = useRef<HTMLElement>(null);
+  useLoadNear(section);
   const piece = cat.pieces.find((p) => p.slug === SAFE_LINK_SLUG);
   if (!piece) return null;
   const photo = photoOf(piece, SAFE_LINK_HOME_FILE) ?? piece.cover;
@@ -197,12 +201,12 @@ function SafeLinkFeature() {
   const big = loupeOf(loupes, photo.src);
   const srcSet = [srcSetOf(photo.src, photo.width), big ? big.src + " " + big.width + "w" : null].filter(Boolean).join(", ") || undefined;
   return (
-    <section id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-side="end" style={{ "--home-sig-r": ratio.toFixed(4) } as CSSProperties} className="home-signature">
+    <section ref={section} id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-side="end" style={{ "--home-sig-r": ratio.toFixed(4) } as CSSProperties} className="home-signature">
       {/* (11/12/2026, Yoni: « mes photos ne sont jamais zoomées ni recadrées ») The photo whole and smaller than the screen, never against
           an edge of the section or of the screen: air all around it, a fine frame, on every screen. */}
       <div className="home-signature-media">
         <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={photo.src} className="home-signature-photo">
-          <img src={photo.src} srcSet={srcSet} sizes={"(min-width: 1024px) calc((86vh - 100px) * " + ratio.toFixed(3) + "), min(calc(100vw - 40px), calc((100vh - 208px) * " + ratio.toFixed(3) + "))"} alt={photo.alt ?? piece.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+          <img src={photo.src} srcSet={srcSet} sizes={"(min-width: 1024px) calc((86vh - 100px) * " + ratio.toFixed(3) + "), min(calc(100vw - 40px), calc((100vh - 208px) * " + ratio.toFixed(3) + "))"} alt={photo.alt ?? piece.title} width={photo.width} height={photo.height} loading="lazy" />
         </Link>
       </div>
       <div data-home-safe-link-words className="home-signature-words">

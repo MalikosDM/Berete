@@ -47,6 +47,52 @@ const CENTRE_K = 1.12;
 const FLOOR = { a: 0.7, b: 0.745 } as const;
 const MARGIN_X = 0.008;
 const MARGIN_Y = 0.012;
+/**
+ * (11/12/2026, Yoni, on a large PC screen: « le buste du milieu un peu trop vers le haut, qu'il descende pour être plus centré, et tu
+ * fais le reste par rapport à la pièce centrale ») Each bust lower on its column by the same share of the column (the columns of the
+ * room are of one height: the same drop seen at its depth), the Safi Link of the middle first; the room and the stage stay as they
+ * were (layoutOf: the stage computed on the old places), so nothing grows nor leaves the screen, only the busts come down.
+ */
+const SINK = 0.28;
+/**
+ * Measured in the room (decor A and B alike, shares of its height; scripts/musee-compose.py): the floor at the foot of the columns
+ * of each depth (its ring of light) and the lamp hanging over each plinth (the plinth of the middle: the lamp of the ceiling, high
+ * over the stage, seen only on a phone).
+ * (11/12/2026, Yoni: « les lumières, c'est encore les lumières de quand ils étaient petits, ici c'est caché ; agrandir le spot, un plus
+ * gros spot, et le mettre sur chaque pièce ») The lamps were hidden behind the busts grown on 10/12: lowered, every lamp is seen again
+ * over its bust, and each bust has its own spot, larger, from its lamp down onto its piece (`.musee-beam`).
+ */
+const ROOM: Record<number, { floor: number; lamp: number | null }> = {
+  [-1]: { floor: 0.678, lamp: 0.0821 },
+  0: { floor: 0.5846, lamp: 0.2045 },
+  1: { floor: 0.5432, lamp: 0.2568 },
+  2: { floor: 0.5165, lamp: 0.288 },
+};
+/** How far down a bust goes on its column (shares of the height of the room). */
+const sinkOf = (plinth: MuseePlinth) => SINK * Math.max(0, (ROOM[plinth.depth]?.floor ?? plinth.y) - plinth.y);
+
+/**
+ * (11/12/2026, Yoni) The spot of a bust: a cone of warm light from its lamp down to its foot, as wide there as the bust and a little more, drawn in the bust (shares of its own box: the light
+ * falls on the bust and its piece, and on the air around it); soft on its edges at any size (a conic mask from the lamp, never a
+ * lighter rectangle, 07/12/2026).
+ */
+function beamOf(plinth: MuseePlinth, w: number, ratio: number, scene: { width: number; height: number }, stage: Stage): CSSProperties {
+  const aspect = scene.width / scene.height;
+  const foot = plinth.y + sinkOf(plinth);
+  const bh = w * ratio * aspect;
+  const apex = ROOM[plinth.depth]?.lamp ?? stage.y;
+  const h = foot - apex;
+  const bw = w * (plinth.depth === -1 ? 1.5 : 1.3);
+  // The half angle of the cone as drawn (the room is `aspect` wide for one high).
+  const half = (Math.atan((bw * aspect) / 2 / h) * 180) / Math.PI;
+  return {
+    left: ((w - bw) / 2 / w) * 100 + "%",
+    top: ((apex - (foot - bh)) / bh) * 100 + "%",
+    width: (bw / w) * 100 + "%",
+    height: (h / bh) * 100 + "%",
+    "--half": half.toFixed(2) + "deg",
+  } as CSSProperties;
+}
 /** Upright, the screen shows the middle of the room: the bust (or the trunk) of the middle and the two busts behind it, whole. */
 const PHONE_MARGIN = 0.006;
 /** A phone takes the room at most this wide (09/12/2026: 2.7 real pixels for one of the screen, sharp; never a file of 30 Mo). */
@@ -274,12 +320,28 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                   under the plinths where the words are, softly down to black; drawn over the room only, under every bust (their
                   jewels keep all their light). B keeps its trunk on the floor in its light: its darkening starts under it. */}
               <span aria-hidden="true" data-musee-dim className="musee-dim" />
+              {/* (11/12/2026, Yoni) The lamp of each bust lit a little larger (its light falls on the bust: `.musee-beam`, in it). */}
+              {placed.map(({ plinth, w }) => {
+                const lamp = ROOM[plinth.depth]?.lamp;
+                return lamp == null ? null : (
+                  <span
+                    key={"lamp-" + plinth.x + "-" + plinth.depth}
+                    aria-hidden="true"
+                    data-musee-lamp
+                    data-depth={plinth.depth}
+                    className="musee-lamp"
+                    style={{ left: (plinth.x - w * 0.22) * 100 + "%", top: lamp * 100 + "%", width: w * 44 + "%" } as CSSProperties}
+                  />
+                );
+              })}
               {placed.map(({ plinth, piece, bust, w }) => {
                 // (10/12/2026, Yoni) Its foot exactly the top of its own plinth as seen in the room of this version (layoutOf), on it:
-                // the farther the plinth, the smaller its bust; the Safi Link of the middle the largest.
+                // the farther the plinth, the smaller its bust; the Safi Link of the middle the largest. (11/12/2026, Yoni) Lower on its
+                // column by the same share of it (SINK): its foot still as wide as the column, a lit edge under it as on the top of a
+                // plinth (`.musee-edge`).
                 const style = {
                   left: (plinth.x - w / 2) * 100 + "%",
-                  bottom: (1 - plinth.y) * 100 + "%",
+                  bottom: (1 - plinth.y - sinkOf(plinth)) * 100 + "%",
                   width: w * 100 + "%",
                   aspectRatio: 1 / bust.ratio,
                   "--foot": bust.footW,
@@ -327,6 +389,8 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                       }}
                       className="musee-bust-img"
                     />
+                    <span aria-hidden="true" data-musee-spot className="musee-beam" style={beamOf(plinth, w, bust.ratio, scene, stage)} />
+                    <span aria-hidden="true" className="musee-edge" />
                   </Link>
                 );
               })}

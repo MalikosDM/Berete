@@ -6,6 +6,7 @@ import Extensions from "./extensions";
 import { loadLocale, localeOfPath } from "./i18n";
 import { CatalogueProvider } from "./lib/catalogue";
 import { retryBrokenImages } from "./lib/imageRetry";
+import { hidePosterOncePlaying } from "./lib/videoEdge";
 // The fonts are served by the site itself (no wait for another server). Each file holds one
 // alphabet: a page downloads only the ones it shows.
 import "@fontsource/cormorant-garamond/300.css";
@@ -29,6 +30,7 @@ import "./index.css";
 import "./styles/align-1212.css";
 
 retryBrokenImages();
+hidePosterOncePlaying();
 
 const root = document.getElementById("root")!;
 const app = (

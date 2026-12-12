@@ -4,12 +4,13 @@ import { cutoutSrc, cutoutSrcSet, wholeView } from "@/data/showcase";
 import type { Piece } from "@/data/types";
 import PieceThumb from "@/components/PieceThumb";
 import { Link } from "@/i18n";
+import { useLoadNear } from "@/lib/loadNear";
 
 /*
  * The world of a piece in a full section of the home page (09/12/2026, Malik: « une section pleine, une section sur le fond au logo
  * BRT »): the decor of its universe, the very image of its page (src/components/Universe.tsx: its files, its anchor), the piece
- * in front as in its opening, its words at the foot over a veil. Light: no effects, no depth canvas; the decor moves a little with
- * the scroll (src/index.css, .home-world-depth), never with « reduce motion ».
+ * in front as in its opening, its words at the foot over a veil. Light: no effects, no depth canvas; since 11/12/2026 the decor stays
+ * still (it moved a little with the scroll: Safari then sometimes left it undrawn).
  */
 
 const file = (id: string, kind: string, w: number, ext: string) => "/media/universes/" + id + kind + w + (BACKDROPS[id]?.version ? "." + BACKDROPS[id]!.version : "") + "." + ext;
@@ -80,6 +81,7 @@ export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes, 
   const id = first && BACKDROPS[first] ? first : named;
   const b = id ? BACKDROPS[id] : undefined;
   useAnchored(panel, jewel, id);
+  useLoadNear(panel);
   const phone = b?.mobileFrom && BACKDROPS[b.mobileFrom] ? b.mobileFrom : id;
   // The width of the decor as drawn: at least the panel (half of a computer screen, the whole width of a phone), as high as it
   // (the screen under the header), and more: its anchor stands under the piece, high in the panel (its words under it), which
@@ -92,12 +94,16 @@ export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes, 
   return (
     <div ref={panel} id={anchor} data-home-world={piece.slug} data-home-world-layout={layout} {...data} className="home-world" style={{ backgroundColor: theme.base }}>
       {id && b && phone ? (
-        <div aria-hidden="true" className="home-world-depth home-depth">
+        // (11/12/2026, Yoni: « l'univers, il s'affiche pas ; quand je clique dessus, juste avant que ça passe, il s'affichait ») The decor
+        // no longer moves with the scroll: Safari did not draw again a picture that arrived inside a layer moved by the scroll (it
+        // showed only when the page was captured for the way to the piece). It has its size before it arrives (its box is where it
+        // will be drawn, never a line above the section) and is asked for before its section arrives (useLoadNear).
+        <div aria-hidden="true" className="home-world-depth">
           <picture className="home-world-decor">
-            <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcSet={set(phone, BACKDROPS[phone]?.mobileWidths ?? b.mobileWidths, "-m-", "avif")} sizes={sizes} />
-            <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcSet={set(phone, BACKDROPS[phone]?.mobileWidths ?? b.mobileWidths, "-m-", "webp")} sizes={sizes} />
-            <source type="image/avif" srcSet={set(id, b.widths, "-", "avif")} sizes={sizes} />
-            <img src={file(id, "-", 1600, "webp")} srcSet={set(id, b.widths, "-", "webp")} sizes={sizes} alt="" loading="lazy" decoding="async" data-home-world-decor={id} />
+            <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcSet={set(phone, BACKDROPS[phone]?.mobileWidths ?? b.mobileWidths, "-m-", "avif")} sizes={sizes} width={900} height={1600} />
+            <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcSet={set(phone, BACKDROPS[phone]?.mobileWidths ?? b.mobileWidths, "-m-", "webp")} sizes={sizes} width={900} height={1600} />
+            <source type="image/avif" srcSet={set(id, b.widths, "-", "avif")} sizes={sizes} width={1600} height={Math.round(1600 / b.ratio)} />
+            <img src={file(id, "-", 1600, "webp")} srcSet={set(id, b.widths, "-", "webp")} sizes={sizes} alt="" width={1600} height={Math.round(1600 / b.ratio)} loading="lazy" data-home-world-decor={id} />
           </picture>
         </div>
       ) : null}
@@ -108,7 +114,7 @@ export default function HomeWorld({ piece, words, data, id: anchor, pieceSizes, 
           <span aria-hidden="true" className="home-world-halo" />
           <Link to={href} tabIndex={-1} aria-hidden="true" data-special-ring={piece.slug} className="home-world-link">
             {view ? (
-              <img src={cutoutSrc(piece.slug, view, view.widths[1] ?? view.widths[0]!)} srcSet={cutoutSrcSet(piece.slug, view)} sizes={pieceSizes} alt={piece.title} width={view.width} height={view.height} loading="lazy" decoding="async" draggable={false} className="home-world-jewel" />
+              <img src={cutoutSrc(piece.slug, view, view.widths[1] ?? view.widths[0]!)} srcSet={cutoutSrcSet(piece.slug, view)} sizes={pieceSizes} alt={piece.title} width={view.width} height={view.height} loading="lazy" draggable={false} className="home-world-jewel" />
             ) : (
               <PieceThumb piece={piece} frame={4 / 3} sizes={pieceSizes} />
             )}

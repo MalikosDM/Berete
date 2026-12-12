@@ -41,8 +41,17 @@ import { LOUPE, LOUPE_MARGIN, saveLoupes } from "./loupe.mjs";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DISK = process.env.BERETE_DISK ?? "/Volumes/Disque externe";
 const YONI = join(DISK, "Berete - Dossiers icloud", "00 Contexte Yoni");
-/** The folders of the films, by staging: "v3" (23/11/2026, on the page of the trunks), "v2" (the boxes waiting for theirs). */
-const SETS = { v3: join(YONI, "Ecrins IA (ouverture) v3"), v2: join(YONI, "Ecrins IA (ouverture) v2") };
+/**
+ * The folders of the films, by staging: "v3" (23/11/2026, on the page of the trunks), "v2" (the boxes waiting for theirs), "v1"
+ * (the first trunk that ever opened on the site, 21/11/2026, brought back by Yoni on 11/12/2026: its originals are no longer on
+ * the disk, its files are taken back from Git into .local/trunks-v1, below).
+ */
+const SETS = { v3: join(YONI, "Ecrins IA (ouverture) v3"), v2: join(YONI, "Ecrins IA (ouverture) v2"), v1: join(ROOT, ".local", "trunks-v1") };
+/**
+ * The first opening of a box, as it was on the site (its commit): its closed and open images (1440 px, the largest made then)
+ * and its film of opening; its closing is that film backwards (it had none then).
+ */
+const FIRST = { "signature-trunk": "df9c0e3c" };
 const PRO = join(YONI, "Boites (photos pro)");
 const OUT = join(ROOT, "public", "media", "trunks");
 const DATA = join(ROOT, "src", "data", "trunks.generated.json");
@@ -58,7 +67,8 @@ const ONLY = (process.argv.find((a) => a.startsWith("--only=")) ?? "").slice(7).
  */
 // (Only the folders of this list are read: "_anciens" (the old files kept by Yoni) and "A LIRE.txt" are no boxes.)
 const BOXES = [
-  { slug: "signature-trunk", set: "v2", film: "signature-trunk", pro: "signature-trunk" },
+  // (Yoni, 11/12/2026: « la première boîte qu'on avait réussi à ouvrir, c'était celle-là ») Its first opening, of 21/11/2026.
+  { slug: "signature-trunk", set: "v1", film: "signature-trunk", pro: "signature-trunk" },
   { slug: "sirius", set: "v3", film: "sirius", pro: "sirius" },
   { slug: "tulips-on-tour", set: "v3", film: "tulips-on-tour", pro: "tulips-on-tour" },
   { slug: "dragon-ball-trunk", set: "v3", film: "dragon-ball-trunk", pro: "dragon-ball-trunk" },
@@ -108,6 +118,8 @@ const BASES = {
   "dfb-pokal-2025-display": { zone: [0.13, 0.855, 0.745, 0.83], top: 0.24 },
   "world-cup-display": { zone: [0.13, 0.855, 0.745, 0.83], top: 0.24 },
   "brt-coral-case": { zone: [0.095, 0.9, 0.74, 0.86], top: 0.33 },
+  // Its first opening (21/11/2026): already on a black marble base under a golden light; a tall trunk (its handle at 10 %).
+  "signature-trunk": { zone: [0.205, 0.8, 0.82, 0.89], top: 0.1 },
 };
 /** The reference (the Butterfly Trunk): the share of the square its base takes, the height of its plateau, the centre. */
 const REFERENCE = "butterfly-trunk";
@@ -209,6 +221,23 @@ function writeFilm(src, out, frame) {
 if (!existsSync(SETS.v3)) {
   console.error("Folder of the trunks not found (plug the disk in): " + SETS.v3);
   process.exit(1);
+}
+// The first openings taken back from Git (once: .local/trunks-v1/<box>/, never in Git itself).
+for (const [slug, commit] of Object.entries(FIRST)) {
+  if (ONLY.length > 0 && !ONLY.includes(slug)) continue;
+  const box = BOXES.find((b) => b.slug === slug);
+  const dir = join(SETS.v1, box.film);
+  if (["closed.jpg", "open.jpg", "ouverture.mp4", "fermeture.mp4"].every((f) => existsSync(join(dir, f)))) continue;
+  await mkdir(dir, { recursive: true });
+  const show = (path) => {
+    const r = spawnSync("git", ["-C", ROOT, "show", commit + ":" + path], { maxBuffer: 64 * 1024 * 1024 });
+    if (r.status !== 0) throw new Error("git show " + commit + ":" + path + " failed");
+    return r.stdout;
+  };
+  for (const state of ["closed", "open"]) await sharp(show("public/media/trunks/" + slug + "/" + state + "-1440.webp")).jpeg({ quality: 97, chromaSubsampling: "4:4:4" }).toFile(join(dir, state + ".jpg"));
+  await writeFile(join(dir, "ouverture.mp4"), show("public/media/trunks/" + slug + "/opening.mp4"));
+  run("ffmpeg", ["-loglevel", "error", "-y", "-i", join(dir, "ouverture.mp4"), "-an", "-vf", "reverse", "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", join(dir, "fermeture.mp4")]);
+  console.log("  < " + slug + ": its first opening taken back from " + commit);
 }
 for (const box of BOXES) {
   if (ONLY.length > 0 && !ONLY.includes(box.slug)) continue;

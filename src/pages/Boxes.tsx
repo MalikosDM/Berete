@@ -157,7 +157,8 @@ export default function Boxes() {
   // The trunk of the house first, then in the order of the catalogue (src/data/pieces.ts, BOXES); a box added in the admin after them.
   const rank = (b: Box) => (b.slug === FEATURED_BOX ? -1 : BOX_ORDER.has(b.slug) ? BOX_ORDER.get(b.slug)! : BOX_ORDER.size + all.indexOf(b));
   // Only the trunks that open in their film, in the staging of the page (Malik, 23/11/2026: one staging on the page, the v3);
-  // one still waiting for its film (Keita, Malik Tillman) or for its v3 files (Signature, Photo Case, Trophy Trunk, Campione)
+  // and the Signature Trunk in its first opening (Yoni, 11/12/2026); one still waiting for its film (Keita, Malik Tillman) or
+  // for its v3 files (Photo Case, Trophy Trunk, Campione)
   // stays on the page of its piece and on the profile of its person.
   const boxes = all.filter(onTrunksPage).sort((a, b) => rank(a) - rank(b));
   // (10/12/2026, Yoni) Then every other trunk he sent photos of, that does not open (no film in the staging of the page): its photos.

@@ -1,7 +1,8 @@
 // The returns of Yoni of 10/12/2026 (two video calls, the screens he shared read frame by frame) and his brief for Losene Keita
 // (« Y copie 29 »). Meant to be run ONLINE (BASE_URL=https://beretejewellers.com, ACCESS_TEST_TOKEN), on a computer (Chromium
 // 1440, then 1280, 1512, 1728, 1920, 2560 in the test), on Safari (WebKit 1280, 1512, 1728) and on the iPhone:
-// 1. the buttons of action filled (rose gold), WhatsApp in its green everywhere (the icon at the top right, the bar of the phone);
+// 1. the buttons of action filled (rose gold), WhatsApp outlined in rose gold everywhere since 11/12/2026 (green tried for a day:
+//    the icon at the top right, the bar of the phone, never green);
 //    the menu: The Berete Circle between The Bespoke Journey and The House;
 // 2. the home page in its new order (the museum, the house, the Butterfly in its world, The Safi Link on its front photo p07, the
 //    Genki Dama in its world, the creations, the two rings side by side, Press, The House), The Mechanism gone (to The Atelier);
@@ -19,7 +20,9 @@ import { expect, test, type Page } from "./fixtures";
 
 const phone = (name: string) => name.startsWith("iphone");
 const safari = (name: string) => name === "safari";
-const WA_GREEN = "rgb(37, 211, 102)";
+/** WhatsApp, no fill and its words in rose gold (Yoni, 11/12/2026: « le vert ici, ça fait tache »). */
+const WA_FILL = "rgba(0, 0, 0, 0)";
+const WA_INK = "rgb(232, 180, 160)";
 const KEITA = "losene-keita-black-panther";
 const DRAGON = "kevin-schade-dragon-ball-pendant";
 const TULIPS = "tulips-on-tour-medallion";
@@ -77,13 +80,13 @@ async function wider(page: Page): Promise<number> {
 }
 
 test.describe("Retours de Yoni du 10/12", () => {
-  test("1. boutons pleins, WhatsApp en vert, ordre du menu", async ({ page }, info) => {
+  test("1. boutons pleins, WhatsApp en contour or rose, ordre du menu", async ({ page }, info) => {
     await open(page, "/");
     const begin = await filled(page, "a[href$='/contact'].btn-primary, [data-home-explore]");
     expect(begin.n, "Begin Your Creation / Explore the Creations").toBeGreaterThan(0);
     expect(begin.empty, "boutons pleins").toEqual([]);
     if (phone(info.project.name)) {
-      // The bar of the phone (it comes once the opening is passed): Begin Your Creation filled, WhatsApp green.
+      // The bar of the phone (it comes once the opening is passed): Begin Your Creation filled, WhatsApp outlined.
       await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.5));
       await page.waitForTimeout(800);
       const barBegin = await filled(page, "[data-mobile-bar] a.btn-primary");
@@ -91,11 +94,13 @@ test.describe("Retours de Yoni du 10/12", () => {
       expect(barBegin.empty).toEqual([]);
       const bar = page.locator("[data-wa-button]").first();
       await expect(bar).toBeVisible();
-      expect(await bar.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(WA_GREEN);
+      expect(await bar.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(WA_FILL);
+      expect(await bar.evaluate((e) => getComputedStyle(e).color)).toBe(WA_INK);
     } else {
       const wa = page.locator("[data-wa-header]").first();
       await expect(wa).toBeVisible();
-      expect(await wa.evaluate((e) => getComputedStyle(e).backgroundColor), "WhatsApp en haut à droite").toBe(WA_GREEN);
+      expect(await wa.evaluate((e) => getComputedStyle(e).backgroundColor), "WhatsApp en haut à droite").toBe(WA_FILL);
+      expect(await wa.evaluate((e) => getComputedStyle(e).color), "WhatsApp en haut à droite").toBe(WA_INK);
       // The menu: The Atelier, Signature Trunks, The Bespoke Journey, The Berete Circle, The House, Press.
       const order = await page.evaluate(() => {
         const want = ["/atelier", "/boxes", "/process", "/players", "/about", "/press"];
@@ -114,13 +119,13 @@ test.describe("Retours de Yoni du 10/12", () => {
     const cards = await filled(page, ".card-enter");
     expect(cards.n, "cartes des créations").toBeGreaterThan(5);
     expect(cards.empty).toEqual([]);
-    // Every link to WhatsApp drawn as a button: green.
-    const greens = await page.evaluate(() =>
+    // Every link to WhatsApp drawn as a button: outlined in rose gold, no fill.
+    const was = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>("a[href^='https://wa.me/']:is(.btn-primary,.btn-secondary,[data-wa-button])")]
         .filter((e) => e.getClientRects().length > 0)
-        .map((e) => getComputedStyle(e).backgroundColor),
+        .map((e) => getComputedStyle(e).backgroundColor + " " + getComputedStyle(e).color),
     );
-    for (const g of greens) expect(g).toBe(WA_GREEN);
+    for (const w of was) expect(w).toBe(WA_FILL + " " + WA_INK);
   });
 
   test("2. accueil : ordre des sections, The Safi Link de face, plus de Mechanism", async ({ page }, info) => {

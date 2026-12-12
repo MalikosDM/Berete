@@ -403,16 +403,20 @@
    ],
    "underMenu": true,
    "sphereTop": [
-    0.3,
-    0.025,
-    0.38,
-    0.015
+    0.32,
+    -0.192,
+    0.08,
+    0.02
    ],
    "version": "f6bc6aabf5",
    "depth": {
     "d": "aadaf4c705",
     "m": "665302ef41"
-   }
+   },
+   "mobileSphereTop": [
+    0.4,
+    0.1
+   ]
   },
   "arene": {
    "name": "Arène de combat, projecteur doré (Losene Keita)",

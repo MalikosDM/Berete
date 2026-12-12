@@ -52,9 +52,8 @@ export default function CollectionTiles() {
                       <Count text={t.collections.count(pieces.length)} numberClassName="text-rose-gold" wordClassName="text-rose-light text-base uppercase tracking-[0.16em]" />
                     </span>
                   </span>
-                  <span aria-hidden="true" className="relative mt-3 block h-px w-full bg-white/15">
-                    <span className="bg-rose-gold absolute inset-y-0 start-0 w-0 transition-[width] duration-[1.2s] ease-out group-hover:w-full" />
-                  </span>
+                  {/* (11/12/2026) One fine line on every card, all the time: no rose-gold line growing at the hover. */}
+                  <span aria-hidden="true" className="relative mt-3 block h-px w-full bg-white/15" />
                   <span className="mt-2 inline-flex min-h-12 items-center gap-2 text-base font-medium uppercase tracking-[0.16em] text-white group-hover:text-rose-light">
                     {t.collections.explore} <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
                   </span>
