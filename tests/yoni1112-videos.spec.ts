@@ -252,7 +252,18 @@ for (const size of [null, [1440, 900], [1920, 1080], [1280, 800]] as ([number, n
       // Drawn within a second and a half of arriving (the time of a glance): a part of it changes when hidden (measured on 12/12:
       // 0.14 to 0.47 drawn, 0 when black).
       let last = 0;
-      await expect.poll(async () => (last = await drawn(page, t.hide, t.root)), { message: at + ": its decor drawn", timeout: 1_500, intervals: [300, 400, 500] }).toBeGreaterThan(0.05);
+      try {
+        await expect.poll(async () => (last = await drawn(page, t.hide, t.root)), { message: at + ": its decor drawn", timeout: 1_500, intervals: [300, 400, 500] }).toBeGreaterThan(0.05);
+      } catch (e) {
+        const state = await page.evaluate(([r, h]) => [...document.querySelectorAll(r + " " + h)].map((el) => {
+          const b = el.getBoundingClientRect();
+          const img = el as HTMLImageElement;
+          return { tag: el.tagName, complete: img.complete, src: (img.currentSrc || "").split("/").pop(), box: [b.left, b.top, b.width, b.height].map(Math.round), vis: getComputedStyle(el).visibility, op: getComputedStyle(el).opacity, y: Math.round(scrollY) };
+        }), [t.hide, t.root]);
+        console.log(at, "NOT drawn", last.toFixed(3), JSON.stringify(state));
+        await page.screenshot({ path: info.outputPath("not-drawn.jpg"), type: "jpeg", quality: 60 });
+        throw e;
+      }
       console.log(at, "drawn", last.toFixed(3));
     }
   });

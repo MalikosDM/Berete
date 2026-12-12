@@ -37,8 +37,9 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   scroll, filigrane. Ses couleurs vivent seulement dans le fond, le titre et les effets, toujours sombres derrière les
   textes (contraste AA) ; boutons et liens restent en or rose. L'univers Inter a un **fond bleu nuit** (stade de nuit).
   **Depuis le 10/12/2026 (Yoni)** : tout bouton d'action est **plein** (dégradé or rose, mots foncés : `btn-primary` ; `btn-secondary` en
-  or rose profond, mots blancs ; « Enter the World » des cartes : `.card-enter`), et **WhatsApp est en vert WhatsApp #25D366** partout
-  (boutons, icône du haut `data-wa-header`, barre du téléphone `data-wa-button`) : seule couleur hors or rose admise dans l'interface.
+  or rose profond, mots blancs ; « Enter the World » des cartes : `.card-enter`). **Depuis le 11/12/2026 (Yoni), plus aucun vert** :
+  WhatsApp en contour or rose (mot et icône or rose, fond transparent, même hauteur que le bouton plein à côté) partout (boutons,
+  icône ronde du haut `data-wa-header`, barre du téléphone `data-wa-button` ; règle `a[href^="https://wa.me/"]` de `src/index.css`).
 - Lisibilité mobile : texte ≥ 16 px, contrastes AA, boutons ≥ 48 px.
 - **Jamais de tiret long — ni – dans un texte visible ; écrire comme une vraie maison de joaillerie, sans tics d'IA.** (Yoni, 10/12/2026.)
   Le nom d'une pièce s'écrit « Personne · Pièce » sur une ligne (cartes, menus, onglet, partage) ; dans un grand titre, la personne
@@ -179,6 +180,46 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [ ] Yoni : fichiers 3D des pièces (.3dm de préférence), d'abord la bague Inter (ses 9 détails attendent leurs points) ;
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
+
+## Passe « messages vidéo de Yoni du 11/12 au matin » (prompt de Malik du 12/12) — état au 13/12/2026
+- Sources : `.local/yoni-1112/` (`transcription.txt`, captures `09.15.15_0047.jpg` à `09.25.42_0062.jpg`, `photo-atelier-macbook.jpeg`).
+      Ses vidéos datent d'avant les passes du 11/12 et du 12/12 : chaque point revérifié d'abord en ligne. Registre : GKD-23, BTN-04, CRE-03,
+      ACC-35, TRK-09, TRK-10, BUS-05, BUS-06, VID-01, ATE-29 (section « Messages vidéo de Yoni du 11/12 » de `docs/demandes-yoni.md`).
+- [x] **Genki Dama** (remplace « la sphère entière » du 11/12, une erreur de Malik) : seulement le bas de la sphère, son haut hors de
+      l'écran au-dessus du menu, le pendentif bien plus grand, du bas de la sphère au pied de l'écran, entier, un peu d'air dessous.
+      `sphereTop` de `genkidama-origine` (`scripts/universe-media.mjs`, `universes.generated.json` : `[0.32, -0.192, 0.08, 0.02]`) ; iPad debout
+      et iPhone : `mobileSphereTop` (`[0.4, 0.1]`), branche `data-anchored="tall"` de `Universe.tsx`, `data-sphere-tall` de `PiecePage.tsx`,
+      cadre de 76svh (`src/index.css`).
+- [x] **WhatsApp sans vert** (règle de couleur ci-dessus) : `a[href^="https://wa.me/"]:is(.btn-primary,.btn-secondary,[data-wa-button])` de
+      `src/index.css` (`btn-whatsapp` supprimé) ; icône ronde du menu (`Navbar.tsx`) et barre du téléphone (`Layout.tsx`) en or rose.
+- [x] **Créations** : l'escalier était déjà corrigé le 12/12 (mesuré en ligne avant : Safari 1280 et 1440, Chrome 1920 à 100, 125 et 150 %).
+      Le trait or rose qui grandissait au survol d'une carte retiré partout (`PieceCard.tsx`, `PieceGrid.tsx`, `CollectionTiles.tsx`).
+- [x] **Décors de l'accueil toujours dessinés** (Butterfly, Genki Dama, Keita, les deux bagues, la photo de The Safi Link) : le décor ne
+      bouge plus au défilement (Safari ne le redessinait pas toujours) ; `useLoadNear` (`src/lib/loadNear.ts`) charge ses images un écran et
+      demi avant la section, et toutes en arrière-plan une fois la page chargée et le navigateur libre (après l'ouverture).
+- [x] **Écrin Signature** : sa première ouverture (21/11, commit df9c0e3c) reprise de Git (`FIRST` et `SETS.v1` de `scripts/trunk-media.mjs`,
+      fichiers dans `.local/trunks-v1`, jamais dans Git ; fermeture = l'ouverture à l'envers), sur la page des écrins (`PAGE_SETS` de
+      `src/data/trunks.ts`). Sa pièce n'est nulle part dans l'historique (`pieceSlug: null`) : sur aucune page de pièce. La page de
+      l'octogone d'Okafor retrouve sa section The Trunk (malle d'Okafor ; `"trunk"` dans `PAGE_ORDER` de `src/data/yoni2711.ts`).
+- [x] **Musée** (`MuseumHero.tsx`, `.musee-*` de `src/index.css`) : bustes descendus (`SINK`, part de l'écart entre le haut du socle et le
+      rond de lumière du sol de sa profondeur, `ROOM`), The Safi Link au centre plus bas ; les lampes du plafond (cachées derrière les bustes
+      agrandis) redessinées au-dessus de chaque buste (`data-musee-lamp`), un faisceau de la lampe à chaque buste à sa taille (`beamOf`,
+      `data-musee-spot`, `.musee-beam`) et un trait de lumière à son pied (`.musee-edge`).
+- [x] **Trait clair sur les films** : l'image d'attente posée en fond derrière la vidéo dépassait d'un pixel quand l'écran n'a pas un nombre
+      entier de pixels par point ; `hidePosterOncePlaying()` (`src/lib/videoEdge.ts`, appelé dans `src/main.tsx`) marque `data-played`, et
+      `video[data-played]` n'a plus de fond (`align-1212.css`). Tous les films, tous les navigateurs.
+- [x] **Atelier sur MacBook 13"** : déjà bon (corrigé le 12/12), revérifié en ligne dans Safari 1280 × 800 et 1440 × 900.
+- Vérifié en ligne (commits d0191732, 4429191b, pass de test) : `tests/yoni1112-videos.spec.ts` (Chrome 10 réussis, Safari et iPhone 17) ;
+      `yoni1012`, `finitions1112` repassés (Chrome 15, Safari et iPhone 28). Le test 4 fait défiler l'accueil comme un visiteur (visite neuve,
+      cache vide) et mesure que chaque décor est **dessiné** (caché, l'écran change : 14 à 52 % de sa section, 0 quand il est noir).
+      Captures `~/Downloads/_verif-1112-videos/{avant,apres,planches}/` (`.local/scripts/shots-1112-videos.mjs`,
+      `.local/scripts/planche-1112-videos.py`, `.local/scripts/home-worlds-probe.mjs`, `.local/scripts/film-edge-probe.mjs`).
+- Ancien test à mettre à jour : `taille0812` (« posé sur le socle à 1 px » : les bustes sont maintenant descendus). Le test 4 a échoué une
+      fois juste après la mise à jour du serveur (encore occupé) : repasser après 5 min.
+- **Pièges** : quand le disque est plein, macOS vide `~/Library/Caches/ms-playwright` (navigateurs des tests absents) :
+      `npx playwright install --only-shell chromium` et `npx playwright install webkit`. Le projet `safari` des tests est un écran Retina
+      (`Desktop Safari`, 2 pixels par point). Avec un `srcset` en largeurs, `naturalWidth` donne la largeur de `sizes`, pas celle du fichier.
+- [ ] Yoni : à quelle pièce appartient l'Écrin Signature (il pourra alors aller sur sa page).
 
 ## Passe « tout aligné, tout au carré » (suite des retours de Yoni du 11/12, prompt de Malik du 12/12) — état au 12/12/2026
 - [x] **Atelier sur le MacBook Pro 13" de Yoni (Safari)** : le défaut ne se reproduit pas en ligne (Safari / WebKit 1280 × 800,

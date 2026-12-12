@@ -1357,3 +1357,58 @@ anciens tests touchés. Captures avant / après : `~/Downloads/_verif-1212-align
 Vérifié en ligne le 12/12 : audit avant 290 vues fautives sur 336 (Chrome et Safari, 1280, 1440, iPhone) ; après, `alignment1212` réussi
 en Chrome et en Safari (36 tests : toutes les pages en anglais à 1280, 1440, 1728, 1920 et iPhone ; français, allemand, néerlandais, arabe ;
 les 5 portes de 390 à 2 560 px). Planches : `~/Downloads/_verif-1212-alignement/planches/{atelier-portes,cartes,sections}.jpg`.
+
+## Messages vidéo de Yoni du 11/12 (prompt de Malik du 12/12)
+
+Source : les messages vidéo de Yoni du 11/12 au matin (09 h 15 à 09 h 25, transcrits dans `.local/yoni-1112/transcription.txt`, captures
+`.local/yoni-1112/09.15.15_0047.jpg` à `09.25.42_0062.jpg`) et sa photo de l'Atelier sur son MacBook. Ses vidéos datent d'avant les
+passes du 11/12 et du 12/12 : chaque point revérifié d'abord sur la version en ligne. Vérifié **en ligne** (pass de test) :
+`tests/yoni1112-videos.spec.ts` (Chrome 1440, 1280, 1512, 1728, 1920, 2560, iPad debout et couché, Windows 1920 à 125 % et 150 % ; Safari
+1280, 1440, 1512, 1728 ; iPhone). Captures avant / après : `~/Downloads/_verif-1112-videos/{avant,apres,planches}/`
+(`.local/scripts/shots-1112-videos.mjs`, `.local/scripts/planche-1112-videos.py` ; décors de l'accueil :
+`.local/scripts/home-worlds-probe.mjs` ; trait des films : `.local/scripts/film-edge-probe.mjs`).
+
+- **GKD-23** — Genki Dama : « fais en sorte que la boule remonte un peu plus, qu'on voit ça de la boule, juste ça » (le bas de la sphère
+  seulement, le haut hors de l'écran) ; « la pièce, elle doit être plus grande ici » (du bas de la sphère jusqu'au pied de l'écran,
+  entière, un peu d'air en bas) ; remplace « la sphère entière » du 11/12 (Malik : « c'était une erreur de ma part ») — **FAIT** (12/12) —
+  le haut de la sphère sort de l'écran au-dessus du menu, son bas (la lumière) juste au-dessus du pendentif ; le pendentif grandit
+  jusqu'au pied de l'écran, entier, de l'air dessous, à toutes les tailles d'ordinateur ; iPad et iPhone de même, autant que la place le
+  permet (le pendentif occupe plus des trois quarts de la hauteur sur ordinateur, plus de la moitié sur iPad debout et iPhone)
+- **BTN-04** — WhatsApp : « le vert ici, ça fait tache » ; Begin Your Creation plein gardé — **FAIT** (12/12) — plus aucun vert : WhatsApp
+  en contour or rose (le mot et l'icône en or rose, fond transparent), à la hauteur du bouton plein à côté ; le bouton des pages, l'icône
+  ronde du menu et la barre du bas du téléphone ; Begin Your Creation reste plein
+- **CRE-03** — The Creations : « le fait que ça soit en escalier comme ça, c'est pas bien » ; « la ligne est partie, mais quand je
+  refresh » — **DÉJÀ BON** pour l'escalier (mesuré en ligne avant tout changement, Safari 1280 × 800 et 1440 × 900, Chrome 1920 × 1080 à
+  100 %, 125 % et 150 % : cartes d'une rangée de même hauteur, boutons sur la même ligne, corrigé le 12/12 par ALI-02) ; **FAIT** (12/12)
+  pour la ligne : c'était le trait or rose qui grandissait sous le pointeur sur la seule carte survolée (celle sous la souris : en ouvrant la page
+  à nouveau, la souris ailleurs, le trait partait) ; retiré de toutes les cartes (Créations, accueil, catégories) : plus de trait nulle part
+- **ACC-35** — accueil : « l'univers, il s'affiche pas » (Butterfly, Genki Dama, The Safi Link, Keita en noir), « quand je refresh, là il
+  s'affiche » — **FAIT** (12/12) — deux causes : le décor bougeait au défilement et Safari ne le redessinait pas toujours ; et il était
+  demandé trop tard (Safari attend, et un décor plus haut que sa section ne lui paraissait parfois jamais à l'écran). Maintenant le décor
+  est fixe, chaque décor (et la photo de The Safi Link) est chargé une fois l'ouverture montrée, avant qu'on y arrive, et en tout cas
+  un écran et demi avant sa section. Test en ligne qui fait défiler l'accueil comme un visiteur, à chaque fois une visite neuve (cache
+  vide, comme une fenêtre privée), et vérifie que chaque décor est vraiment dessiné (caché, l'écran change : de 14 à 52 % de la section)
+  dès que sa section arrive : Chrome 1440 et 1920 ; Safari 1280 et 1440 ; iPhone
+- **TRK-09** — Signature Trunks : « la première boîte qu'on avait réussi à ouvrir c'était celle-là » ; « je sais pas où est la boîte qui
+  s'ouvre de celle-là » — **FAIT** (12/12) — c'était l'Écrin Signature (Signature Trunk) : sa première ouverture (21/11, retrouvée dans
+  l'historique) est remise parmi les écrins qui s'ouvrent, avec son nom, et se referme comme les autres. **À DÉCIDER** : à quelle pièce
+  il appartient ; l'historique ne le dit nulle part (aucune pièce liée depuis le 21/11) : rien d'inventé, il n'est sur aucune page de
+  pièce
+- **TRK-10** — « avant tu savais l'ouvrir à partir d'ici [la page de la pièce] ; la boîte, elle n'est même pas dans l'univers de
+  là-bas » (pages de Noah Okafor) — **FAIT** (12/12) — la page de l'octogone d'Okafor n'avait plus sa section de l'écrin (oubliée dans
+  l'ordre de ses sections du 27/11) : The Trunk revient, avec la malle d'Okafor fermée puis ouverte et le lien vers Signature Trunks
+- **BUS-05** — accueil : « ça [le buste du milieu] c'est un peu trop vers le haut ; il faut que ça descende un peu plus vers le bas pour
+  être un peu plus centré, et puis tu fais le reste par rapport à la pièce centrale » — **FAIT** (12/12) — The Safi Link descendu (plus
+  d'un dixième de la salle sous le menu), les autres descendus de même selon leur profondeur, rien qui dépasse ; vérifié en 1280, 1440,
+  1920, 2560, iPad, iPhone, versions A et B
+- **BUS-06** — « les lumières, c'est encore les lumières de quand ils étaient petits, ici c'est caché ; un plus gros spot, et le mettre
+  sur chaque pièce » — **FAIT** (12/12) — les lampes du plafond étaient cachées derrière les bustes agrandis : chaque lampe est de nouveau
+  visible au-dessus de son buste, et de chaque lampe tombe un faisceau à la taille de son buste, avec un trait de lumière à son pied
+- **VID-01** — « sur toutes les vidéos, il y a cette ligne blanche » (la remise à Keita) — **FAIT** (12/12) — l'image d'attente posée
+  derrière chaque film dépassait d'un pixel sur un bord quand l'écran n'a pas un nombre entier de pixels par point (Windows à 125 %,
+  un navigateur agrandi) ; dès qu'un film joue, elle est retirée : sur tous les films, Chrome et Safari, ordinateur et téléphone
+- **ATE-29** — l'Atelier sur son MacBook Pro 13" (photo de 09 h 18) — **DÉJÀ BON** (corrigé le 12/12, ATE-28) — revérifié en ligne dans
+  Safari 1280 × 800 et 1440 × 900 : les 5 portes entières et de même taille
+
+Vérifié en ligne le 13/12 : `yoni1112-videos` réussi (Chrome 10, Safari et iPhone 17) ; `yoni1012` et `finitions1112` repassés (Chrome
+15, Safari et iPhone 28). Planches : `~/Downloads/_verif-1112-videos/planches/{1,2,3,4,5,6,7,8}.jpg`.
