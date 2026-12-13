@@ -14,7 +14,6 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
 
 ## Ce qui attend (Yoni ou Malik)
 
-- **ACC-20** (ATTEND YONI) : accueil, version A (la Safi Link au centre, sans écrin) ou B (l'écrin Sirius au sol, salle noire) : les deux en ligne (`/?musee=a`, `/?musee=b`), A par défaut
 - **SAF-08** (ATTEND YONI) : une vraie vidéo du fermoir amovible (on l'ouvre, on accroche un pendentif) pour le détail 03
 - **SAF-11** (ATTEND YONI) : quelles pages pour « The Flower Link » et « The Butterfly Link » (aujourd'hui la BRT Flowers Chain et la Butterfly Chain)
 - **INT-15** (ATTEND YONI) : la « photo 2 » sans filigrane (photo-2-v2.jpeg) n'est jamais arrivée, et il faut l'accord du photographe : la photo actuelle est gardée
@@ -183,7 +182,7 @@ Une planche par page (les captures et ses mots à côté) : `~/Downloads/_verif-
   - **État** : **FAIT** — une salle d'exposition dans le noir (socles, spots), aucun comptoir, aucune vitrine de magasin, aucun prix ; dans les deux versions chaque pièce est entière, jamais coupée par le bord de l'écran ni par le menu (test, ordinateur et iPhone) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
 - **ACC-20** — *date / source* : 29/11 00 h 23 ; prompt du 02/12 (« réglage dans l'admin « Musée : version A / version B » ») — choix de Yoni — *page* : accueil, version montrée à tous
   - *mots de Yoni* : « On voit ce que ça donne. » (les deux options, « enfin il faut voir »)
-  - **État** : **ATTEND YONI** — les deux versions sont en ligne ; la version A est montrée par défaut ; Yoni choisit A ou B (admin → Textes de l'accueil → « Musée : version A / version B », ou on le règle pour lui) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
+  - **État** : **REMPLACÉ** le 13/12 par sa nouvelle salle or rose (ACC-36) : plus de version A ni B. Avant : les deux versions étaient en ligne ; la version A était montrée par défaut ; Yoni choisissait A ou B (admin → Textes de l'accueil → « Musée : version A / version B », ou on le règle pour lui) ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-b-iphone.jpg`
 - **ACC-21** — *date / source* : prompt du 02/12 (§ 1, accueil musée) — *page* : accueil, bustes
   - *mots de Yoni* : (résumé du prompt) « chaque buste est un lien vers sa pièce » ; « la Safi Link entière et centrée » sur ordinateur et sur iPhone.
   - **État** : **FAIT** — chaque buste, celui du centre compris : au survol une bulle (l'univers et le nom), au clic sa page ; sur iPhone, la Safi Link au centre et deux bustes du fond entiers, glissement pour les autres ; capture en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-bulle-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-bulle-iphone.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-1440.jpg`, `~/Downloads/_verif-yoni-0212/en-ligne/acc-a-iphone.jpg`
@@ -1412,3 +1411,42 @@ passes du 11/12 et du 12/12 : chaque point revérifié d'abord sur la version en
 
 Vérifié en ligne le 13/12 : `yoni1112-videos` réussi (Chrome 10, Safari et iPhone 17) ; `yoni1012` et `finitions1112` repassés (Chrome
 15, Safari et iPhone 28). Planches : `~/Downloads/_verif-1112-videos/planches/{1,2,3,4,5,6,7,8}.jpg`.
+
+## Nouvelle direction de Yoni du 13/12 : l'ouverture de l'accueil et l'univers de The Safi Link (prompt de Malik du 13/12)
+
+Sources : `.local/yoni-1312/` : ses deux rendus (`da-16.37.20.jpeg` pour l'accueil, `da-16.51.21.jpeg` pour The Safi Link), sa palette
+(`da-16.54.58.jpeg` : Obsidian #0B0909, Espresso #231612, Rose Gold #B87E6D, Cream #E8D9C9, Burgundy #572B36), ses fonds en trois formats
+(`fond-musee-16x9|4x3|9x16.png`, `fond-safi-16x9|4x3|9x16.png`) et les maquettes de Malik (`maquette-musee-16x9.jpg`,
+`maquette-safi-16x9.jpg`). Vérifié **en ligne** (pass de test) : `tests/musee1312.spec.ts` (Chrome 1280, 1440, 1512, 1536 (Windows 1920 à
+125 %), 1728, 1920, 2560, 3840, iPad debout et couché ; Safari 1280, 1440, 1512, 1728 ; iPhone). Captures avant / après :
+`~/Downloads/_verif-1312-musee/{avant,apres}/` (accueil, section The Safi Link, page The Safi Link ; Chrome, Safari, iPad, iPhone, Windows
+1920 à 125 %), planches `~/Downloads/_verif-1312-musee/planches/` (à côté de ses rendus : `accueil-yoni-avant-apres.jpg`,
+`safi-section-yoni-avant-apres.jpg` ; `accueil-maquette-apres.jpg` ; toutes les tailles : `accueil-toutes-tailles.jpg`,
+`safi-section-toutes-tailles.jpg`, `safi-page-toutes-tailles.jpg` ; `safi-page-avant-apres.jpg`).
+
+- **ACC-36** — accueil, l'ouverture (le musée) : sa salle or rose (`fond-musee`), 16:9 sur ordinateur, 4:3 sur iPad, 9:16 sur téléphone,
+  jamais pixelisée (fichiers jusqu'à 5 504 px de large, 4K comprise) — **FAIT** (13/12) — l'ancienne salle (versions A et B) retirée ;
+  sur un écran très large ou très haut, la salle se prolonge dans le noir sans bande visible ; jamais un buste ni un socle coupé sur les
+  côtés ; « THE ART OF INDIVIDUALITY », sa phrase et « EXPLORE THE CREATIONS » (plein) gardés en bas
+- **BUS-07** — les bustes sur ses socles : de gauche à droite Genki Dama, la croix de Malik Tillman, Baguette Cuban, The Safi Link au
+  centre, Loïs Openda, l'AS d'Angelo Stiller, The Butterfly Effect ; chacun posé au milieu du haut de son socle, jamais plus large que
+  lui, jamais dans le vide, une petite ombre à son pied ; chaque buste de côté sous sa lampe ; The Safi Link le plus grand — **FAIT**
+  (13/12) — socles, lampes et podium mesurés au pixel dans ses trois fonds ; le test le vérifie à chaque taille (à 2,5 px près) ;
+  téléphone : Genki Dama, The Safi Link, The Butterfly Effect ; iPad : les 7
+- **BUS-08** — plus de lampes, de spots ni de faisceaux dessinés par le site, aucun effet à la souris — **FAIT** (13/12) — la lumière est
+  celle de sa salle
+- **SAF-20** — accueil, la section The Safi Link comme son rendu (`da-16.51.21`) : son salon or rose plein écran, le buste sur le podium
+  (environ deux tiers de la hauteur), une ombre à son pied, le texte actuel à gauche (mêmes mots) sur une zone doucement assombrie, un
+  bouton plein vers la pièce — **FAIT** (13/12) — téléphone : le salon en 9:16, le buste au-dessus du texte, le bouton au-dessus de la
+  barre du bas ; iPad : le salon en 4:3
+- **SAF-21** — page The Safi Link : le même salon derrière la pièce, la pièce et le texte à leur place — **FAIT** (13/12) — 16:9 sur
+  ordinateur, 4:3 sur iPad, 9:16 sur téléphone ; l'ancien univers fait en code (arches en marquise) reste celui de la BRT Flowers Chain
+- **COL-01** — l'or rose du site accordé à son #B87E6D — **DÉJÀ BON** (13/12) — #B87E6D est sur le dégradé or rose du site
+  (#9C5B4F → #E8B4A0), presque identique à sa couleur aux deux cinquièmes : rien changé, ni dans les couleurs ni dans le reste de la
+  direction du site
+- **ADM-01** — admin → Textes de l'accueil : « Les mannequins de l'ouverture » décrit sa salle (six socles nommés de gauche à droite,
+  The Safi Link toujours au centre) ; le choix A / B retiré — **FAIT** (13/12)
+
+Remarques : sur iPad debout, la salle en 4:3 avec ses 7 bustes occupe le bas de l'écran, le noir au-dessus se fond dans la salle ; sur
+l'accueil, Butterfly, The Safi Link et Genki Dama sont maintenant trois sections pleines de suite (la section The Safi Link est devenue
+pleine avec son salon).

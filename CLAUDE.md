@@ -181,6 +181,36 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « nouvelle direction de Yoni : sa salle or rose et le salon de The Safi Link » (prompt de Malik du 13/12) — état au 13/12/2026
+- Sources : `.local/yoni-1312/` (rendus `da-16.37.20.jpeg` accueil, `da-16.51.21.jpeg` The Safi Link, palette `da-16.54.58.jpeg`, fonds
+      `fond-musee-16x9|4x3|9x16.png` et `fond-safi-16x9|4x3|9x16.png`, maquettes de Malik ; `_essais/` jamais utilisé). Registre : ACC-36,
+      BUS-07, BUS-08, SAF-20, SAF-21, COL-01, ADM-01 (fin de `docs/demandes-yoni.md`). Remplace la salle des versions A et B (ACC-20 retiré).
+- [x] **Ouverture de l'accueil = sa salle** (`MuseumHero.tsx`, bloc musée de `src/index.css`) : 16:9 sur ordinateur, 4:3 sur iPad, 9:16 sur
+      téléphone (`SALLE_PHONE`, `SALLE_TABLET` de `src/data/musee.ts`), fichiers jusqu'à la pleine largeur (5 504 px). `node scripts/salle-media.mjs`
+      (mesure par `scripts/salle-measure.py` : haut de chaque socle, sa lampe, le podium ; écrit `src/data/salle.generated.json` et
+      `public/media/pages/salle/`, `public/media/pages/safi/`). Bustes de gauche à droite (`MUSEE_DEFAULT`, `MUSEE_CENTRE`, réglage admin
+      `home.musee.1312`) : Genki Dama, croix Tillman, Baguette Cuban, The Safi Link (le plus grand), Loïs Openda, AS, The Butterfly Effect ;
+      chacun posé au centre du haut de son socle, jamais plus large, ombre de contact, sous sa lampe ; téléphone : Genki Dama, The Safi Link,
+      Butterfly (`FOOT_FILL_PHONE_SIDE`). Lampes, faisceaux, traits et voile dessinés par le site retirés ; aucun effet à la souris. Ancienne
+      salle retirée (`ROOM_RETIRED` de `scripts/scene-media.mjs`, fichiers `decor-*` supprimés).
+- [x] **Section The Safi Link de l'accueil** (`src/components/SafiSalon.tsx`, `src/styles/safi-1312.css`, remplace `SafeLinkFeature`) : son
+      salon plein écran, le buste sur le podium (`BUST` : deux tiers de la hauteur sur ordinateur), mots à gauche sur un dégradé sombre, bouton
+      plein ; écran plus haut que large : buste au-dessus, mots dessous (au-dessus de la barre du téléphone).
+- [x] **Page The Safi Link** : univers `safi-salon` (preset de `src/data/themes.ts`, fond de `scripts/universe-media.mjs` avec une 3e taille
+      **tablette** `-t-` : `tabletSrc`, `tabletWidths`, `tabletAnchor`, lue par `Universe.tsx` sous `(max-aspect-ratio: 29/20)`). La fiche de la
+      pièce avait été modifiée dans l'admin : `THEME_MOVES` de `server/catalogue.ts` lui passe l'univers une seule fois. La BRT Flowers garde
+      `safe-link`.
+- [x] **Couleurs** : #B87E6D est sur le dégradé or rose du site (presque égal à son point aux deux cinquièmes) : rien changé.
+- Vérifié en ligne (commit 41cd4be5, pass de test) : `tests/musee1312.spec.ts` réussi (Chrome 3/3 : 1280 à 3840, iPad, Windows 1920 à 125 % ;
+      Safari 3/3 : 1280, 1440, 1512, 1728 ; iPhone 3/3). Captures `~/Downloads/_verif-1312-musee/{avant,apres,planches}/`
+      (`.local/scripts/shots-1312-musee.mjs`, `.local/scripts/planche-1312-musee.py`), planches à côté des rendus de Yoni.
+- Anciens tests passés en `skip` (l'ancienne salle) : `appel2811` 1, `atelier0812` 1, `bustes0812`, `taille0812`, `accueil0912` 1 et décor,
+      `yoni0212` 1 et 6, `yoni1112-videos` 6, `finitions1112` 1 ; `grands-ecrans0912`, `yoni1012`, `finitions1112` 2 mis à jour.
+- **Piège** : WebKit garde le fichier du `srcset` choisi au premier affichage quand la fenêtre change de taille : un test qui mesure la
+      netteté recharge la page à chaque taille.
+- Remarques : iPad debout, la salle 4:3 occupe le bas de l'écran (noir fondu au-dessus) ; accueil : Butterfly, The Safi Link et Genki Dama
+      sont trois sections pleines de suite.
+
 ## Passe « messages vidéo de Yoni du 11/12 au matin » (prompt de Malik du 12/12) — état au 13/12/2026
 - Sources : `.local/yoni-1112/` (`transcription.txt`, captures `09.15.15_0047.jpg` à `09.25.42_0062.jpg`, `photo-atelier-macbook.jpeg`).
       Ses vidéos datent d'avant les passes du 11/12 et du 12/12 : chaque point revérifié d'abord en ligne. Registre : GKD-23, BTN-04, CRE-03,
