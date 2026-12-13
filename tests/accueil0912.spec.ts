@@ -78,6 +78,7 @@ async function sharpness(page: Page, selector: string) {
 }
 
 test("1. the opening: darker, its words read at once, the busts still lit, its decor as sharp as the screen (A and B)", async ({ page }, info) => {
+  test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
   const problems = watch(page);
   const onPhone = phone(info.project.name);
   for (const v of ["a", "b"] as const) {
@@ -117,6 +118,7 @@ test("1. the opening: darker, its words read at once, the busts still lit, its d
 test.describe("on a Retina screen of 1 920 px", () => {
   test.use({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
   test("the decor of the opening as sharp as the screen (no more 3 200 px for 6 800 drawn)", async ({ page }, info) => {
+    test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
     test.skip(phone(info.project.name), "a computer");
     for (const v of ["a", "b"] as const) {
       await home(page, "/?musee=" + v);

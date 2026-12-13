@@ -1290,9 +1290,9 @@ const SITE_PIECES: Piece[] = [
       safeLinkCrop("contrast"),
     ]),
     people: ["noah-okafor"],
-    // Its own world, drawn in code (src/components/universe/SafeLinkWorld.tsx): never roses again (« Avoid obvious floral
-    // backgrounds »).
-    theme: { preset: "safe-link" },
+    // (13/12/2026, Yoni) His room of rose gold behind it, the same as its section of the home page (« safi-salon »); before, its world
+    // drawn in code (src/components/universe/SafeLinkWorld.tsx, « safe-link »): never roses again.
+    theme: { preset: "safi-salon" },
     // Its photos on the same deep black as its cover (Yoni, 24/11/2026), the chain whole from the front first
     // (scripts/extra-media.mjs); three crops of them for its front composition, its halos and its contrast
     // (scripts/safe-link-media.mjs).

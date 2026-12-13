@@ -33,6 +33,7 @@ type Box = { top: number; bottom: number; left: number; right: number };
 // black, the Sirius trunk on the floor. Each checked at every size.
 const STAGE = { x: 0.27, y: 0.125, w: 0.46, h: 0.65 };
 test("1. the museum (A and B): the trunk and every bust whole under the menu, the room drawn first, each bust a link with its bubble", async ({ page }, info) => {
+  test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
   test.setTimeout(6 * 60_000);
   const sizes = phone(info.project.name) ? [null] : SIZES;
   for (const size of sizes) for (const version of ["a", "b"] as const) {

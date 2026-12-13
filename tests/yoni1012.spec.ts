@@ -148,7 +148,7 @@ test.describe("Retours de Yoni du 10/12", () => {
     await expect(page.locator("[data-home-innovation]"), "The Mechanism est passé dans l'Atelier").toHaveCount(0);
     // p07, the chain from the front: its photo of the site, or its copy on the deep black of the house (extra « front » = photo 07
     // of folder 16, scripts/extra-media.mjs).
-    expect(await page.locator("[data-home-safe-link-photo]").getAttribute("data-home-safe-link-photo")).toMatch(/\/the-safi-link\/(p07[.]|front[.])/);
+    expect(await page.locator("[data-home-safe-link-photo]").getAttribute("data-home-safe-link-photo")).toMatch(/\/the-safi-link\/(p07[.]|front[.])|\/bust-the-safi-link-/);
     // The two worlds in their decor, the piece on one side, then on the other.
     await expect(page.locator("#home-butterfly [data-home-world-decor]")).toHaveCount(1);
     await expect(page.locator("#home-genki [data-home-world-decor]")).toHaveCount(1);

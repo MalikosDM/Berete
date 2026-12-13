@@ -171,7 +171,8 @@ export default function HomeTexts({ token, onExpired }: { token: string; onExpir
   );
 }
 
-const PLINTH_NAMES = ["Devant à gauche", "Milieu à gauche", "Au fond à gauche", "Au fond à droite", "Milieu à droite", "Devant à droite"];
+// (13/12/2026) The room of Yoni: three plinths on each side of The Safi Link, from the left edge to the right edge.
+const PLINTH_NAMES = ["À gauche, au bord", "À gauche, au milieu", "À gauche, près du centre", "À droite, près du centre", "À droite, au milieu", "À droite, au bord"];
 
 /**
  * The mannequins of the opening (the museum, 28/11/2026): which piece stands on which of the six plinths, among the real busts
@@ -229,24 +230,9 @@ function MuseeChoice({ token, onExpired, titleOf }: { token: string; onExpired: 
       <div>
         <h2 className="title-caps text-2xl tracking-[0.12em]">Le musée de l'ouverture</h2>
         <p className="mt-3 text-base text-bone">
-          L'ouverture de l'accueil est une salle de musée : six bustes noirs qui portent des pièces, sur des socles fins en V. Deux versions : A, sans écrin, The Safi Link sur son buste au centre, mis en valeur ; B, la salle toute noire, le vrai écrin Sirius posé au sol au centre sous un projecteur. Choisissez la version, puis la pièce de chaque socle parmi les vraies photos sur buste préparées ; chaque pièce une seule fois. Un clic sur un buste mène à sa page.
-        </p>
-        <p className="mt-2 text-base text-bone">
-          Pour comparer sans rien changer :{" "}
-          <a href="/?musee=a" target="_blank" rel="noreferrer" className="text-rose-light underline underline-offset-4">voir la version A</a>
-          {" · "}
-          <a href="/?musee=b" target="_blank" rel="noreferrer" className="text-rose-light underline underline-offset-4">voir la version B</a>
+          Depuis le 13/12/2026, l'ouverture de l'accueil est la salle or rose de Yoni : The Safi Link sur son buste au centre, et trois socles de chaque côté, chacun sous sa lampe. Choisissez la pièce de chaque socle parmi les vraies photos sur buste préparées ; chaque pièce une seule fois. Sur un téléphone, seuls le premier socle de gauche et le dernier de droite restent, de part et d'autre de The Safi Link. Un clic sur un buste mène à sa page. (Les anciennes versions A et B montrent maintenant la même salle.)
         </p>
       </div>
-      <fieldset className="grid gap-3 border border-white/15 p-5" data-musee-version-choice>
-        <legend className="px-2 text-base text-white">Musée : la version montrée à tous</legend>
-        {(["a", "b"] as const).map((v) => (
-          <label key={v} className="flex min-h-12 items-center gap-3 text-base text-bone">
-            <input type="radio" name="musee-version" value={v} checked={version === v} onChange={() => { setMsg(""); setVersion(v); }} data-musee-version={v} className="size-5 accent-[#e8b4a0]" />
-            {v === "a" ? "Version A : The Safi Link au centre, sans écrin" : "Version B : l'écrin Sirius au sol, la salle toute noire"}
-          </label>
-        ))}
-      </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
         {PLINTH_NAMES.map((name, i) => (
           <label key={name} className="block text-base text-bone">

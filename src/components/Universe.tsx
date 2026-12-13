@@ -268,11 +268,14 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
     const cover = el.closest("article")?.querySelector<HTMLElement>("[data-piece-cover]");
     if (!stage || !cover) return undefined;
     const portrait = window.matchMedia("(max-aspect-ratio: 4/5)");
+    // (13/12/2026) A background with its own image for an iPad held flat (The Safi Link: 4:3, "<id>-t-<w>").
+    const flatTablet = window.matchMedia("(max-aspect-ratio: 29/20)");
     const place = () => {
       const tall = portrait.matches;
-      const ratio = tall ? 9 / 16 : backdrop.ratio;
+      const mid = !tall && Boolean(backdrop.tabletWidths?.length && backdrop.tabletRatio) && flatTablet.matches;
+      const ratio = tall ? 9 / 16 : mid ? backdrop.tabletRatio! : backdrop.ratio;
       const phoneOf = backdrop.mobileFrom ? (BACKDROPS[backdrop.mobileFrom] ?? backdrop) : backdrop;
-      const [ax, ay] = (tall ? (backdrop.mobileFrom ? (backdrop.mobileFromAnchor ?? phoneOf.mobileAnchor) : phoneOf.mobileAnchor) : backdrop.anchor) ?? (tall ? [0.5, 0.42] : [backdrop.focusX, backdrop.focusY]);
+      const [ax, ay] = (tall ? (backdrop.mobileFrom ? (backdrop.mobileFromAnchor ?? phoneOf.mobileAnchor) : phoneOf.mobileAnchor) : mid ? (backdrop.tabletAnchor ?? backdrop.anchor) : backdrop.anchor) ?? (tall ? [0.5, 0.42] : [backdrop.focusX, backdrop.focusY]);
       const sw = stage.clientWidth;
       const sh = stage.clientHeight;
       const u = el.getBoundingClientRect();
@@ -383,9 +386,11 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
     ro.observe(stage);
     ro.observe(cover);
     portrait.addEventListener("change", place);
+    flatTablet.addEventListener("change", place);
     return () => {
       ro.disconnect();
       portrait.removeEventListener("change", place);
+      flatTablet.removeEventListener("change", place);
       el.removeAttribute("data-anchored");
       el.removeAttribute("data-free");
       el.removeAttribute("data-crown");
@@ -581,6 +586,8 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
               <picture key={id} className="u-backdrop" data-frame={sequence ? i : undefined} data-frame-id={sequence ? id : undefined} data-on={on(i)}>
                 <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcSet={set(b.mobileFrom ?? id, BACKDROPS[b.mobileFrom ?? id]?.mobileWidths ?? b.mobileWidths, "-m-", "avif")} sizes="57vh" />
                 <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcSet={set(b.mobileFrom ?? id, BACKDROPS[b.mobileFrom ?? id]?.mobileWidths ?? b.mobileWidths, "-m-", "webp")} sizes="57vh" />
+                {b.tabletWidths?.length ? <source media="(max-aspect-ratio: 29/20)" type="image/avif" srcSet={set(id, b.tabletWidths, "-t-", "avif")} sizes="145vw" /> : null}
+                {b.tabletWidths?.length ? <source media="(max-aspect-ratio: 29/20)" type="image/webp" srcSet={set(id, b.tabletWidths, "-t-", "webp")} sizes="145vw" /> : null}
                 <source type="image/avif" srcSet={set(id, b.widths, "-", "avif")} sizes="145vw" />
                 <img src={file(id, "-", 1600, "webp")} srcSet={set(id, b.widths, "-", "webp")} sizes="145vw" alt="" decoding="async" fetchPriority="low" />
                 {/* The same image drawn in depth, over it, once ready (src/components/universe/depth.ts). */}

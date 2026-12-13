@@ -385,6 +385,30 @@ BACKDROPS.push(
   }),
 );
 
+/*
+ * The Safi Link, since 13/12/2026 (Yoni, his new direction: « le même fond derrière la pièce dans l'ouverture de la page The Safi
+ * Link »): his rose-gold room, the faceted wall and the round lit podium, the same image as its section of the home page
+ * (scripts/salle-media.mjs). Three images of Yoni, never enlarged: 16:9 on a computer, 4:3 on an iPad held flat (tablet), 9:16 on a
+ * phone and an upright iPad. Its anchor: the middle of the room above the podium, where the bust stands on the home page.
+ */
+const SALLE_DIR = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312");
+BACKDROPS.push({
+  id: "safi-salon",
+  name: "Le salon or rose de Yoni : mur à facettes, podium rond éclairé (The Safi Link, 13/12/2026)",
+  src: join(SALLE_DIR, "fond-safi-16x9.png"),
+  mobileSrc: join(SALLE_DIR, "fond-safi-9x16.png"),
+  tabletSrc: join(SALLE_DIR, "fond-safi-4x3.png"),
+  focus: [0.5036, 0.5],
+  anchor: [0.5036, 0.5],
+  mobile: [0.5067, 0.44],
+  mobileAnchor: [0.5067, 0.44],
+  tabletAnchor: [0.5034, 0.5],
+  widths: [960, 1600, 2560, 3840],
+  mobileWidths: [720, 1080, 1440],
+  tabletWidths: [1024, 1600, 2400, 3200],
+  quality: { avif: 72, webp: 88 },
+});
+
 /** Backdrops made of several images that follow one another in a slow fade (src/components/Universe.tsx): hold = seconds each. */
 const SEQUENCES = [{ id: "keita", name: "La nuit de Losene Keita : KO, cage ouverte, célébration (séquence)", frames: ["keita-ko", "keita-cage", "keita-tribune"], hold: 8 }];
 
@@ -407,10 +431,11 @@ const FONT_FILES = [
 ];
 
 async function master(b) {
-  const src = join(SOURCE, b.file);
+  const src = b.src ?? join(SOURCE, b.file);
   if (!existsSync(src)) throw new Error("AI background not found: " + src);
   // Already wider than the largest file of the site: used as it is (never the enlarged master of a former image).
-  if (((await sharp(src).metadata()).width ?? 0) >= WIDTHS[WIDTHS.length - 1]) return src;
+  const widths = b.widths ?? WIDTHS;
+  if (((await sharp(src).metadata()).width ?? 0) >= widths[widths.length - 1]) return src;
   const file = join(MASTERS, b.id + ".png");
   if (existsSync(file)) return file;
   await mkdir(MASTERS, { recursive: true });
@@ -460,9 +485,11 @@ async function withoutSails(b) {
 /** The files written for the background being made (their version is computed over them). */
 let written = [];
 
+/** The quality of the files of the background being made (b.quality: a room of Yoni, never banded on a large screen). */
+let QUALITY = null;
 async function write(image, base) {
-  await image.clone().avif({ quality: 52, effort: 6 }).toFile(base + ".avif");
-  await image.clone().webp({ quality: 74, effort: 6 }).toFile(base + ".webp");
+  await image.clone().avif({ quality: QUALITY?.avif ?? 52, effort: 6, ...(QUALITY ? { chromaSubsampling: "4:4:4" } : {}) }).toFile(base + ".avif");
+  await image.clone().webp({ quality: QUALITY?.webp ?? 74, effort: 6 }).toFile(base + ".webp");
   written.push(base + ".avif", base + ".webp");
 }
 
@@ -471,9 +498,10 @@ async function write(image, base) {
  * cache keeps an older image: the darker bianconero of Yoni). Its older files go first.
  */
 async function backdrop(b) {
-  const own = new RegExp("^" + b.id.replace(/[-]/g, "\\-") + "-(m-)?\\d+(\\.[0-9a-f]{10})?\\.(avif|webp)$");
+  const own = new RegExp("^" + b.id.replace(/[-]/g, "\\-") + "-(m-|t-)?\\d+(\\.[0-9a-f]{10})?\\.(avif|webp)$");
   for (const f of await readdir(OUT)) if (own.test(f)) await rm(join(OUT, f));
   written = [];
+  QUALITY = b.quality ?? null;
   const made = await backdropFiles(b);
   const hash = createHash("sha256");
   for (const f of [...written].sort()) hash.update(f.slice(OUT.length) + "\0").update(await readFile(f));
@@ -490,7 +518,7 @@ async function backdrop(b) {
  */
 function anchors(b, width, height, crop) {
   const anchor = b.anchor ?? b.focus;
-  let mobileAnchor = b.mobileAnchor ?? (b.mobileFile ? b.mobile : null);
+  let mobileAnchor = b.mobileAnchor ?? (b.mobileFile || b.mobileSrc ? b.mobile : null);
   if (!mobileAnchor && crop) mobileAnchor = [(anchor[0] * width - crop.left) / crop.w, (anchor[1] * height - crop.top) / crop.h];
   const round = (v) => Math.round(Math.min(1, Math.max(0, v)) * 10000) / 10000;
   return { anchor: anchor.map(round), mobileAnchor: (mobileAnchor ?? [0.5, 0.42]).map(round) };
@@ -528,7 +556,17 @@ async function backdropFiles(b) {
   if (b.calmOf) return calmFiles(b);
   const file = b.tall ? await taller(b) : b.sails ? await withoutSails(b) : b.wideFromMobile ? await widened(b) : b.mirrorTop ? await mirroredTop(b) : await master(b);
   const { width, height } = await sharp(file).metadata();
-  for (const w of WIDTHS) await write(sharp(file).resize({ width: w, kernel: "lanczos3" }), join(OUT, b.id + "-" + w));
+  const widths = b.widths ?? WIDTHS;
+  const mobileWidths = b.mobileWidths ?? MOBILE_WIDTHS;
+  for (const w of widths) await write(sharp(file).resize({ width: w, kernel: "lanczos3" }), join(OUT, b.id + "-" + w));
+  // Its own image for an iPad held flat (13/12/2026, The Safi Link: 4:3), "<id>-t-<w>".
+  let tablet = {};
+  if (b.tabletSrc) {
+    if (!existsSync(b.tabletSrc)) throw new Error("background not found: " + b.tabletSrc);
+    const t = await sharp(b.tabletSrc).metadata();
+    for (const tw of b.tabletWidths) await write(sharp(b.tabletSrc).resize({ width: tw, kernel: "lanczos3" }), join(OUT, b.id + "-t-" + tw));
+    tablet = { tabletWidths: b.tabletWidths, tabletRatio: Math.round((t.width / t.height) * 1000) / 1000, tabletAnchor: b.tabletAnchor };
+  }
   if (b.mobileRect) {
     // Its phone portrait: a given part of the image (shares of it), made 9:16.
     const [l, t, rw, rh] = b.mobileRect;
@@ -547,14 +585,14 @@ async function backdropFiles(b) {
     console.log("  + " + b.id + " (" + width + " x " + height + ", portrait cropped at " + b.mobileCrop + ")");
     return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, { left, top: 0, w, h: height }), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, spots: b.spots, regions: b.regions };
   }
-  if (b.mobileFile) {
+  if (b.mobileFile || b.mobileSrc) {
     // Its own portrait for phones: 9:16, from the middle of it.
-    const src = b.wideFromMobile && process.env.GENKI_PORTRAIT ? process.env.GENKI_PORTRAIT : join(SOURCE, b.mobileFile);
+    const src = b.mobileSrc ?? (b.wideFromMobile && process.env.GENKI_PORTRAIT ? process.env.GENKI_PORTRAIT : join(SOURCE, b.mobileFile));
     if (!existsSync(src)) throw new Error("AI background not found: " + src);
-    for (const mw of MOBILE_WIDTHS) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
+    for (const mw of mobileWidths) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
     console.log("  + " + b.id + " (" + width + " x " + height + ", its own portrait)");
     // portrait: made for a whole phone screen, it also surrounds the stories of its piece (src/components/stories/StoryViewer.tsx).
-    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths: WIDTHS, mobileWidths: MOBILE_WIDTHS, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileSphereTop: b.mobileSphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths, mobileWidths, ...tablet, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileSphereTop: b.mobileSphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
   }
   // The portrait of the phones: 9:16, the heart of the image a third from the top.
   const [fx, fy] = b.mobile;
@@ -607,14 +645,14 @@ if (meta) {
     if (b.mobileCrop) {
       const w = (height * 9) / 16;
       crop = { left: Math.min(width - w, Math.max(0, b.mobileCrop * width - w / 2)), top: 0, w, h: height };
-    } else if (!b.mobileFile) {
+    } else if (!b.mobileFile && !b.mobileSrc) {
       const [fx, fy] = b.mobile;
       const h = Math.min(height, (fy * height) / MOBILE_AT_Y, ((1 - fy) * height) / (1 - MOBILE_AT_Y));
       const w = (h * 9) / 16;
       crop = { left: Math.min(width - w, Math.max(0, fx * width - w / 2)), top: Math.min(height - h, Math.max(0, fy * height - MOBILE_AT_Y * h)), w, h };
     }
     Object.assign(e, { name: b.name, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, crop) });
-    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu", "sphereTop", "mobileSphereTop"]) if (b[k] !== undefined) e[k] = b[k];
+    for (const k of ["core", "mobileCore", "moon", "mobileMoon", "spots", "regions", "below", "free", "drop", "crown", "underMenu", "sphereTop", "mobileSphereTop", "tabletAnchor"]) if (b[k] !== undefined) e[k] = b[k];
   }
 }
 for (const b of meta ? [] : BACKDROPS) if (!only || only.includes(b.id) || SEQUENCES.some((q) => only.includes(q.id) && q.frames.includes(b.id))) backdrops[b.id] = await backdrop(b);

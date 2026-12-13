@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import HomeWorld from "@/components/HomeWorld";
 import { Feature, photoOf, Thumbs, useBlockText, type Thumb } from "@/components/HomeFeature";
 import "@/styles/home-1112.css";
 import MuseumHero from "@/components/MuseumHero";
+import SafiSalon from "@/components/SafiSalon";
 import { ArrowRight } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import PieceCard from "@/components/PieceCard";
@@ -18,7 +19,6 @@ import type { MediaItem, Piece } from "@/data/types";
 import { YONI_MEDIA } from "@/data/yoniMedia";
 import { Link, useContentText, useI18n, useLocale, useMadeFor } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
-import { useLoadNear } from "@/lib/loadNear";
 import { loupeOf, useLoupes } from "@/lib/loupe";
 import { bigSizes, srcSetOf } from "@/lib/responsive";
 import { getLenis } from "@/lib/gsap";
@@ -26,7 +26,6 @@ import { homeText, useHomeTexts } from "@/lib/homeTexts";
 import { waLink } from "@/lib/site";
 import { useAtelierPublic } from "@/lib/atelierPublic";
 import { BEYOND_CREATION, HERO_LINES, PRIVATE_ATELIER, YONI } from "@/data/yoni2711";
-import { SAFE_LINK_HOME, SAFE_LINK_HOME_FILE, SAFE_LINK_SLUG } from "@/data/safeLink";
 import { useWhatsAppMessage } from "@/lib/whatsapp";
 import { TitleLines } from "@/lib/pieceName";
 
@@ -174,50 +173,6 @@ function Universe({ world }: { world: (typeof WORLDS)[keyof typeof WORLDS] }) {
           </>
         }
       />
-    </section>
-  );
-}
-
-/**
- * The signature chain of the house (brief « The Safe Link » of Yoni, 2/12/2026: « Introduce it on the homepage through a dedicated
- * editorial feature… Use one powerful photograph… Avoid a large amount of text »). (10/12/2026, Yoni) The whole chain worn on the
- * black bust, from the front (its real photo p07, SAFE_LINK_HOME_FILE), whole: never cut, never enlarged, no bands, its frame in
- * its own proportions. On a computer the photo as high as the section against its edge, its name, « The Birth of a Signature. » and
- * its way in on the other side; on a phone the photo, then its words (src/styles/home-1112.css, .home-signature). A section on the
- * monogram, between two worlds. The photo chosen in the admin (« homePhoto ») no longer applies here.
- */
-function SafeLinkFeature() {
-  const tc = useContentText();
-  const cat = useCatalogue();
-  const loupes = useLoupes();
-  // (11/12/2026) Its photo asked for before the section arrives: there, drawn, when it shows (Safari asked for it late).
-  const section = useRef<HTMLElement>(null);
-  useLoadNear(section);
-  const piece = cat.pieces.find((p) => p.slug === SAFE_LINK_SLUG);
-  if (!piece) return null;
-  const photo = photoOf(piece, SAFE_LINK_HOME_FILE) ?? piece.cover;
-  const href = "/pieces/" + piece.slug;
-  const ratio = photo.width && photo.height ? photo.width / photo.height : 2 / 3;
-  const big = loupeOf(loupes, photo.src);
-  const srcSet = [srcSetOf(photo.src, photo.width), big ? big.src + " " + big.width + "w" : null].filter(Boolean).join(", ") || undefined;
-  return (
-    <section ref={section} id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-side="end" style={{ "--home-sig-r": ratio.toFixed(4) } as CSSProperties} className="home-signature">
-      {/* (11/12/2026, Yoni: « mes photos ne sont jamais zoomées ni recadrées ») The photo whole and smaller than the screen, never against
-          an edge of the section or of the screen: air all around it, a fine frame, on every screen. */}
-      <div className="home-signature-media">
-        <Link to={href} tabIndex={-1} aria-hidden="true" data-home-safe-link-photo={photo.src} className="home-signature-photo">
-          <img src={photo.src} srcSet={srcSet} sizes={"(min-width: 1024px) calc((86vh - 100px) * " + ratio.toFixed(3) + "), min(calc(100vw - 40px), calc((100vh - 208px) * " + ratio.toFixed(3) + "))"} alt={photo.alt ?? piece.title} width={photo.width} height={photo.height} loading="lazy" />
-        </Link>
-      </div>
-      <div data-home-safe-link-words className="home-signature-words">
-        <h2 id="home-safe-link-title" className="title-caps tracking-[0.12em] t-title text-white [text-wrap:balance]">
-          {SAFE_LINK_HOME.title}
-        </h2>
-        <p data-home-lead className="piece-lead mt-3">{tc(SAFE_LINK_HOME.subtitle)}</p>
-        <Link to={href} data-cta data-home-safe-link-cta className="btn-secondary mt-7 lg:mt-9">
-          {tc(SAFE_LINK_HOME.cta)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
-        </Link>
-      </div>
     </section>
   );
 }
@@ -509,7 +464,7 @@ export default function Home() {
       <MuseumHero onDiscover={() => scrollToId("home-next")} />
       <House />
       <Universe world={WORLDS.butterfly} />
-      <SafeLinkFeature />
+      <SafiSalon />
       <Universe world={WORLDS.genki} />
       <Selection />
       {/* (11/12/2026) Full, on the logo, in turn: Keita, Press, the two rings, Beyond the Creation, The House. */}

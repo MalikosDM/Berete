@@ -44,6 +44,7 @@ async function visit(page: Page, path: string) {
 const said = (s: string) => s.replace(/\s+/g, " ").trim();
 
 test("1. the museum: A (the Safi Link on the central plinth, highlighted) and B (the trunk on the floor of the black room), every bust a link, whole", async ({ page }, info) => {
+  test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
   const problems = watch(page);
   for (const version of ["a", "b"] as const) {
     await visit(page, "/?musee=" + version);
@@ -302,6 +303,7 @@ test("5. The Safe Link in French and Arabic: its texts translated, the figures u
 });
 
 test("6. its block on the home page, right after the house: its name, « The Birth of a Signature. », one powerful real photo, its way in", async ({ page }, info) => {
+  test.skip(true, "Ancienne section The Safi Link de l'accueil (photo p07) : remplacée le 13/12/2026 par la salle de Yoni, vérifiée par tests/musee1312.spec.ts.");
   const problems = watch(page);
   await visit(page, "/");
   const block = page.locator("[data-home-safe-link]");

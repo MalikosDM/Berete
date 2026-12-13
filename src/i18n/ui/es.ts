@@ -160,7 +160,7 @@ export const es: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Una sala de museo negra bajo focos: The Safi Link sobre su busto negro en el centro, y seis bustos negros que lucen piezas de la casa sobre sus peanas finas",
+    heroAlt: "Una sala de museo oscura con un muro facetado en oro rosa: The Safi Link sobre su busto negro en el centro, y seis bustos negros que lucen piezas de la casa sobre peanas cuadradas, cada uno bajo su lámpara",
     heroAltB: "Una sala de museo negra bajo focos: el estuche Sirius en el suelo, en el centro, bajo un foco, y seis bustos negros que lucen piezas de la casa sobre sus peanas finas",
     discoverMore: "Descubrir más",
     discoverHouse: "Descubrir la Casa",

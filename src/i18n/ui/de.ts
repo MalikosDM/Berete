@@ -168,7 +168,7 @@ export const de: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Ein schwarzer Museumsraum im Licht der Spots: The Safi Link auf ihrer schwarzen Büste in der Mitte und sechs schwarze Büsten mit Stücken des Hauses auf ihren schmalen Sockeln",
+    heroAlt: "Ein dunkler Museumsraum mit facettierter Wand in Roségold: The Safi Link auf ihrer schwarzen Büste in der Mitte und sechs schwarze Büsten mit Stücken des Hauses auf quadratischen Sockeln, jede unter ihrer Lampe",
     heroAltB: "Ein schwarzer Museumsraum im Licht der Spots: die Sirius-Schatulle in der Mitte auf dem Boden, unter einem Spot, und sechs schwarze Büsten mit Stücken des Hauses auf ihren schmalen Sockeln",
     discoverMore: "Mehr entdecken",
     discoverHouse: "Das Haus entdecken",

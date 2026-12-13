@@ -155,14 +155,21 @@ async function museeFiles(tmp, v, width) {
   return decor;
 }
 
-if (want("musee") && existsSync(MUSEE_DECOR)) {
+/**
+ * (13/12/2026, the new direction of Yoni) The black room with its thin plinths is retired: the opening of the home page is now his
+ * room with the faceted wall and the seven square plinths, in three sizes (scripts/salle-media.mjs, src/data/salle.generated.json).
+ * Here only the busts are made (--only=busts); the room of before, its trunk and its seats are no longer made.
+ */
+const ROOM_RETIRED = true;
+if (ROOM_RETIRED && (ONLY?.has("musee") || ONLY?.has("room") || ONLY?.has("seats"))) console.log("  = the black room is retired (13/12/2026): scripts/salle-media.mjs makes the room of the home page; --only=busts makes the busts");
+if (!ROOM_RETIRED && want("musee") && existsSync(MUSEE_DECOR)) {
   const { tmp, meta, v } = await composeMusee();
   const decor = await museeFiles(tmp, v, meta.width);
   rmSync(tmp, { recursive: true, force: true });
   const { big: _big, ...kept } = data.musee ?? {};
   data.musee = { ...kept, version: v, width: meta.width, height: meta.height, decor, plinths: meta.plinths, centre: meta.centre, trunk: meta.trunk };
   console.log("  + public/media/pages/musee (the room)");
-} else if (want("musee")) console.log("  = the room kept as it is (no master: " + MUSEE_DECOR + ")");
+} else if (!ROOM_RETIRED && want("musee")) console.log("  = the room kept as it is (no master: " + MUSEE_DECOR + ")");
 
 /**
  * The width of the top of each plinth as it is seen in a room (shares of the width of the room; 08/12/2026). On the lit top line of
@@ -255,9 +262,8 @@ function seated(musee, topsA, topsB) {
   return { plinths, centre };
 }
 
-if (want("musee") || want("busts")) {
-  const musee = data.musee;
-  if (!musee?.decor) throw new Error("No room yet: run with the master of the room first");
+if (want("busts") || (!ROOM_RETIRED && want("musee"))) {
+  const musee = data.musee ?? {};
   const files = MUSEE_BUSTS.map((slug) => ({ slug, cut: join(BUSTS_DIR, "bustes-detoures", slug + ".png"), white: join(BUSTS_DIR, "bustes-fond-blanc-4k", slug + ".jpg") }));
   for (const f of files) for (const p of [f.cut, f.white]) if (!existsSync(p)) throw new Error("Missing: " + p);
   const tmp = join(tmpdir(), "berete-busts");
@@ -277,6 +283,16 @@ if (want("musee") || want("busts")) {
     busts[slug] = { ratio: meta[slug].ratio, footW: meta[slug].footW, webp: out.webp, src: out.webp.at(-1).src };
   }
   rmSync(tmp, { recursive: true, force: true });
+  if (ROOM_RETIRED) {
+    // The busts alone: their proportions, their foot, their files (the room of Yoni places them: src/components/MuseumHero.tsx).
+    data.musee = { bustVersion: v, busts };
+    console.log("  + public/media/pages/musee (" + Object.keys(busts).length + " busts)");
+  }
+}
+if (!ROOM_RETIRED && (want("musee") || want("busts"))) {
+  const musee = data.musee;
+  const v = musee.bustVersion;
+  const busts = musee.busts;
   // The top of each plinth measured in the room of each version (B: the same plinths, the room darkened around them: a side of a
   // plinth that goes into its black is not seen there, so its bust is sized on what is seen).
   // (Measured on its file of 3 200 px, as always: the measures stay those of the busts on the site.)
@@ -288,7 +304,7 @@ if (want("musee") || want("busts")) {
   const topsB = kept ? musee.plinths.map((p) => p.topB) : await plinthTops(roomOf("b"), musee.plinths, musee.width);
   data.musee = { ...musee, ...seated(musee, topsA, topsB), bustVersion: v, busts };
   console.log("  + public/media/pages/musee (" + Object.keys(busts).length + " busts)");
-} else if (ONLY?.has("seats")) {
+} else if (!ROOM_RETIRED && ONLY?.has("seats")) {
   // The seats alone, from the measures kept (10/12/2026): no file made.
   const musee = data.musee;
   if (!musee?.plinths?.every((p) => p.top && p.topB) || !musee.centre?.top) throw new Error("No measures kept: run --only=busts --measure");
@@ -370,7 +386,7 @@ if ((want("atelier") || want("stations")) && existsSync(ATELIER_DECOR) && data.a
  * measures must be those already kept (the busts stand on them, measured on the room): otherwise nothing is written.
  * `--only=big`: the large files of the atelier alone (see BIG).
  */
-if (ONLY?.has("room") && !want("musee")) {
+if (!ROOM_RETIRED && ONLY?.has("room") && !want("musee")) {
   const { tmp, meta, v } = await composeMusee();
   const kept = data.musee ?? {};
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

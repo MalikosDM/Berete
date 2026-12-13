@@ -274,14 +274,15 @@ test.describe("computers", () => {
         re.source,
       );
     };
-    const ROOM = /\/musee\/decor-a-\d/;
+    // (13/12/2026) The room of Yoni (scripts/salle-media.mjs): its files up to its whole image (5 504 px on a computer).
+    const ROOM = /\/salle\/musee-wide-\d/;
     const ATELIER = /\/atelier\/atelier-(big-)?\d/;
     // The room of the home page (09/12/2026, « le décor est pixelisé »): one set of files up to the whole room (7 602 px), the
     // browser takes the one as wide as the room is drawn (its full width at most); never a « big- » file any more.
     const room = async () => {
       const name = await files("/", ROOM);
       const drawn = await page.locator("[data-musee-decor]").evaluate((i) => Math.round(i.getBoundingClientRect().width * devicePixelRatio));
-      return { name, w: Number(/^decor-a-(\d+)\./.exec(name)?.[1] ?? 0), drawn };
+      return { name, w: Number(/^musee-wide-(\d+)\./.exec(name)?.[1] ?? 0), drawn };
     };
     // From the smallest screen to the largest (a browser keeps a larger file it already has when the window narrows).
     await page.setViewportSize({ width: 1920, height: 1080 });
@@ -292,7 +293,7 @@ test.describe("computers", () => {
     ]) {
       await page.setViewportSize(size);
       const r = await room();
-      expect(r.w, size.width + ": " + r.name + " for " + r.drawn + " px").toBeGreaterThanOrEqual(Math.min(7602, r.drawn * 0.9));
+      expect(r.w, size.width + ": " + r.name + " for " + r.drawn + " px").toBeGreaterThanOrEqual(Math.min(5504, r.drawn * 0.9));
     }
     await page.setViewportSize({ width: 1920, height: 1080 });
     expect(await files("/atelier", ATELIER)).toMatch(/^atelier-3200\./);
@@ -561,7 +562,7 @@ test("a phone: nothing moves (16 px, the same frame, room files of 5 000 px at m
   await page.waitForFunction(
     () =>
       [...document.querySelectorAll("img")].some((i) =>
-        /\/musee\/decor-/.test(i.currentSrc),
+        /\/salle\/musee-/.test(i.currentSrc),
       ),
     null,
     { timeout: 30_000 },
@@ -570,8 +571,8 @@ test("a phone: nothing moves (16 px, the same frame, room files of 5 000 px at m
   expect(
     await page.evaluate(() =>
       [...document.querySelectorAll("img")].some((i) => {
-        const m = /\/musee\/(?:decor|big)-[ab]-(\d+)\./.exec(i.currentSrc);
-        return /\/musee\/big-/.test(i.currentSrc) || (m ? Number(m[1]) > 5000 : false);
+        const m = /\/salle\/musee-\w+-(\d+)\./.exec(i.currentSrc);
+        return m ? Number(m[1]) > 5000 : false;
       }),
     ),
   ).toBe(false);

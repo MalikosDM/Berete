@@ -332,6 +332,14 @@ async function applyRenames(cat: Catalogue): Promise<void> {
   }
 }
 
+/**
+ * (13/12/2026, Yoni: his room of rose gold behind The Safi Link) The universe moved by the catalogue for a piece whose texts were
+ * edited in the admin (it no longer follows the catalogue): from the old preset to the one of the catalogue, once.
+ */
+const THEME_MOVES: Record<string, { from: string; key: string }> = {
+  "the-safi-link": { from: "safe-link", key: "theme-move:1312:the-safi-link" },
+};
+
 export async function syncCatalogue(cat: Catalogue = defaultCatalogue): Promise<void> {
   const seeded = new Set((await prisma.seededEntry.findMany({ select: { key: true } })).map((e) => e.key));
   await applyRenames(cat);
@@ -398,6 +406,16 @@ export async function syncCatalogue(cat: Catalogue = defaultCatalogue): Promise<
         // The order of the pieces: the one of the catalogue until Yoni orders them in the admin (then his order stays).
         data: { gallery, handover, cover: nextCover, ...theme, ...(making !== currentMaking ? { making } : {}), ...(texts ? { ...texts.texts, published: texts.texts.published ?? true, seedHash: texts.seedHash, ...(piecesOrdered ? {} : { sortOrder: i + 1 }) } : {}) },
       });
+    }
+    // A new universe given by the catalogue to a piece edited from the admin (THEME_MOVES): taken once, only if the piece still has
+    // exactly the universe it had from the catalogue before (an other universe chosen in the admin stays).
+    const move = THEME_MOVES[p.slug];
+    if (move && p.theme && !seeded.has(move.key)) {
+      const now = await prisma.piece.findUnique({ where: { id: row.id }, select: { theme: true } });
+      const t = now?.theme as Record<string, unknown> | null | undefined;
+      if (t && typeof t === "object" && t.preset === move.from && Object.keys(t).length === 1) await prisma.piece.update({ where: { id: row.id }, data: { theme: p.theme } });
+      await prisma.seededEntry.create({ data: { key: move.key } });
+      seeded.add(move.key);
     }
     // The list of the catalogue now followed, to know later what the admin changed.
     await remember("gallery-seed:" + p.slug + ":gallery", p.gallery);

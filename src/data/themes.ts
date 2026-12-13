@@ -181,6 +181,10 @@ export type Backdrop = {
   /** The widths of the files, landscape ("<id>-<w>") and portrait for phones ("<id>-m-<w>"), each in AVIF and WebP. */
   widths: number[];
   mobileWidths: number[];
+  /** (13/12/2026) Its own image for an iPad held flat ("<id>-t-<w>", The Safi Link: 4:3): its widths, its proportions, its anchor. */
+  tabletWidths?: number[];
+  tabletRatio?: number;
+  tabletAnchor?: [number, number];
   /** The fingerprint of its files, in their names (a background made since 23/11/2026): "<id>-1600.<version>.webp". */
   version?: string;
   /** A sphere of light in the image (Genkidama): its centre and its radius, as shares of the width, landscape and portrait. */
@@ -463,6 +467,15 @@ THEME_PRESETS["as-signature"] = {
 THEME_PRESETS["safe-link"] = {
   name: "Le monde de la Safi Link : arches en marquise, or rose, rosace (la chaîne signature)",
   theme: { base: "#050405", tint: "#140d0c", glow: "#f4c4b0", texture: "grain", light: "halo", font: "maison", backdrop: "safe-link", entrance: "glint", effects: ["dust", "jewel-sheen"], mark: "" },
+};
+
+// 13/12/2026 (Yoni, his new direction for The Safi Link: « le même fond derrière la pièce dans l'ouverture de la page »): his room
+// of rose gold, the faceted wall and the round lit podium (scripts/universe-media.mjs « safi-salon », the same image as its section
+// of the home page). Its colours only in the room; buttons and links stay rose gold. The world drawn in code (« safe-link ») stays
+// for BRT Flowers and in the admin.
+THEME_PRESETS["safi-salon"] = {
+  name: "Le salon or rose de Yoni : mur à facettes, podium rond éclairé (The Safi Link)",
+  theme: { base: "#0b0909", tint: "#231612", glow: "#e8b4a0", texture: "grain", light: "halo", font: "maison", backdrop: "safi-salon", entrance: "glint", effects: ["dust", "jewel-sheen"], mark: "" },
 };
 
 // 7/12/2026 (Yoni, of the FAM medallion of Tanguy Nianzou: « a completely new visual universe… family, unity and legacy, without

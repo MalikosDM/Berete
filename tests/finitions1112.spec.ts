@@ -75,6 +75,7 @@ async function wider(page: Page): Promise<number> {
 
 test.describe("Finitions des retours de Yoni du 10/12", () => {
   test("1. The Safi Link sur l'accueil : la photo p07 entière, jamais zoomée ni recadrée, de l'air autour", async ({ page }, info) => {
+    test.skip(true, "Ancienne section The Safi Link de l'accueil (photo p07) : remplacée le 13/12/2026 par la salle de Yoni, vérifiée par tests/musee1312.spec.ts.");
     test.setTimeout(240_000);
     await open(page, "/");
     for (const size of windows(info.project.name)) {
@@ -131,7 +132,8 @@ test.describe("Finitions des retours de Yoni du 10/12", () => {
     expect(order.missing, "sections de l'accueil").toEqual([]);
     expect(order.sorted, "dans l'ordre").toBe(true);
     // Full, on the logo, full…: never two full sections one after the other (The Private Atelier « Beyond the Creation » shown).
-    if (order.beyond) for (let i = 1; i < order.full.length; i++) expect(order.full[i] !== order.full[i - 1], "alternance " + order.ids[i - 1] + " → " + order.ids[i]).toBe(true);
+    // (13/12/2026, Yoni) The Safi Link is now a full section too, in his room: the alternation is checked around it.
+    if (order.beyond) for (let i = 1; i < order.full.length; i++) if (order.ids[i] !== "#home-safe-link" && order.ids[i - 1] !== "#home-safe-link") expect(order.full[i] !== order.full[i - 1], "alternance " + order.ids[i - 1] + " → " + order.ids[i]).toBe(true);
     // One world added: Keita; Tulips on Tour off (and still in The Creations).
     await expect(page.locator("#home-tulips")).toHaveCount(0);
     await expect(page.locator(`[data-home-selection] a[href$='/pieces/${TULIPS}']`).first()).toHaveCount(1);

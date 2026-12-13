@@ -158,7 +158,7 @@ export const nl: Messages = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "Een zwarte museumzaal onder spots: The Safi Link op een zwarte buste in het midden, en zes zwarte bustes met stukken van het huis op hun slanke sokkels",
+    heroAlt: "Een donkere museumzaal met een gefacetteerde wand in roségoud: The Safi Link op een zwarte buste in het midden, en zes zwarte bustes met stukken van het huis op vierkante sokkels, elk onder een eigen lamp",
     heroAltB: "Een zwarte museumzaal onder spots: de Sirius-koffer op de vloer in het midden, onder een spot, en zes zwarte bustes met stukken van het huis op hun slanke sokkels",
     discoverMore: "Ontdek meer",
     discoverHouse: "Ontdek het Huis",

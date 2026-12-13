@@ -2700,6 +2700,44 @@
     "m": "a63537235b"
    }
   },
+  "safi-salon": {
+   "name": "Le salon or rose de Yoni : mur à facettes, podium rond éclairé (The Safi Link, 13/12/2026)",
+   "ratio": 1.792,
+   "focusX": 0.5036,
+   "focusY": 0.5,
+   "anchor": [
+    0.5036,
+    0.5
+   ],
+   "mobileAnchor": [
+    0.5067,
+    0.44
+   ],
+   "widths": [
+    960,
+    1600,
+    2560,
+    3840
+   ],
+   "mobileWidths": [
+    720,
+    1080,
+    1440
+   ],
+   "tabletWidths": [
+    1024,
+    1600,
+    2400,
+    3200
+   ],
+   "tabletRatio": 1.339,
+   "tabletAnchor": [
+    0.5034,
+    0.5
+   ],
+   "portrait": true,
+   "version": "6345565290"
+  },
   "keita": {
    "name": "La nuit de Losene Keita : KO, cage ouverte, célébration (séquence)",
    "ratio": 1.792,

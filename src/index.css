@@ -3561,36 +3561,90 @@ html[lang="ar"] [data-piece] [data-u-title] {
 }
 
 /*
- * The opening of the home page as a museum (src/components/MuseumHero.tsx, call of 28/11/2026): the stage (the part of the room
- * that matters, --sr its proportions) contained in the room under the menu on a computer, the room around it; on a screen held
- * upright, the room as high as the screen, scrolled sideways (the trunk in the middle first). Each bust in its layer: its contact
- * shadow on the plinth, the busts behind a little softer and darker, as photographed in the same room. (08/12/2026) Nothing follows
- * the mouse: a bust never leaves its plinth.
+ * The opening of the home page as a museum (src/components/MuseumHero.tsx). (13/12/2026, the new direction of Yoni) His room in three
+ * sizes, chosen by the proportions of the screen as the browser chooses its image (src/data/musee.ts: SALLE_PHONE, SALLE_TABLET): each
+ * size writes on the frame the part of the room always seen (--sw its width and --sc its middle, --sy0 to --sy1 its height: shares of
+ * the room; --ia its proportions); --cap is the height of the words at its foot. The room (`.musee-world`, its busts placed on it in
+ * shares of it) is as large as covers the frame, never so large that a bust or a plinth leaves the frame at the sides, nor that the
+ * words cover the floor under the plinths; set on the bottom of the frame (its top under the menu over its dark band), raised only
+ * when the words need it; beyond its image, its edges fade into the black of the page (a wide or a high screen: no band). Nothing
+ * moves with the mouse.
  */
 .musee-frame {
   container-type: size;
   overflow: hidden;
-}
-.musee-scroll {
-  overflow: hidden;
-}
-.musee-stage {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(100cqw, 100cqh * var(--sr));
-  aspect-ratio: var(--sr);
-  translate: -50% -50%;
+  --cap: 11.5rem;
+  --ia: var(--ia-wide);
+  --sw: var(--sw-wide);
+  --sc: var(--sc-wide);
+  --sy0: var(--sy0-wide);
+  --sy1: var(--sy1-wide);
 }
 .musee-world {
+  --w: min(max(100cqw, 100cqh * var(--ia)), 100cqw / var(--sw), (100cqh - var(--cap)) * var(--ia) / (var(--sy1) - var(--sy0)));
+  --h: calc(var(--w) / var(--ia));
   position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: calc(50cqw - var(--w) * var(--sc));
+  top: min(calc(100cqh - var(--cap) - var(--sy1) * var(--h)), max(calc(-1 * var(--sy0) * var(--h)), calc(100cqh - var(--h))));
+}
+.musee-group {
+  display: none;
+}
+[data-musee-group="wide"] {
+  display: block;
+}
+@media (max-aspect-ratio: 29/20) {
+  .musee-frame {
+    --cap: 12rem;
+    --ia: var(--ia-tablet);
+    --sw: var(--sw-tablet);
+    --sc: var(--sc-tablet);
+    --sy0: var(--sy0-tablet);
+    --sy1: var(--sy1-tablet);
+  }
+  [data-musee-group="wide"] {
+    display: none;
+  }
+  [data-musee-group="tablet"] {
+    display: block;
+  }
+}
+@media (max-aspect-ratio: 7/10), (max-width: 639px) and (orientation: portrait) {
+  .musee-frame {
+    --cap: 13.5rem;
+    --ia: var(--ia-phone);
+    --sw: var(--sw-phone);
+    --sc: var(--sc-phone);
+    --sy0: var(--sy0-phone);
+    --sy1: var(--sy1-phone);
+  }
+  [data-musee-group="wide"],
+  [data-musee-group="tablet"] {
+    display: none;
+  }
+  [data-musee-group="phone"] {
+    display: block;
+  }
 }
 .musee-decor {
+  --fade-top: 2.5%;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 var(--fade-top), #000 97.5%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 var(--fade-top), #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+/* Upright (an iPad, a phone): black above the room under the menu, its ceiling fades slowly into it (no band). */
+@media (max-aspect-ratio: 1/1) {
+  .musee-decor {
+    --fade-top: 10%;
+  }
 }
 .musee-bust {
   position: absolute;
@@ -3609,64 +3663,26 @@ html[lang="ar"] [data-piece] [data-u-title] {
 .musee-bust[data-loaded] .musee-bust-img {
   opacity: 1;
 }
+/* The plinths behind farther in the room: their busts a little softer, as photographed in the same light. */
 .musee-bust[data-depth="1"] {
-  filter: brightness(0.86);
+  filter: brightness(0.93);
 }
 .musee-bust[data-depth="2"] {
-  filter: brightness(0.74);
+  filter: brightness(0.86);
 }
 .musee-bust:is(:hover, :focus-visible) {
   filter: brightness(1.12);
   outline: none;
 }
-/* Its contact shadow on the lit top of its plinth: as wide as its foot and a little more, soft (07/12/2026: the haze of the spot
-   that was drawn over each bust is gone, its box made a lighter rectangle; the light of the spot is in the bust itself). */
+/* Its contact shadow on the lit top of its plinth: as wide as its foot and a little more, soft. */
 .musee-shadow {
   position: absolute;
-  left: calc((1 - var(--foot, 0.5) * 1.3) * 50%);
-  right: calc((1 - var(--foot, 0.5) * 1.3) * 50%);
-  bottom: -1.2%;
-  height: 3.2%;
+  left: calc((1 - var(--foot, 0.5) * 1.18) * 50%);
+  right: calc((1 - var(--foot, 0.5) * 1.18) * 50%);
+  bottom: -1%;
+  height: 2.6%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.3) 60%, transparent);
-}
-/* (11/12/2026, Yoni: « les lumières de quand ils étaient petits, ici c'est caché ; un plus gros spot, sur chaque pièce ») Each bust
-   lower on its column (MuseumHero.tsx, SINK): under its foot a thin lit edge, as the top of a plinth in the room. */
-.musee-edge {
-  position: absolute;
-  left: calc((1 - var(--foot, 0.5)) * 50%);
-  right: calc((1 - var(--foot, 0.5)) * 50%);
-  bottom: -0.35%;
-  height: max(1px, 0.7%);
-  background: linear-gradient(to right, rgb(196 162 140 / 0) 0%, rgb(206 176 156 / 0.78) 12%, rgb(214 186 166 / 0.85) 50%, rgb(206 176 156 / 0.78) 88%, rgb(196 162 140 / 0) 100%);
-  pointer-events: none;
-}
-/* The spot of each bust (MuseumHero.tsx, beamOf): from its lamp (lit a little larger) a cone of warm light down onto the bust and
-   its piece, drawn in the bust over its image (the light on the velvet and the jewel, and on the air around), soft on its edges at
-   any size (a conic mask from the lamp, its half angle --half), brightest near the lamp. */
-.musee-beam {
-  position: absolute;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: linear-gradient(to bottom, rgb(255 218 180 / 0.3) 0%, rgb(255 210 168 / 0.2) 22%, rgb(255 204 160 / 0.14) 50%, rgb(255 198 150 / 0.07) 80%, rgb(255 198 150 / 0) 100%);
-  mask-image: conic-gradient(from calc(180deg - var(--half, 20deg)) at 50% 0%, transparent 0deg, rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 0.5), #000 var(--half, 20deg), rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 1.5), transparent calc(var(--half, 20deg) * 2), transparent 360deg);
-  -webkit-mask-image: conic-gradient(from calc(180deg - var(--half, 20deg)) at 50% 0%, transparent 0deg, rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 0.5), #000 var(--half, 20deg), rgb(0 0 0 / 0.5) calc(var(--half, 20deg) * 1.5), transparent calc(var(--half, 20deg) * 2), transparent 360deg);
-}
-.musee-lamp {
-  position: absolute;
-  z-index: 0;
-  aspect-ratio: 3.2;
-  translate: 0 -50%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 236 210 / 0.95) 0%, rgb(255 214 170 / 0.5) 26%, rgb(255 196 146 / 0.15) 60%, rgb(255 196 146 / 0) 100%);
-}
-.musee-lamp[data-depth="1"] {
-  opacity: 0.85;
-}
-.musee-lamp[data-depth="2"] {
-  opacity: 0.72;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.32) 60%, transparent);
 }
 /* The bubble over a bust: the image of its universe and its name. */
 .musee-bubble {
@@ -3696,39 +3712,13 @@ html[lang="ar"] [data-piece] [data-u-title] {
     animation: none;
   }
 }
-/* (08/12/2026, Malik: the three lines at the foot of the opening lost in the lit floor) The room a little darker, much darker under
-   the plinths, softly down to black where the words are: in the room itself (shares of its height), over the room and under every
-   bust, so no jewel loses its light. A: from the foot of the plinths of the front; B: under the trunk on the floor (its light kept).
-   (09/12/2026, Malik: « l'image n'a pas été assombrie ») The room itself about 30 % darker (scripts/musee-compose.py, its lights
-   kept), and here the bottom third, where the words stand, going down to black sooner: dark from the top of the title. */
-.musee-dim {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgb(10 10 10 / 0.08) 0%,
-    rgb(10 10 10 / 0.1) 50%,
-    rgb(10 10 10 / 0.38) 55.5%,
-    rgb(10 10 10 / 0.74) 60%,
-    rgb(10 10 10 / 0.9) 65%,
-    rgb(10 10 10 / 0.97) 73%,
-    rgb(10 10 10 / 0.98) 100%
-  );
+@media (max-width: 639px) {
+  .musee-bubble {
+    width: 13rem;
+  }
 }
-[data-musee-version="b"] .musee-dim {
-  background: linear-gradient(
-    to bottom,
-    rgb(10 10 10 / 0.08) 0%,
-    rgb(10 10 10 / 0.1) 61%,
-    rgb(10 10 10 / 0.62) 64.5%,
-    rgb(10 10 10 / 0.88) 68.5%,
-    rgb(10 10 10 / 0.97) 75%,
-    rgb(10 10 10 / 0.98) 100%
-  );
-}
-/* The words on the floor: sized on the height of the opening (its frame is a container), never wider than a narrow screen allows. */
+/* The words on the floor: sized on the height of the opening (its frame is a container), never wider than a narrow screen allows;
+   a soft darkness under them, on the dark floor of the room. */
 .musee-caption {
   background: radial-gradient(ellipse 50% 90% at 50% 100%, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.35) 55%, transparent 100%);
 }
@@ -3760,36 +3750,6 @@ html[lang="ar"] [data-piece] [data-u-title] {
 @media (max-width: 639px) {
   .musee-caption {
     background: radial-gradient(ellipse 90% 90% at 50% 100%, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.35) 60%, transparent 100%);
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  /* Upright: the room as high as the screen, a light swipe to the busts at the sides. */
-  .musee-scroll {
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .musee-scroll::-webkit-scrollbar {
-    display: none;
-  }
-  .musee-stage {
-    position: relative;
-    left: auto;
-    top: auto;
-    translate: none;
-    width: auto;
-    /* (2/12/2026) Never so high that the middle of the room and the two busts behind it leave a narrow screen: the stage at most
-       --su widths of the screen high (10/12/2026: set by MuseumHero.tsx so the screen shows exactly the middle of the room and the
-       two busts behind it, whole, as large as they can be), centred in the height; the room above and below it still fills the
-       screen (only its sides are clipped: the swipe ends where the busts end). */
-    height: min(100%, calc(var(--su, 1.36) * 100cqw));
-    top: calc((100cqh - min(100cqh, calc(var(--su, 1.36) * 100cqw))) / 2);
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-  .musee-bubble {
-    width: 13rem;
   }
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { useSearchParams } from "react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { isMuseeVersion, MUSEE, MUSEE_CENTRE, MUSEE_VERSION_DEFAULT, type MuseeBust, type MuseePlinth, type MuseeScene, type MuseeVersion } from "@/data/musee";
+import { isMuseeVersion, MUSEE, MUSEE_CENTRE, MUSEE_VERSION_DEFAULT, SALLE, SALLE_PHONE, SALLE_TABLET, type MuseeBust, type MuseeVersion, type SalleFormat, type SallePlinth, type SalleRoom } from "@/data/musee";
 import { BACKDROPS, resolveTheme } from "@/data/themes";
 import type { Piece } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
@@ -10,138 +10,82 @@ import { OPENING_BUTTON, OPENING_LINE, OPENING_TITLE, type HomeLang } from "@/da
 import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
 
 /*
- * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik; his notes of 29/11/2026): a black room with thin
- * black plinths going back into the depth in a V, a spot over each; on them, black busts wearing his pieces (07/12/2026: remade
- * by AI from the real photos of Yoni, validated by Malik; whole, their foot on the top of their plinth, lit from above, a soft
- * contact shadow; src/data/musee.ts, scripts/musee-busts.py).
- * Two versions, chosen in the admin (« Textes de l'accueil »), /?musee=a and /?musee=b to compare without changing the choice:
- *   A  no trunk: the Safi Link on its bust on the central plinth, in front, lit, the six busts of the admin around it;
- *   B  the room all black, the real Sirius trunk (the photo of Anthony, cut out) on the floor in the middle, at the size of a real
- *      case in the room (2/12/2026), under its spot, its contact shadow and a discreet reflection, the six busts around it.
- * The server writes the version in the page (server/pages.ts: data-musee-version, its room): it never changes under the eyes.
+ * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik). (13/12/2026, the new direction of Yoni) His room:
+ * a faceted wall in rose gold, seven square plinths each under its lamp (the one of the middle under the light of the ceiling), a
+ * ring of light on the floor at the foot of each; 16:9 on a computer, 4:3 on a tablet, 9:16 on a phone (three plinths: The Safi Link
+ * in the middle, the first piece of the admin on the left, the last on the right; scripts/salle-media.mjs). On the plinths, our black
+ * busts wearing his pieces (07/12/2026: remade by AI from the real photos of Yoni, validated by Malik), left to right as Malik
+ * gave them: Genki Dama, the cross of Malik Tillman, Baguette Cuban, The Safi Link in the middle, the pendant of Loïs Openda, the AS
+ * of Angelo Stiller, The Butterfly Effect (the admin, « Textes de l'accueil », changes them).
+ * Each bust stands on the top of its plinth as measured on the image (scripts/salle-measure.py): its foot centred on the top, as wide
+ * as the top or a little less, a soft contact shadow under it; never in front of its lamp (its top just under the lamp); The Safi Link
+ * of the middle the largest (on a computer under the light of the ceiling only, so it rises higher). The lamps, the beams and the
+ * light on the floor are those of the image: nothing is drawn over it (the lamps and the beams of 12/12 are gone). Nothing follows
+ * the mouse.
+ * The room keeps its proportions on every screen: as large as covers the screen, never so large that a bust or a plinth leaves it at
+ * the sides, nor that the words at its foot cover a plinth (the room of the words, --cap, measured); beyond the image, its edges fade
+ * into the black of the page. The words stay at the bottom in the middle, on the dark floor; the menu over the dark band of the top.
  * Each bust is a link to its piece: on a computer a small bubble over it on hover (the image of its universe, its name), a click
- * enters its world; on a phone a first touch opens the bubble, a second the piece. (08/12/2026, Malik) Nothing follows the mouse
- * any more: the busts slid on their plinths with it; each stays exactly on its plinth, the room still. (08/12/2026, Malik: the
- * busts too big, the Safi Link twice as wide as its plinth) Each bust takes its size from its own plinth, as seen in the room.
- * (10/12/2026, Yoni, two video calls: « tout plus grand, plus près, qu'on voie le détail des pièces; la base du buste a la largeur du
- * haut de la colonne ») The foot of each bust exactly as wide as the top of its plinth (the bust continues its column), the Safi Link
- * in the middle the largest of all, and the whole room closer: the stage is now only what must be seen (every bust whole, the floor
- * under them for the words), so the plinths are larger on every screen.
- * Computers: the stage contained in the screen under the menu, the rest of the room around it. Phones: the room as high as the
- * screen allows, the middle of the room in the middle (the Safi Link or the trunk, the two busts behind it whole), the others a
- * light swipe away.
+ * enters its world; on a phone a first touch opens the bubble, a second the piece. The three sizes are in the page, each shown only on
+ * its screens (the decor one <picture>: the browser takes only the image of its size; the busts of the other sizes never load).
  */
 
-/** The part of the room that is always seen (shares of the decor): every bust whole, the trunk, the floor for the signature. */
-type Stage = { x: number; y: number; w: number; h: number };
+/** Under its lamp: the top of a bust this far under the bottom of the lamp (share of the height of the room). */
+const UNDER_LAMP = 0.012;
+/** The bust of the middle on a computer or a tablet: its top this far under the light of the ceiling. */
+const UNDER_CEILING = 0.035;
+/** The foot of a bust at most this share of the top of its plinth (never wider than it, never in the void). */
+const FOOT_FILL = 0.94;
 /**
- * (10/12/2026, Yoni) The Safi Link, the signature of the house in the middle, in front: the largest of all, at least CENTRE_K times
- * as wide and as high as any other bust in the room (its plinth is seen a little narrower than the front ones: with its foot only
- * as wide as its top, the Dragon Ball in front would be larger, and the Butterfly already looked larger).
+ * On a phone, the two busts at the sides a little narrower (their plinths are near the edges of the image, which is as wide as the
+ * screen): their shoulders keep some air from the edges of the screen.
  */
-const CENTRE_K = 1.12;
-/**
- * How far down the room the stage goes (shares of its height): the floor under the busts where the three lines stand (A: under the
- * plinths of the front; B: under the trunk on the floor too, never over it). Around the busts, a thin margin.
- */
-const FLOOR = { a: 0.7, b: 0.745 } as const;
-const MARGIN_X = 0.008;
-const MARGIN_Y = 0.012;
-/**
- * (11/12/2026, Yoni, on a large PC screen: « le buste du milieu un peu trop vers le haut, qu'il descende pour être plus centré, et tu
- * fais le reste par rapport à la pièce centrale ») Each bust lower on its column by the same share of the column (the columns of the
- * room are of one height: the same drop seen at its depth), the Safi Link of the middle first; the room and the stage stay as they
- * were (layoutOf: the stage computed on the old places), so nothing grows nor leaves the screen, only the busts come down.
- */
-const SINK = 0.28;
-/**
- * Measured in the room (decor A and B alike, shares of its height; scripts/musee-compose.py): the floor at the foot of the columns
- * of each depth (its ring of light) and the lamp hanging over each plinth (the plinth of the middle: the lamp of the ceiling, high
- * over the stage, seen only on a phone).
- * (11/12/2026, Yoni: « les lumières, c'est encore les lumières de quand ils étaient petits, ici c'est caché ; agrandir le spot, un plus
- * gros spot, et le mettre sur chaque pièce ») The lamps were hidden behind the busts grown on 10/12: lowered, every lamp is seen again
- * over its bust, and each bust has its own spot, larger, from its lamp down onto its piece (`.musee-beam`).
- */
-const ROOM: Record<number, { floor: number; lamp: number | null }> = {
-  [-1]: { floor: 0.678, lamp: 0.0821 },
-  0: { floor: 0.5846, lamp: 0.2045 },
-  1: { floor: 0.5432, lamp: 0.2568 },
-  2: { floor: 0.5165, lamp: 0.288 },
-};
-/** How far down a bust goes on its column (shares of the height of the room). */
-const sinkOf = (plinth: MuseePlinth) => SINK * Math.max(0, (ROOM[plinth.depth]?.floor ?? plinth.y) - plinth.y);
+const FOOT_FILL_PHONE_SIDE = 0.8;
+/** Around the busts and the plinths at the sides of the room, a thin margin always seen (share of its width). */
+const MARGIN_X = 0.012;
+/** The top of the room kept in view (share of its height): its dark band under the menu, the light of the ceiling whole. */
+const TOP: Record<SalleFormat, number> = { wide: 0.08, tablet: 0.1, phone: 0.1 };
+/** The floor under the rings of light at the foot of the plinths (share of its height): the words start under it. */
+const FLOOR: Record<SalleFormat, number> = { wide: 0.8, tablet: 0.75, phone: 0.78 };
+const FORMATS: SalleFormat[] = ["wide", "tablet", "phone"];
+
+type Placed = { plinth: SallePlinth; piece: Piece; bust: MuseeBust; w: number };
 
 /**
- * (11/12/2026, Yoni) The spot of a bust: a cone of warm light from its lamp down to its foot, as wide there as the bust and a little more, drawn in the bust (shares of its own box: the light
- * falls on the bust and its piece, and on the air around it); soft on its edges at any size (a conic mask from the lamp, never a
- * lighter rectangle, 07/12/2026).
+ * The busts on the plinths of a size of the room: each as wide as the top of its plinth allows (its foot FOOT_FILL of it) and as
+ * high as its lamp allows (its top UNDER_LAMP under it; the one of the middle under the light of the ceiling), the smaller of the two.
+ * w: the width of the bust, share of the width of the room.
  */
-function beamOf(plinth: MuseePlinth, w: number, ratio: number, scene: { width: number; height: number }, stage: Stage): CSSProperties {
-  const aspect = scene.width / scene.height;
-  const foot = plinth.y + sinkOf(plinth);
-  const bh = w * ratio * aspect;
-  const apex = ROOM[plinth.depth]?.lamp ?? stage.y;
-  const h = foot - apex;
-  const bw = w * (plinth.depth === -1 ? 1.5 : 1.3);
-  // The half angle of the cone as drawn (the room is `aspect` wide for one high).
-  const half = (Math.atan((bw * aspect) / 2 / h) * 180) / Math.PI;
-  return {
-    left: ((w - bw) / 2 / w) * 100 + "%",
-    top: ((apex - (foot - bh)) / bh) * 100 + "%",
-    width: (bw / w) * 100 + "%",
-    height: (h / bh) * 100 + "%",
-    "--half": half.toFixed(2) + "deg",
-  } as CSSProperties;
-}
-/** Upright, the screen shows the middle of the room: the bust (or the trunk) of the middle and the two busts behind it, whole. */
-const PHONE_MARGIN = 0.006;
-/** A phone takes the room at most this wide (09/12/2026: 2.7 real pixels for one of the screen, sharp; never a file of 30 Mo). */
-const PHONE_MAX = 5000;
-
-type Placed = { plinth: MuseePlinth; piece: Piece; bust: MuseeBust; w: number };
-
-/**
- * The busts in the room and the stage around them (10/12/2026): each bust as wide as the seat of its plinth divided by the share of
- * its foot (its foot exactly the top of its plinth), the one of the middle the largest; the stage just around them, down to the
- * floor of the words; `view`: the share of the width of the room a screen held upright shows (the middle and the busts behind it).
- */
-function layoutOf(scene: MuseeScene, stands: { plinth: MuseePlinth; piece: Piece | undefined }[], version: MuseeVersion): { placed: Placed[]; stage: Stage; view: number } {
-  const aspect = scene.width / scene.height;
-  const seat = (p: MuseePlinth) => (version === "b" ? p.seatB : undefined) ?? p.seat;
-  const placed: Placed[] = stands.flatMap(({ plinth, piece }) => {
-    const bust = piece ? scene.busts[piece.slug] : undefined;
-    return piece && bust ? [{ plinth, piece, bust, w: seat(plinth) / bust.footW }] : [];
+function placeIn(room: SalleRoom, pieces: (Piece | undefined)[], phone = false): Placed[] {
+  const aspect = room.width / room.height;
+  return room.plinths.flatMap((plinth, i) => {
+    const piece = pieces[i];
+    const bust = piece ? MUSEE?.busts[piece.slug] : undefined;
+    if (!piece || !bust) return [];
+    const limit = plinth.lamp != null ? plinth.lamp + UNDER_LAMP : room.ceiling != null ? room.ceiling + UNDER_CEILING : 0.05;
+    const byFoot = ((phone && plinth.depth !== -1 ? FOOT_FILL_PHONE_SIDE : FOOT_FILL) * plinth.w) / bust.footW;
+    const byHeight = (plinth.y - limit) / (aspect * bust.ratio);
+    return [{ plinth, piece, bust, w: Math.min(byFoot, byHeight) }];
   });
-  const around = placed.filter((p) => p.plinth.depth !== -1);
-  const maxW = Math.max(0, ...around.map((p) => p.w));
-  const maxH = Math.max(0, ...around.map((p) => p.w * p.bust.ratio));
-  for (const p of placed) if (p.plinth.depth === -1) p.w = Math.max(p.w, CENTRE_K * maxW, (CENTRE_K * maxH) / p.bust.ratio);
-  // (Without a bust on a plinth, its seat as a bust of an ordinary foot: the stage never jumps when the busts arrive.)
-  const all = [...scene.plinths, ...(version === "a" ? [scene.centre] : [])];
-  const half = Math.max(...placed.map((p) => Math.abs(p.plinth.x - 0.5) + p.w / 2), ...all.map((p) => Math.abs(p.x - 0.5) + seat(p))) + MARGIN_X;
-  const top = Math.min(...placed.map((p) => p.plinth.y - p.w * p.bust.ratio * aspect), ...all.map((p) => p.y - 2.8 * seat(p) * aspect)) - MARGIN_Y;
-  const stage = { x: 0.5 - half, y: top, w: 2 * half, h: FLOOR[version] - top };
-  // The middle: the bust of the middle (A) or the trunk (B), and the two busts behind it (the plinths at the back).
-  const middle = placed.filter((p) => p.plinth.depth === -1 || p.plinth.depth === 2).map((p) => Math.abs(p.plinth.x - 0.5) + p.w / 2);
-  const view = 2 * (Math.max(version === "b" ? scene.trunk.w / 2 : 0, ...middle, 0.08) + PHONE_MARGIN);
-  return { placed, stage, view };
 }
 
 /**
- * How wide the room is drawn, for the browser to take the file its screen needs (09/12/2026, Malik: the room blurred on a Retina
- * screen, its largest file 3 200 px for a room drawn 5 560 real pixels wide): the stage is stage.w of the room, and as high as the
- * opening under the menu or less. Upright: the screen shows `view` of the room (a phone), else as high as the screen less the menu
- * (64 px). A computer: the stage contained under the menu (100 px; more above 1 920 px, so a larger file, never a smaller one), as
- * high as the screen less it when the screen is wide, else as wide as the screen. (In `sizes`, never a rem: it is always 16 px.)
+ * The part of a size of the room always seen (shares of it): from the first bust or plinth on the left to the last on the right,
+ * from the dark band of the top to the floor under the rings. Written as the variables of its size on the frame (src/index.css,
+ * « The opening of the home page »: the room as large as covers the screen within them).
  */
-function roomSizes(scene: { width: number; height: number }, stage: Stage, view: number): string {
-  const perHeight = (scene.width / scene.height / stage.h).toFixed(3);
-  return [
-    "(max-aspect-ratio: 3/4) " + Math.ceil(100 / view) + "vw",
-    "(max-aspect-ratio: 1/1) calc((100vh - 64px) * " + perHeight + ")",
-    "(min-aspect-ratio: 7/5) calc((100vh - 100px) * " + perHeight + ")",
-    Math.ceil(100 / stage.w) + "vw",
-  ].join(", ");
+function stageVars(f: SalleFormat, room: SalleRoom, placed: Placed[]): Record<string, string> {
+  const edges = [...room.plinths.map((p) => [p.x - p.w / 2, p.x + p.w / 2]), ...placed.map((p) => [p.plinth.x - p.w / 2, p.plinth.x + p.w / 2])];
+  const x0 = Math.max(0, Math.min(...edges.map((e) => e[0])) - MARGIN_X);
+  const x1 = Math.min(1, Math.max(...edges.map((e) => e[1])) + MARGIN_X);
+  const n = (v: number) => String(Math.round(v * 10000) / 10000);
+  return {
+    ["--ia-" + f]: n(room.width / room.height),
+    ["--sw-" + f]: n(x1 - x0),
+    ["--sc-" + f]: n((x0 + x1) / 2),
+    ["--sy0-" + f]: n(TOP[f]),
+    ["--sy1-" + f]: n(FLOOR[f]),
+  };
 }
 
 /** The version written by the server in the page (the pre-render: A). */
@@ -152,6 +96,8 @@ function versionInPage(): MuseeVersion | null {
 }
 
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => s.src + " " + s.w + "w").join(", ");
+/** How wide the room is drawn (never more than the screen divided by the part of it always seen), for `sizes`. */
+const VW: Record<SalleFormat, number> = { wide: 114, tablet: 102, phone: 100 };
 
 /**
  * The image of the universe of a piece (its backdrop), small, for its bubble; else its own cover. An image placed freely around a
@@ -175,57 +121,31 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   const setting = useMusee();
   const [params] = useSearchParams();
   const asked = params.get("musee")?.toLowerCase();
-  // The version: asked in the address, else as the server wrote it in the page, else the choice of the admin once known.
+  // The version: asked in the address, else as the server wrote it in the page, else the choice of the admin once known (since
+  // 13/12/2026 both show the room of Yoni).
   const [inPage] = useState<MuseeVersion | null>(versionInPage);
   const version: MuseeVersion = isMuseeVersion(asked) ? asked : (inPage ?? setting.version ?? MUSEE_VERSION_DEFAULT);
   const frameRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
   const [bubble, setBubble] = useState<Bubble | null>(null);
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   const touch = useRef(false);
 
-  // Phones: the trunk in the middle of the screen at first (the room scrolls sideways, left to right whatever the language).
-  // (1/12/2026, Malik: on an iPhone the trunk was cut on the right) The trunk exactly in the middle, every time the room changes size
-  // (the page drawn, the fonts, the screen turned), until the visitor moves it himself.
+  // The room of the words at the foot of the room (--cap): the height of the words as they are drawn (their size follows the
+  // screen, their language), so that they never cover a plinth (src/index.css).
   useLayoutEffect(() => {
-    const s = scrollRef.current;
-    if (!s) return undefined;
-    let moved = false;
-    const centre = () => {
-      // (A computer: never scrolled, the room around the stage is only seen, never reached.)
-      if (!window.matchMedia("(max-aspect-ratio: 1/1)").matches) {
-        s.scrollLeft = 0;
-        return;
-      }
-      if (moved) return;
-      // The middle of the room (the Safi Link, or the trunk) in the middle of the screen (read in the page: the stage follows
-      // the busts shown, 10/12/2026).
-      const world = s.querySelector<HTMLElement>("[data-musee-world]");
-      if (!world) return;
-      const r = world.getBoundingClientRect();
-      const f = s.getBoundingClientRect();
-      s.scrollLeft = Math.max(0, s.scrollLeft + r.left + r.width / 2 - (f.left + s.clientWidth / 2));
+    const frame = frameRef.current;
+    const caption = captionRef.current;
+    if (!frame || !caption) return undefined;
+    const set = () => {
+      const r = caption.getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(caption).paddingTop) || 0;
+      frame.style.setProperty("--cap", Math.ceil(r.height - pad * 0.75) + "px");
     };
-    centre();
-    const ro = new ResizeObserver(centre);
-    ro.observe(s);
-    const stage = stageRef.current;
-    if (stage) ro.observe(stage);
-    const touched = () => {
-      moved = true;
-    };
-    s.addEventListener("pointerdown", touched, { passive: true });
-    s.addEventListener("touchstart", touched, { passive: true });
-    s.addEventListener("wheel", touched, { passive: true });
-    window.addEventListener("load", centre);
-    return () => {
-      ro.disconnect();
-      s.removeEventListener("pointerdown", touched);
-      s.removeEventListener("touchstart", touched);
-      s.removeEventListener("wheel", touched);
-      window.removeEventListener("load", centre);
-    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(caption);
+    return () => ro.disconnect();
   }, []);
 
   // A touch elsewhere closes the bubble (phones).
@@ -239,18 +159,14 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   }, [bubble]);
 
   if (!MUSEE) return null;
-  const scene = MUSEE;
-  const pieces = setting.musee.map((slug) => cat.pieces.find((p) => p.slug === slug && p.published !== false));
-  // Version A: the Safi Link on the central plinth, first of all (Yoni, 29/11/2026: « on le met bien en valeur »).
-  const centre = version === "a" ? cat.pieces.find((p) => p.slug === MUSEE_CENTRE && p.published !== false) : undefined;
-  const stands: { plinth: MuseePlinth; piece: Piece | undefined }[] = [
-    ...scene.plinths.map((plinth, i) => ({ plinth, piece: pieces[i] })),
-    ...(centre ? [{ plinth: scene.centre, piece: centre }] : []),
-  ];
-  const decor = scene.decor[version];
-  const { placed, stage, view } = layoutOf(scene, stands, version);
-  const sizes = roomSizes(scene, stage, view);
-  const phone = (list: { w: number; src: string }[]) => list.filter((f) => f.w <= PHONE_MAX);
+  const chosen = setting.musee.map((slug) => cat.pieces.find((p) => p.slug === slug && p.published !== false));
+  const centre = cat.pieces.find((p) => p.slug === MUSEE_CENTRE && p.published !== false);
+  // Left to right: three of the admin, The Safi Link in the middle, three of the admin; a phone: the first, The Safi Link, the last.
+  const piecesOf = (f: SalleFormat): (Piece | undefined)[] => (f === "phone" ? [chosen[0], centre, chosen[5]] : [...chosen.slice(0, 3), centre, ...chosen.slice(3, 6)]);
+  const placed = Object.fromEntries(FORMATS.map((f) => [f, placeIn(SALLE.museum[f], piecesOf(f), f === "phone")])) as Record<SalleFormat, Placed[]>;
+  const vars = Object.assign({}, ...FORMATS.map((f) => stageVars(f, SALLE.museum[f], placed[f]))) as CSSProperties;
+  const room = SALLE.museum;
+  const sizes = SALLE_PHONE.split(", ").map((q) => q + " " + VW.phone + "vw").join(", ") + ", " + SALLE_TABLET + " " + VW.tablet + "vw, " + VW.wide + "vw";
 
   /**
    * The bubble of a bust: centred over its top when there is room under the menu, else beside its shoulder, towards the middle of
@@ -264,14 +180,14 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     // On a screen wider than 1 920 px the bubble grows with the site (src/index.css): its room and its margins with it.
     const k = window.innerWidth > 1920 ? parseFloat(getComputedStyle(document.documentElement).fontSize) / 15 || 1 : 1;
     const bw = (f.width < 640 ? 208 : 240) * k;
-    const room = r.top - f.top;
+    const top = r.top - f.top;
     const touchOpened = touch.current;
-    if (room > 190 * k) {
-      setBubble({ slug, x: Math.min(f.width - bw / 2 - 8 * k, Math.max(bw / 2 + 8 * k, r.left + r.width / 2 - f.left)), y: room - 12 * k, side: "above", touch: touchOpened });
+    if (top > 190 * k) {
+      setBubble({ slug, x: Math.min(f.width - bw / 2 - 8 * k, Math.max(bw / 2 + 8 * k, r.left + r.width / 2 - f.left)), y: top - 12 * k, side: "above", touch: touchOpened });
       return;
     }
     const toRight = r.left + r.width / 2 - f.left < f.width / 2 ? r.right - f.left + bw + 12 * k < f.width : r.left - f.left - bw - 12 * k < 0;
-    const y = Math.min(f.height - 200 * k, Math.max(8 * k, room + r.height * 0.06));
+    const y = Math.min(f.height - 200 * k, Math.max(8 * k, top + r.height * 0.06));
     setBubble({ slug, x: toRight ? Math.min(f.width - bw - 8 * k, r.right - f.left + 10 * k) : Math.max(bw + 8 * k, r.left - f.left - 10 * k), y, side: toRight ? "right" : "left", touch: touchOpened });
   };
 
@@ -283,65 +199,41 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     }
   };
 
-  // Any bust of the room, the one on the central plinth too.
-  const shown = bubble ? stands.find((x) => x.piece?.slug === bubble.slug)?.piece : undefined;
+  const shown = bubble ? [...chosen, centre].find((p) => p?.slug === bubble.slug) : undefined;
 
   return (
     <section aria-label="Berete Jewellers" data-home-photo data-home-musee data-musee-version={version} className="relative flex h-svh min-h-[26rem] flex-col overflow-hidden bg-ink pt-[calc(4rem+1px)] desk:pt-[calc(6.25rem+1px)]">
-      <div ref={frameRef} data-home-photo-frame className="musee-frame relative min-h-0 flex-1" style={{ "--sr": (stage.w * scene.width) / (stage.h * scene.height), "--su": ((stage.h * scene.height) / scene.width / view).toFixed(4) } as CSSProperties}>
-        <div ref={scrollRef} dir="ltr" data-musee-scroll className="musee-scroll absolute inset-0">
-          <div ref={stageRef} data-musee-stage className="musee-stage">
-            <div
-              data-musee-world
-              className="musee-world"
-              style={{ left: (-stage.x / stage.w) * 100 + "%", top: (-stage.y / stage.h) * 100 + "%", width: 100 / stage.w + "%", height: 100 / stage.h + "%" } as CSSProperties}
-            >
-              <picture>
-                {/* Every width up to the whole room (scripts/scene-media.mjs, DECOR_WIDTHS): the browser takes the one its screen
-                    needs, a phone at most PHONE_MAX wide. */}
-                <source media="(max-width: 767px)" type="image/avif" srcSet={srcset(phone(decor.avif))} sizes={sizes} />
-                <source media="(max-width: 767px)" type="image/webp" srcSet={srcset(phone(decor.webp))} sizes={sizes} />
-                <source type="image/avif" srcSet={srcset(decor.avif)} sizes={sizes} />
-                <img
-                  src={decor.webp.find((f) => f.w === 3200)?.src ?? decor.webp.at(-1)!.src}
-                  srcSet={srcset(decor.webp)}
-                  sizes={sizes}
-                  alt={version === "b" ? t.home.heroAltB : t.home.heroAlt}
-                  width={scene.width}
-                  height={scene.height}
-                  fetchPriority="high"
-                  decoding="async"
-                  data-home-photo-img
-                  data-musee-decor
-                  className="musee-decor"
-                />
-              </picture>
-              {/* (08/12/2026, Malik: the three lines at the foot of the opening lost in the lit floor) The room darker, most of all
-                  under the plinths where the words are, softly down to black; drawn over the room only, under every bust (their
-                  jewels keep all their light). B keeps its trunk on the floor in its light: its darkening starts under it. */}
-              <span aria-hidden="true" data-musee-dim className="musee-dim" />
-              {/* (11/12/2026, Yoni) The lamp of each bust lit a little larger (its light falls on the bust: `.musee-beam`, in it). */}
-              {placed.map(({ plinth, w }) => {
-                const lamp = ROOM[plinth.depth]?.lamp;
-                return lamp == null ? null : (
-                  <span
-                    key={"lamp-" + plinth.x + "-" + plinth.depth}
-                    aria-hidden="true"
-                    data-musee-lamp
-                    data-depth={plinth.depth}
-                    className="musee-lamp"
-                    style={{ left: (plinth.x - w * 0.22) * 100 + "%", top: lamp * 100 + "%", width: w * 44 + "%" } as CSSProperties}
-                  />
-                );
-              })}
-              {placed.map(({ plinth, piece, bust, w }) => {
-                // (10/12/2026, Yoni) Its foot exactly the top of its own plinth as seen in the room of this version (layoutOf), on it:
-                // the farther the plinth, the smaller its bust; the Safi Link of the middle the largest. (11/12/2026, Yoni) Lower on its
-                // column by the same share of it (SINK): its foot still as wide as the column, a lit edge under it as on the top of a
-                // plinth (`.musee-edge`).
+      <div ref={frameRef} data-home-photo-frame className="musee-frame relative min-h-0 flex-1" style={vars}>
+        <div data-musee-world className="musee-world">
+          <picture>
+            {/* The room of the size of the screen (scripts/salle-media.mjs): every width up to its whole image, the browser takes the
+                one its screen needs. */}
+            <source media={SALLE_PHONE} type="image/avif" srcSet={srcset(room.phone.avif)} sizes={sizes} />
+            <source media={SALLE_PHONE} type="image/webp" srcSet={srcset(room.phone.webp)} sizes={sizes} />
+            <source media={SALLE_TABLET} type="image/avif" srcSet={srcset(room.tablet.avif)} sizes={sizes} />
+            <source media={SALLE_TABLET} type="image/webp" srcSet={srcset(room.tablet.webp)} sizes={sizes} />
+            <source type="image/avif" srcSet={srcset(room.wide.avif)} sizes={sizes} />
+            <img
+              src={(room.wide.webp.find((f) => f.w === 2560) ?? room.wide.webp.at(-1)!).src}
+              srcSet={srcset(room.wide.webp)}
+              sizes={sizes}
+              alt={t.home.heroAlt}
+              width={room.wide.width}
+              height={room.wide.height}
+              fetchPriority="high"
+              decoding="async"
+              data-home-photo-img
+              data-musee-decor
+              className="musee-decor"
+            />
+          </picture>
+          {FORMATS.map((f) => (
+            <div key={f} data-musee-group={f} className="musee-group">
+              {placed[f].map(({ plinth, piece, bust, w }) => {
+                const key = f + ":" + piece.slug;
                 const style = {
                   left: (plinth.x - w / 2) * 100 + "%",
-                  bottom: (1 - plinth.y - sinkOf(plinth)) * 100 + "%",
+                  bottom: (1 - plinth.y) * 100 + "%",
                   width: w * 100 + "%",
                   aspectRatio: 1 / bust.ratio,
                   "--foot": bust.footW,
@@ -349,12 +241,12 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                 } as CSSProperties;
                 return (
                   <Link
-                    key={plinth.depth === -1 ? "centre" : plinth.x}
+                    key={key}
                     to={"/pieces/" + piece.slug}
                     data-musee-bust={piece.slug}
                     data-musee-centre={plinth.depth === -1 ? "" : undefined}
                     data-depth={plinth.depth}
-                    data-loaded={loaded[piece.slug] ? "" : undefined}
+                    data-loaded={loaded[key] ? "" : undefined}
                     aria-label={piece.title + " · " + t.common.enterWorld}
                     className="musee-bust"
                     style={style}
@@ -373,29 +265,28 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                     onClick={onClick(piece.slug)}
                   >
                     <span aria-hidden="true" className="musee-shadow" />
+                    {/* Lazy: the busts of the sizes not shown (display: none) are never loaded. */}
                     <img
                       src={bust.src}
                       srcSet={srcset(bust.webp)}
-                      sizes={"(max-aspect-ratio: 1/1) " + Math.round((w / view) * 100) + "vw, " + Math.round((w / stage.w) * 100) + "vw"}
+                      sizes={Math.max(4, Math.round(w * VW[f])) + "vw"}
                       alt=""
                       width={1280}
                       height={Math.round(1280 * bust.ratio)}
+                      loading="lazy"
                       decoding="async"
-                      fetchPriority="low"
                       draggable={false}
-                      onLoad={() => setLoaded((l) => (l[piece.slug] ? l : { ...l, [piece.slug]: true }))}
+                      onLoad={() => setLoaded((l) => (l[key] ? l : { ...l, [key]: true }))}
                       ref={(img) => {
-                        if (img?.complete && img.naturalWidth > 0 && !loaded[piece.slug]) setLoaded((l) => ({ ...l, [piece.slug]: true }));
+                        if (img?.complete && img.naturalWidth > 0 && !loaded[key]) setLoaded((l) => ({ ...l, [key]: true }));
                       }}
                       className="musee-bust-img"
                     />
-                    <span aria-hidden="true" data-musee-spot className="musee-beam" style={beamOf(plinth, w, bust.ratio, scene, stage)} />
-                    <span aria-hidden="true" className="musee-edge" />
                   </Link>
                 );
               })}
             </div>
-          </div>
+          ))}
         </div>
         {shown ? (
           <Link
@@ -416,11 +307,9 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
           </Link>
         ) : null}
         {/* On the floor of the room, under the busts (Yoni, « Y copie 2 »: his title, his short sentence, EXPLORE THE CREATIONS; the
-            three written in the admin, « Textes de l'accueil », else his words). (08/12/2026, Malik: « trop discrètes ») Read at once:
-            the title larger and a notch heavier, the sentence larger in off-white; their size follows the height of the opening (never
-            over a bust, nor over the trunk of B). (10/12/2026, Yoni) The button filled in rose gold and larger than any other of the
-            site, impossible to miss (src/styles/home-1112.css). */}
-        <div data-opening-ctas className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
+            three written in the admin, « Textes de l'accueil », else his words); their size follows the height of the opening, the
+            button filled in rose gold (src/styles/home-1112.css). (13/12/2026) The room never lets them cover a plinth (--cap). */}
+        <div ref={captionRef} data-opening-ctas className="musee-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-5 pt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center">
           <p data-home-tagline className="musee-tagline font-display font-normal uppercase text-balance text-white sm:whitespace-nowrap">
             {homeText(texts, "opening-title", locale, OPENING_TITLE[locale as HomeLang] ?? OPENING_TITLE.en)}
           </p>

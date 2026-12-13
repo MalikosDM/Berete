@@ -292,6 +292,7 @@ test("5. Signature Trunks: the Signature Trunk opens again; the octagon of Noah 
 });
 
 test("6. the home page: the Safi Link lower, every lamp seen over its bust, a spot on each bust", async ({ page }, info) => {
+  test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
   test.setTimeout(180_000);
   const sizes: ([number, number] | null)[] = phone(info.project.name) ? [null] : safari(info.project.name) ? [[1280, 800], [1440, 900]] : [[1440, 900], [1920, 1080], [2560, 1440], [810, 1080]];
   await open(page, "/");

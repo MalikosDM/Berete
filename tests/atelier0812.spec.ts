@@ -73,6 +73,7 @@ async function caption(page: Page) {
 }
 
 test("1. home page: the words at the foot of the museum, bigger, a real button, never over a bust (A and B, every size)", async ({ page }, info) => {
+  test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
   const sizes = phone(info.project.name) ? [null] : [...COMPUTERS, IPAD];
   for (const size of sizes) {
     if (size) await page.setViewportSize(size);

@@ -152,6 +152,7 @@ async function sides(page: Page, version: string, size: string) {
 
 for (const version of ["a", "b"] as const) {
   test(`version ${version.toUpperCase()}: each bust at the size of its own plinth, standing on it (computers, iPad, iPhone)`, async ({ page }, info) => {
+    test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
     test.setTimeout(240_000);
     const sizes = phone(info.project.name) ? [{ name: "iphone", width: 0, height: 0 }] : SIZES;
     for (const size of sizes) {

@@ -1,0 +1,177 @@
+/*
+ * The Safi Link on the home page in the room of Yoni (13/12/2026, src/components/SafiSalon.tsx). The section is one screen high under
+ * the menu. Its room (`.safi-world`, the bust placed on it in shares of it, --ia its proportions) covers the section, its podium in the
+ * middle; never more than 1.1 times as high as the section (a very wide screen: the room in the middle, its sides fading into the
+ * black of the page, no band). The words on the left on a softly darkened part of the room, never over the bust. Upright (a phone, an
+ * iPad held upright): the words under the podium (--cap their height), the room as large as covers the section above them, never so
+ * large that the podium leaves it at the sides.
+ */
+.safi-salon {
+  position: relative;
+  background: #0a0a0a;
+}
+.safi-frame {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  height: calc(100svh - 4rem - 1px);
+  min-height: 30rem;
+  --cap: 12rem;
+  --pad: 1.25rem;
+  --ia: var(--ia-wide);
+  --px: var(--px-wide);
+  --py: var(--py-wide);
+  --bw: var(--bw-wide);
+  --k: var(--k-wide);
+  --sw: var(--sw-wide);
+  --sy0: var(--sy0-wide);
+  --sy1: var(--sy1-wide);
+  /* The size of the room: it covers the section, at most 1.1 times its height. */
+  --w: min(max(100cqw, 100cqh * var(--ia)), 100cqh * var(--ia) * 1.1);
+}
+@media (min-width: 640px) {
+  .safi-frame {
+    --pad: 2rem;
+  }
+}
+@media (min-width: 64rem), (min-width: 56.25rem) and (hover: hover) and (pointer: fine) {
+  .safi-frame {
+    height: calc(100svh - 6.25rem - 1px);
+  }
+}
+@media (min-width: 1024px) {
+  .safi-frame {
+    --pad: 3rem;
+  }
+}
+@media (max-aspect-ratio: 29/20) {
+  .safi-frame {
+    --ia: var(--ia-tablet);
+    --px: var(--px-tablet);
+    --py: var(--py-tablet);
+    --bw: var(--bw-tablet);
+    --k: var(--k-tablet);
+    --sw: var(--sw-tablet);
+    --sy0: var(--sy0-tablet);
+    --sy1: var(--sy1-tablet);
+  }
+}
+@media (max-aspect-ratio: 7/10), (max-width: 639px) and (orientation: portrait) {
+  .safi-frame {
+    --ia: var(--ia-phone);
+    --px: var(--px-phone);
+    --py: var(--py-phone);
+    --bw: var(--bw-phone);
+    --k: var(--k-phone);
+    --sw: var(--sw-phone);
+    --sy0: var(--sy0-phone);
+    --sy1: var(--sy1-phone);
+  }
+}
+.safi-world {
+  --h: calc(var(--w) / var(--ia));
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: calc(50cqw - var(--w) * var(--px));
+  top: calc((100cqh - var(--h)) / 2);
+}
+.safi-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+/* The bust: its foot on the top of the podium, in its middle. */
+.safi-bust {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  left: calc((var(--px) - var(--bw) / 2) * 100%);
+  bottom: calc((1 - var(--py)) * 100%);
+  width: calc(var(--bw) * 100%);
+  height: calc(var(--k) * 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+.safi-bust-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.safi-shadow {
+  position: absolute;
+  left: calc((1 - var(--foot, 0.5) * 1.18) * 50%);
+  right: calc((1 - var(--foot, 0.5) * 1.18) * 50%);
+  bottom: -1.2%;
+  height: 3%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.35) 60%, transparent);
+}
+/* The words on the left, on a softly darkened part of the room (Obsidian of the palette of Yoni), never over the bust. */
+.safi-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(11 9 9 / 0.78) 0%, rgb(11 9 9 / 0.55) 22%, rgb(11 9 9 / 0.2) 36%, rgb(11 9 9 / 0) 46%);
+}
+[dir="rtl"] .safi-shade {
+  background: linear-gradient(270deg, rgb(11 9 9 / 0.78) 0%, rgb(11 9 9 / 0.55) 22%, rgb(11 9 9 / 0.2) 36%, rgb(11 9 9 / 0) 46%);
+}
+.safi-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.safi-words {
+  --wl: max(var(--pad), (100cqw - var(--container-frame)) / 2 + var(--pad));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(30rem, calc(50cqw - var(--bw) * var(--w) / 2 - var(--wl) - 2rem));
+  text-align: start;
+  pointer-events: auto;
+}
+.safi-words .piece-lead {
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.6);
+}
+/* Upright: the bust above, its words under the podium, on the floor of the room darkened. */
+@media (max-aspect-ratio: 1/1) {
+  .safi-frame {
+    --w: min(max(100cqw, 100cqh * var(--ia)), 100cqw / var(--sw), (100cqh - var(--cap)) * var(--ia) / (var(--sy1) - var(--sy0)));
+  }
+  .safi-world {
+    top: min(calc(100cqh - var(--cap) - var(--sy1) * var(--h)), max(calc(-1 * var(--sy0) * var(--h)), calc(100cqh - var(--h))));
+  }
+  .safi-shade,
+  [dir="rtl"] .safi-shade {
+    background: linear-gradient(to top, rgb(11 9 9 / 0.82) 0%, rgb(11 9 9 / 0.6) var(--cap), rgb(11 9 9 / 0) calc(var(--cap) + 12%));
+  }
+  .safi-layer {
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .safi-words {
+    width: 100%;
+    align-items: center;
+    padding: 1.25rem 0 2.25rem;
+    text-align: center;
+  }
+}
+/* A phone: the bar of its two buttons is fixed at the foot of the screen (src/components/Layout.tsx, under 768 px): the words above it. */
+@media (max-aspect-ratio: 1/1) and (max-width: 767px) {
+  .safi-words {
+    padding-bottom: calc(1.5rem + 64px + max(0.75rem, env(safe-area-inset-bottom)));
+  }
+}

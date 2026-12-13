@@ -1,0 +1,528 @@
+{
+  "museum": {
+    "wide": {
+      "width": 5504,
+      "height": 3072,
+      "ceiling": 0.132,
+      "centre": 3,
+      "plinths": [
+        {
+          "x": 0.13161,
+          "y": 0.60911,
+          "w": 0.06773,
+          "top": 0.60482,
+          "front": 0.61198,
+          "lamp": 0.28385,
+          "depth": 0
+        },
+        {
+          "x": 0.25227,
+          "y": 0.60892,
+          "w": 0.04895,
+          "top": 0.60579,
+          "front": 0.611,
+          "lamp": 0.35742,
+          "depth": 1
+        },
+        {
+          "x": 0.34847,
+          "y": 0.61172,
+          "w": 0.04164,
+          "top": 0.60938,
+          "front": 0.61328,
+          "lamp": 0.41243,
+          "depth": 2
+        },
+        {
+          "x": 0.50158,
+          "y": 0.62188,
+          "w": 0.10592,
+          "top": 0.61621,
+          "front": 0.62565,
+          "lamp": null,
+          "depth": -1
+        },
+        {
+          "x": 0.65501,
+          "y": 0.61172,
+          "w": 0.04092,
+          "top": 0.60938,
+          "front": 0.61328,
+          "lamp": 0.41439,
+          "depth": 2
+        },
+        {
+          "x": 0.75214,
+          "y": 0.60905,
+          "w": 0.04985,
+          "top": 0.60612,
+          "front": 0.611,
+          "lamp": 0.35612,
+          "depth": 1
+        },
+        {
+          "x": 0.87195,
+          "y": 0.6097,
+          "w": 0.06577,
+          "top": 0.60579,
+          "front": 0.6123,
+          "lamp": 0.28385,
+          "depth": 0
+        }
+      ],
+      "avif": [
+        {
+          "w": 1280,
+          "src": "/media/pages/salle/musee-wide-1280.46eddbf2a8.avif"
+        },
+        {
+          "w": 1920,
+          "src": "/media/pages/salle/musee-wide-1920.46eddbf2a8.avif"
+        },
+        {
+          "w": 2560,
+          "src": "/media/pages/salle/musee-wide-2560.46eddbf2a8.avif"
+        },
+        {
+          "w": 3200,
+          "src": "/media/pages/salle/musee-wide-3200.46eddbf2a8.avif"
+        },
+        {
+          "w": 3840,
+          "src": "/media/pages/salle/musee-wide-3840.46eddbf2a8.avif"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/salle/musee-wide-4800.46eddbf2a8.avif"
+        },
+        {
+          "w": 5504,
+          "src": "/media/pages/salle/musee-wide-5504.46eddbf2a8.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 1280,
+          "src": "/media/pages/salle/musee-wide-1280.46eddbf2a8.webp"
+        },
+        {
+          "w": 1920,
+          "src": "/media/pages/salle/musee-wide-1920.46eddbf2a8.webp"
+        },
+        {
+          "w": 2560,
+          "src": "/media/pages/salle/musee-wide-2560.46eddbf2a8.webp"
+        },
+        {
+          "w": 3200,
+          "src": "/media/pages/salle/musee-wide-3200.46eddbf2a8.webp"
+        },
+        {
+          "w": 3840,
+          "src": "/media/pages/salle/musee-wide-3840.46eddbf2a8.webp"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/salle/musee-wide-4800.46eddbf2a8.webp"
+        },
+        {
+          "w": 5504,
+          "src": "/media/pages/salle/musee-wide-5504.46eddbf2a8.webp"
+        }
+      ]
+    },
+    "tablet": {
+      "width": 4800,
+      "height": 3584,
+      "ceiling": 0.18,
+      "centre": 3,
+      "plinths": [
+        {
+          "x": 0.0839,
+          "y": 0.58365,
+          "w": 0.07554,
+          "top": 0.5798,
+          "front": 0.58622,
+          "lamp": 0.30859,
+          "depth": 0
+        },
+        {
+          "x": 0.21994,
+          "y": 0.58348,
+          "w": 0.05587,
+          "top": 0.58064,
+          "front": 0.58538,
+          "lamp": 0.36998,
+          "depth": 1
+        },
+        {
+          "x": 0.32931,
+          "y": 0.58571,
+          "w": 0.04771,
+          "top": 0.58371,
+          "front": 0.58705,
+          "lamp": 0.41741,
+          "depth": 2
+        },
+        {
+          "x": 0.50208,
+          "y": 0.59442,
+          "w": 0.11917,
+          "top": 0.58956,
+          "front": 0.59766,
+          "lamp": null,
+          "depth": -1
+        },
+        {
+          "x": 0.67563,
+          "y": 0.58583,
+          "w": 0.04625,
+          "top": 0.58398,
+          "front": 0.58705,
+          "lamp": 0.41741,
+          "depth": 2
+        },
+        {
+          "x": 0.78448,
+          "y": 0.58359,
+          "w": 0.05579,
+          "top": 0.58092,
+          "front": 0.58538,
+          "lamp": 0.36858,
+          "depth": 1
+        },
+        {
+          "x": 0.91956,
+          "y": 0.58415,
+          "w": 0.07313,
+          "top": 0.58064,
+          "front": 0.5865,
+          "lamp": 0.30859,
+          "depth": 0
+        }
+      ],
+      "avif": [
+        {
+          "w": 1024,
+          "src": "/media/pages/salle/musee-tablet-1024.fe38f2034a.avif"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/salle/musee-tablet-1536.fe38f2034a.avif"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/salle/musee-tablet-2048.fe38f2034a.avif"
+        },
+        {
+          "w": 2732,
+          "src": "/media/pages/salle/musee-tablet-2732.fe38f2034a.avif"
+        },
+        {
+          "w": 3600,
+          "src": "/media/pages/salle/musee-tablet-3600.fe38f2034a.avif"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/salle/musee-tablet-4800.fe38f2034a.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 1024,
+          "src": "/media/pages/salle/musee-tablet-1024.fe38f2034a.webp"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/salle/musee-tablet-1536.fe38f2034a.webp"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/salle/musee-tablet-2048.fe38f2034a.webp"
+        },
+        {
+          "w": 2732,
+          "src": "/media/pages/salle/musee-tablet-2732.fe38f2034a.webp"
+        },
+        {
+          "w": 3600,
+          "src": "/media/pages/salle/musee-tablet-3600.fe38f2034a.webp"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/salle/musee-tablet-4800.fe38f2034a.webp"
+        }
+      ]
+    },
+    "phone": {
+      "width": 3072,
+      "height": 5504,
+      "ceiling": null,
+      "centre": 1,
+      "plinths": [
+        {
+          "x": 0.10579,
+          "y": 0.59233,
+          "w": 0.10768,
+          "top": 0.58993,
+          "front": 0.59393,
+          "lamp": 0.42896,
+          "depth": 0
+        },
+        {
+          "x": 0.50498,
+          "y": 0.61301,
+          "w": 0.30124,
+          "top": 0.60592,
+          "front": 0.61773,
+          "lamp": 0.33576,
+          "depth": -1
+        },
+        {
+          "x": 0.90651,
+          "y": 0.59226,
+          "w": 0.10625,
+          "top": 0.58975,
+          "front": 0.59393,
+          "lamp": 0.42878,
+          "depth": 0
+        }
+      ],
+      "avif": [
+        {
+          "w": 750,
+          "src": "/media/pages/salle/musee-phone-750.515ea8330e.avif"
+        },
+        {
+          "w": 1170,
+          "src": "/media/pages/salle/musee-phone-1170.515ea8330e.avif"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/salle/musee-phone-1536.515ea8330e.avif"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/salle/musee-phone-2048.515ea8330e.avif"
+        },
+        {
+          "w": 3072,
+          "src": "/media/pages/salle/musee-phone-3072.515ea8330e.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 750,
+          "src": "/media/pages/salle/musee-phone-750.515ea8330e.webp"
+        },
+        {
+          "w": 1170,
+          "src": "/media/pages/salle/musee-phone-1170.515ea8330e.webp"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/salle/musee-phone-1536.515ea8330e.webp"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/salle/musee-phone-2048.515ea8330e.webp"
+        },
+        {
+          "w": 3072,
+          "src": "/media/pages/salle/musee-phone-3072.515ea8330e.webp"
+        }
+      ]
+    }
+  },
+  "safi": {
+    "wide": {
+      "width": 5504,
+      "height": 3072,
+      "podium": {
+        "x": 0.50363,
+        "y": 0.82038,
+        "w": 0.54688,
+        "top": 0.78027,
+        "front": 0.85319
+      },
+      "avif": [
+        {
+          "w": 1280,
+          "src": "/media/pages/safi/salon-wide-1280.2013d19951.avif"
+        },
+        {
+          "w": 1920,
+          "src": "/media/pages/safi/salon-wide-1920.2013d19951.avif"
+        },
+        {
+          "w": 2560,
+          "src": "/media/pages/safi/salon-wide-2560.2013d19951.avif"
+        },
+        {
+          "w": 3200,
+          "src": "/media/pages/safi/salon-wide-3200.2013d19951.avif"
+        },
+        {
+          "w": 3840,
+          "src": "/media/pages/safi/salon-wide-3840.2013d19951.avif"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/safi/salon-wide-4800.2013d19951.avif"
+        },
+        {
+          "w": 5504,
+          "src": "/media/pages/safi/salon-wide-5504.2013d19951.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 1280,
+          "src": "/media/pages/safi/salon-wide-1280.2013d19951.webp"
+        },
+        {
+          "w": 1920,
+          "src": "/media/pages/safi/salon-wide-1920.2013d19951.webp"
+        },
+        {
+          "w": 2560,
+          "src": "/media/pages/safi/salon-wide-2560.2013d19951.webp"
+        },
+        {
+          "w": 3200,
+          "src": "/media/pages/safi/salon-wide-3200.2013d19951.webp"
+        },
+        {
+          "w": 3840,
+          "src": "/media/pages/safi/salon-wide-3840.2013d19951.webp"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/safi/salon-wide-4800.2013d19951.webp"
+        },
+        {
+          "w": 5504,
+          "src": "/media/pages/safi/salon-wide-5504.2013d19951.webp"
+        }
+      ]
+    },
+    "tablet": {
+      "width": 4800,
+      "height": 3584,
+      "podium": {
+        "x": 0.50344,
+        "y": 0.81952,
+        "w": 0.54313,
+        "top": 0.77762,
+        "front": 0.85379
+      },
+      "avif": [
+        {
+          "w": 1024,
+          "src": "/media/pages/safi/salon-tablet-1024.45b2b64936.avif"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/safi/salon-tablet-1536.45b2b64936.avif"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/safi/salon-tablet-2048.45b2b64936.avif"
+        },
+        {
+          "w": 2732,
+          "src": "/media/pages/safi/salon-tablet-2732.45b2b64936.avif"
+        },
+        {
+          "w": 3600,
+          "src": "/media/pages/safi/salon-tablet-3600.45b2b64936.avif"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/safi/salon-tablet-4800.45b2b64936.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 1024,
+          "src": "/media/pages/safi/salon-tablet-1024.45b2b64936.webp"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/safi/salon-tablet-1536.45b2b64936.webp"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/safi/salon-tablet-2048.45b2b64936.webp"
+        },
+        {
+          "w": 2732,
+          "src": "/media/pages/safi/salon-tablet-2732.45b2b64936.webp"
+        },
+        {
+          "w": 3600,
+          "src": "/media/pages/safi/salon-tablet-3600.45b2b64936.webp"
+        },
+        {
+          "w": 4800,
+          "src": "/media/pages/safi/salon-tablet-4800.45b2b64936.webp"
+        }
+      ]
+    },
+    "phone": {
+      "width": 3072,
+      "height": 5504,
+      "podium": {
+        "x": 0.50667,
+        "y": 0.68444,
+        "w": 0.77116,
+        "top": 0.66315,
+        "front": 0.70185
+      },
+      "avif": [
+        {
+          "w": 750,
+          "src": "/media/pages/safi/salon-phone-750.3fdf46694e.avif"
+        },
+        {
+          "w": 1170,
+          "src": "/media/pages/safi/salon-phone-1170.3fdf46694e.avif"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/safi/salon-phone-1536.3fdf46694e.avif"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/safi/salon-phone-2048.3fdf46694e.avif"
+        },
+        {
+          "w": 3072,
+          "src": "/media/pages/safi/salon-phone-3072.3fdf46694e.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 750,
+          "src": "/media/pages/safi/salon-phone-750.3fdf46694e.webp"
+        },
+        {
+          "w": 1170,
+          "src": "/media/pages/safi/salon-phone-1170.3fdf46694e.webp"
+        },
+        {
+          "w": 1536,
+          "src": "/media/pages/safi/salon-phone-1536.3fdf46694e.webp"
+        },
+        {
+          "w": 2048,
+          "src": "/media/pages/safi/salon-phone-2048.3fdf46694e.webp"
+        },
+        {
+          "w": 3072,
+          "src": "/media/pages/safi/salon-phone-3072.3fdf46694e.webp"
+        }
+      ]
+    }
+  }
+}

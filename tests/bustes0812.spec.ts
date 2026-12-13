@@ -63,6 +63,7 @@ async function mouseAt(page: Page, side: "gauche" | "droite") {
 
 for (const version of ["a", "b"] as const) {
   test(`version ${version.toUpperCase()}: the busts stay on their plinths wherever the mouse is (1440, 2560, iPad)`, async ({ page }, info) => {
+    test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
     test.skip(phone(info.project.name), "computer and iPad (a mouse)");
     test.setTimeout(120_000);
     const dir = process.env.SHOTS_DIR;
@@ -106,6 +107,7 @@ for (const version of ["a", "b"] as const) {
 }
 
 test("iPhone: a first touch opens the bubble, a second the piece; the busts never move", async ({ page }, info) => {
+  test.skip(true, "Ancienne salle du musée (avant le 13/12/2026) : remplacé par tests/musee1312.spec.ts (la salle de Yoni).");
   test.skip(!phone(info.project.name), "iPhone");
   for (const version of ["a", "b"] as const) {
     await visit(page, "/?musee=" + version);

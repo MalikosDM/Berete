@@ -169,7 +169,7 @@ export const en = {
 
   home: {
     /** The opening photo of the home page (24/11/2026) and the small link under it. */
-    heroAlt: "A black museum room under spotlights: The Safi Link on its black bust on the central plinth, and six black busts wearing pieces of the house on their thin plinths",
+    heroAlt: "A dark museum room with a faceted rose-gold wall: The Safi Link on its black bust on the central plinth, and six black busts wearing pieces of the house on square plinths, each under its lamp",
     heroAltB: "A black museum room under spotlights: the Sirius trunk on the floor in the middle, under a spot, and six black busts wearing pieces of the house on their thin plinths",
     discoverMore: "Discover More",
     /** After Press (28/11/2026): the way from the summary of the story of Yoni to the page The House. */
