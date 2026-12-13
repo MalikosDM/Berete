@@ -393,7 +393,9 @@ const SITE_PIECES: Piece[] = [
     ...yoniTexts(VFB, [V("p11", {}), V("p20", {}), V("p14", {})]),
     people: ["deniz-undav", "angelo-stiller", "jamie-leweling", "maximilian-mittelstaedt", "chris-fuehrich", "atakan-karazor", "vfb-stuttgart"],
     client: "VfB Stuttgart",
-    theme: { preset: "victoire-rouge" },
+    // (Evening of 13/12/2026, Yoni: his room of the DFB-Pokal, his render 17.39.05) The ring in front of the cup (« vfb-pokal »; the
+    // victory of before, « victoire-rouge », kept in the admin).
+    theme: { preset: "vfb-pokal" },
     // The crest ring face on as the hero (Yoni, 23/11/2026).
     // Smaller since 24/11/2026: the squad seen on each side of the ring.
     showcase: { views: ["p13", "p12", "p18"] },
@@ -499,7 +501,9 @@ const SITE_PIECES: Piece[] = [
     // 10/12/2026 (Yoni, call: « l'ancien univers, celui fait juste après la version jaune »): the Genkidama of 20/11 again (its
     // own image, « genkidama-origine »; the crowned sphere of 28/11, « genkidama-v1 », kept in the admin): the big blue sphere at
     // the top, its lightning, the light rising to it, the pendant much larger in front of it, its title in blue neon.
-    theme: { preset: "energie", base: "#020407", tint: "#061624", glow: "#bfe6ff", backdrop: "genkidama-origine", effects: ["genkidama", "lightning", "impact"] },
+    // (Evening of 13/12/2026, Yoni: his room of the Genki Dama « à l'identique », his render 17.55.32) The sphere of blue energy cut
+    // at the top, the pendant under it standing on the floor that reflects it (« genki-yoni »; « genkidama-origine » kept in the admin).
+    theme: { preset: "genki-yoni" },
     // Its main view much larger at the opening (feedback of Yoni, 21/11/2026), whole, on a computer and on a phone.
     // 23/11/2026 (Yoni): the view with its chain alone and larger at the opening; its back no longer first (at the end of
     // its photos).
@@ -1790,7 +1794,9 @@ const COLLECTED: Piece[] = [
     story:
       "A ring in yellow gold. At its centre, the map of Bosnia and Herzegovina in yellow enamel, crossed by the blue band and its stars, rests on a pavé of diamonds inside a surround of blue baguette stones. World Cup runs above it, 2026 below.\n\n" +
       "Fleurs-de-lis in polished gold stand out from the diamonds, and the words First World Cup Game run along the side of the top. Touches of green enamel edge the shank.",
-    theme: { preset: "noir" },
+    // (Evening of 13/12/2026, Yoni: his room of Bosnia, his render 17.13.39) The flag, the bridge of Mostar at night, the ring on its
+    // podium of black marble (« bosnie »; the black of before, « noir », kept in the admin).
+    theme: { preset: "bosnie" },
     cover: extra(BOSNIA, "b04497", at("The Bosnia and Herzegovina World Cup 2026 ring, the map of Bosnia in yellow enamel at its centre")),
     gallery: [
       extra(BOSNIA, "b04499", at("The ring turned slightly, the words First World Cup running down its side")),

@@ -26,6 +26,7 @@ import { filmData, YONI_FILMS, YONI_MEDIA, type YoniFilm } from "@/data/yoniMedi
 import { EXPLAIN } from "@/data/magazine";
 import { fileBase } from "@/data/pageMedia";
 import JewelFx from "@/components/universe/JewelFx";
+import StagePiece from "@/components/universe/StagePiece";
 import Universe, { universeProps } from "@/components/Universe";
 import { defaultCatalogue } from "@/data/catalogue";
 import { collectionOf } from "@/data/collections";
@@ -152,6 +153,8 @@ export default function PiecePage() {
   const sphereTop = crownOf?.free && crownOf.core ? crownOf.sphereTop : undefined;
   // The effect of its universe on the piece itself (a reflection, sparkles, a halo...).
   const jewel = jewelOf(theme.effects);
+  // (Evening of 13/12/2026, Yoni) A room of his: the piece posed on its podium, a layer over his image (src/components/universe/StagePiece.tsx).
+  const stage = crownOf?.stage ?? null;
   // The jewel of the opening: cut out, in one view or a showcase of several; else its photo (with its soft outline, if made).
   const opening = resolveShowcase(piece.slug, piece.showcase);
   const outline = (openingMasks as Record<string, string>)[piece.cover.src];
@@ -553,6 +556,11 @@ export default function PiecePage() {
       <section aria-labelledby="piece-title" data-piece-opening data-piece-section="opening" className="relative flex flex-col overflow-hidden lg:grid lg:min-h-svh lg:grid-cols-12 lg:items-end">
         {/* The jewel: the top of the screen on phones, the right of the screen on computers; behind it a calm dark light
             (.piece-calm): its universe never takes over the piece (Yoni, 23/11/2026). */}
+        {stage ? (
+          <div data-piece-cover data-staged="" style={{ "--sp-fy-d": stage.d[1], "--sp-fy-m": stage.m[1] } as CSSProperties} className="relative shrink-0 h-[62svh] lg:order-2 lg:col-span-7 lg:h-svh">
+            <StagePiece slug={piece.slug} title={piece.title} stage={stage} jewel={jewel} views={opening.views} />
+          </div>
+        ) : (
         <div data-piece-cover data-below={below ? "" : undefined} data-crown={crown ? "" : undefined} data-sphere-top={sphereTop ? "" : undefined} data-sphere-tall={sphereTop && crownOf?.mobileSphereTop ? "" : undefined} data-cover-full={FULL_HEIGHT_OPENING.has(piece.slug) && opening.mode === "multi" ? "" : undefined} style={below ? ({ "--u-below": below[0], "--u-below-m": below[1], ...(sphereTop ? { "--st-d": sphereTop[0], "--st-g": sphereTop[1], "--st-o": sphereTop[2], "--st-a": sphereTop[3] } : {}) } as CSSProperties) : crown ? ({ "--crown-r": crown.core![2], "--crown-rm": (crown.mobileCore ?? crown.core)![2], "--crown-ratio": crown.ratio } as CSSProperties) : undefined} className={"piece-calm relative shrink-0 px-6 pt-20 sm:px-12 lg:order-2 lg:col-span-7 lg:h-svh lg:px-16 desk:pt-28 lg:pb-12 " + (opening.large && opening.mode !== "photo" ? "h-[62svh] sm:h-[66svh]" : "h-[52svh] sm:h-[58svh]")}>
           {opening.mode === "photo" ? (
             <>
@@ -584,6 +592,7 @@ export default function PiecePage() {
             <Showcase slug={piece.slug} title={piece.title} views={opening.views} jewel={jewel} large={opening.large} xl={opening.xl} full={FULL_HEIGHT_OPENING.has(piece.slug)} kind={piece.type} />
           )}
         </div>
+        )}
         {/* (10/12/2026, Yoni) « Watch the Making Of » no longer here, at the top: only at the foot of the page (section atelier). */}
         {/* The next piece, straight from one universe to the next (src/components/PieceNav.tsx). */}
         <PieceNav slug={piece.slug} />

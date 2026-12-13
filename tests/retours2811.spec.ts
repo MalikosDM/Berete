@@ -277,8 +277,9 @@ test("the universes: VfB vertical on a phone, more constellations on the left of
   const img = await page.locator("[data-universe] picture img").first().evaluate((e: HTMLImageElement) => e.currentSrc);
   // The phone: the stadium at night drawn upright (« vfb », since the evening of 28/11/2026: tests/corrections2811.spec.ts);
   // the computer: the new one, unchanged.
-  if (phone(info.project.name)) expect(img).toMatch(/\/vfb(-calme)?-m-/);
-  else expect(img).toMatch(/vfb-victoire-v2-/);
+  // (13/12/2026 au soir: VfB in the room of Yoni, « vfb-pokal », 16:9 or 9:16: tests/soir1312.spec.ts.)
+  if (phone(info.project.name)) expect(img).toMatch(/\/vfb-pokal-m-/);
+  else expect(img).toMatch(/vfb-pokal-\d/);
   await open(page, "celestial-initial-medallion");
   const side = phone(info.project.name) ? "--mx" : "--dx";
   // Left of the jewel (at 0.66 of the width of the image on a computer; the left of the image on a phone).

@@ -368,7 +368,8 @@ test("the Circle: its title on one small line, four athletes on a row; Inter and
   expect(ys.filter((y) => y === ys[0]).length).toBe(desktop(info.project.name) ? 4 : 2);
   for (const [slug, backdrop] of [
     ["campione-d-italia-2023-2024", "inter-victoire-v2"],
-    ["vfb-stuttgart-dfb-pokal-2025", "vfb-victoire-v2"],
+    // (13/12/2026 au soir: VfB in the room of Yoni.)
+    ["vfb-stuttgart-dfb-pokal-2025", "vfb-pokal"],
   ] as const) {
     await open(page, "/pieces/" + slug);
     await settled(page);

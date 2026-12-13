@@ -8,20 +8,24 @@ import { Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 import { OPENING_BUTTON, OPENING_LINE, OPENING_TITLE, type HomeLang } from "@/data/homeTexts";
 import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
+import { afterLoad } from "@/lib/idle";
 
 /*
  * The opening of the home page as a museum (call of 28/11/2026, Yoni and Malik). (13/12/2026, the new direction of Yoni) His room:
- * a faceted wall in rose gold, seven square plinths each under its lamp (the one of the middle under the light of the ceiling), a
- * ring of light on the floor at the foot of each; 16:9 on a computer, 4:3 on a tablet, 9:16 on a phone (three plinths: The Safi Link
- * in the middle, the first piece of the admin on the left, the last on the right; scripts/salle-media.mjs). On the plinths, our black
+ * a faceted wall in rose gold, seven square plinths each under its lamp, a ring of light on the floor at the foot of each; 16:9 on a
+ * computer, 4:3 on a tablet, 9:16 on a phone (three plinths: The Safi Link in the middle, the first piece of the admin on the left, the
+ * last on the right; scripts/salle-media.mjs). (Evening of 13/12/2026, Yoni) His room recalibrated to its espresso colour, with rose
+ * gold lamps ringed with crystal hung higher, one over every plinth (the middle one too): nothing laid over it changes its colour (no
+ * filter, veil, tinted gradient, blending). On the plinths, our black
  * busts wearing his pieces (07/12/2026: remade by AI from the real photos of Yoni, validated by Malik), left to right as Malik
  * gave them: Genki Dama, the cross of Malik Tillman, Baguette Cuban, The Safi Link in the middle, the pendant of Loïs Openda, the AS
  * of Angelo Stiller, The Butterfly Effect (the admin, « Textes de l'accueil », changes them).
  * Each bust stands on the top of its plinth as measured on the image (scripts/salle-measure.py): its foot centred on the top, as wide
- * as the top or a little less, a soft contact shadow under it; never in front of its lamp (its top just under the lamp); The Safi Link
- * of the middle the largest (on a computer under the light of the ceiling only, so it rises higher). The lamps, the beams and the
- * light on the floor are those of the image: nothing is drawn over it (the lamps and the beams of 12/12 are gone). Nothing follows
- * the mouse.
+ * as the top or a little less, under the middle of its lamp as far as its foot stays on the top, a soft contact shadow under it; never
+ * in front of its lamp (its top just under the lamp); The Safi Link of the middle the largest. The lamps, the beams and the light on
+ * the floor are those of the image (the lamps and the beams drawn by the site on 12/12 are gone); only their life is added: the lens of
+ * each lamp breathes slowly, a few specks of golden dust drift down its beam, behind the busts (src/components/universe/fx.ts), both
+ * resting out of sight and absent when the visitor asks for less motion. Nothing follows the mouse.
  * The room keeps its proportions on every screen: as large as covers the screen, never so large that a bust or a plinth leaves it at
  * the sides, nor that the words at its foot cover a plinth (the room of the words, --cap, measured); beyond the image, its edges fade
  * into the black of the page. The words stay at the bottom in the middle, on the dark floor; the menu over the dark band of the top.
@@ -32,7 +36,7 @@ import { homeText, useHomeTexts, useMusee } from "@/lib/homeTexts";
 
 /** Under its lamp: the top of a bust this far under the bottom of the lamp (share of the height of the room). */
 const UNDER_LAMP = 0.012;
-/** The bust of the middle on a computer or a tablet: its top this far under the light of the ceiling. */
+/** (A room with a light in its ceiling instead of a lamp over its middle plinth) The top of the bust this far under it. */
 const UNDER_CEILING = 0.035;
 /** The foot of a bust at most this share of the top of its plinth (never wider than it, never in the void). */
 const FOOT_FILL = 0.94;
@@ -46,10 +50,11 @@ const MARGIN_X = 0.012;
 /** The top of the room kept in view (share of its height): its dark band under the menu, the light of the ceiling whole. */
 const TOP: Record<SalleFormat, number> = { wide: 0.08, tablet: 0.1, phone: 0.1 };
 /** The floor under the rings of light at the foot of the plinths (share of its height): the words start under it. */
-const FLOOR: Record<SalleFormat, number> = { wide: 0.8, tablet: 0.75, phone: 0.78 };
+const FLOOR: Record<SalleFormat, number> = { wide: 0.8, tablet: 0.8, phone: 0.78 };
 const FORMATS: SalleFormat[] = ["wide", "tablet", "phone"];
 
-type Placed = { plinth: SallePlinth; piece: Piece; bust: MuseeBust; w: number };
+/** x: the middle of the bust (share of the width of the room). */
+type Placed = { plinth: SallePlinth; piece: Piece; bust: MuseeBust; w: number; x: number };
 
 /**
  * The busts on the plinths of a size of the room: each as wide as the top of its plinth allows (its foot FOOT_FILL of it) and as
@@ -65,7 +70,11 @@ function placeIn(room: SalleRoom, pieces: (Piece | undefined)[], phone = false):
     const limit = plinth.lamp != null ? plinth.lamp + UNDER_LAMP : room.ceiling != null ? room.ceiling + UNDER_CEILING : 0.05;
     const byFoot = ((phone && plinth.depth !== -1 ? FOOT_FILL_PHONE_SIDE : FOOT_FILL) * plinth.w) / bust.footW;
     const byHeight = (plinth.y - limit) / (aspect * bust.ratio);
-    return [{ plinth, piece, bust, w: Math.min(byFoot, byHeight) }];
+    const w = Math.min(byFoot, byHeight);
+    // Under the middle of its lamp, as far as its foot stays on the top of its plinth.
+    const play = Math.max(0, (plinth.w - w * bust.footW) / 2);
+    const x = plinth.lampX != null ? Math.min(plinth.x + play, Math.max(plinth.x - play, plinth.lampX)) : plinth.x;
+    return [{ plinth, piece, bust, w, x }];
   });
 }
 
@@ -75,7 +84,7 @@ function placeIn(room: SalleRoom, pieces: (Piece | undefined)[], phone = false):
  * « The opening of the home page »: the room as large as covers the screen within them).
  */
 function stageVars(f: SalleFormat, room: SalleRoom, placed: Placed[]): Record<string, string> {
-  const edges = [...room.plinths.map((p) => [p.x - p.w / 2, p.x + p.w / 2]), ...placed.map((p) => [p.plinth.x - p.w / 2, p.plinth.x + p.w / 2])];
+  const edges = [...room.plinths.map((p) => [p.x - p.w / 2, p.x + p.w / 2]), ...placed.map((p) => [p.x - p.w / 2, p.x + p.w / 2])];
   const x0 = Math.max(0, Math.min(...edges.map((e) => e[0])) - MARGIN_X);
   const x1 = Math.min(1, Math.max(...edges.map((e) => e[1])) + MARGIN_X);
   const n = (v: number) => String(Math.round(v * 10000) / 10000);
@@ -130,6 +139,41 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   const [bubble, setBubble] = useState<Bubble | null>(null);
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   const touch = useRef(false);
+  const worldRef = useRef<HTMLDivElement>(null);
+  const fxRef = useRef<HTMLCanvasElement>(null);
+
+  // The golden dust in the beams of the lamps (src/components/universe/fx.ts, regions « beam-<size>-<n> »): loaded once the page is
+  // there, never when the visitor asks for less motion; it rests out of sight. The lenses breathe in CSS (src/index.css), asleep
+  // when the room is out of sight.
+  useEffect(() => {
+    const canvas = fxRef.current;
+    const world = worldRef.current;
+    if (!canvas || !world) return undefined;
+    const section = world.closest<HTMLElement>("[data-home-musee]");
+    const io = new IntersectionObserver(([e]) => section?.toggleAttribute("data-musee-asleep", !e?.isIntersecting));
+    if (section) io.observe(section);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => io.disconnect();
+    let cancelled = false;
+    let handle: { stop: () => void } | null = null;
+    const cancel = afterLoad(
+      () => {
+        void import("@/components/universe/fx")
+          .then((m) => {
+            if (cancelled) return;
+            const regions = Object.fromEntries([...world.querySelectorAll<HTMLElement>(".u-region")].map((r) => [r.dataset.region ?? "", r]));
+            handle = m.startFx(canvas, { effects: ["beam-dust"], glow: "#f2c9a4", tint: "#2a1812", preset: "musee", impact: false, core: null, regions, root: world });
+          })
+          .catch(() => undefined);
+      },
+      { delay: 600, onGesture: true },
+    );
+    return () => {
+      cancelled = true;
+      cancel();
+      handle?.stop();
+      io.disconnect();
+    };
+  }, []);
 
   // The room of the words at the foot of the room (--cap): the height of the words as they are drawn (their size follows the
   // screen, their language), so that they never cover a plinth (src/index.css).
@@ -204,7 +248,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   return (
     <section aria-label="Berete Jewellers" data-home-photo data-home-musee data-musee-version={version} className="relative flex h-svh min-h-[26rem] flex-col overflow-hidden bg-ink pt-[calc(4rem+1px)] desk:pt-[calc(6.25rem+1px)]">
       <div ref={frameRef} data-home-photo-frame className="musee-frame relative min-h-0 flex-1" style={vars}>
-        <div data-musee-world className="musee-world">
+        <div ref={worldRef} data-musee-world className="musee-world">
           <picture>
             {/* The room of the size of the screen (scripts/salle-media.mjs): every width up to its whole image, the browser takes the
                 one its screen needs. */}
@@ -227,12 +271,32 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
               className="musee-decor"
             />
           </picture>
+          {/* The golden dust of the beams: over the room, under the busts. */}
+          <canvas ref={fxRef} aria-hidden="true" className="musee-fx" />
           {FORMATS.map((f) => (
             <div key={f} data-musee-group={f} className="musee-group">
-              {placed[f].map(({ plinth, piece, bust, w }) => {
+              {/* The lens of each lamp breathes (its light, as large as the lamp, no blending), and where its beam falls (for the dust). */}
+              {placed[f].map(({ plinth }, i) =>
+                plinth.lamp != null ? (
+                  <span key={"lamp" + i}>
+                    <span
+                      aria-hidden="true"
+                      data-musee-lamp-glow=""
+                      className="musee-lamp-glow"
+                      style={{ left: (plinth.lampX ?? plinth.x) * 100 + "%", top: (plinth.lamp - 0.006) * 100 + "%", width: plinth.w * 62 + "%", "--i": i } as CSSProperties}
+                    />
+                    <i
+                      className="u-region musee-region"
+                      data-region={"beam-" + f + "-" + i}
+                      style={{ left: ((plinth.lampX ?? plinth.x) - plinth.w * 0.46) * 100 + "%", top: (plinth.lamp + 0.012) * 100 + "%", width: plinth.w * 92 + "%", height: Math.max(0.02, plinth.top - plinth.lamp - 0.02) * 100 + "%" }}
+                    />
+                  </span>
+                ) : null,
+              )}
+              {placed[f].map(({ plinth, piece, bust, w, x }) => {
                 const key = f + ":" + piece.slug;
                 const style = {
-                  left: (plinth.x - w / 2) * 100 + "%",
+                  left: (x - w / 2) * 100 + "%",
                   bottom: (1 - plinth.y) * 100 + "%",
                   width: w * 100 + "%",
                   aspectRatio: 1 / bust.ratio,

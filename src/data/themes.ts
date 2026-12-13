@@ -60,6 +60,12 @@ export const THEME_EFFECTS = [
   // The gold of the champions (Inter, VfB, 25/11/2026): a golden light and reflections on the background, a golden rule under
   // the title.
   "gold-light",
+  // The rooms of Yoni (evening of 13/12/2026): fireworks bursting now and then in the sky (VfB), the reflections twinkling on the
+  // river and the lights of the town (Bosnia), the flag that ripples (Bosnia).
+  "fireworks",
+  "water",
+  "city",
+  "flag",
   // An effect on the piece itself, that ties it to its world (src/components/universe/JewelFx.tsx).
   "jewel-sheen",
   "jewel-sparkle",
@@ -187,6 +193,17 @@ export type Backdrop = {
   tabletAnchor?: [number, number];
   /** The fingerprint of its files, in their names (a background made since 23/11/2026): "<id>-1600.<version>.webp". */
   version?: string;
+  /**
+   * (Evening of 13/12/2026, the rooms of Yoni) The piece laid over the image where it stands in it (src/components/Universe.tsx,
+   * src/components/universe/StagePiece.tsx): [x of its middle, y of its foot, its height], shares of the 16:9 image (d), of the 4:3
+   * one (t) and of the 9:16 one (m); its cut-out (view: an id of src/data/cutouts.generated.json, « bust »: the bust of The Safi
+   * Link cut under its necklace), the part of its file that holds it (box: left, top, right, bottom) and its proportions (ratio:
+   * height / width); reflect: its reflection on the floor. A room takes its 9:16 image on a phone only (SALLE_PHONE), never on an
+   * iPad.
+   */
+  stage?: { view: string; d: [number, number, number]; t?: [number, number, number]; m: [number, number, number]; box: [number, number, number, number]; ratio: number; reflect?: boolean };
+  /** With `core`: only the edge of the sphere breathes (a sphere larger than the screen, the Genki Dama of 13/12/2026). */
+  rim?: boolean;
   /** A sphere of light in the image (Genkidama): its centre and its radius, as shares of the width, landscape and portrait. */
   core?: [number, number, number];
   mobileCore?: [number, number, number];
@@ -473,9 +490,30 @@ THEME_PRESETS["safe-link"] = {
 // of rose gold, the faceted wall and the round lit podium (scripts/universe-media.mjs « safi-salon », the same image as its section
 // of the home page). Its colours only in the room; buttons and links stay rose gold. The world drawn in code (« safe-link ») stays
 // for BRT Flowers and in the admin.
+// (Evening of 13/12/2026, Yoni: his room recalibrated to his colours, the bust cut under its necklace standing on the podium, a light
+// shimmer of rose gold passing over its chain now and then.) Nothing over the room: neither dust nor veil.
 THEME_PRESETS["safi-salon"] = {
   name: "Le salon or rose de Yoni : mur à facettes, podium rond éclairé (The Safi Link)",
-  theme: { base: "#0b0909", tint: "#231612", glow: "#e8b4a0", texture: "grain", light: "halo", font: "maison", backdrop: "safi-salon", entrance: "glint", effects: ["dust", "jewel-sheen"], mark: "" },
+  theme: { base: "#0b0909", tint: "#231612", glow: "#e8b4a0", texture: "none", light: "halo", font: "maison", backdrop: "safi-salon", entrance: "glint", effects: ["jewel-sheen"], mark: "" },
+};
+
+// (Evening of 13/12/2026, Yoni: « 3 univers à l'identique ») His three rooms, the piece standing in each (src/components/Universe.tsx,
+// `stage`). Bosnia: the flag, the bridge of Mostar at night over its river, the ring on a podium of black marble; the flag ripples,
+// the river and the lights of the town twinkle, a reflection crosses the ring. VfB: the cup, the flag, the crowd, the ring in front of
+// the cup; fireworks now and then, red and white confetti falling slowly, a reflection on the ring. Genki Dama: the sphere of blue
+// energy cut at the top, the pendant under it and its reflection on the floor; the edge of the sphere pulses, lightning crackles,
+// blue grains rise to the sphere; its title in blue neon (as since 10/12).
+THEME_PRESETS.bosnie = {
+  name: "Bosnie-Herzégovine : drapeau, pont de Mostar de nuit, podium de marbre noir (bague de la Coupe du monde 2026)",
+  theme: { base: "#05040a", tint: "#110d20", glow: "#f2cf86", texture: "none", light: "halo", font: "maison", backdrop: "bosnie", entrance: "glint", effects: ["flag", "water", "city", "jewel-sheen"], mark: "" },
+};
+THEME_PRESETS["vfb-pokal"] = {
+  name: "VfB Stuttgart : la DFB-Pokal, feux d'artifice, confettis rouges et blancs (bague DFB-Pokal 2025)",
+  theme: { base: "#070303", tint: "#24100b", glow: "#ffd9a0", texture: "none", light: "halo", font: "maison", backdrop: "vfb-pokal", entrance: "glint", effects: ["fireworks", "confetti", "jewel-sheen"], mark: "" },
+};
+THEME_PRESETS["genki-yoni"] = {
+  name: "Genki Dama : la sphère d'énergie bleue, éclairs, sol qui reflète (Kevin Schade)",
+  theme: { base: "#010309", tint: "#04122a", glow: "#9fd4ff", texture: "none", light: "halo", font: "pinceau", backdrop: "genki-yoni", entrance: "glint", effects: ["genkidama", "lightning"], mark: "" },
 };
 
 // 7/12/2026 (Yoni, of the FAM medallion of Tanguy Nianzou: « a completely new visual universe… family, unity and legacy, without
@@ -556,6 +594,10 @@ export const EFFECT_NAMES: Record<ThemeEffect, string> = {
   void: "Espace infini : traits de lumière vers la sphère, anneaux, respiration de la sphère",
   maple: "Feuilles d'érable rouges qui tombent",
   feathers: "Quelques plumes blanches qui descendent lentement",
+  fireworks: "Feux d'artifice de temps en temps dans le ciel",
+  water: "Reflets qui scintillent sur l'eau",
+  city: "Les lumières de la ville scintillent",
+  flag: "Le drapeau ondule",
   "jewel-sheen": "Sur la pièce : un reflet passe (couleur de la lumière)",
   "jewel-sparkle": "Sur la pièce : des éclats scintillent",
   "jewel-halo": "Sur la pièce : un halo pulse autour",

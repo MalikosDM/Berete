@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { MUSEE, SALLE, SALLE_PHONE, SALLE_TABLET, type SafiRoom, type SalleFormat } from "@/data/musee";
+import { SALLE, SALLE_PHONE, SALLE_TABLET, type SafiRoom, type SalleFormat } from "@/data/musee";
+import JewelFx, { jewelSource } from "@/components/universe/JewelFx";
 import { SAFE_LINK_HOME, SAFE_LINK_SLUG } from "@/data/safeLink";
 import { Link, useContentText } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
@@ -14,11 +15,15 @@ import "@/styles/safi-1312.css";
  * a small shadow under it, about two thirds of the height of the section; its words on the left on a softly darkened part (the same
  * words as before: its name, « The Birth of a Signature. », its way in, now a filled button). On a phone and an iPad held upright
  * the bust above, its words under the podium (src/styles/safi-1312.css).
+ * (Evening of 13/12/2026, Yoni, his video 19.19.05) The bust cut straight a little under the necklace (head, neck, the top of the chest:
+ * about one and a half times the height of the necklace under it; scripts/salle-media.mjs makes a copy, the cut-out of the museum is
+ * never touched), its cut posed on the plateau of the podium as on his render; his room recalibrated, nothing over its colour on a
+ * computer; a light of rose gold crossing its chain now and then (src/components/universe/JewelFx.tsx).
  */
 
 const FORMATS: SalleFormat[] = ["wide", "tablet", "phone"];
-/** The height of the bust, in shares of the height of the image (the mock-up of Malik on 16:9: 0.67). */
-const BUST: Record<SalleFormat, number> = { wide: 0.67, tablet: 0.64, phone: 0.48 };
+/** The height of the cut bust, in shares of the height of the image (his render da-16.51.21 on 16:9: about 0.62). */
+const BUST: Record<SalleFormat, number> = { wide: 0.62, tablet: 0.58, phone: 0.36 };
 const n = (v: number) => String(Math.round(v * 10000) / 10000);
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => s.src + " " + s.w + "w").join(", ");
 
@@ -60,11 +65,11 @@ export default function SafiSalon() {
     return () => ro.disconnect();
   }, []);
   const piece = cat.pieces.find((p) => p.slug === SAFE_LINK_SLUG);
-  const bust = MUSEE?.busts[SAFE_LINK_SLUG];
+  const bust = SALLE.safiBust;
   if (!piece || !bust) return null;
   const href = "/pieces/" + piece.slug;
   const room = SALLE.safi;
-  const vars = Object.assign({}, ...FORMATS.map((f) => formatVars(f, room[f], bust.ratio)), { "--foot": n(bust.footW) }) as CSSProperties;
+  const vars = Object.assign({}, ...FORMATS.map((f) => formatVars(f, room[f], bust.ratio)), { "--foot": n(bust.footW), "--u-glow": "#e8b4a0" }) as CSSProperties;
   const sizes = "(max-aspect-ratio: 7/10) 112vw, (max-aspect-ratio: 1/1) 170vw, (max-aspect-ratio: 29/20) 105vw, 124vw";
   return (
     <section ref={section} id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-full="" data-safi-salon="" className="home-full safi-salon">
@@ -101,8 +106,10 @@ export default function SafiSalon() {
               loading="lazy"
               decoding="async"
               draggable={false}
+              ref={jewelSource}
               className="safi-bust-img"
             />
+            <JewelFx kind="jewel-sheen" />
           </Link>
         </div>
         <div aria-hidden="true" className="safi-shade" />

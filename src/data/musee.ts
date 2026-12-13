@@ -10,6 +10,7 @@
  */
 import scenes from "./scenes.generated.json" with { type: "json" };
 import salle from "./salle.generated.json" with { type: "json" };
+import { ROOM_PHONE, ROOM_TABLET } from "../lib/rooms.js";
 
 /**
  * A bust (07/12/2026: remade by AI from the real photos of Yoni, validated by Malik; scripts/musee-busts.py): its proportions
@@ -31,20 +32,25 @@ type Files = { avif: { w: number; src: string }[]; webp: { w: number; src: strin
  * back and front edges, lamp the bottom of the lamp hanging over it (null: the plinth of the middle under the light of the ceiling),
  * depth -1 the middle, 0 the front, 1, 2 the back.
  */
-export type SallePlinth = { x: number; y: number; w: number; top: number; front: number; lamp: number | null; depth: number };
+export type SallePlinth = { x: number; y: number; w: number; top: number; front: number; lamp: number | null; lampX?: number | null; depth: number };
 /** A size of the room: its image, its plinths left to right, the light of its ceiling (where it starts) and its plinth of the middle. */
 export type SalleRoom = Files & { width: number; height: number; ceiling: number | null; centre: number; plinths: SallePlinth[] };
 /** The podium of the room of The Safi Link: x its middle, y where the foot of the bust stands, w its width (shares of the image). */
 export type SafiRoom = Files & { width: number; height: number; podium: { x: number; y: number; w: number; top: number; front: number } };
 export type SalleFormat = "wide" | "tablet" | "phone";
-export const SALLE = salle as { museum: Record<SalleFormat, SalleRoom>; safi: Record<SalleFormat, SafiRoom> };
+/**
+ * (Evening of 13/12/2026, Yoni, his video 19.19.05) The bust of The Safi Link cut straight under its necklace, for its room: its
+ * proportions (height / width), the width of its cut edge (share of its width), its files (scripts/salle-media.mjs).
+ */
+export type SafiBust = { ratio: number; footW: number; webp: { w: number; src: string }[]; src: string };
+export const SALLE = salle as { museum: Record<SalleFormat, SalleRoom>; safi: Record<SalleFormat, SafiRoom>; safiBust: SafiBust };
 /**
  * Which size of the room a screen takes (by its proportions, as the browser chooses the image): a phone held upright (or any screen
  * at most 7 wide for 10 high) the 9:16 room of three plinths; a tablet (and any screen less than 1.45 times as wide as high) the 4:3
  * room; a computer the 16:9 room.
  */
-export const SALLE_PHONE = "(max-aspect-ratio: 7/10), (max-width: 639px) and (orientation: portrait)";
-export const SALLE_TABLET = "(max-aspect-ratio: 29/20)";
+export const SALLE_PHONE = ROOM_PHONE;
+export const SALLE_TABLET = ROOM_TABLET;
 
 export type MuseeVersion = "a" | "b";
 export const MUSEE_VERSIONS: MuseeVersion[] = ["a", "b"];

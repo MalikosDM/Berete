@@ -14,7 +14,8 @@
  *
  *   node scripts/salle-media.mjs
  *
- * The images of Yoni: SALLE_DIR (default .local/yoni-1312, never in Git): fond-musee-16x9.png, fond-musee-4x3.png,
+ * The images of Yoni: SALLE_DIR (default .local/yoni-1312-soir/final since the evening of 13/12/2026: his rose-gold cylinder lamps with
+ * their crystal rings, hung higher, a lamp over every plinth, the colours of his room; never in Git): fond-musee-16x9.png, fond-musee-4x3.png,
  * fond-musee-9x16.png, fond-safi-16x9.png, fond-safi-4x3.png, fond-safi-9x16.png.
  */
 import { execFileSync } from "node:child_process";
@@ -25,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const SRC = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312");
+const SRC = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312-soir", "final");
 const OUT = join(ROOT, "public", "media", "pages");
 const DATA = join(ROOT, "src", "data", "salle.generated.json");
 const PY = existsSync(join(ROOT, ".local", "venv-cutout", "bin", "python")) ? join(ROOT, ".local", "venv-cutout", "bin", "python") : "python3";
@@ -48,24 +49,24 @@ const MUSEUM = {
   wide: {
     file: "fond-musee-16x9.png",
     widths: [1280, 1920, 2560, 3200, 3840, 4800],
-    plinths: [[0.094, 0.173, 0.607], [0.226, 0.281, 0.607], [0.326, 0.371, 0.609], [0.448, 0.555, 0.617], [0.633, 0.677, 0.609], [0.723, 0.778, 0.607], [0.831, 0.908, 0.607]],
-    lamps: [[0.1331, 0.272], [0.2525, 0.348], [0.3463, 0.408], [0.6556, 0.408], [0.75, 0.348], [0.8663, 0.274]],
+    plinths: [[0.0936, 0.1729, 0.607], [0.2257, 0.28, 0.607], [0.327, 0.371, 0.611], [0.448, 0.555, 0.618], [0.633, 0.676, 0.611], [0.723, 0.779, 0.607], [0.832, 0.909, 0.607]],
+    lamps: [[0.134, 0.285], [0.251, 0.352], [0.346, 0.405], [0.5, 0.255], [0.654, 0.405], [0.749, 0.352], [0.866, 0.285]],
     centre: 3,
-    ceiling: 0.132,
+    ceiling: null,
   },
   tablet: {
     file: "fond-musee-4x3.png",
     widths: [1024, 1536, 2048, 2732, 3600],
-    plinths: [[0.041, 0.13, 0.582], [0.19, 0.253, 0.582], [0.304, 0.354, 0.584], [0.442, 0.5625, 0.591], [0.651, 0.7, 0.584], [0.752, 0.815, 0.582], [0.874, 0.961, 0.582]],
-    lamps: [[0.0856, 0.2996], [0.218, 0.3615], [0.327, 0.41], [0.674, 0.41], [0.781, 0.3615], [0.908, 0.2996]],
+    plinths: [[0.059, 0.147, 0.605], [0.201, 0.262, 0.605], [0.309, 0.358, 0.609], [0.442, 0.563, 0.617], [0.645, 0.693, 0.609], [0.741, 0.803, 0.605], [0.858, 0.943, 0.605]],
+    lamps: [[0.105, 0.282], [0.229, 0.352], [0.331, 0.407], [0.5, 0.256], [0.668, 0.407], [0.77, 0.352], [0.897, 0.282]],
     centre: 3,
-    ceiling: 0.18,
+    ceiling: null,
   },
   phone: {
     file: "fond-musee-9x16.png",
     widths: [750, 1170, 1536, 2048],
-    plinths: [[0.047, 0.168, 0.59], [0.35, 0.655, 0.609], [0.845, 0.965, 0.59]],
-    lamps: [[0.102, 0.425], [0.4994, 0.328], [0.905, 0.425]],
+    plinths: [[0.074, 0.181, 0.579], [0.372, 0.635, 0.584], [0.827, 0.935, 0.579]],
+    lamps: [[0.121, 0.418], [0.5, 0.3], [0.88, 0.418]],
     centre: 1,
     ceiling: null,
   },
@@ -136,6 +137,7 @@ for (const [key, spec] of Object.entries(MUSEUM)) {
       top: share(p.back / H),
       front: share(p.front / H),
       lamp: lamp ? share(lamp.bottom / H) : null,
+      lampX: lamp ? share(lamp.x / W) : null,
       depth: i === spec.centre ? -1 : side,
     };
   });
@@ -162,6 +164,59 @@ for (const [key, spec] of Object.entries(SAFI)) {
   data.safi[key] = { width: W, height: H, podium, ...files };
   console.log("  + safi " + key + " (" + W + " x " + H + "): podium " + JSON.stringify(podium));
 }
+
+/**
+ * (Evening of 13/12/2026, Yoni, his video 19.19.05: « coupé juste sous le collier, posé directement sur le podium », as his render
+ * da-16.51.21) The bust of The Safi Link for its room: a copy of the bust of the museum (the same file, never touched), its head, its
+ * neck and the top of its chest kept down to 1.45 times the height of the necklace from its top, cut straight across there; that
+ * edge stands on the podium. Its proportions and the width of its edge in the data.
+ */
+const CUT_K = 1.45;
+async function cutBust() {
+  const scenes = JSON.parse(readFileSync(join(ROOT, "src", "data", "scenes.generated.json"), "utf8"));
+  const bust = scenes.musee?.busts?.["the-safi-link"];
+  if (!bust) throw new Error("No bust of The Safi Link in scenes.generated.json");
+  const file = join(ROOT, "public", bust.src);
+  const { data: px, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  let top = -1;
+  let chainTop = -1;
+  let chainBottom = -1;
+  for (let y = 0; y < H; y++) {
+    let solid = 0;
+    let bright = 0;
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      if (px[i + 3] > 128) solid++;
+      if (px[i + 3] > 200 && 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2] > 120) bright++;
+    }
+    if (solid > 0 && top < 0) top = y;
+    if (bright > 25) {
+      if (chainTop < 0) chainTop = y;
+      chainBottom = y;
+    }
+  }
+  const cut = Math.min(H, Math.round(top + CUT_K * (chainBottom - chainTop)));
+  let left = W;
+  let right = 0;
+  for (let x = 0; x < W; x++) {
+    if (px[((cut - 1) * W + x) * 4 + 3] > 128) {
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+    }
+  }
+  const v = fingerprint(readFileSync(file), String(CUT_K), "cut");
+  const out = [];
+  for (const w of [480, 960, 1280].filter((w) => w <= W)) {
+    const name = "bust-cut-" + w + "." + v + ".webp";
+    await sharp(file).extract({ left: 0, top: 0, width: W, height: cut }).resize({ width: w, kernel: "lanczos3" }).webp({ quality: 90, alphaQuality: 100 }).toFile(join(safiDir, name));
+    out.push({ w, src: "/media/pages/safi/" + name });
+  }
+  data.safiBust = { ratio: share(cut / W), footW: share((right - left + 1) / W), webp: out, src: out.at(-1).src };
+  console.log("  + safi bust cut at row " + cut + " of " + H + " (necklace " + chainTop + "-" + chainBottom + "), edge " + (right - left + 1) + " px");
+}
+clearOf(safiDir, "bust-cut-");
+await cutBust();
 
 writeFileSync(DATA, JSON.stringify(data, null, 2) + "\n");
 console.log("Written: src/data/salle.generated.json (then: npm run media:sizes)");

@@ -386,28 +386,176 @@ BACKDROPS.push(
 );
 
 /*
- * The Safi Link, since 13/12/2026 (Yoni, his new direction: « le même fond derrière la pièce dans l'ouverture de la page The Safi
- * Link »): his rose-gold room, the faceted wall and the round lit podium, the same image as its section of the home page
- * (scripts/salle-media.mjs). Three images of Yoni, never enlarged: 16:9 on a computer, 4:3 on an iPad held flat (tablet), 9:16 on a
- * phone and an upright iPad. Its anchor: the middle of the room above the podium, where the bust stands on the home page.
+ * The four rooms of Yoni (13/12/2026; the evening of 13/12, « couleurs exactes… 3 univers »): his decors, never touched (no colour
+ * correction: resized only, every colour at full resolution), the pieces laid over them by the page (src/components/Universe.tsx,
+ * `stage`; src/components/universe/StagePiece.tsx), never in the image. 16:9 on a computer and an iPad (cover), 9:16 on a phone
+ * (SALLE_PHONE of src/data/musee.ts), The Safi Link 4:3 on an iPad as on the home page.
+ *   stage: where the piece stands in the image: [x of its middle, y of its foot, its height], shares of the image (d: 16:9, t: 4:3,
+ *   m: the 9:16 image as Yoni made it; written for the 9:16 file of the site, cut to 9:16 from it); view: its cut-out (the id of a
+ *   view of src/data/cutouts.generated.json, « bust »: the bust of The Safi Link cut under its necklace, scripts/salle-media.mjs);
+ *   reflect: its reflection on the floor (the Genki Dama).
+ * Read on his renders: Bosnia 17.13.39 (the ring centre right on the marble podium), VfB 17.39.05 (the ring in front of the cup),
+ * Genki Dama 17.55.32 (the pendant under the sphere, its reflection on the floor), The Safi Link da-16.51.21 and his video 19.19.05.
  */
-const SALLE_DIR = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312");
-BACKDROPS.push({
-  id: "safi-salon",
-  name: "Le salon or rose de Yoni : mur à facettes, podium rond éclairé (The Safi Link, 13/12/2026)",
-  src: join(SALLE_DIR, "fond-safi-16x9.png"),
-  mobileSrc: join(SALLE_DIR, "fond-safi-9x16.png"),
-  tabletSrc: join(SALLE_DIR, "fond-safi-4x3.png"),
-  focus: [0.5036, 0.5],
-  anchor: [0.5036, 0.5],
-  mobile: [0.5067, 0.44],
-  mobileAnchor: [0.5067, 0.44],
-  tabletAnchor: [0.5034, 0.5],
-  widths: [960, 1600, 2560, 3840],
-  mobileWidths: [720, 1080, 1440],
-  tabletWidths: [1024, 1600, 2400, 3200],
-  quality: { avif: 72, webp: 88 },
-});
+const FINAL = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312-soir", "final");
+const ROOM = { widths: [960, 1600, 2560, 3840], mobileWidths: [720, 1080, 1440], quality: { avif: 72, webp: 88 } };
+BACKDROPS.push(
+  {
+    id: "safi-salon",
+    name: "Le salon or rose de Yoni : mur à facettes, podium rond éclairé (The Safi Link, 13/12/2026)",
+    src: join(FINAL, "fond-safi-16x9.png"),
+    mobileSrc: join(FINAL, "fond-safi-9x16.png"),
+    tabletSrc: join(FINAL, "fond-safi-4x3.png"),
+    focus: [0.5036, 0.5],
+    anchor: [0.5036, 0.51],
+    mobile: [0.5067, 0.5],
+    mobileAnchor: [0.5067, 0.5],
+    tabletAnchor: [0.5038, 0.51],
+    ...ROOM,
+    tabletWidths: [1024, 1600, 2400, 3200],
+    // The bust cut under its necklace standing on the podium (its foot as on the home page: scripts/salle-media.mjs).
+    stage: { view: "bust", d: [0.5036, 0.8204, 0.62], t: [0.5038, 0.8198, 0.58], m: [0.5067, 0.6844, 0.36] },
+  },
+  {
+    id: "bosnie",
+    name: "Bosnie-Herzégovine : le drapeau, le pont de Mostar de nuit, la rivière, un podium de marbre noir (bague de la Coupe du monde 2026)",
+    src: join(FINAL, "fond-bosnie-16x9.png"),
+    mobileSrc: join(FINAL, "fond-bosnie-9x16.png"),
+    focus: [0.59, 0.5],
+    anchor: [0.59, 0.54],
+    mobile: [0.51, 0.5],
+    mobileAnchor: [0.51, 0.48],
+    ...ROOM,
+    stage: { view: "b04504", d: [0.59, 0.795, 0.52], m: [0.51, 0.663, 0.36] },
+    // The flag that ripples, the reflections on the river under the bridge, the lights of the town (src/components/universe/fx.ts).
+    regions: {
+      flag: { d: [0, 0, 0.56, 0.52], m: [0, 0, 1, 0.33] },
+      water: { d: [0.68, 0.565, 1, 0.71], m: [0.3, 0.555, 1, 0.635] },
+    },
+    lights: { d: [0.69, 0.24, 0.995, 0.56], m: [0.36, 0.36, 1, 0.56], n: 16 },
+  },
+  {
+    id: "vfb-pokal",
+    name: "VfB Stuttgart : la DFB-Pokal, le drapeau, feux d'artifice et confettis, la foule (bague DFB-Pokal 2025)",
+    src: join(FINAL, "fond-vfb-16x9.png"),
+    mobileSrc: join(FINAL, "fond-vfb-9x16.png"),
+    focus: [0.645, 0.5],
+    anchor: [0.645, 0.57],
+    mobile: [0.5, 0.5],
+    mobileAnchor: [0.5, 0.53],
+    ...ROOM,
+    stage: { view: "p13", d: [0.645, 0.85, 0.56], m: [0.5, 0.72, 0.34] },
+    // The sky of its fireworks.
+    regions: { sky: { d: [0.6, 0.1, 0.98, 0.32], m: [0.06, 0.26, 0.94, 0.46] } },
+  },
+  {
+    id: "genki-yoni",
+    name: "Genki Dama : la sphère d'énergie bleue coupée en haut, ses éclairs, le sol qui reflète (13/12/2026)",
+    src: join(FINAL, "fond-genki-16x9.png"),
+    mobileSrc: join(FINAL, "fond-genki-9x16.png"),
+    focus: [0.665, 0.5],
+    anchor: [0.665, 0.56],
+    mobile: [0.55, 0.5],
+    mobileAnchor: [0.55, 0.57],
+    ...ROOM,
+    stage: { view: "p19", d: [0.665, 0.885, 0.62], m: [0.55, 0.86, 0.58], reflect: true },
+    // The sphere: its centre (above the image) and its radius, shares of the width (x, r) and of the height (y): its rim pulses, its
+    // particles rise to it (rim: the light on its edge only, the sphere being larger than the screen).
+    core: [0.665, -0.5, 0.402],
+    mobileCore: [0.55, -0.342, 1.053],
+    rim: true,
+    regions: {
+      bolts: { d: [0.47, 0.22, 0.9, 0.56], m: [0.08, 0.24, 0.95, 0.6] },
+      bolts2: { d: [0.33, 0.14, 0.47, 0.4], m: [0.05, 0.2, 0.4, 0.45] },
+    },
+  },
+);
+
+/** A 9:16 image of Yoni cut to exactly 9:16 for the site (its middle kept): a share of its height becomes a share of the file's. */
+async function portraitOf(src) {
+  const { width, height } = await sharp(src).metadata();
+  const h = Math.min(height, (width * 16) / 9);
+  const top = (height - h) / 2;
+  return { y: (v) => (v * height - top) / h, k: height / h };
+}
+const r4 = (v) => Math.round(v * 10000) / 10000;
+
+/**
+ * The stage of a room in the shares of the files of the site, with the box of its cut-out (the part of the file that holds the
+ * jewel: [left, top, right, bottom], shares of the file) and its proportions (height / width).
+ */
+async function stageOf(b) {
+  const p = await portraitOf(b.mobileSrc);
+  const m = [b.stage.m[0], p.y(b.stage.m[1]), b.stage.m[2] * p.k].map(r4);
+  let file;
+  if (b.stage.view === "bust") {
+    const bust = JSON.parse(await readFile(join(ROOT, "src", "data", "salle.generated.json"), "utf8")).safiBust;
+    file = join(ROOT, "public", bust.src);
+  } else {
+    const dir = join(ROOT, "public", "media", "cutouts", b.slug ?? STAGE_PIECE[b.id]);
+    const name = readdirSync(dir).find((f) => new RegExp("^" + b.stage.view + "-960\\.[0-9a-f]{10}\\.webp$").test(f));
+    if (!name) throw new Error("cut-out not found: " + b.stage.view + " in " + dir);
+    file = join(dir, name);
+  }
+  const { data, info } = await sharp(file).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+  let l = info.width;
+  let t = info.height;
+  let r = 0;
+  let bt = 0;
+  for (let y = 0; y < info.height; y++)
+    for (let x = 0; x < info.width; x++)
+      if (data[y * info.width + x] > 40) {
+        if (x < l) l = x;
+        if (x > r) r = x;
+        if (y < t) t = y;
+        if (y > bt) bt = y;
+      }
+  const box = [l / info.width, t / info.height, (r + 1) / info.width, (bt + 1) / info.height].map(r4);
+  return { view: b.stage.view, d: b.stage.d, ...(b.stage.t ? { t: b.stage.t } : {}), m, box, ratio: r4(info.height / info.width), ...(b.stage.reflect ? { reflect: true } : {}) };
+}
+/** The piece of each room (its cut-outs). */
+const STAGE_PIECE = { "safi-salon": "the-safi-link", bosnie: "bosnia-and-herzegovina-world-cup-2026-ring", "vfb-pokal": "vfb-stuttgart-dfb-pokal-2025", "genki-yoni": "kevin-schade-dragon-ball-pendant" };
+
+/**
+ * The lights of a town in an image (b.lights: where to look, [left, top, right, bottom] of the 16:9 image (d) and of the 9:16 one
+ * (m, as Yoni made it); n: how many): its brightest points, apart from each other, as small regions « light-d-i », « light-m-i »
+ * (src/components/universe/fx.ts makes them twinkle).
+ */
+async function lightsOf(b) {
+  const out = {};
+  for (const [side, src, area] of [["d", b.src, b.lights.d], ["m", b.mobileSrc, b.lights.m]]) {
+    const W = 900;
+    const { data, info } = await sharp(src).resize({ width: W }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const H = info.height;
+    const lum = (x, y) => {
+      const i = (y * W + x) * 3;
+      return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    };
+    const found = [];
+    const [x0, y0, x1, y1] = [Math.round(area[0] * W), Math.round(area[1] * H), Math.round(area[2] * W) - 1, Math.round(area[3] * H) - 1];
+    for (let y = Math.max(2, y0); y < Math.min(H - 2, y1); y++)
+      for (let x = Math.max(2, x0); x < Math.min(W - 2, x1); x++) {
+        const v = lum(x, y);
+        if (v < 150) continue;
+        let peak = true;
+        for (let dy = -2; dy <= 2 && peak; dy++) for (let dx = -2; dx <= 2; dx++) if ((dx || dy) && lum(x + dx, y + dy) > v) peak = false;
+        if (peak) found.push({ x, y, v });
+      }
+    found.sort((a, c) => c.v - a.v);
+    const kept = [];
+    for (const f of found) {
+      if (kept.length >= b.lights.n) break;
+      if (kept.every((k) => Math.hypot(k.x - f.x, k.y - f.y) > W * 0.025)) kept.push(f);
+    }
+    const p = side === "m" ? await portraitOf(src) : null;
+    kept.forEach((k, i) => {
+      const x = k.x / W;
+      const y = p ? p.y(k.y / H) : k.y / H;
+      out["light-" + side + "-" + i] = { [side]: [x - 0.003, y - 0.002, x + 0.003, y + 0.002].map(r4) };
+    });
+  }
+  return out;
+}
 
 /** Backdrops made of several images that follow one another in a slow fade (src/components/Universe.tsx): hold = seconds each. */
 const SEQUENCES = [{ id: "keita", name: "La nuit de Losene Keita : KO, cage ouverte, célébration (séquence)", frames: ["keita-ko", "keita-cage", "keita-tribune"], hold: 8 }];
@@ -592,7 +740,18 @@ async function backdropFiles(b) {
     for (const mw of mobileWidths) await write(sharp(src).resize({ width: mw, height: Math.round((mw * 16) / 9), fit: "cover", kernel: "lanczos3" }), join(OUT, b.id + "-m-" + mw));
     console.log("  + " + b.id + " (" + width + " x " + height + ", its own portrait)");
     // portrait: made for a whole phone screen, it also surrounds the stories of its piece (src/components/stories/StoryViewer.tsx).
-    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths, mobileWidths, ...tablet, portrait: true, core: b.core, mobileCore: b.mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions: b.regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileSphereTop: b.mobileSphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor };
+    // (13/12/2026, the rooms of Yoni) Its stage (the piece laid over it by the page), the lights of its town, its sphere: the numbers of
+    // his 9:16 image written for the 9:16 file of the site.
+    const room = b.stage ? { stage: await stageOf(b), rim: b.rim } : {};
+    let regions = b.regions;
+    let mobileCore = b.mobileCore;
+    if (b.stage) {
+      const p = await portraitOf(src);
+      regions = Object.fromEntries(Object.entries(b.regions ?? {}).map(([k, r]) => [k, { ...r, ...(r.m ? { m: [r.m[0], p.y(r.m[1]), r.m[2], p.y(r.m[3])].map(r4) } : {}) }]));
+      if (b.lights) regions = { ...regions, ...(await lightsOf(b)) };
+      if (mobileCore) mobileCore = [mobileCore[0], r4(p.y(mobileCore[1])), mobileCore[2]];
+    }
+    return { name: b.name, ratio: Math.round((width / height) * 1000) / 1000, focusX: b.focus[0], focusY: b.focus[1], ...anchors(b, width, height, null), widths, mobileWidths, ...tablet, portrait: true, core: b.core, mobileCore, moon: b.moon, mobileMoon: b.mobileMoon, spots: b.spots, regions, below: b.below, free: b.free, drop: b.drop, crown: b.crown, underMenu: b.underMenu, sphereTop: b.sphereTop, mobileSphereTop: b.mobileSphereTop, mobileFrom: b.mobileFrom, mobileFromAnchor: b.mobileFromAnchor, ...room };
   }
   // The portrait of the phones: 9:16, the heart of the image a third from the top.
   const [fx, fy] = b.mobile;

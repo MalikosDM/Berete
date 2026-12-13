@@ -55,7 +55,8 @@ async function resize(page: Page, size: [number, number] | null) {
 
 const headerBottom = (page: Page) => page.evaluate(() => document.querySelector("header")!.getBoundingClientRect().bottom);
 
-test("1. Genki Dama: only the lower part of the sphere under the menu, the pendant large and whole", async ({ page }, info) => {
+// (13/12/2026 au soir: the Genki Dama in the room of Yoni, « genki-yoni »: tests/soir1312.spec.ts.)
+test.skip("1. Genki Dama: only the lower part of the sphere under the menu, the pendant large and whole", async ({ page }, info) => {
   test.setTimeout(240_000);
   await open(page, "/pieces/" + DRAGON);
   const backdrop = (universes as { backdrops: Record<string, { core: number[]; mobileCore: number[] }> }).backdrops["genkidama-origine"]!;

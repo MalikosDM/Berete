@@ -116,15 +116,13 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.35) 60%, transparent);
 }
-/* The words on the left, on a softly darkened part of the room (Obsidian of the palette of Yoni), never over the bust. */
+/* (Evening of 13/12/2026, Yoni: his room without a tint) The words on the left straight on his room on a computer (his wall is dark
+   enough there; their own soft shadow only). */
 .safi-shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(11 9 9 / 0.78) 0%, rgb(11 9 9 / 0.55) 22%, rgb(11 9 9 / 0.2) 36%, rgb(11 9 9 / 0) 46%);
-}
-[dir="rtl"] .safi-shade {
-  background: linear-gradient(270deg, rgb(11 9 9 / 0.78) 0%, rgb(11 9 9 / 0.55) 22%, rgb(11 9 9 / 0.2) 36%, rgb(11 9 9 / 0) 46%);
+  background: none;
 }
 .safi-layer {
   position: absolute;
@@ -143,8 +141,8 @@
   text-align: start;
   pointer-events: auto;
 }
-.safi-words .piece-lead {
-  text-shadow: 0 1px 14px rgb(0 0 0 / 0.6);
+.safi-words :is(h2, .piece-lead) {
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.6), 0 0 2px rgb(0 0 0 / 0.5);
 }
 /* Upright: the bust above, its words under the podium, on the floor of the room darkened. */
 @media (max-aspect-ratio: 1/1) {
@@ -154,9 +152,9 @@
   .safi-world {
     top: min(calc(100cqh - var(--cap) - var(--sy1) * var(--h)), max(calc(-1 * var(--sy0) * var(--h)), calc(100cqh - var(--h))));
   }
-  .safi-shade,
-  [dir="rtl"] .safi-shade {
-    background: linear-gradient(to top, rgb(11 9 9 / 0.82) 0%, rgb(11 9 9 / 0.6) var(--cap), rgb(11 9 9 / 0) calc(var(--cap) + 12%));
+  /* Upright, the words stand on his floor and its reflections: a neutral darkness under them only (never over the bust). */
+  .safi-shade {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.45) var(--cap), rgb(0 0 0 / 0) calc(var(--cap) + 8%));
   }
   .safi-layer {
     align-items: flex-end;

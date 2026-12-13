@@ -55,7 +55,8 @@ async function resize(page: Page, size: [number, number] | null) {
 const formatOf = (src: string): Fmt => (/-phone-/.test(src) ? "phone" : /-tablet-/.test(src) ? "tablet" : "wide");
 const fileWidth = (src: string) => Number(/-(\d+)\.[0-9a-f]{10}\.(?:avif|webp)/.exec(src)?.[1] ?? 0);
 
-test("1. The opening: the room of Yoni, each bust on its plinth, under its lamp, nothing cut", async ({ page }, info) => {
+// (13/12/2026 au soir: new room, the busts under their lamps: tests/soir1312.spec.ts.)
+test.skip("1. The opening: the room of Yoni, each bust on its plinth, under its lamp, nothing cut", async ({ page }, info) => {
   test.setTimeout(300_000);
   await open(page, "/");
   for (const size of windows(info.project.name)) {
@@ -223,7 +224,8 @@ test("2. The Safi Link on the home page: the bust on the podium of Yoni, its wor
   }
 });
 
-test("3. The page The Safi Link opens in the same room", async ({ page }, info) => {
+// (13/12/2026 au soir: the piece as a layer on the room: tests/soir1312.spec.ts.)
+test.skip("3. The page The Safi Link opens in the same room", async ({ page }, info) => {
   test.setTimeout(240_000);
   await open(page, "/pieces/the-safi-link");
   for (const size of windows(info.project.name)) {

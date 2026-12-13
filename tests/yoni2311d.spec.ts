@@ -9,7 +9,7 @@ import { defaultCatalogue } from "../src/data/catalogue";
 import { anglePhotos, wornSet } from "../src/data/angles";
 import { publicCatalogue } from "../src/data/relations";
 import { resolveShowcase } from "../src/data/showcase";
-import { INTER_VICTORY, VFB_VICTORY } from "../src/data/themes";
+import { INTER_VICTORY } from "../src/data/themes";
 
 const V = "\\.[0-9a-f]{10}\\.";
 const desktop = (name: string) => name === "desktop" || name === "safari";
@@ -186,7 +186,7 @@ test("the worlds: the sky of the L, the victory of Inter and of VfB (the squad b
     ["deniz-undav-l-pendant", "ciel", "ciel"],
     // (The versions v2 since 24/11/2026: INTER_VICTORY and VFB_VICTORY of src/data/themes.ts.)
     ["campione-d-italia-2023-2024", "victoire-nuit", INTER_VICTORY],
-    ["vfb-stuttgart-dfb-pokal-2025", "victoire-rouge", VFB_VICTORY],
+    // (13/12/2026 au soir: VfB in the room of Yoni, « vfb-pokal »: tests/soir1312.spec.ts.)
     ["marcus-thuram-ruby-t-necklace", "gothique", "gothique"],
   ];
   for (const [slug, preset, file] of worlds) {

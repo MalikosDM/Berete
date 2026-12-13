@@ -3674,6 +3674,44 @@ html[lang="ar"] [data-piece] [data-u-title] {
   filter: brightness(1.12);
   outline: none;
 }
+/* (Evening of 13/12/2026) The golden dust drifting down the beams (src/components/MuseumHero.tsx): over the room, under the busts. */
+.musee-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The lens of a lamp breathing slowly: a warm light as large as the lamp, on its lens only (no blending: the room keeps its colour). */
+.musee-lamp-glow {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 226 190 / 0.5) 0%, rgb(255 206 160 / 0.2) 42%, rgb(255 196 150 / 0.06) 70%, transparent 100%);
+  opacity: 0.4;
+  animation: musee-lamp 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.93s);
+}
+@keyframes musee-lamp {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+[data-musee-asleep] .musee-lamp-glow {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .musee-lamp-glow {
+    animation: none;
+    opacity: 0.55;
+  }
+}
 /* Its contact shadow on the lit top of its plinth: as wide as its foot and a little more, soft. */
 .musee-shadow {
   position: absolute;
@@ -3717,10 +3755,10 @@ html[lang="ar"] [data-piece] [data-u-title] {
     width: 13rem;
   }
 }
-/* The words on the floor: sized on the height of the opening (its frame is a container), never wider than a narrow screen allows;
-   a soft darkness under them, on the dark floor of the room. */
+/* The words on the floor: sized on the height of the opening (its frame is a container), never wider than a narrow screen allows.
+   (Evening of 13/12/2026, Yoni: the colour of his room, nothing over it) No darkness under them any more: his floor is dark enough. */
 .musee-caption {
-  background: radial-gradient(ellipse 50% 90% at 50% 100%, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.35) 55%, transparent 100%);
+  background: none;
 }
 .musee-tagline {
   font-size: clamp(1.25rem, min(3.4cqh, 5.6cqw), 2.5rem);
@@ -3747,11 +3785,7 @@ html[lang="ar"] [data-piece] [data-u-title] {
     height: 2.5rem;
   }
 }
-@media (max-width: 639px) {
-  .musee-caption {
-    background: radial-gradient(ellipse 90% 90% at 50% 100%, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.35) 60%, transparent 100%);
-  }
-}
+
 
 /*
  * The entry of The Atelier (src/components/AtelierHero.tsx; 08/12/2026, Malik: « on entre dans l'atelier »). The image is a world

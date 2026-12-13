@@ -3,333 +3,350 @@
     "wide": {
       "width": 5504,
       "height": 3072,
-      "ceiling": 0.132,
+      "ceiling": null,
       "centre": 3,
       "plinths": [
         {
-          "x": 0.13161,
-          "y": 0.60911,
-          "w": 0.06773,
-          "top": 0.60482,
-          "front": 0.61198,
-          "lamp": 0.28385,
+          "x": 0.12981,
+          "y": 0.60996,
+          "w": 0.0661,
+          "top": 0.60645,
+          "front": 0.6123,
+          "lamp": 0.29655,
+          "lampX": 0.1339,
           "depth": 0
         },
         {
-          "x": 0.25227,
-          "y": 0.60892,
-          "w": 0.04895,
-          "top": 0.60579,
+          "x": 0.25405,
+          "y": 0.60918,
+          "w": 0.05352,
+          "top": 0.60645,
           "front": 0.611,
-          "lamp": 0.35742,
+          "lamp": 0.36393,
+          "lampX": 0.25091,
           "depth": 1
         },
         {
-          "x": 0.34847,
-          "y": 0.61172,
-          "w": 0.04164,
-          "top": 0.60938,
+          "x": 0.34878,
+          "y": 0.61185,
+          "w": 0.04168,
+          "top": 0.6097,
           "front": 0.61328,
-          "lamp": 0.41243,
+          "lamp": 0.41797,
+          "lampX": 0.34593,
           "depth": 2
         },
         {
-          "x": 0.50158,
-          "y": 0.62188,
-          "w": 0.10592,
+          "x": 0.50149,
+          "y": 0.62207,
+          "w": 0.1056,
           "top": 0.61621,
-          "front": 0.62565,
-          "lamp": null,
+          "front": 0.62598,
+          "lamp": 0.26855,
+          "lampX": 0.5,
           "depth": -1
         },
         {
-          "x": 0.65501,
-          "y": 0.61172,
-          "w": 0.04092,
-          "top": 0.60938,
+          "x": 0.655,
+          "y": 0.61198,
+          "w": 0.04066,
+          "top": 0.61003,
           "front": 0.61328,
-          "lamp": 0.41439,
+          "lamp": 0.41797,
+          "lampX": 0.65389,
           "depth": 2
         },
         {
-          "x": 0.75214,
-          "y": 0.60905,
-          "w": 0.04985,
-          "top": 0.60612,
-          "front": 0.611,
-          "lamp": 0.35612,
+          "x": 0.75,
+          "y": 0.60938,
+          "w": 0.0532,
+          "top": 0.60645,
+          "front": 0.61133,
+          "lamp": 0.36361,
+          "lampX": 0.74891,
           "depth": 1
         },
         {
-          "x": 0.87195,
-          "y": 0.6097,
-          "w": 0.06577,
-          "top": 0.60579,
-          "front": 0.6123,
-          "lamp": 0.28385,
+          "x": 0.87335,
+          "y": 0.61029,
+          "w": 0.06479,
+          "top": 0.60677,
+          "front": 0.61263,
+          "lamp": 0.29655,
+          "lampX": 0.86592,
           "depth": 0
         }
       ],
       "avif": [
         {
           "w": 1280,
-          "src": "/media/pages/salle/musee-wide-1280.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-1280.9d3e66944b.avif"
         },
         {
           "w": 1920,
-          "src": "/media/pages/salle/musee-wide-1920.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-1920.9d3e66944b.avif"
         },
         {
           "w": 2560,
-          "src": "/media/pages/salle/musee-wide-2560.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-2560.9d3e66944b.avif"
         },
         {
           "w": 3200,
-          "src": "/media/pages/salle/musee-wide-3200.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-3200.9d3e66944b.avif"
         },
         {
           "w": 3840,
-          "src": "/media/pages/salle/musee-wide-3840.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-3840.9d3e66944b.avif"
         },
         {
           "w": 4800,
-          "src": "/media/pages/salle/musee-wide-4800.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-4800.9d3e66944b.avif"
         },
         {
           "w": 5504,
-          "src": "/media/pages/salle/musee-wide-5504.46eddbf2a8.avif"
+          "src": "/media/pages/salle/musee-wide-5504.9d3e66944b.avif"
         }
       ],
       "webp": [
         {
           "w": 1280,
-          "src": "/media/pages/salle/musee-wide-1280.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-1280.9d3e66944b.webp"
         },
         {
           "w": 1920,
-          "src": "/media/pages/salle/musee-wide-1920.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-1920.9d3e66944b.webp"
         },
         {
           "w": 2560,
-          "src": "/media/pages/salle/musee-wide-2560.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-2560.9d3e66944b.webp"
         },
         {
           "w": 3200,
-          "src": "/media/pages/salle/musee-wide-3200.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-3200.9d3e66944b.webp"
         },
         {
           "w": 3840,
-          "src": "/media/pages/salle/musee-wide-3840.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-3840.9d3e66944b.webp"
         },
         {
           "w": 4800,
-          "src": "/media/pages/salle/musee-wide-4800.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-4800.9d3e66944b.webp"
         },
         {
           "w": 5504,
-          "src": "/media/pages/salle/musee-wide-5504.46eddbf2a8.webp"
+          "src": "/media/pages/salle/musee-wide-5504.9d3e66944b.webp"
         }
       ]
     },
     "tablet": {
       "width": 4800,
       "height": 3584,
-      "ceiling": 0.18,
+      "ceiling": null,
       "centre": 3,
       "plinths": [
         {
-          "x": 0.0839,
-          "y": 0.58365,
-          "w": 0.07554,
-          "top": 0.5798,
-          "front": 0.58622,
-          "lamp": 0.30859,
+          "x": 0.10017,
+          "y": 0.60804,
+          "w": 0.0735,
+          "top": 0.60435,
+          "front": 0.61049,
+          "lamp": 0.29408,
+          "lampX": 0.105,
           "depth": 0
         },
         {
-          "x": 0.21994,
-          "y": 0.58348,
-          "w": 0.05587,
-          "top": 0.58064,
-          "front": 0.58538,
-          "lamp": 0.36998,
+          "x": 0.23246,
+          "y": 0.60703,
+          "w": 0.058,
+          "top": 0.60435,
+          "front": 0.60882,
+          "lamp": 0.36356,
+          "lampX": 0.22896,
           "depth": 1
         },
         {
-          "x": 0.32931,
-          "y": 0.58571,
-          "w": 0.04771,
-          "top": 0.58371,
-          "front": 0.58705,
-          "lamp": 0.41741,
+          "x": 0.33508,
+          "y": 0.60999,
+          "w": 0.04783,
+          "top": 0.60798,
+          "front": 0.61133,
+          "lamp": 0.41908,
+          "lampX": 0.33083,
           "depth": 2
         },
         {
-          "x": 0.50208,
-          "y": 0.59442,
-          "w": 0.11917,
-          "top": 0.58956,
-          "front": 0.59766,
-          "lamp": null,
+          "x": 0.50138,
+          "y": 0.61992,
+          "w": 0.11767,
+          "top": 0.6144,
+          "front": 0.6236,
+          "lamp": 0.26451,
+          "lampX": 0.5,
           "depth": -1
         },
         {
-          "x": 0.67563,
-          "y": 0.58583,
-          "w": 0.04625,
-          "top": 0.58398,
-          "front": 0.58705,
-          "lamp": 0.41741,
+          "x": 0.66838,
+          "y": 0.6101,
+          "w": 0.04558,
+          "top": 0.60826,
+          "front": 0.61133,
+          "lamp": 0.41881,
+          "lampX": 0.66792,
           "depth": 2
         },
         {
-          "x": 0.78448,
-          "y": 0.58359,
-          "w": 0.05579,
-          "top": 0.58092,
-          "front": 0.58538,
-          "lamp": 0.36858,
+          "x": 0.77344,
+          "y": 0.60737,
+          "w": 0.05504,
+          "top": 0.60435,
+          "front": 0.60938,
+          "lamp": 0.36356,
+          "lampX": 0.77,
           "depth": 1
         },
         {
-          "x": 0.91956,
-          "y": 0.58415,
-          "w": 0.07313,
-          "top": 0.58064,
-          "front": 0.5865,
-          "lamp": 0.30859,
+          "x": 0.90254,
+          "y": 0.60831,
+          "w": 0.07158,
+          "top": 0.60463,
+          "front": 0.61077,
+          "lamp": 0.29408,
+          "lampX": 0.89688,
           "depth": 0
         }
       ],
       "avif": [
         {
           "w": 1024,
-          "src": "/media/pages/salle/musee-tablet-1024.fe38f2034a.avif"
+          "src": "/media/pages/salle/musee-tablet-1024.2f1d397f5b.avif"
         },
         {
           "w": 1536,
-          "src": "/media/pages/salle/musee-tablet-1536.fe38f2034a.avif"
+          "src": "/media/pages/salle/musee-tablet-1536.2f1d397f5b.avif"
         },
         {
           "w": 2048,
-          "src": "/media/pages/salle/musee-tablet-2048.fe38f2034a.avif"
+          "src": "/media/pages/salle/musee-tablet-2048.2f1d397f5b.avif"
         },
         {
           "w": 2732,
-          "src": "/media/pages/salle/musee-tablet-2732.fe38f2034a.avif"
+          "src": "/media/pages/salle/musee-tablet-2732.2f1d397f5b.avif"
         },
         {
           "w": 3600,
-          "src": "/media/pages/salle/musee-tablet-3600.fe38f2034a.avif"
+          "src": "/media/pages/salle/musee-tablet-3600.2f1d397f5b.avif"
         },
         {
           "w": 4800,
-          "src": "/media/pages/salle/musee-tablet-4800.fe38f2034a.avif"
+          "src": "/media/pages/salle/musee-tablet-4800.2f1d397f5b.avif"
         }
       ],
       "webp": [
         {
           "w": 1024,
-          "src": "/media/pages/salle/musee-tablet-1024.fe38f2034a.webp"
+          "src": "/media/pages/salle/musee-tablet-1024.2f1d397f5b.webp"
         },
         {
           "w": 1536,
-          "src": "/media/pages/salle/musee-tablet-1536.fe38f2034a.webp"
+          "src": "/media/pages/salle/musee-tablet-1536.2f1d397f5b.webp"
         },
         {
           "w": 2048,
-          "src": "/media/pages/salle/musee-tablet-2048.fe38f2034a.webp"
+          "src": "/media/pages/salle/musee-tablet-2048.2f1d397f5b.webp"
         },
         {
           "w": 2732,
-          "src": "/media/pages/salle/musee-tablet-2732.fe38f2034a.webp"
+          "src": "/media/pages/salle/musee-tablet-2732.2f1d397f5b.webp"
         },
         {
           "w": 3600,
-          "src": "/media/pages/salle/musee-tablet-3600.fe38f2034a.webp"
+          "src": "/media/pages/salle/musee-tablet-3600.2f1d397f5b.webp"
         },
         {
           "w": 4800,
-          "src": "/media/pages/salle/musee-tablet-4800.fe38f2034a.webp"
+          "src": "/media/pages/salle/musee-tablet-4800.2f1d397f5b.webp"
         }
       ]
     },
     "phone": {
-      "width": 3072,
-      "height": 5504,
+      "width": 2944,
+      "height": 5376,
       "ceiling": null,
       "centre": 1,
       "plinths": [
         {
-          "x": 0.10579,
-          "y": 0.59233,
-          "w": 0.10768,
-          "top": 0.58993,
-          "front": 0.59393,
-          "lamp": 0.42896,
+          "x": 0.12724,
+          "y": 0.57972,
+          "w": 0.10068,
+          "top": 0.57794,
+          "front": 0.58092,
+          "lamp": 0.42448,
+          "lampX": 0.12092,
           "depth": 0
         },
         {
-          "x": 0.50498,
-          "y": 0.61301,
-          "w": 0.30124,
-          "top": 0.60592,
-          "front": 0.61773,
-          "lamp": 0.33576,
+          "x": 0.5037,
+          "y": 0.58765,
+          "w": 0.25971,
+          "top": 0.58296,
+          "front": 0.59077,
+          "lamp": 0.31064,
+          "lampX": 0.5,
           "depth": -1
         },
         {
-          "x": 0.90651,
-          "y": 0.59226,
-          "w": 0.10625,
-          "top": 0.58975,
-          "front": 0.59393,
-          "lamp": 0.42878,
+          "x": 0.88057,
+          "y": 0.57972,
+          "w": 0.10136,
+          "top": 0.57794,
+          "front": 0.58092,
+          "lamp": 0.42746,
+          "lampX": 0.87976,
           "depth": 0
         }
       ],
       "avif": [
         {
           "w": 750,
-          "src": "/media/pages/salle/musee-phone-750.515ea8330e.avif"
+          "src": "/media/pages/salle/musee-phone-750.00850e6221.avif"
         },
         {
           "w": 1170,
-          "src": "/media/pages/salle/musee-phone-1170.515ea8330e.avif"
+          "src": "/media/pages/salle/musee-phone-1170.00850e6221.avif"
         },
         {
           "w": 1536,
-          "src": "/media/pages/salle/musee-phone-1536.515ea8330e.avif"
+          "src": "/media/pages/salle/musee-phone-1536.00850e6221.avif"
         },
         {
           "w": 2048,
-          "src": "/media/pages/salle/musee-phone-2048.515ea8330e.avif"
+          "src": "/media/pages/salle/musee-phone-2048.00850e6221.avif"
         },
         {
-          "w": 3072,
-          "src": "/media/pages/salle/musee-phone-3072.515ea8330e.avif"
+          "w": 2944,
+          "src": "/media/pages/salle/musee-phone-2944.00850e6221.avif"
         }
       ],
       "webp": [
         {
           "w": 750,
-          "src": "/media/pages/salle/musee-phone-750.515ea8330e.webp"
+          "src": "/media/pages/salle/musee-phone-750.00850e6221.webp"
         },
         {
           "w": 1170,
-          "src": "/media/pages/salle/musee-phone-1170.515ea8330e.webp"
+          "src": "/media/pages/salle/musee-phone-1170.00850e6221.webp"
         },
         {
           "w": 1536,
-          "src": "/media/pages/salle/musee-phone-1536.515ea8330e.webp"
+          "src": "/media/pages/salle/musee-phone-1536.00850e6221.webp"
         },
         {
           "w": 2048,
-          "src": "/media/pages/salle/musee-phone-2048.515ea8330e.webp"
+          "src": "/media/pages/salle/musee-phone-2048.00850e6221.webp"
         },
         {
-          "w": 3072,
-          "src": "/media/pages/salle/musee-phone-3072.515ea8330e.webp"
+          "w": 2944,
+          "src": "/media/pages/salle/musee-phone-2944.00850e6221.webp"
         }
       ]
     }
@@ -348,61 +365,61 @@
       "avif": [
         {
           "w": 1280,
-          "src": "/media/pages/safi/salon-wide-1280.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-1280.3767fb0f42.avif"
         },
         {
           "w": 1920,
-          "src": "/media/pages/safi/salon-wide-1920.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-1920.3767fb0f42.avif"
         },
         {
           "w": 2560,
-          "src": "/media/pages/safi/salon-wide-2560.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-2560.3767fb0f42.avif"
         },
         {
           "w": 3200,
-          "src": "/media/pages/safi/salon-wide-3200.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-3200.3767fb0f42.avif"
         },
         {
           "w": 3840,
-          "src": "/media/pages/safi/salon-wide-3840.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-3840.3767fb0f42.avif"
         },
         {
           "w": 4800,
-          "src": "/media/pages/safi/salon-wide-4800.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-4800.3767fb0f42.avif"
         },
         {
           "w": 5504,
-          "src": "/media/pages/safi/salon-wide-5504.2013d19951.avif"
+          "src": "/media/pages/safi/salon-wide-5504.3767fb0f42.avif"
         }
       ],
       "webp": [
         {
           "w": 1280,
-          "src": "/media/pages/safi/salon-wide-1280.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-1280.3767fb0f42.webp"
         },
         {
           "w": 1920,
-          "src": "/media/pages/safi/salon-wide-1920.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-1920.3767fb0f42.webp"
         },
         {
           "w": 2560,
-          "src": "/media/pages/safi/salon-wide-2560.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-2560.3767fb0f42.webp"
         },
         {
           "w": 3200,
-          "src": "/media/pages/safi/salon-wide-3200.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-3200.3767fb0f42.webp"
         },
         {
           "w": 3840,
-          "src": "/media/pages/safi/salon-wide-3840.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-3840.3767fb0f42.webp"
         },
         {
           "w": 4800,
-          "src": "/media/pages/safi/salon-wide-4800.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-4800.3767fb0f42.webp"
         },
         {
           "w": 5504,
-          "src": "/media/pages/safi/salon-wide-5504.2013d19951.webp"
+          "src": "/media/pages/safi/salon-wide-5504.3767fb0f42.webp"
         }
       ]
     },
@@ -410,62 +427,62 @@
       "width": 4800,
       "height": 3584,
       "podium": {
-        "x": 0.50344,
-        "y": 0.81952,
-        "w": 0.54313,
-        "top": 0.77762,
-        "front": 0.85379
+        "x": 0.50375,
+        "y": 0.8198,
+        "w": 0.54375,
+        "top": 0.7779,
+        "front": 0.85407
       },
       "avif": [
         {
           "w": 1024,
-          "src": "/media/pages/safi/salon-tablet-1024.45b2b64936.avif"
+          "src": "/media/pages/safi/salon-tablet-1024.a1983472a8.avif"
         },
         {
           "w": 1536,
-          "src": "/media/pages/safi/salon-tablet-1536.45b2b64936.avif"
+          "src": "/media/pages/safi/salon-tablet-1536.a1983472a8.avif"
         },
         {
           "w": 2048,
-          "src": "/media/pages/safi/salon-tablet-2048.45b2b64936.avif"
+          "src": "/media/pages/safi/salon-tablet-2048.a1983472a8.avif"
         },
         {
           "w": 2732,
-          "src": "/media/pages/safi/salon-tablet-2732.45b2b64936.avif"
+          "src": "/media/pages/safi/salon-tablet-2732.a1983472a8.avif"
         },
         {
           "w": 3600,
-          "src": "/media/pages/safi/salon-tablet-3600.45b2b64936.avif"
+          "src": "/media/pages/safi/salon-tablet-3600.a1983472a8.avif"
         },
         {
           "w": 4800,
-          "src": "/media/pages/safi/salon-tablet-4800.45b2b64936.avif"
+          "src": "/media/pages/safi/salon-tablet-4800.a1983472a8.avif"
         }
       ],
       "webp": [
         {
           "w": 1024,
-          "src": "/media/pages/safi/salon-tablet-1024.45b2b64936.webp"
+          "src": "/media/pages/safi/salon-tablet-1024.a1983472a8.webp"
         },
         {
           "w": 1536,
-          "src": "/media/pages/safi/salon-tablet-1536.45b2b64936.webp"
+          "src": "/media/pages/safi/salon-tablet-1536.a1983472a8.webp"
         },
         {
           "w": 2048,
-          "src": "/media/pages/safi/salon-tablet-2048.45b2b64936.webp"
+          "src": "/media/pages/safi/salon-tablet-2048.a1983472a8.webp"
         },
         {
           "w": 2732,
-          "src": "/media/pages/safi/salon-tablet-2732.45b2b64936.webp"
+          "src": "/media/pages/safi/salon-tablet-2732.a1983472a8.webp"
         },
         {
           "w": 3600,
-          "src": "/media/pages/safi/salon-tablet-3600.45b2b64936.webp"
+          "src": "/media/pages/safi/salon-tablet-3600.a1983472a8.webp"
         },
         {
           "w": 4800,
-          "src": "/media/pages/safi/salon-tablet-4800.45b2b64936.webp"
+          "src": "/media/pages/safi/salon-tablet-4800.a1983472a8.webp"
         }
       ]
     },
@@ -482,47 +499,66 @@
       "avif": [
         {
           "w": 750,
-          "src": "/media/pages/safi/salon-phone-750.3fdf46694e.avif"
+          "src": "/media/pages/safi/salon-phone-750.9d4f5c53ad.avif"
         },
         {
           "w": 1170,
-          "src": "/media/pages/safi/salon-phone-1170.3fdf46694e.avif"
+          "src": "/media/pages/safi/salon-phone-1170.9d4f5c53ad.avif"
         },
         {
           "w": 1536,
-          "src": "/media/pages/safi/salon-phone-1536.3fdf46694e.avif"
+          "src": "/media/pages/safi/salon-phone-1536.9d4f5c53ad.avif"
         },
         {
           "w": 2048,
-          "src": "/media/pages/safi/salon-phone-2048.3fdf46694e.avif"
+          "src": "/media/pages/safi/salon-phone-2048.9d4f5c53ad.avif"
         },
         {
           "w": 3072,
-          "src": "/media/pages/safi/salon-phone-3072.3fdf46694e.avif"
+          "src": "/media/pages/safi/salon-phone-3072.9d4f5c53ad.avif"
         }
       ],
       "webp": [
         {
           "w": 750,
-          "src": "/media/pages/safi/salon-phone-750.3fdf46694e.webp"
+          "src": "/media/pages/safi/salon-phone-750.9d4f5c53ad.webp"
         },
         {
           "w": 1170,
-          "src": "/media/pages/safi/salon-phone-1170.3fdf46694e.webp"
+          "src": "/media/pages/safi/salon-phone-1170.9d4f5c53ad.webp"
         },
         {
           "w": 1536,
-          "src": "/media/pages/safi/salon-phone-1536.3fdf46694e.webp"
+          "src": "/media/pages/safi/salon-phone-1536.9d4f5c53ad.webp"
         },
         {
           "w": 2048,
-          "src": "/media/pages/safi/salon-phone-2048.3fdf46694e.webp"
+          "src": "/media/pages/safi/salon-phone-2048.9d4f5c53ad.webp"
         },
         {
           "w": 3072,
-          "src": "/media/pages/safi/salon-phone-3072.3fdf46694e.webp"
+          "src": "/media/pages/safi/salon-phone-3072.9d4f5c53ad.webp"
         }
       ]
     }
+  },
+  "safiBust": {
+    "ratio": 0.99844,
+    "footW": 0.67188,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/media/pages/safi/bust-cut-480.512958ff92.webp"
+      },
+      {
+        "w": 960,
+        "src": "/media/pages/safi/bust-cut-960.512958ff92.webp"
+      },
+      {
+        "w": 1280,
+        "src": "/media/pages/safi/bust-cut-1280.512958ff92.webp"
+      }
+    ],
+    "src": "/media/pages/safi/bust-cut-1280.512958ff92.webp"
   }
 }

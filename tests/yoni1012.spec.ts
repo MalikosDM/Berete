@@ -271,9 +271,9 @@ test.describe("Retours de Yoni du 10/12", () => {
   test("5. univers et pièces : Dragon Ball, Tulips, VfB, Inter, Michy, Keita", async ({ page }) => {
     test.setTimeout(240_000);
     const html = async () => page.evaluate(() => document.body.innerHTML);
-    // Dragon Ball: its first world (the great blue sphere), the title in blue neon.
+    // Dragon Ball: (13/12/2026 au soir) the room of Yoni « genki-yoni », the title in blue neon.
     await open(page, "/pieces/" + DRAGON);
-    expect(await html()).toContain("genkidama-origine");
+    expect(await html()).toContain("genki-yoni");
     await expect(page.locator("[data-u-neon]").first()).toBeVisible();
     // Tulips from the front, Keita from the front (his own cutout), VfB sharp (the photo of the page Press).
     await open(page, "/pieces/" + TULIPS);

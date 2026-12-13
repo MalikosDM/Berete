@@ -336,8 +336,13 @@ async function applyRenames(cat: Catalogue): Promise<void> {
  * (13/12/2026, Yoni: his room of rose gold behind The Safi Link) The universe moved by the catalogue for a piece whose texts were
  * edited in the admin (it no longer follows the catalogue): from the old preset to the one of the catalogue, once.
  */
-const THEME_MOVES: Record<string, { from: string; key: string }> = {
+// from: the universe the piece must still have to take the new one; null (the rooms of Yoni, evening of 13/12/2026: « remplace les
+// anciens univers »): whatever universe it has, once.
+const THEME_MOVES: Record<string, { from: string | null; key: string }> = {
   "the-safi-link": { from: "safe-link", key: "theme-move:1312:the-safi-link" },
+  "bosnia-and-herzegovina-world-cup-2026-ring": { from: null, key: "theme-move:1312soir:bosnia" },
+  "vfb-stuttgart-dfb-pokal-2025": { from: null, key: "theme-move:1312soir:vfb" },
+  "kevin-schade-dragon-ball-pendant": { from: null, key: "theme-move:1312soir:genki" },
 };
 
 export async function syncCatalogue(cat: Catalogue = defaultCatalogue): Promise<void> {
@@ -413,7 +418,7 @@ export async function syncCatalogue(cat: Catalogue = defaultCatalogue): Promise<
     if (move && p.theme && !seeded.has(move.key)) {
       const now = await prisma.piece.findUnique({ where: { id: row.id }, select: { theme: true } });
       const t = now?.theme as Record<string, unknown> | null | undefined;
-      if (t && typeof t === "object" && t.preset === move.from && Object.keys(t).length === 1) await prisma.piece.update({ where: { id: row.id }, data: { theme: p.theme } });
+      if (move.from === null || (t && typeof t === "object" && t.preset === move.from && Object.keys(t).length === 1)) await prisma.piece.update({ where: { id: row.id }, data: { theme: p.theme } });
       await prisma.seededEntry.create({ data: { key: move.key } });
       seeded.add(move.key);
     }

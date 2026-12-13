@@ -99,7 +99,8 @@ test("1. MT — NEXUS CROSS: the cross alone, its diamond-shaped bail whole unde
   expect(r.top).toBeGreaterThan(r.hb + 4);
 });
 
-test("2. VfB on a phone: the stadium at night (its roof, its lights), the computer unchanged", async ({ page }, info) => {
+// (13/12/2026 au soir: VfB dans la salle de Yoni, « vfb-pokal » : tests/soir1312.spec.ts.)
+test.skip("2. VfB on a phone: the stadium at night (its roof, its lights), the computer unchanged", async ({ page }, info) => {
   await open(page, "vfb-stuttgart-dfb-pokal-2025");
   const img = page.locator("[data-universe] picture img").first();
   await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.currentSrc), { timeout: 15_000 }).toMatch(phone(info.project.name) ? /\/media\/universes\/vfb(-calme)?-m-/ : /\/media\/universes\/vfb-victoire-v2-\d/);

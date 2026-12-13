@@ -235,6 +235,20 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
   const dews: P[] = [];
   const motes: P[] = []; // the dust of the beam
   const drops: P[] = [];
+  // (Evening of 13/12/2026, the rooms of Yoni) Fireworks over the stadium of the DFB-Pokal, glints on the river under the bridge of
+  // Mostar, the windows of the old town that flicker.
+  const sparksFw: P[] = [];
+  const fwFlash: P[] = [];
+  let nextFirework = performance.now() + rand(600, 1600);
+  const ripples: P[] = [];
+  const cityPhase: Record<string, { ph: number; f: number; dip: number }> = {};
+  const fwColors: [number, number, number][] = [
+    [232, 48, 52],
+    [255, 255, 255],
+    [255, 214, 140],
+  ];
+  const fwSprites = fwColors.map((c) => sprite(c));
+  const warmSprite = sprite([255, 206, 140]);
   let bolt: { pts: [number, number][][]; life: number } | null = null;
   let nextBolt = performance.now() + rand(1500, 3500);
   let shooting: P | null = null;
@@ -295,9 +309,13 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
         ? ["rgba(30,84,214,1)", "rgba(74,128,240,1)", "rgba(10,12,18,1)", "rgba(226,184,79,1)", "rgba(246,214,130,1)"]
         : opts.preset === "victoire-rouge"
           ? ["rgba(226,184,79,1)", "rgba(246,214,130,1)", "rgba(206,24,32,1)", "rgba(240,60,52,1)"]
-          : [rgba(glow, 1), rgba(mix(glow, white, 0.4), 1), "rgba(12,12,14,1)", rgba(mix(glow, [0, 0, 0], 0.35), 1)];
+          : opts.preset === "vfb-pokal"
+            ? // (Evening of 13/12/2026) The night of the DFB-Pokal of Yoni: the red and the white of Stuttgart, falling slowly.
+              ["rgba(214,28,36,1)", "rgba(236,52,48,1)", "rgba(255,255,255,1)", "rgba(240,238,236,1)"]
+            : [rgba(glow, 1), rgba(mix(glow, white, 0.4), 1), "rgba(12,12,14,1)", rgba(mix(glow, [0, 0, 0], 0.35), 1)];
   /** The two victories: a light rain (their images already hold confetti). */
-  const lightRain = opts.preset === "victoire-nuit" || opts.preset === "victoire-rouge";
+  const lightRain = opts.preset === "victoire-nuit" || opts.preset === "victoire-rouge" || opts.preset === "vfb-pokal";
+  const slowRain = opts.preset === "vfb-pokal";
   const FEATHER = ["rgba(255,251,242,0.85)", "rgba(246,234,212,0.8)", "rgba(255,244,222,0.7)"];
   const petalColors =
     opts.preset === "tulipes" ? TULIPS.map((c) => rgba(c, 0.9)) : opts.preset === "roses" ? ROSES.map((c) => rgba(c, 0.9)) : [rgba(glow, 0.85), rgba(mix(glow, hexToRgb(opts.tint), 0.35), 0.85), rgba(mix(glow, white, 0.3), 0.8)];
@@ -314,7 +332,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
       x: rand(-0.05, 1.05) * w,
       y: anywhere ? rand(-0.1, 1) * h : rand(-60, -10),
       vx: kind === 4 ? rand(-0.25, 0.25) : rand(-0.4, 0.4),
-      vy: kind === 4 ? rand(0.18, 0.38) : petal ? rand(0.35, 0.9) : kind === 2 ? rand(0.35, 0.85) : rand(0.5, 1.3),
+      vy: kind === 4 ? rand(0.18, 0.38) : petal ? rand(0.35, 0.9) : kind === 2 ? rand(0.35, 0.85) : slowRain ? rand(0.28, 0.62) : rand(0.5, 1.3),
       life: 0,
       max: 99999,
       size: kind === 4 ? rand(12, 20) * (phone ? 0.8 : 1) : kind === 3 ? rand(7, 14) * (phone ? 0.85 : 1) : petal ? rand(6, 12) : rand(4, 8),
@@ -367,9 +385,15 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
     if (has("stars")) while (stars.length < count(110)) stars.push({ ...newDust(true), size: rand(0.5, 1.6), spin: rand(0, Math.PI * 2), angle: rand(0.01, 0.04) });
   };
   const newFly = (): P => ({ x: rand(0.35, 1) * w, y: rand(0.15, 0.9) * h, vx: rand(-0.3, 0.3), vy: rand(-0.3, 0.3), life: 0, max: 0, size: rand(1.6, 3.2) * (phone ? 0.85 : 1), spin: rand(0, Math.PI * 2), angle: rand(0.012, 0.03), hue: 0, color: "", kind: 0 });
+  // (Evening of 13/12/2026) Several beams (the lamps of the museum of the home page: regions "beam-<format>-<n>", only those of the
+  // image on screen have a size): each grain of dust floats in one of them, its name kept in `color`.
+  const beams = () => Object.keys(boxes).filter((k) => k.startsWith("beam") && !off.has(k));
   const newMote = (anywhere: boolean): P => {
-    const b = box("beam", [0.55, 0.1, 0.85, 0.7]);
-    return { x: rand(b.x0, b.x1), y: anywhere ? rand(b.y0, b.y1) : b.y0 + rand(0, 20), vx: rand(-0.12, 0.12), vy: rand(0.03, 0.2), life: 0, max: rand(300, 700), size: rand(0.6, 1.7), spin: rand(0, Math.PI * 2), angle: rand(0.02, 0.05), hue: 0, color: "", kind: 0 };
+    const names = beams();
+    const name = names.length ? names[Math.floor(Math.random() * names.length)]! : "beam";
+    const b = boxes[name] ?? box("beam", [0.55, 0.1, 0.85, 0.7]);
+    const slow = opts.preset === "musee";
+    return { x: rand(b.x0, b.x1), y: anywhere ? rand(b.y0, b.y1) : b.y0 + rand(0, 20), vx: rand(-0.12, 0.12) * (slow ? 0.4 : 1), vy: rand(0.03, 0.2) * (slow ? 0.45 : 1), life: 0, max: rand(300, 700) * (slow ? 1.8 : 1), size: rand(0.6, 1.7), spin: rand(0, Math.PI * 2), angle: rand(0.02, 0.05) * (slow ? 0.6 : 1), hue: 0, color: name, kind: 0 };
   };
   const newDrop = (anywhere: boolean): P => {
     const b = box("lamp", [0.3, 0.05, 0.5, 0.35]);
@@ -377,7 +401,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
   };
   fill();
   if (has("fireflies")) for (let i = 0; i < count(14); i++) flies.push(newFly());
-  if (has("beam-dust")) for (let i = 0; i < count(40); i++) motes.push(newMote(true));
+  if (has("beam-dust")) for (let i = 0; i < count(opts.preset === "musee" ? 34 : 40); i++) motes.push(newMote(true));
   if (has("drops")) for (let i = 0; i < count(26); i++) drops.push(newDrop(true));
   if (has("butterflies")) for (let i = 0; i < count(4); i++) flyers.push({ ...newFlyer(false), y: rand(0.3, 1) * h });
 
@@ -451,6 +475,8 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
     if (!running) return;
     // Deep in the page the world rests (its backdrop is dim behind the texts): nothing is drawn, a look now and then.
     if (!opts.fixed && window.scrollY > window.innerHeight * 1.1) {
+      // (Marked for the tests: nothing drawn deep in the page.)
+      if (!("resting" in canvas.dataset)) canvas.dataset.resting = "";
       ctx.clearRect(0, 0, w, h);
       lastY = window.scrollY;
       speed = 0;
@@ -459,6 +485,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
       }, 300) as unknown as number;
       return;
     }
+    if ("resting" in canvas.dataset) delete canvas.dataset.resting;
     frame++;
     const dy = window.scrollY - lastY;
     lastY = window.scrollY;
@@ -754,16 +781,16 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
 
     if (has("beam-dust")) {
       // Golden dust floating in the beam of light, slowly, turning to the light and away.
-      const b = box("beam", [0.55, 0.1, 0.85, 0.7]);
       for (let i = 0; i < motes.length; i++) {
         const p = motes[i]!;
+        const b = boxes[p.color] ?? box("beam", [0.55, 0.1, 0.85, 0.7]);
         p.life++;
         p.spin += p.angle;
         p.x += p.vx + Math.sin(p.life * 0.01 + p.spin) * 0.12;
         p.y += p.vy * (1 + boost * 2);
-        const a = Math.min(1, p.life / 60, (p.max - p.life) / 60) * (0.45 + 0.4 * Math.sin(p.spin * 3));
+        const a = Math.min(1, p.life / 60, (p.max - p.life) / 60) * (0.45 + 0.4 * Math.sin(p.spin * 3)) * (opts.preset === "musee" ? 0.7 : 1);
         if (a > 0.02) {
-          const sz = p.size * 4;
+          const sz = p.size * (opts.preset === "musee" ? 3 : 4);
           ctx.globalAlpha = a;
           ctx.drawImage(goldSprite, p.x - sz, p.y - sz, sz * 2, sz * 2);
         }
@@ -796,6 +823,100 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
       }
+    }
+
+    if (has("fireworks")) {
+      // Now and then a burst high in the sky of the image (region "sky"): a crown of red, white or gold sparks that open, slow down,
+      // fall a little and fade. Small and soft: a celebration far away, never a flash in front of the piece.
+      const b = box("sky", [0.6, 0.08, 0.98, 0.34]);
+      if (now > nextFirework && !off.has("sky")) {
+        nextFirework = now + (phone ? rand(2200, 5000) : rand(1200, 3500));
+        const x = rand(b.x0, b.x1);
+        const y = rand(b.y0, b.y0 + (b.y1 - b.y0) * 0.7);
+        const n = phone ? 24 : 46;
+        const k = Math.floor(Math.random() * fwSprites.length);
+        const reach = Math.min(w, h) * rand(0.045, 0.075);
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + rand(-0.08, 0.08);
+          const v = (reach / 38) * rand(0.75, 1.05);
+          sparksFw.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(62, 96), size: rand(0.9, 1.6), spin: 0, angle: 0, hue: 0, color: "", kind: Math.random() < 0.8 ? k : (k + 1) % fwSprites.length });
+        }
+        fwFlash.push({ x, y, vx: 0, vy: 0, life: 0, max: 10, size: reach * 0.35, spin: 0, angle: 0, hue: 0, color: "", kind: k });
+      }
+      for (let i = sparksFw.length - 1; i >= 0; i--) {
+        const p = sparksFw[i]!;
+        p.life++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.965;
+        p.vy = p.vy * 0.965 + 0.012;
+        const t = p.life / p.max;
+        const a = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88) * 0.8;
+        if (a > 0.02) {
+          const sz = p.size * (3.4 - t * 1.4);
+          ctx.globalAlpha = a;
+          ctx.drawImage(fwSprites[p.kind]!, p.x - sz, p.y - sz, sz * 2, sz * 2);
+          ctx.fillStyle = "rgba(255,250,240," + (a * 0.85).toFixed(3) + ")";
+          ctx.fillRect(p.x - 0.6, p.y - 0.6, 1.2, 1.2);
+        }
+        if (p.life >= p.max) sparksFw.splice(i, 1);
+      }
+      for (let i = fwFlash.length - 1; i >= 0; i--) {
+        const p = fwFlash[i]!;
+        p.life++;
+        const a = Math.max(0, 1 - p.life / p.max) * 0.5;
+        ctx.globalAlpha = a;
+        ctx.drawImage(fwSprites[p.kind]!, p.x - p.size * 3, p.y - p.size * 3, p.size * 6, p.size * 6);
+        if (p.life >= p.max) fwFlash.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    if (has("water")) {
+      // The lights of the town in the river (region "water"): short warm glints that shine and go, more under the lights.
+      const b = box("water", [0.68, 0.56, 1, 0.71]);
+      const lights = Object.keys(boxes)
+        .filter((k) => k.startsWith("light-"))
+        .map((k) => (boxes[k]!.x0 + boxes[k]!.x1) / 2)
+        .filter((x) => x >= b.x0 && x <= b.x1);
+      const rate = (phone ? 0.25 : 0.55) * clamp((b.x1 - b.x0) / 400, 0.4, 1.6);
+      if (ripples.length < (phone ? 24 : 60) && Math.random() < rate) {
+        const x = lights.length && Math.random() < 0.65 ? lights[Math.floor(Math.random() * lights.length)]! + rand(-12, 12) : rand(b.x0, b.x1);
+        ripples.push({ x, y: rand(b.y0, b.y1), vx: rand(-0.08, 0.08), vy: 0, life: 0, max: rand(26, 64), size: rand(5, 18) * clamp((b.y1 - b.y0) / 120, 0.6, 1.4), spin: 0, angle: 0, hue: 0, color: "", kind: 0 });
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i]!;
+        p.life++;
+        p.x += p.vx;
+        const t = p.life / p.max;
+        const a = Math.sin(Math.PI * t) * 0.55;
+        ctx.globalAlpha = a;
+        ctx.drawImage(warmSprite, p.x - p.size, p.y - 1.6, p.size * 2, 3.2);
+        ctx.fillStyle = "rgba(255,236,200," + (a * 0.6).toFixed(3) + ")";
+        ctx.fillRect(p.x - p.size * 0.45, p.y - 0.4, p.size * 0.9, 0.8);
+        if (p.life >= p.max) ripples.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    if (has("city")) {
+      // The windows and lamps of the old town (regions "light-…", measured in the image): each shines a little more or less, slowly,
+      // and now and then one blinks.
+      const tt = now / 1000;
+      for (const name of Object.keys(boxes)) {
+        if (!name.startsWith("light-")) continue;
+        const b = boxes[name]!;
+        const s0 = (cityPhase[name] ??= { ph: rand(0, Math.PI * 2), f: rand(0.6, 1.6), dip: 0 });
+        if (s0.dip <= 0 && Math.random() < 0.0016) s0.dip = 1;
+        s0.dip = Math.max(0, s0.dip - 0.06);
+        const a = clamp(0.32 + 0.22 * Math.sin(tt * s0.f + s0.ph) + 0.1 * Math.sin(tt * s0.f * 3.1 + s0.ph * 2) - 0.4 * Math.sin(Math.PI * s0.dip), 0, 0.7);
+        const sz = (phone ? 7 : 10) * clamp(w / 1440, 0.6, 1.6);
+        const x = (b.x0 + b.x1) / 2;
+        const y = (b.y0 + b.y1) / 2;
+        ctx.globalAlpha = a;
+        ctx.drawImage(warmSprite, x - sz, y - sz, sz * 2, sz * 2);
+      }
+      ctx.globalAlpha = 1;
     }
 
     if (has("dust")) {
@@ -1019,11 +1140,13 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
   const start = () => {
     if (running || !visible || !onScreen) return;
     running = true;
+    delete canvas.dataset.paused;
     lastY = window.scrollY;
     raf = window.requestAnimationFrame(draw);
   };
   const pause = () => {
     running = false;
+    canvas.dataset.paused = "";
     if (raf) {
       window.cancelAnimationFrame(raf);
       window.clearTimeout(raf);

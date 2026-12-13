@@ -10,8 +10,7 @@ small copy); printed: a JSON of the measures in pixels of the image.
 A plinth (a box seen from the front, its top lit): its top is a thin bright band. Its back edge: where the band starts over the wall
 (half way from the wall to the band at the middle of the plinth); its front edge: the sharpest fall under the band (the lit top to
 the dark front face); the two front corners: the crisp vertical edges of the front face just under it; the two back corners: the
-ends of the band a third of the way down it. A lamp: the lit underside of its disc, its bottom where the light falls under 72 % of
-its peak (under it only the soft cone). The podium of The Safi Link (a round, lit stage): its top from its back edge over the wall
+ends of the band a third of the way down it. A lamp: its lit disc, its bottom where the light falls the most right under it. The podium of The Safi Link (a round, lit stage): its top from its back edge over the wall
 to its front edge over its lit rim, its sides at the row of its middle.
 """
 import json
@@ -61,25 +60,15 @@ for x0, x1, yt in spec.get("plinths", []):
 
 lamps = []
 for lx, ly in spec.get("lamps", []):
+    # (Evening of 13/12/2026) A rose-gold cylinder with its ring of crystal, its lit disc under it: its bottom is the sharpest fall of
+    # the light right under the brightest row (the disc), before the soft cone of its beam.
     X, Y = int(lx * W), int(ly * H)
-    r = int(0.012 * W)
-    prof = L[Y - 3 * r : Y + 3 * r, X - r : X + r].max(1)
-    pk = int(np.argmax(prof))
-    peak = prof[pk]
-    bottom = pk
-    while bottom < len(prof) - 1 and prof[bottom + 1] > 0.72 * peak:
-        bottom += 1
-    # A large disc (the lamp of the middle on the phone image): its lit underside goes beyond the window, its bottom is where the
-    # light of the disc falls to the cone, read on columns beside its bright centre.
-    if bottom - pk > 2 * r:
-        drops = []
-        for dx in (-0.045, -0.03, 0.03, 0.045):
-            x = int(X + dx * W)
-            col = np.convolve(L[Y - 3 * r : Y + 9 * r, x - 3 : x + 4].mean(1), np.ones(3) / 3, mode="same")
-            dd = np.diff(col)
-            drops.append(int(np.argmin(dd[5:-5])) + 5)
-        bottom = max(drops) + 2
-    lamps.append({"x": X, "bottom": Y - 3 * r + bottom})
+    hw = int(0.004 * W)
+    y0, y1 = Y - int(0.05 * H), Y + int(0.06 * H)
+    col = np.convolve(L[y0:y1, X - hw : X + hw + 1].mean(1), np.ones(5) / 5, mode="same")
+    d = np.diff(col)
+    m = int(np.argmax(col[5:-5])) + 5
+    lamps.append({"x": X, "bottom": y0 + m + int(np.argmin(d[m : m + int(0.02 * H)]))})
 
 podium = None
 if "podium" in spec:

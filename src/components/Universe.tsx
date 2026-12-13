@@ -5,8 +5,15 @@ import { BACKDROPS, THEME_FONTS, isCodeScene, type BackdropSpot, type ResolvedTh
 import Monogram from "@/components/Monogram";
 import { SceneNear, SceneStage } from "@/components/universe/CodeScene";
 import { afterLoad } from "@/lib/idle";
+import { ROOM_PHONE, ROOM_TABLET } from "@/lib/rooms";
+
+/** (Evening of 13/12/2026) The 4:3 room of Yoni on a tablet whose words come under the piece (upright); held flat, the words beside
+ *  it, the wide room, which can slide to keep the piece clear of them. */
+const STAGE_TABLET = ROOM_TABLET + " and (max-width: 63.99rem)";
 // The returns of Yoni of 10/12/2026: the blue neon of the Genki Dama, the Genkidama of 20/11 under the menu.
 import "@/styles/universe-1112.css";
+// (Evening of 13/12/2026) The rooms of Yoni: the image as he made it, the piece posed on its podium.
+import "@/styles/stage-1312.css";
 
 /*
  * The universe of a piece: the world the visitor enters (src/data/themes.ts), behind the content and never over it.
@@ -117,6 +124,38 @@ function regionStyle(r: { d?: number[]; m?: number[] }): CSSProperties {
   return style as CSSProperties;
 }
 
+/**
+ * The width a room of Yoni is drawn at (it covers the screen): as wide as the screen, or as high as it times its proportions when the
+ * screen is narrower than the image (an iPad held upright shows the middle of the 16:9 image).
+ */
+function roomSizes(ratio: number): string {
+  return "(max-aspect-ratio: " + Math.round(ratio * 1000) + "/1000) " + Math.ceil(ratio * 100) + "vh, 100vw";
+}
+
+/**
+ * The edge of the words of the opening towards the piece (the right in a language read from the left, else the left), in px of the
+ * window: their lines as drawn (a line of text, never its whole column) and their buttons.
+ */
+function wordsEdge(intro: HTMLElement | null | undefined): number | null {
+  if (!intro) return null;
+  const rtl = document.documentElement.dir === "rtl";
+  let edge: number | null = null;
+  const take = (r: DOMRect) => {
+    if (r.width <= 0 || r.height <= 0) return;
+    const x = rtl ? r.left : r.right;
+    edge = edge === null ? x : rtl ? Math.min(edge, x) : Math.max(edge, x);
+  };
+  const walker = document.createTreeWalker(intro, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent?.trim()) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) take(r);
+  }
+  for (const b of intro.querySelectorAll<HTMLElement>("a[data-cta], a.btn-primary, a.btn-secondary, a[href^='https://wa.me/']")) take(b.getBoundingClientRect());
+  return edge;
+}
+
 /** The signs of the universes on the page: off since 24/11/2026. */
 const SHOW_MARKS = false;
 
@@ -209,7 +248,7 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
   // The other images of a sequence load once the page is there (the first one alone before).
   const [allFrames, setAllFrames] = useState(false);
   const canvasEffects = effects.filter((e) =>
-    ["dust", "embers", "glints", "lightning", "speedlines", "butterflies", "confetti", "gold-confetti", "petals", "maple", "feathers", "stars", "genkidama", "flashes", "serpent", "fireflies", "sparks", "light-lines", "prism", "dew", "beam-dust", "drops", "void"].includes(e),
+    ["dust", "embers", "glints", "lightning", "speedlines", "butterflies", "confetti", "gold-confetti", "petals", "maple", "feathers", "stars", "genkidama", "flashes", "serpent", "fireflies", "sparks", "light-lines", "prism", "dew", "beam-dust", "drops", "void", "fireworks", "water", "city"].includes(e),
   );
   // The lights of the image that come alive, and the places where some effects of the canvas happen.
   const frameSpots = frames.map((f) => (effects.includes("scene") ? (f.b.spots ?? []) : []));
@@ -224,6 +263,12 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
   const core = genkidama || infinite ? backdrop!.core! : moon ? backdrop!.moon! : null;
   const mobileCore = (genkidama || infinite ? backdrop?.mobileCore : backdrop?.mobileMoon) ?? core;
   const fxKey = canvasEffects.join(" ") + "|" + theme.glow + "|" + theme.preset;
+  // (Evening of 13/12/2026, Yoni) A room of his: the image fills the screen as he made it, the piece posed on its podium by the page
+  // (src/components/universe/StagePiece.tsx), never merged into the image.
+  const staged = backdrop?.stage ? backdrop : null;
+  // The flag of Bosnia and Herzegovina that ripples (src/components/universe/flag.ts): a small canvas over its place in the image.
+  const flagRegion = effects.includes("flag") ? frameRegions[0]?.flag : undefined;
+  const flagRef = useRef<HTMLCanvasElement>(null);
 
   useEntrance(ref, preview || fixed ? undefined : slug);
 
@@ -267,10 +312,92 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
     const stage = el.querySelector<HTMLElement>(".universe-stage");
     const cover = el.closest("article")?.querySelector<HTMLElement>("[data-piece-cover]");
     if (!stage || !cover) return undefined;
-    const portrait = window.matchMedia("(max-aspect-ratio: 4/5)");
+    // A room of Yoni takes its image as the rooms of the home page do (src/lib/rooms.ts): 9:16 on a phone held upright only.
+    const portrait = window.matchMedia(backdrop.stage ? ROOM_PHONE : "(max-aspect-ratio: 4/5)");
     // (13/12/2026) A background with its own image for an iPad held flat (The Safi Link: 4:3, "<id>-t-<w>").
-    const flatTablet = window.matchMedia("(max-aspect-ratio: 29/20)");
+    const flatTablet = window.matchMedia(backdrop.stage ? STAGE_TABLET : "(max-aspect-ratio: 29/20)");
+    const large = window.matchMedia("(min-width: 64rem)");
+    const placeStage = () => {
+      // (Evening of 13/12/2026) The image covers the screen as Yoni made it (centred); the piece stands on its podium: its foot on
+      // the point measured in the image (scripts/universe-media.mjs, stage), its visible height the share of the image measured on
+      // his render. On a computer the room moves to the right only if the piece would touch the column of the words; the piece is
+      // never under the menu, never wider than a phone.
+      const st = backdrop.stage!;
+      const tall = portrait.matches;
+      const mid = !tall && Boolean(backdrop.tabletWidths?.length && backdrop.tabletRatio) && flatTablet.matches;
+      const ratio = tall ? 9 / 16 : mid ? backdrop.tabletRatio! : backdrop.ratio;
+      const [fx, fy, fk] = tall ? st.m : mid ? (st.t ?? st.d) : st.d;
+      const lg = large.matches;
+      const sw = stage.clientWidth;
+      const sh = stage.clientHeight;
+      const u = el.getBoundingClientRect();
+      const c = cover.getBoundingClientRect();
+      const menu = Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
+      const w = Math.max(sw, sh * ratio);
+      const h = w / ratio;
+      let left = (sw - w) / 2;
+      let top = (sh - h) / 2;
+      // The foot of the piece never at the very bottom of a very wide screen (the image cut above and below).
+      if (top + fy * h > sh * 0.92) top = Math.max(sh - h, sh * 0.92 - fy * h);
+      const [bl, bt, br, bb] = st.box;
+      let vh = fk * h;
+      let footY = top + fy * h;
+      vh = Math.min(vh, footY - menu - 10);
+      if (!lg) vh = Math.min(vh, ((0.9 * sw) / (br - bl)) * st.ratio * (bb - bt));
+      const pad = Math.max(12, sw * 0.04);
+      const rtl = document.documentElement.dir === "rtl";
+      // The words (their lines and their buttons as drawn, not their column), on a computer: the piece keeps some air from them.
+      const edge = lg ? wordsEdge(el.closest("article")?.querySelector<HTMLElement>("[data-piece-intro]")) : null;
+      // The room the piece may take, across: from the words (plus some air) to the edge of the screen.
+      const lo = edge === null ? pad : rtl ? pad : edge - u.left + 28;
+      const hi = edge === null ? sw - pad : rtl ? edge - u.left - 28 : sw - pad;
+      const half = () => ((br - bl) * (vh / (bb - bt)) / st.ratio) / 2;
+      // The room slides (never showing its edges) until the piece is whole and clear of the words; if it cannot, the piece is drawn
+      // a little smaller on its foot (never under 0.6).
+      const slide = () => {
+        const cx = left + fx * w;
+        const k = half();
+        const want = hi - lo >= 2 * k ? Math.min(hi - k, Math.max(lo + k, cx)) : (lo + hi) / 2;
+        left = Math.min(0, Math.max(sw - w, left + (want - cx)));
+      };
+      slide();
+      {
+        const cx = left + fx * w;
+        const room = Math.min(cx - lo, hi - cx);
+        const k = half();
+        if (room < k) {
+          vh = Math.max(vh * 0.6, vh * (Math.max(0, room) / k));
+          slide();
+        }
+      }
+      footY = top + fy * h;
+      const footX = left + fx * w;
+      const fh = vh / (bb - bt);
+      const fw = fh / st.ratio;
+      const fileL = footX - ((bl + br) / 2) * fw;
+      const fileT = footY - bb * fh;
+      const ox = c.left - u.left;
+      const oy = c.top - u.top;
+      el.style.setProperty("--u-img-w", w.toFixed(1) + "px");
+      el.style.setProperty("--u-img-l", left.toFixed(1) + "px");
+      el.style.setProperty("--u-img-t", top.toFixed(1) + "px");
+      el.style.setProperty("--u-img-ratio", String(ratio));
+      const format = tall ? "tall" : mid ? "mid" : "wide";
+      el.setAttribute("data-anchored", tall ? "tall" : "wide");
+      el.setAttribute("data-stage", format);
+      // The effects of a phone stay above the words (the foot of the piece).
+      el.style.setProperty("--fx-cut", Math.min(96, Math.max(40, (footY / sh) * 100)).toFixed(1) + "%");
+      cover.setAttribute("data-stage", format);
+      cover.style.setProperty("--sp-l", (fileL - ox).toFixed(1) + "px");
+      cover.style.setProperty("--sp-t", (fileT - oy).toFixed(1) + "px");
+      cover.style.setProperty("--sp-w", fw.toFixed(1) + "px");
+      cover.style.setProperty("--sp-h", fh.toFixed(1) + "px");
+      // Below the computer, the words come after the room of the piece (its reflection, a little air).
+      if (!lg) cover.style.setProperty("--stage-cover-h", Math.max(200, footY - oy + (st.reflect ? 0.14 * vh : 0) + 18).toFixed(1) + "px");
+      else cover.style.removeProperty("--stage-cover-h");
+    };
     const place = () => {
+      if (backdrop.stage) return placeStage();
       const tall = portrait.matches;
       const mid = !tall && Boolean(backdrop.tabletWidths?.length && backdrop.tabletRatio) && flatTablet.matches;
       const ratio = tall ? 9 / 16 : mid ? backdrop.tabletRatio! : backdrop.ratio;
@@ -385,12 +512,23 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
     const ro = new ResizeObserver(place);
     ro.observe(stage);
     ro.observe(cover);
+    // A room of Yoni keeps its piece clear of the words: placed again when they change size.
+    const words = backdrop.stage ? el.closest("article")?.querySelector<HTMLElement>("[data-piece-intro]") : null;
+    if (words) ro.observe(words);
     portrait.addEventListener("change", place);
     flatTablet.addEventListener("change", place);
+    large.addEventListener("change", place);
+    // The words may change size after the fonts load (the room moves away from them).
+    let alive = true;
+    void document.fonts?.ready.then(() => alive && place());
     return () => {
+      alive = false;
       ro.disconnect();
       portrait.removeEventListener("change", place);
       flatTablet.removeEventListener("change", place);
+      large.removeEventListener("change", place);
+      el.removeAttribute("data-stage");
+      cover.removeAttribute("data-stage");
       el.removeAttribute("data-anchored");
       el.removeAttribute("data-free");
       el.removeAttribute("data-crown");
@@ -401,11 +539,12 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
   // The depth (25/11/2026): the background in planes that move with the mouse, the jewel a little, the background less and the
   // other way (src/components/universe/depth.ts, its maps by scripts/universe-depth.py). A sequence and the admin keep their
   // flat image; without WebGL, a plain parallax in CSS; nothing with "reduce motion".
-  const depthMap = !sequence && backdrop?.depth ? backdrop.depth : null;
+  const depthMap = !sequence && !staged && backdrop?.depth ? backdrop.depth : null;
   const depthCanvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (preview || fixed || !el || !backdrop || sequence) return undefined;
+    // A room of Yoni stays still: its piece stands on its podium.
+    if (preview || fixed || !el || !backdrop || sequence || backdrop.stage) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const article = el.closest("article");
     const opening = article?.querySelector("[data-piece-opening]");
@@ -532,6 +671,34 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preview, fixed, fxKey]);
 
+  // The flag that ripples (Bosnia and Herzegovina): its own small module, like the effects; nothing when the visitor asks for less
+  // motion.
+  const flagKey = flagRegion ? JSON.stringify(flagRegion) : "";
+  useEffect(() => {
+    const canvas = flagRef.current;
+    if (preview || fixed || !canvas || !flagKey) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let cancelled = false;
+    let handle: { stop: () => void } | null = null;
+    const cancel = afterLoad(
+      () => {
+        void import("./universe/flag")
+          .then((m) => {
+            const img = ref.current?.querySelector<HTMLImageElement>(".u-backdrop img");
+            if (cancelled || !img) return;
+            handle = m.startFlag(canvas, img);
+          })
+          .catch(() => undefined);
+      },
+      { delay: 300, onGesture: true },
+    );
+    return () => {
+      cancelled = true;
+      cancel();
+      handle?.stop();
+    };
+  }, [preview, fixed, flagKey]);
+
   // The impact: opening a photo strikes like a blow (src/components/HorizontalGallery.tsx sends "universe:impact").
   useEffect(() => {
     if (preview || fixed || !effects.includes("impact")) return undefined;
@@ -573,6 +740,7 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
       data-entrance={theme.entrance}
       data-effects={effects.join(" ")}
       data-backdrop={theme.backdrop || undefined}
+      data-staged={staged ? "" : undefined}
       data-preview={preview || fixed ? "" : undefined}
       data-fixed={fixed ? "" : undefined}
       style={vars}
@@ -584,12 +752,12 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
           frames.map(({ id, b }, i) =>
             i === 0 || allFrames ? (
               <picture key={id} className="u-backdrop" data-frame={sequence ? i : undefined} data-frame-id={sequence ? id : undefined} data-on={on(i)}>
-                <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcSet={set(b.mobileFrom ?? id, BACKDROPS[b.mobileFrom ?? id]?.mobileWidths ?? b.mobileWidths, "-m-", "avif")} sizes="57vh" />
-                <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcSet={set(b.mobileFrom ?? id, BACKDROPS[b.mobileFrom ?? id]?.mobileWidths ?? b.mobileWidths, "-m-", "webp")} sizes="57vh" />
-                {b.tabletWidths?.length ? <source media="(max-aspect-ratio: 29/20)" type="image/avif" srcSet={set(id, b.tabletWidths, "-t-", "avif")} sizes="145vw" /> : null}
-                {b.tabletWidths?.length ? <source media="(max-aspect-ratio: 29/20)" type="image/webp" srcSet={set(id, b.tabletWidths, "-t-", "webp")} sizes="145vw" /> : null}
-                <source type="image/avif" srcSet={set(id, b.widths, "-", "avif")} sizes="145vw" />
-                <img src={file(id, "-", 1600, "webp")} srcSet={set(id, b.widths, "-", "webp")} sizes="145vw" alt="" decoding="async" fetchPriority="low" />
+                <source media={b.stage ? ROOM_PHONE : "(max-aspect-ratio: 4/5)"} type="image/avif" srcSet={set(b.mobileFrom ?? id, BACKDROPS[b.mobileFrom ?? id]?.mobileWidths ?? b.mobileWidths, "-m-", "avif")} sizes={b.stage ? "(max-aspect-ratio: 9/16) 57vh, 100vw" : "57vh"} />
+                <source media={b.stage ? ROOM_PHONE : "(max-aspect-ratio: 4/5)"} type="image/webp" srcSet={set(b.mobileFrom ?? id, BACKDROPS[b.mobileFrom ?? id]?.mobileWidths ?? b.mobileWidths, "-m-", "webp")} sizes={b.stage ? "(max-aspect-ratio: 9/16) 57vh, 100vw" : "57vh"} />
+                {b.tabletWidths?.length ? <source media={b.stage ? STAGE_TABLET : "(max-aspect-ratio: 29/20)"} type="image/avif" srcSet={set(id, b.tabletWidths, "-t-", "avif")} sizes={b.stage ? roomSizes(b.tabletRatio ?? 4 / 3) : "145vw"} /> : null}
+                {b.tabletWidths?.length ? <source media={b.stage ? STAGE_TABLET : "(max-aspect-ratio: 29/20)"} type="image/webp" srcSet={set(id, b.tabletWidths, "-t-", "webp")} sizes={b.stage ? roomSizes(b.tabletRatio ?? 4 / 3) : "145vw"} /> : null}
+                <source type="image/avif" srcSet={set(id, b.widths, "-", "avif")} sizes={b.stage ? roomSizes(b.ratio) : "145vw"} />
+                <img src={file(id, "-", 1600, "webp")} srcSet={set(id, b.widths, "-", "webp")} sizes={b.stage ? roomSizes(b.ratio) : "145vw"} alt="" decoding="async" fetchPriority={b.stage ? "high" : "low"} />
                 {/* The same image drawn in depth, over it, once ready (src/components/universe/depth.ts). */}
                 {i === 0 && depthMap && !preview && !fixed ? <canvas ref={depthCanvas} className="u-depth" /> : null}
               </picture>
@@ -605,6 +773,8 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
           <div className="u-genki" data-spot={moon ? "moon" : infinite ? "void" : "genkidama"} style={{ "--g-x": core[0], "--g-y": core[1], "--g-r": core[2], "--g-mx": mobileCore[0], "--g-my": mobileCore[1], "--g-mr": mobileCore[2] } as CSSProperties}>
             <div className="u-genki-box">
               {infinite ? [0, 1, 2].map((n) => <span key={n} className="u-void-ring" style={{ "--i": n } as CSSProperties} />) : null}
+              {/* (Evening of 13/12/2026) The rim of the sphere of Yoni's Genki Dama: its blue energy pulsing. */}
+              {genkidama && backdrop?.rim ? <span className="u-genki-rim" /> : null}
               <span className="u-genki-glow" />
               {genkidama || infinite ? <span className="u-genki-core" /> : null}
             </div>
@@ -635,6 +805,7 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
                     {Object.entries(frameRegions[fi]!).map(([name, r]) => (
                       <i key={name} className="u-region" data-region={name} data-off={sequence && fi !== active ? "" : undefined} data-desktop={r.d ? undefined : "none"} data-mobile={r.m ? undefined : "none"} style={regionStyle(r)} />
                     ))}
+                    {fi === 0 && flagRegion && !preview ? <canvas ref={flagRef} className="u-flag" style={regionStyle(flagRegion)} /> : null}
                   </span>
                 ) : null,
               )}

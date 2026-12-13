@@ -1,0 +1,261 @@
+/*
+ * (Evening of 13/12/2026, Yoni) The rooms of Yoni for the pages of the pieces: Bosnia and Herzegovina, the DFB-Pokal of VfB Stuttgart,
+ * the Genki Dama, The Safi Link. Its image fills the screen as he made it (16:9 on a computer and an iPad, 9:16 on a phone held
+ * upright, 4:3 for The Safi Link on an iPad), nothing laid on its colours but what keeps the words readable; our cut-out stands on its
+ * podium as a layer of the page (src/components/universe/StagePiece.tsx, placed by src/components/Universe.tsx: data-stage, --sp-*).
+ * Unlayered: these rules beat the classes of Tailwind of the same elements.
+ */
+
+/* The image exactly where it is measured (the other universes draw theirs 3 % larger for their depth): the podium under the piece. */
+.universe[data-anchored][data-staged] .u-backdrop img {
+  scale: none;
+}
+/* Nothing of the universes of the house over his image: no light of ours, no texture, no monogram. */
+.universe[data-staged] :is(.u-light, .u-texture),
+.universe[data-staged] .universe-stage > .monogram {
+  display: none;
+}
+
+/* The lights, the regions of the effects and the sphere follow the image chosen (a phone held upright: 9:16; else 16:9 or 4:3),
+   not the proportions of the window (an iPad held upright shows the 16:9 image). */
+.universe[data-stage]:not([data-stage="tall"]) .u-region,
+.universe[data-stage]:not([data-stage="tall"]) .u-flag {
+  --x0: var(--dx0);
+  --y0: var(--dy0);
+  --x1: var(--dx1);
+  --y1: var(--dy1);
+}
+.universe[data-stage="tall"] .u-region,
+.universe[data-stage="tall"] .u-flag {
+  --x0: var(--mx0);
+  --y0: var(--my0);
+  --x1: var(--mx1);
+  --y1: var(--my1);
+}
+.universe[data-stage]:not([data-stage="tall"]) .u-region[data-mobile="none"] {
+  display: block;
+}
+.universe[data-stage]:not([data-stage="tall"]) .u-region[data-desktop="none"] {
+  display: none;
+}
+.universe[data-stage="tall"] .u-region[data-desktop="none"] {
+  display: none;
+}
+.universe[data-stage="tall"] .u-region[data-mobile="none"] {
+  display: block;
+}
+.universe[data-stage]:not([data-stage="tall"]) .u-genki {
+  --gx: var(--g-x);
+  --gy: var(--g-y);
+  --gr: var(--g-r);
+}
+.universe[data-stage="tall"] .u-genki {
+  --gx: var(--g-mx);
+  --gy: var(--g-my);
+  --gr: var(--g-mr);
+}
+
+/* The flag that ripples (src/components/universe/flag.ts): over its place in the image, its edges melting into the still image. */
+.u-flag {
+  --x0: var(--dx0);
+  --y0: var(--dy0);
+  --x1: var(--dx1);
+  --y1: var(--dy1);
+  position: absolute;
+  left: calc(var(--x0) * 100%);
+  top: calc(var(--y0) * 100%);
+  width: calc((var(--x1) - var(--x0)) * 100%);
+  height: calc((var(--y1) - var(--y0)) * 100%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+@media (max-aspect-ratio: 4/5) {
+  .u-flag {
+    --x0: var(--mx0);
+    --y0: var(--my0);
+    --x1: var(--mx1);
+    --y1: var(--my1);
+  }
+}
+
+/* The rim of the sphere of the Genki Dama: its blue energy pulsing slowly, on its edge only. */
+.u-genki-rim {
+  position: absolute;
+  left: calc(var(--gx) * 100%);
+  top: calc(var(--gy) * 100%);
+  width: calc(var(--gr) * 230%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side circle, transparent 80%, rgb(170 225 255 / 0.26) 86.5%, rgb(120 196 255 / 0.12) 89%, transparent 95%);
+  mix-blend-mode: screen;
+  animation: u-genki-rim 3.6s ease-in-out infinite;
+}
+@keyframes u-genki-rim {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.995);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.012);
+  }
+}
+.universe[data-deep] .u-genki-rim {
+  animation-play-state: paused;
+}
+
+/* The words on his image: on a computer the left of the room is already dark in Bosnia and in the Genki Dama; the stadium of
+   Stuttgart and the salon of The Safi Link are lighter there, so a soft neutral shade only behind the column of the words. Under
+   the menu, a thin dark band keeps its words readable (never over the sphere of the Genki Dama). */
+.universe.universe[data-staged] .u-veil,
+[dir="rtl"] .universe.universe[data-staged] .u-veil {
+  background: none;
+}
+@media (min-width: 64rem) {
+  .universe.universe[data-staged]:is([data-backdrop="vfb-pokal"], [data-backdrop="safi-salon"]) .u-veil {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.46) 24%, rgb(0 0 0 / 0.18) 38%, transparent 48%);
+  }
+  [dir="rtl"] .universe.universe[data-staged]:is([data-backdrop="vfb-pokal"], [data-backdrop="safi-salon"]) .u-veil {
+    background: linear-gradient(270deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.46) 24%, rgb(0 0 0 / 0.18) 38%, transparent 48%);
+  }
+}
+@media (min-width: 64rem), (min-width: 56.25rem) and (hover: hover) and (pointer: fine) {
+  .universe.universe[data-staged]:not([data-fixed]) .u-veil::before {
+    height: 8rem;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.28) 55%, transparent 100%);
+  }
+  .universe.universe[data-staged][data-backdrop="genki-yoni"]:not([data-fixed]) .u-veil::before {
+    content: none;
+  }
+}
+/* Below the computer the words come under the podium: the image darkens gently from the foot of the piece down. */
+@media (max-width: 63.99rem) {
+  .universe.universe[data-staged] .u-veil,
+  [dir="rtl"] .universe.universe[data-staged] .u-veil {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.42) 0%, transparent 11%),
+      linear-gradient(to bottom, transparent calc(var(--fx-cut, 66%) + 1%), rgb(0 0 0 / 0.5) calc(var(--fx-cut, 66%) + 9%), rgb(0 0 0 / 0.78) 100%);
+  }
+  /* The effects stay above the words (the foot of the piece). */
+  .universe[data-staged] .u-fx {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--fx-cut, 66%) - 8%), transparent var(--fx-cut, 66%));
+    mask-image: linear-gradient(to bottom, #000 calc(var(--fx-cut, 66%) - 8%), transparent var(--fx-cut, 66%));
+  }
+}
+
+/* The room of the piece below a computer: down to the foot of the piece (Universe.tsx measures it; before that, the same estimate
+   from the image: its foot is at --sp-fy of the height of the screen). */
+@media (max-width: 63.99rem) {
+  [data-piece-cover][data-staged] {
+    height: var(--stage-cover-h, calc(var(--sp-fy-d) * 100svh + 18px));
+  }
+}
+@media (max-width: 63.99rem) and (max-aspect-ratio: 7/10), (max-width: 39.99rem) and (orientation: portrait) {
+  [data-piece-cover][data-staged] {
+    height: var(--stage-cover-h, calc(var(--sp-fy-m) * 100svh + 18px));
+  }
+}
+
+/* ---------- The piece on its podium ---------- */
+.stage-piece {
+  position: absolute;
+  left: var(--sp-l, 0);
+  top: var(--sp-t, 0);
+  width: var(--sp-w, 0);
+  height: var(--sp-h, 0);
+  z-index: 1;
+  pointer-events: none;
+}
+[data-piece-cover]:not([data-stage]) .stage-piece {
+  visibility: hidden;
+}
+.stage-piece-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: auto;
+  border-radius: 6px;
+  transform-origin: calc(var(--sp-cx) * 100%) calc(var(--sp-b) * 100%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .stage-piece-frame:hover {
+    transform: scale(1.018);
+  }
+}
+.stage-piece-frame:focus-visible {
+  outline: 2px solid #e8b4a0;
+  outline-offset: 4px;
+}
+.stage-piece-jewel {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.stage-piece-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.stage-piece-jewel[data-stage-fade] > .stage-piece-img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade));
+}
+/* Where it touches the podium: a soft neutral shadow, as wide as its foot. */
+.stage-shadow {
+  position: absolute;
+  left: calc(var(--sp-cx) * 100%);
+  top: calc(var(--sp-b) * 100%);
+  width: calc(var(--sp-foot) * 100%);
+  aspect-ratio: 7;
+  translate: -50% -58%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.32) 55%, transparent 100%);
+  pointer-events: none;
+}
+/* Its reflection on a mirror floor (the Genki Dama): the piece flipped on the line of its foot, fading away from it, trembling barely. */
+.stage-reflection {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  pointer-events: none;
+  transform-origin: calc(var(--sp-cx) * 100%) calc(var(--sp-b) * 100%);
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 calc((1 - var(--sp-b)) * 100%), transparent calc((1 - var(--sp-b)) * 100% + 30%));
+  mask-image: linear-gradient(to top, #000 0%, #000 calc((1 - var(--sp-b)) * 100%), transparent calc((1 - var(--sp-b)) * 100% + 30%));
+  animation: stage-ripple 3.4s ease-in-out infinite;
+}
+@keyframes stage-ripple {
+  0%,
+  100% {
+    transform: scaleY(-1) skewX(0deg);
+  }
+  33% {
+    transform: scaleY(-1.012) skewX(0.5deg);
+  }
+  66% {
+    transform: scaleY(-0.994) skewX(-0.4deg);
+  }
+}
+[data-deep] .stage-reflection {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-reflection,
+  .u-genki-rim {
+    animation: none;
+  }
+  .stage-piece-frame {
+    transition: none;
+  }
+}
