@@ -181,6 +181,34 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « retours de Yoni du 13/12 au soir : couleurs exactes, lampes plus hautes, buste Safi coupé, 3 univers » — état au 13/12/2026
+- Sources : `.local/yoni-1312-soir/final/` (ses décors définitifs, pris tels quels : `fond-musee|safi-16x9|4x3|9x16.png`,
+      `fond-bosnie|vfb|genki-16x9|9x16.png`) ; rendus pour comparer seulement (`18.24.48`, `17.13.39`, `17.39.05`, `17.55.32`, `19.19.05.mp4`).
+      Registre : COL-02, BUS-09, SAF-22, SAF-23, BOS-01, VFB-08, GKD-24, EFF-01 (fin de `docs/demandes-yoni.md`).
+- [x] **Salle espresso** (`node scripts/salle-media.mjs`, lit `final/` ; `scripts/salle-measure.py` mesure aussi la lampe de chaque socle :
+      `lamp` = son bas, `lampX`) : aucun voile ni teinte sur la salle (légende sans fond). Bustes centrés sous leur lampe sans sortir du
+      haut de leur socle (`x` de `MuseumHero.tsx`). Effets : `.musee-lamp-glow` (la lentille de chaque lampe du décor respire, CSS) et
+      poussière dorée sous les lampes (`beam-dust` de `fx.ts`, preset `musee`, régions `beam-<taille>-<n>`), endormis hors de l'écran.
+- [x] **Buste Safi coupé** : copie du détourage coupée à 1,45 fois la hauteur de la chaîne sous le collier (`cutBust`, `CUT_K` de
+      `salle-media.mjs` → `public/media/pages/safi/bust-cut-*`, `safiBust` de `src/data/salle.generated.json`), l'original jamais touché ;
+      `SafiSalon.tsx` (reflet or rose `JewelFx` « jewel-sheen ») et la page de la pièce.
+- [x] **Univers « salle de Yoni »** (`stage` d'un fond, `scripts/universe-media.mjs` : `safi-salon`, `bosnie`, `vfb-pokal`, `genki-yoni`,
+      presets du même nom dans `src/data/themes.ts`) : le décor couvre l'écran ; notre détourage en calque (`src/components/universe/
+      StagePiece.tsx`, `src/styles/stage-1312.css`) posé sur le point mesuré du décor (`d` / `t` / `m` : [x du pied, y du pied, hauteur
+      visible]), placé par `placeStage()` de `Universe.tsx` (le décor glisse puis la pièce rapetisse, jamais sous 0,6, pour rester entière
+      et loin des mots dessinés : `wordsEdge`). Formats (`src/lib/rooms.ts`) : 9:16 sur téléphone, 4:3 du salon seulement sur une tablette
+      debout (`STAGE_TABLET`), 16:9 sinon. Effets nouveaux : `fireworks`, `water`, `city`, `flag` (`src/components/universe/flag.ts`,
+      redessine le drapeau du décor en ondulant). Changement forcé une fois en ligne : `THEME_MOVES` de `server/catalogue.ts`
+      (`theme-move:1312soir:*`).
+- Vérifié en ligne (commit 1cd7ad7d, pass de test) : `tests/soir1312.spec.ts` (Chrome 4, Safari 4, iPhone 4 : couleur à l'écran = celle du
+      fichier à 5 près et 41, 24, 18 à 6 près, bustes, buste coupé, pièces à leur point, effets), `broken-media` (`ONLY_PAGES=…` : seulement
+      ces pages) sur les 5 pages, anciens tests mis à jour. Captures `~/Downloads/_verif-1312-soir/{apres,planches}/`
+      (`.local/scripts/shots-1312-soir.mjs`, `.local/scripts/planche-1312-soir.py`).
+- Anciens tests passés en `skip` : `musee1312` 1 et 3, `yoni1112-videos` 1, `corrections2811` 2 (remplacés par `soir1312`).
+- Les effets marquent leur toile `data-running`, `data-paused` (hors de l'écran) et `data-resting` (en bas de page) pour les tests.
+- [ ] Yoni : une phrase sous le titre de la bague Bosnie et de la bague VfB (aucune aujourd'hui, rien inventé) ; la ligne nette sous le
+      drapeau de la version téléphone de son décor VfB (dans son fichier).
+
 ## Passe « nouvelle direction de Yoni : sa salle or rose et le salon de The Safi Link » (prompt de Malik du 13/12) — état au 13/12/2026
 - Sources : `.local/yoni-1312/` (rendus `da-16.37.20.jpeg` accueil, `da-16.51.21.jpeg` The Safi Link, palette `da-16.54.58.jpeg`, fonds
       `fond-musee-16x9|4x3|9x16.png` et `fond-safi-16x9|4x3|9x16.png`, maquettes de Malik ; `_essais/` jamais utilisé). Registre : ACC-36,

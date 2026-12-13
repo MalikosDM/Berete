@@ -1450,3 +1450,50 @@ Sources : `.local/yoni-1312/` : ses deux rendus (`da-16.37.20.jpeg` pour l'accue
 Remarques : sur iPad debout, la salle en 4:3 avec ses 7 bustes occupe le bas de l'écran, le noir au-dessus se fond dans la salle ; sur
 l'accueil, Butterfly, The Safi Link et Genki Dama sont maintenant trois sections pleines de suite (la section The Safi Link est devenue
 pleine avec son salon).
+
+## Retours de Yoni du 13/12 au soir : couleurs exactes, lampes plus hautes, buste Safi coupé, trois univers (prompt de Malik du 13/12)
+
+Sources : `.local/yoni-1312-soir/` : ses décors définitifs (`final/fond-musee-16x9|4x3|9x16.png`, `fond-safi-16x9|4x3|9x16.png`,
+`fond-bosnie|vfb|genki-16x9|9x16.png`, pris tels quels, sans aucune correction de couleur) et ses rendus, pour comparer seulement
+(`18.24.48.jpeg` sa salle, `17.13.39.jpeg` Bosnie, `17.39.05.jpeg` VfB, `17.55.32.jpeg` Genki Dama, la vidéo `19.19.05.mp4` du buste
+coupé ; `.local/yoni-1312/da-16.51.21.jpeg`). Vérifié **en ligne** (commit 1cd7ad7d, pass de test) : `tests/soir1312.spec.ts` (Chrome
+1440, 1920, iPad debout et couché ; Safari les mêmes ; iPhone : 12 réussis), images cassées des 5 pages touchées (anglais, français,
+ordinateur, iPhone), anciens tests mis à jour repassés. Captures `~/Downloads/_verif-1312-soir/apres/` (accueil, section The Safi Link,
+pages The Safi Link, Bosnie, VfB, Genki Dama ; Chrome et Safari 1440 et 1920, iPad debout et couché, iPhone), planches
+`~/Downloads/_verif-1312-soir/planches/` (notre capture à gauche, son rendu à droite : `<page>-1440-vs-yoni.jpg`,
+`<page>-1920-vs-yoni.jpg`, `<page>-iphone-ipad-vs-yoni.jpg` ; `accueil-avant-apres-yoni.jpg`, `safi-section-avant-apres-yoni.jpg` ;
+`<page>-toutes-tailles.jpg`).
+
+- **COL-02** — la salle couleur espresso, environ RGB 41, 24, 18 (le site était vers 57, 33, 30) ; rien par-dessus qui la change (ni
+  filtre, ni voile, ni dégradé teinté, ni mélange, ni transparence) — **FAIT** (13/12) — la cause était le décor lui-même, remplacé par
+  ses nouveaux fichiers ; le voile de la légende retiré ; mesuré à l'écran en ligne (bustes et mots cachés) : Chrome 1440 41,3 / 23,7 /
+  17,6, Safari 1440 41,1 / 23,6 / 17,2, 1920 43,0 / 24,8 / 18,4, iPhone 42,6 / 24,5 / 17,8 ; son fichier au même endroit à 1 près, son
+  rendu 18.24.48 : 41,1 / 23,9 / 17,6 ; salon de The Safi Link à l'écran 98,1 / 59,6 / 38,0 (son fichier 98,3 / 59,8 / 37,7)
+- **BUS-09** — des lampes plus luxe et plus hautes — **FAIT** (13/12) — ce sont celles de son décor (cylindres or rose, anneaux de
+  cristal) ; plus aucune lampe, faisceau ni spot dessiné par le site ; chaque buste centré sous sa lampe (sans jamais sortir du haut de
+  son socle), posé sur le socle, jamais contre la lampe ; The Safi Link au centre, le plus grand ; mêmes pièces, même ordre ; téléphone :
+  trois socles, The Safi Link au centre
+- **SAF-22** — le buste de The Safi Link coupé juste sous le collier (environ une fois et demie la hauteur de la chaîne), coupe nette
+  et horizontale, posé sur le plateau du podium, comme sa vidéo 19.19.05 et son rendu da-16.51.21 — **FAIT** (13/12) — sur une copie du
+  détourage (`bust-cut-*` de `public/media/pages/safi/`), l'original jamais touché ; accueil et page de la pièce
+- **SAF-23** — la section The Safi Link et l'ouverture de sa page sur `fond-safi`, sans teinte : textes à gauche (les mêmes mots),
+  buste sur le podium, bouton plein — **FAIT** (13/12) — sur un iPad couché, la page prend le salon large, qui glisse pour laisser le
+  buste loin du titre (en 4:3 il le touchait) ; iPad debout : le 4:3, les mots sous la pièce
+- **BOS-01** — un univers pour la bague Bosnie-Herzégovine (elle n'en avait pas) : son décor plein écran, la bague sur le podium de
+  marbre au centre droit, comme 17.13.39 — **FAIT** (13/12) — notre détourage posé en calque ; aucun texte copié de son image (« first-ever
+  FIFA World Cup game » est faux : la Bosnie a joué la Coupe du monde 2014) ; le site garde son titre, « Created exclusively for a
+  private collector » et ses boutons : **pas de phrase sous le titre** (rien inventé)
+- **VFB-08** — VfB : son décor (la coupe, le drapeau, le stade), la bague au centre, au premier plan, devant la coupe, comme 17.39.05 —
+  **FAIT** (13/12) — **pas de phrase sous le titre non plus** ; la version téléphone de son décor a une ligne nette sous le drapeau :
+  c'est dans son fichier, gardé tel quel
+- **GKD-24** — Genki Dama : son décor, le pendentif à droite du centre, sous la sphère (coupée en haut), avec son reflet au sol, comme
+  17.55.32 — **FAIT** (13/12) — titre néon gardé ; sur téléphone le pendentif reste grand (sa demande du 11/12), les mots dessous
+- **EFF-01** — des effets discrets et luxe, jamais devant la pièce, arrêtés hors de l'écran et avec « réduire les animations » : salle
+  (lampes qui respirent, poussière dorée très lente sous les lampes), The Safi Link (un reflet or rose passe sur la chaîne), Bosnie
+  (drapeau qui ondule, reflets sur l'eau sous le pont de Mostar, lumières de la ville, un éclat sur la bague), VfB (feux d'artifice de
+  temps en temps, confettis rouges et blancs lents, un éclat sur la bague), Genki Dama (la sphère qui pulse, éclairs, particules bleues qui
+  montent, reflet au sol qui vibre) — **FAIT** (13/12) — le test vérifie qu'ils tournent, se reposent en bas de page et ne bougent pas
+  avec « réduire les animations »
+
+Remarques : la règle des calques est tenue partout (aucune pièce fondue dans un décor : chaque pièce se survole, s'ouvre en grand, se
+zoome). Anciens univers gardés dans l'admin (Genkidama d'origine, stade VfB), plus utilisés par défaut.

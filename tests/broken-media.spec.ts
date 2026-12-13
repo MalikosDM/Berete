@@ -10,9 +10,11 @@ import { SETTINGS } from "../src/data/artOfSetting";
 // error (404…) or with the door of the site under construction (a page instead of a photo), and every request that failed
 // are listed. Meant to be run ONLINE (BASE_URL=https://beretejewellers.com, ACCESS_TEST_TOKEN): silent (fixtures).
 const pieces = publicCatalogue(defaultCatalogue).pieces.map((p) => "/pieces/" + p.slug);
-const PAGES = ["/", "/atelier", ...SETTINGS.map((s) => "/atelier/art-of-setting/" + s.slug), "/about", "/process", "/boxes", ...pieces];
+// ONLY_PAGES="/,/pieces/the-safi-link": only these pages (a pass that touched a few of them).
+const ONLY = process.env.ONLY_PAGES?.split(",").filter(Boolean);
+const PAGES = ONLY ?? ["/", "/atelier", ...SETTINGS.map((s) => "/atelier/art-of-setting/" + s.slug), "/about", "/process", "/boxes", ...pieces];
 const LANGS = ["", "/fr"];
-const CHUNKS = 10;
+const CHUNKS = ONLY ? 1 : 10;
 
 type Problem = { page: string; what: string };
 
