@@ -113,6 +113,13 @@ test("1. Home on a phone: the three plinths and their busts whole, 12 px from th
       }
     });
     const safi = busts[1]!;
+    const gaps = busts.map((b, i) => {
+      const p = plinths[i]!;
+      return p.lamp != null ? (((b.t - (m.world.t + p.lamp * m.world.h)) / m.vh) * 100).toFixed(1) + "%" : "-";
+    });
+    console.log(
+      `accueil ${at} : bord ${Math.round(Math.min(...busts.map((b) => Math.min(b.l, m.vw - b.r))))} px au plus près ; sous les lampes ${gaps.join(" ")} ; bustes ${busts.map((b) => Math.round(b.h)).join(" / ")} px de haut`,
+    );
     expect(Math.abs((safi.l + safi.r) / 2 - m.vw / 2), at + ": The Safi Link in the middle").toBeLessThan(m.vw * 0.03);
     expect(safi.h, at + ": The Safi Link the largest").toBeGreaterThan(Math.max(busts[0]!.h, busts[2]!.h));
     await ctx.close();
@@ -173,6 +180,7 @@ test("2. The Creations on a phone: the five filters whole on two or three centre
     await expect(page.locator("[data-archive-filters] [data-filter]")).toHaveCount(5, { timeout: 20_000 });
     const f = await filters(page);
     checkFilters(f, at);
+    console.log(`créations ${at} : ${new Set(f.items.map((i) => i.t)).size} lignes, mots ${f.items[0]!.font} px, boutons ${Math.round(f.items[0]!.h)} px`);
     const on = f.items.find((i) => i.on)!;
     expect(on.key, at + ": All creations chosen").toBe("all");
     expect(on.border, at + ": the chosen one in rose gold").toMatch(/rgba?\(232, 180, 160/);
@@ -192,7 +200,9 @@ test("2. The Creations on a phone: the five filters whole on two or three centre
   for (const lang of ["/fr", "/es", "/de", "/nl", "/ar"]) {
     await page.goto(lang + "/creations", { waitUntil: "load", timeout: 90_000 });
     await expect(page.locator("[data-archive-filters] [data-filter]")).toHaveCount(5, { timeout: 20_000 });
-    checkFilters(await filters(page), browserName + " " + lang + " " + w + "x" + h);
+    const f = await filters(page);
+    checkFilters(f, browserName + " " + lang + " " + w + "x" + h);
+    console.log(`créations ${browserName} ${lang} ${w}x${h} : ${new Set(f.items.map((i) => i.t)).size} lignes`);
   }
   await ctx.close();
 });

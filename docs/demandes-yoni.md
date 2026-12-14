@@ -1537,3 +1537,18 @@ Captures en ligne avant / après et planches à côté de ses images : `~/Downlo
   gros bouton, cartes d'une même hauteur ; aucun saut de mise en page (mesuré : 0) ; 16 pièces n'ont que leur type sous le nom (aucun « pour qui » ni signature dans nos données, rien inventé) : The Hand, Tulips on Tour Medallion, Sirius Nameplate, D&E Pendant, Jesus Cross, Baguette Cross, Red Crown Jesus Piece, N°14 · Astralis, Red Flowers Jesus Piece, Baguette Cuban Chain, Rose Cuban Chain 14 mm et 20 mm, White Iced Cuban Chain, Infinity Link, Oval Eternity Ring, Bosnia and Herzegovina · World Cup 2026 Ring
 - **EFF-02** — effets recalibrés : la respiration des lampes de la salle sur ses nouvelles lampes, la poussière dorée gardée ; Genki Dama
   et Bosnie plus discrets — **FAIT** (14/12)
+
+## Finitions téléphone après les retours de Yoni du 14/12 (prompt de Malik du 14/12)
+
+Sources : captures de Malik `~/Downloads/_verif-1412/apres/accueil-iphone.jpg` et `creations-iphone.jpg` (les bustes de côté à moitié
+hors de l'écran, « PENDANTS 2… » coupé). Captures en ligne avant / après et planches : `~/Downloads/_verif-1412-tel/{avant,apres,planches}/`.
+
+- **ACC-38** — accueil sur téléphone : les trois socles et les trois bustes entiers dans l'écran — **FAIT** (14/12) — le sol de sa
+  salle 9:16 prolongé vers le bas (son image gardée au pixel près, aucune bande ni voile) ; la salle se montre à la largeur de l'écran,
+  sans rien déformer ; de 360 à 430 px : chaque buste à 14 à 17 px du bord (12 au moins), sous sa lampe (4,0 à 5,0 % de l'écran entre la
+  lampe et le buste) et sur son socle, The Safi Link au centre et le plus grand (253 px de haut sur iPhone SE, 290 sur 15 Pro Max ; les
+  bustes de côté 76 à 87 px) ; iPhone SE, iPhone 15, iPhone 15 Pro Max, Android 360, Chrome et Safari ; ordinateur et iPad inchangés
+  (couleur et écarts mesurés comme avant)
+- **CRE-05** — The Creations sur téléphone : les cinq filtres entiers — **FAIT** (14/12) — plus de défilement de côté : les filtres
+  passent à la ligne, centrés, sur 3 lignes (2 sur l'iPhone 15 Pro Max) ; mots toujours à 16 px, boutons de 48 px, même fin contour, le
+  choisi en or rose ; le choix d'un autre filtre ne les fait pas bouger ; vérifié dans les 6 langues à 360 px (3 lignes chacune)

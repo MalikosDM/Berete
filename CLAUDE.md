@@ -181,6 +181,26 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « finitions téléphone après les retours de Yoni du 14/12 » (prompt de Malik du 14/12) — état au 14/12/2026
+- [x] **Accueil sur téléphone** (360 à 430 px) : les trois socles et les trois bustes entiers. Le sol de sa salle 9:16 est prolongé vers
+      le bas jusqu'au rapport 0,44 (`scripts/salle-floor.py`, appelé par `node scripts/salle-media.mjs` quand le format a `floor` : sa
+      dernière bande de sol continuée, son grain et ses marbrures, raccord en miroir ; ses pixels jamais touchés, vérifié par le script) ;
+      la salle se montre donc à la largeur de l'écran. Les mesures restent en part de son image d'origine : `base` (sa hauteur d'origine)
+      dans `salle.generated.json`, `TOP` / `FLOOR` / `UNDER_LAMP` multipliés par `base / height` (`MuseumHero.tsx`). `EDGE` = 12 px.
+      Mesuré en ligne : bustes à 14 à 17 px du bord, 4,0 à 5,0 % sous leur lampe, The Safi Link au centre et le plus grand. Ordinateur et
+      iPad inchangés (mêmes couleurs, mêmes écarts).
+- [x] **The Creations sur téléphone** (`.archive-filters` de `src/styles/creations-1412.css`, `Creations.tsx`) : plus de défilement de
+      côté, les filtres passent à la ligne, centrés (3 lignes, 2 sur 430 px), mots 16 px, boutons 48 px, marge intérieure réduite sous
+      640 px ; 6 langues à 360 px sur 3 lignes.
+- Vérifié en ligne (commit 27d687e9, pass de test) : `tests/tel1412.spec.ts` (iPhone SE 375, iPhone 15 393, 15 Pro Max 430, Android 360 ;
+      Chrome et Safari), `yoni1412` (22 réussis : Chrome, Safari, iPhone), `broken-media` (`ONLY_PAGES="/,/creations"`). Captures
+      `~/Downloads/_verif-1412-tel/{avant,apres,planches}/` (`.local/scripts/shots-1412-tel.mjs`, `.local/scripts/planche-1412-tel.py` ;
+      « avant » = les captures du passage précédent, iPhone 13).
+- **Pièges** : un flou en 8 bits (PIL) tronque les valeurs et laisse un trait au raccord : `scipy.ndimage.gaussian_filter` en nombres
+      à virgule. Une constante donnée en part de l'image (écart sous la lampe…) doit être multipliée par `base / height` quand l'image est
+      prolongée, sinon les bustes rapetissent. Le pass de test dure 10 h au plus : une page « Coming soon » dans une capture veut dire
+      qu'il a expiré (`bash .local/scripts/testpass.sh 600`).
+
 ## Passe « retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie sans drapeau, galerie The Creations » — état au 14/12/2026
 - Sources : `.local/yoni-1412/` (sa vidéo de l'accueil `23.22.36.mp4`, ses messages `msg-safi-2319.png`, `msg-genki-2331.png`,
       `msg-bosnie-2333.png`, son rendu des Créations `23.03.37.jpeg`, `brief-the-creations.txt`, ses décors `final/` : `fond-musee-16x9|4x3|9x16`,
