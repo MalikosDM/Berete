@@ -1498,7 +1498,7 @@ pages The Safi Link, Bosnie, VfB, Genki Dama ; Chrome et Safari 1440 et 1920, iP
 Remarques : la règle des calques est tenue partout (aucune pièce fondue dans un décor : chaque pièce se survole, s'ouvre en grand, se
 zoome). Anciens univers gardés dans l'admin (Genkidama d'origine, stade VfB), plus utilisés par défaut.
 
-## Retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie sans drapeau, galerie The Creations (prompt de Malik du 14/12)
+## Retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie plus sombre (drapeau gardé : corrigé le 14/12), galerie The Creations (prompt de Malik du 14/12)
 
 Sources : `.local/yoni-1412/` (sa vidéo de l'accueil `23.22.36.mp4` et ses images, ses messages `msg-safi-2319.png`,
 `msg-genki-2331.png`, `msg-bosnie-2333.png`, son rendu des Créations `23.03.37.jpeg`, `brief-the-creations.txt`, ses décors `final/`).
@@ -1525,9 +1525,9 @@ Captures en ligne avant / après et planches à côté de ses images : `~/Downlo
   +27 % sur iPad couché, +12 % sur iPhone (82 % de la largeur de l'écran) ; à droite
   du centre, sous la sphère, avec son reflet au sol, jamais sous le menu ; téléphone : plus de 60 % de la largeur de l'écran ; effets
   plus discrets, jamais devant la pièce (mesuré : la pièce identique avec et sans eux) ; la pièce est ce qu'il y a de plus clair
-- **BOS-02** — « enlever le drapeau… assombris l'univers, l'attention doit rester sur la bague » — **FAIT** (14/12) — son décor sans
-  drapeau, plus sombre ; l'effet du drapeau retiré ; reflets sur l'eau, lumières de la ville et éclat sur la bague gardés, plus discrets ;
-  bague au centre du plateau du podium, mots à gauche
+- **BOS-02** — « assombris l'univers, l'attention doit rester sur la bague » — **FAIT** (14/12) — **corrigé le 14/12 (BOS-03)** : le
+  drapeau avait été retiré par erreur (le prompt de Malik se trompait : Yoni voulait le garder) ; il est revenu, sur son décor plus sombre ;
+  reflets sur l'eau, lumières de la ville et éclat sur la bague gardés, plus discrets ; bague au centre du plateau du podium, mots à gauche
 - **CRE-04** — la galerie The Creations comme son rendu 23.03.37 : une archive de maison, pas une boutique — **FAIT** (14/12) — en-tête
   centré « THE CREATIONS », « A collection of singular expressions. » en italique, « Each creation tells its own story. Discover the
   world behind the piece. » (traduits en 5 langues, à faire relire) ; filtres à fin contour avec leur nombre calculé (ALL CREATIONS 43,
@@ -1552,3 +1552,20 @@ hors de l'écran, « PENDANTS 2… » coupé). Captures en ligne avant / après 
 - **CRE-05** — The Creations sur téléphone : les cinq filtres entiers — **FAIT** (14/12) — plus de défilement de côté : les filtres
   passent à la ligne, centrés, sur 3 lignes (2 sur l'iPhone 15 Pro Max) ; mots toujours à 16 px, boutons de 48 px, même fin contour, le
   choisi en or rose ; le choix d'un autre filtre ne les fait pas bouger ; vérifié dans les 6 langues à 360 px (3 lignes chacune)
+
+## Correction Bosnie : on remet le drapeau (prompt de Malik du 14/12)
+
+Le prompt du 14/12 au matin se trompait : Yoni n'a jamais demandé de retirer le drapeau, il voulait le garder, l'univers seulement plus
+sombre (sa direction : `.local/yoni-1312-soir/17.13.39.jpeg`). Sources : `.local/yoni-1412/final/fond-bosnie-drapeau-16x9.png` et
+`fond-bosnie-drapeau-9x16.png`, prises telles quelles. Captures en ligne avant / après et planches : `~/Downloads/_verif-1412-bosnie/`.
+
+- **BOS-03** — le drapeau revient, sur son décor plus sombre — **FAIT** (14/12) — son décor avec le drapeau (ordinateur et iPad : 16:9 ;
+  téléphone : 9:16), sans aucune retouche de couleur ; le décor sans drapeau du matin n'est plus servi (ses fichiers répondent 404) ;
+  drapeau visible partout, bleu, bande or et étoiles : 3 étoiles à l'écran en 1280, 1440, 1920 et iPad couché, 2 sur iPad debout, 5 sur
+  iPhone ; podium remesuré sur ce décor, la bague posée au milieu (58,3 % de la largeur, pied à 79 % ; téléphone 51,1 % et 66 %), à la
+  même taille qu'avant (416 px en 1280, 468 en 1440, 562 en 1920 et iPad debout, 421 iPad couché, 312 iPhone) ; la bague reste ce qu'il
+  y a de plus lumineux (0,25 contre 0,03 à 0,13 pour le drapeau et 0,02 à 0,04 pour le reste), aucun voile ni filtre ajouté ; textes
+  inchangés ; Chrome et Safari identiques
+- **EFF-03** — le drapeau ondule à nouveau, très doucement (1,2 à 2,4 px), derrière la bague, jamais devant (mesuré) ; reflets sur l'eau
+  et lumières de Mostar gardés, discrets ; rien ne bouge avec « réduire les animations » — **FAIT** (14/12) — corrigé au passage :
+  l'ondulation redessinait le drapeau grossi (sur iPad et iPhone, des étoiles énormes) ; elle le redessine maintenant à sa taille

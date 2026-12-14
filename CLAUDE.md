@@ -181,6 +181,27 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « Bosnie : le drapeau revient » (correction de Malik du 14/12) — état au 14/12/2026
+- Le prompt du matin se trompait : Yoni voulait garder le drapeau (sa direction `.local/yoni-1312-soir/17.13.39.jpeg`), l'univers seulement
+      plus sombre. Sources : `.local/yoni-1412/final/fond-bosnie-drapeau-16x9|9x16.png`, prises telles quelles. Registre : BOS-03, EFF-03.
+- [x] **Décor** (`bosnie` de `scripts/universe-media.mjs`, `node scripts/universe-media.mjs --only=bosnie`) : son Mostar plus sombre avec
+      le drapeau ; podium remesuré (`stage` : `d` [0,583, 0,79, 0,52], `m` [0,511, 0,66, 0,36]) ; régions `flag` et `water`, lumières de la
+      ville (`lights.min` : 110, le décor est plus sombre, seuil 150 par défaut). L'ancien décor sans drapeau n'est plus servi (404).
+      Preset `bosnie` (`src/data/themes.ts`) : effets `flag`, `water`, `city`, `jewel-sheen`.
+- [x] **Ondulation** (`src/components/universe/flag.ts`) : 1,2 à 2,4 px, plus lente, ombre plus légère. Corrigé : elle dessinait d'après
+      `naturalWidth` de l'image (avec un `srcset`, la largeur de `sizes`, pas celle du fichier) : le drapeau sortait grossi ; elle lit
+      maintenant le fichier montré (`currentSrc`) dans une image à part.
+- Vérifié en ligne (commit 30d901b9, pass de test) : `tests/bosnie1412.spec.ts` (Chrome, Safari, iPhone ; 1280 × 800, 1440, 1920, iPad
+      debout et couché : ancien décor en 404, étoiles dessinées à l'écran, bleu et or, bague à son point et à sa taille d'avant, la plus
+      lumineuse, rien devant elle, l'ondulation discrète, rien avec « réduire les animations »), `soir1312`, `broken-media`
+      (`ONLY_PAGES`). Mesures : bague 416 / 468 / 562 / 562 / 421 / 312 px (identiques à avant), luminance 0,25 (drapeau 0,03 à 0,13, reste
+      0,02 à 0,04), 2 à 5 étoiles à l'écran. Captures et planches `~/Downloads/_verif-1412-bosnie/{avant,apres,planches}/`
+      (`.local/scripts/shots-1412-bosnie.mjs`, `.local/scripts/planche-1412-bosnie.py` ; `rendu-yoni-et-site.jpg` : son rendu à côté du site).
+- Ancien test passé en `skip` : `yoni1412` 4 (Bosnie sans drapeau, remplacé par `bosnie1412`) ; `soir1312` attend de nouveau le drapeau.
+- **Pièges** : pour vérifier qu'aucun effet ne passe devant une pièce, ne pas cacher ni vider les toiles (Chromium redessine alors la pièce
+      un peu autrement, écart 3,5 / 255 sans rien devant) : poser à leur place des panneaux magenta et compter le magenta sur la pièce.
+      Une toile qui redessine une image (`drawImage`) lit les pixels du fichier, jamais `naturalWidth` d'une image à `srcset`.
+
 ## Passe « finitions téléphone après les retours de Yoni du 14/12 » (prompt de Malik du 14/12) — état au 14/12/2026
 - [x] **Accueil sur téléphone** (360 à 430 px) : les trois socles et les trois bustes entiers. Le sol de sa salle 9:16 est prolongé vers
       le bas jusqu'au rapport 0,44 (`scripts/salle-floor.py`, appelé par `node scripts/salle-media.mjs` quand le format a `floor` : sa
@@ -201,7 +222,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       prolongée, sinon les bustes rapetissent. Le pass de test dure 10 h au plus : une page « Coming soon » dans une capture veut dire
       qu'il a expiré (`bash .local/scripts/testpass.sh 600`).
 
-## Passe « retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie sans drapeau, galerie The Creations » — état au 14/12/2026
+## Passe « retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie plus sombre, galerie The Creations » — état au 14/12/2026
 - Sources : `.local/yoni-1412/` (sa vidéo de l'accueil `23.22.36.mp4`, ses messages `msg-safi-2319.png`, `msg-genki-2331.png`,
       `msg-bosnie-2333.png`, son rendu des Créations `23.03.37.jpeg`, `brief-the-creations.txt`, ses décors `final/` : `fond-musee-16x9|4x3|9x16`,
       `fond-bosnie-16x9|9x16`, `fond-genki-16x9|9x16`, pris tels quels). Registre : ACC-37, BUS-10, SAF-24, GKD-25, BOS-02, CRE-04, EFF-02.
@@ -220,7 +241,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Genki Dama** (`genki-yoni`, décor plus sombre) : pendentif +27 % en 1280, +29 % en 1440, +32 % en 1920, +35 % iPad debout, +12 % iPhone (82 % de la largeur) ; `low` d'un `stage` (`Universe.tsx` : la salle grandit pour poser le
       pied à `low` de la hauteur de l'écran, la pièce garde sa taille d'avant l'agrandissement, `gap` 3,5 % sous le menu) ; effets `quiet`
       (`fx.ts` : moins de particules, éclairs, eau et lumières plus discrets) ; la pièce reste ce qu'il y a de plus clair (mesuré).
-- [x] **Bosnie** (`bosnie`) : décor sans drapeau, effet `flag` retiré du preset, eau et lumières plus discrètes, bague au centre du plateau.
+- [x] **Bosnie** (`bosnie`) : décor plus sombre, eau et lumières plus discrètes, bague au centre du plateau. **Corrigé le 14/12** : le drapeau
+      retiré ce jour-là par erreur est revenu (voir « Passe « Bosnie : le drapeau revient »).
 - [x] **Galerie The Creations** (`src/pages/Creations.tsx`, `src/components/ArchiveGrid.tsx`, `src/styles/creations-1412.css`) : en-tête
       centré (`creations.tagline`, `creations.intro` des 6 langues), filtres avec leurs nombres calculés (`data-filter-count`), 4 / 2 / 1
       colonnes (2 dès 480 px), cartes à nos photos (`PieceThumb plain` : sans le décor de l'univers), nom insécable au trait d'union (`whole`), une ligne tirée
