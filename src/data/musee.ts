@@ -33,8 +33,11 @@ type Files = { avif: { w: number; src: string }[]; webp: { w: number; src: strin
  * depth -1 the middle, 0 the front, 1, 2 the back.
  */
 export type SallePlinth = { x: number; y: number; w: number; top: number; front: number; lamp: number | null; lampX?: number | null; lampW?: number | null; depth: number };
-/** A size of the room: its image, its plinths left to right, the light of its ceiling (where it starts) and its plinth of the middle. */
-export type SalleRoom = Files & { width: number; height: number; ceiling: number | null; centre: number; plinths: SallePlinth[] };
+/**
+ * A size of the room: its image, its plinths left to right, the light of its ceiling (where it starts) and its plinth of the middle.
+ * base: the height of the image of Yoni when his floor is prolonged under it (the phone, scripts/salle-floor.py).
+ */
+export type SalleRoom = Files & { width: number; height: number; base?: number; ceiling: number | null; centre: number; plinths: SallePlinth[] };
 /** The podium of the room of The Safi Link: x its middle, y where the foot of the bust stands, w its width (shares of the image). */
 export type SafiRoom = Files & { width: number; height: number; podium: { x: number; y: number; w: number; top: number; front: number } };
 export type SalleFormat = "wide" | "tablet" | "phone";

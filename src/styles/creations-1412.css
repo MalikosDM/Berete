@@ -36,14 +36,17 @@
 }
 
 /* ---------- The filters: discreet rectangles with a thin border, the chosen one in rose gold ---------- */
+/* (14/12/2026) On a phone too, all five whole on the screen: on two or three centred lines as on an iPad, never scrolled sideways
+   (« PENDANTS 2… » was cut at the right). Their words keep 16 px and their height 48 px on a phone (the rule of the site); only their
+   spacing is a little tighter there. */
 .archive-filters {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
 }
 @media (min-width: 640px) {
   .archive-filters {
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 0.875rem;
   }
 }
@@ -53,7 +56,8 @@
   align-items: center;
   gap: 0.75rem;
   min-height: 3rem;
-  padding-inline: 1.125rem;
+  max-width: 100%;
+  padding-inline: 1rem;
   border: 1px solid rgb(255 255 255 / 0.14);
   background: transparent;
   color: var(--color-bone);
@@ -67,6 +71,13 @@
     border-color 0.4s ease,
     color 0.4s ease,
     box-shadow 0.4s ease;
+}
+@media (max-width: 639px) {
+  .archive-filter {
+    gap: 0.625rem;
+    padding-inline: 0.875rem;
+    letter-spacing: 0.1em;
+  }
 }
 @media (min-width: 1024px) {
   .archive-filter {

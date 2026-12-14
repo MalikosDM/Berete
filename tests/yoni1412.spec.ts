@@ -189,11 +189,10 @@ test("1. The opening: the chocolate room across the whole opening, each bust wel
       }
       expect(Math.abs(b.b - (m.world.t + p.y * m.world.h)), at + " " + b.slug + ": its foot on the top of its plinth").toBeLessThan(2.5);
       if (b.slug === "the-safi-link") busts.filter((o) => o !== b).forEach((o) => expect(b.h, at + ": The Safi Link the largest").toBeGreaterThan(o.h));
-      // Whole on the screen; on a phone a side bust may be cut at its outer shoulder like its plinth, never its jewel (the middle).
-      const mid = (b.l + b.r) / 2;
-      const keep = fmt === "phone" ? 0.3 * b.w : b.w / 2;
-      expect(mid - keep, at + " " + b.slug + ": whole on the left").toBeGreaterThanOrEqual(-0.5);
-      expect(mid + keep, at + " " + b.slug + ": whole on the right").toBeLessThanOrEqual(m.vw + 0.5);
+      // Whole on the screen; (14/12/2026, phone finishing) on a phone 12 px from its edges at least (tests/tel1412.spec.ts).
+      const edge = fmt === "phone" ? 12 : 0;
+      expect(b.l, at + " " + b.slug + ": whole on the left").toBeGreaterThanOrEqual(edge - 0.5);
+      expect(b.r, at + " " + b.slug + ": whole on the right").toBeLessThanOrEqual(m.vw - edge + 0.5);
       expect(b.t, at + " " + b.slug + ": under the menu").toBeGreaterThanOrEqual(m.header);
     });
     // The Safi Link in the middle.

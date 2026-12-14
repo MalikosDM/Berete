@@ -58,7 +58,7 @@ export default function Creations() {
 
       <section aria-label={t.creations.listLabel} className="wrap pb-20 lg:pb-28">
         {/* The filters: their counts are those of the published pieces, never written by hand. */}
-        <div role="group" aria-label={t.creations.filterLabel} data-archive-filters className="archive-filters no-scrollbar -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+        <div role="group" aria-label={t.creations.filterLabel} data-archive-filters className="archive-filters">
           {FILTERS.map((f) => {
             const on = f.key === active;
             return (

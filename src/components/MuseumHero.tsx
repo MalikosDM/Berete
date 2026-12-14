@@ -55,7 +55,7 @@ const FOOT_FILL_PHONE_SIDE = 0.8;
  * shoulder is cut by the side of the screen like its plinth (a room that covers the screen), never its jewel (the middle JEWEL of
  * its width kept on screen, else hidden).
  */
-const EDGE = 8;
+const EDGE = 12;
 const MIN_FIT = 0.72;
 const JEWEL = 0.6;
 /** The top of the room kept in view (share of its height): its dark band under the menu, the light of the ceiling whole. */
@@ -78,7 +78,9 @@ function placeIn(room: SalleRoom, pieces: (Piece | undefined)[], phone = false):
     const piece = pieces[i];
     const bust = piece ? MUSEE?.busts[piece.slug] : undefined;
     if (!piece || !bust) return [];
-    const limit = plinth.lamp != null ? plinth.lamp + UNDER_LAMP : room.ceiling != null ? room.ceiling + UNDER_CEILING : 0.05;
+    // (Shares of his image: of the taller one when his floor is prolonged under it, the same space as on his own image.)
+    const k = (room.base ?? room.height) / room.height;
+    const limit = plinth.lamp != null ? plinth.lamp + UNDER_LAMP * k : room.ceiling != null ? room.ceiling + UNDER_CEILING * k : 0.05 * k;
     const byFoot = ((phone && plinth.depth !== -1 ? FOOT_FILL_PHONE_SIDE : FOOT_FILL) * plinth.w) / bust.footW;
     const byHeight = (plinth.y - limit) / (aspect * bust.ratio);
     const w = Math.min(byFoot, byHeight);
@@ -98,13 +100,16 @@ function stageVars(f: SalleFormat, room: SalleRoom): Record<string, string> {
   const n = (v: number) => String(Math.round(v * 10000) / 10000);
   return {
     ["--ia-" + f]: n(room.width / room.height),
-    ["--sy0-" + f]: n(TOP[f]),
-    ["--sy1-" + f]: n(FLOOR[f]),
+    // (Shares of his image: of the taller one when his floor is prolonged under it.)
+    ["--sy0-" + f]: n(TOP[f] * ((room.base ?? room.height) / room.height)),
+    ["--sy1-" + f]: n(FLOOR[f] * ((room.base ?? room.height) / room.height)),
   };
 }
 
 /**
- * (14/12/2026) The room covers its frame: on a narrow screen its sides are cut. A bust whose shoulders would leave the frame is drawn
+ * (14/12/2026) The room covers its frame: on a narrow screen its sides are cut (on a phone his floor is prolonged under his image, so
+ * that the room shown at the width of the screen still covers it: its three plinths and their busts whole, 12 px from the edges at
+ * least, from 360 to 430 px wide; scripts/salle-floor.py). A bust whose shoulders would leave the frame is drawn
  * smaller around its foot (--fit, not under MIN_FIT), its outer shoulder then cut by the side like its plinth; hidden only when its
  * jewel would be cut.
  * Measured on the layout of the shown size (offsets: never the scale already set).

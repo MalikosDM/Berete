@@ -3567,7 +3567,9 @@ html[lang="ar"] [data-piece] [data-u-title] {
  * the floor under the plinths); --cap is the height of the words at its foot. (14/12/2026, Yoni: « juste en plein écran ») The room
  * (`.musee-world`, its busts placed on it in shares of it) covers the frame, its middle in the middle, never smaller: no edge of the
  * image, no fade, no veil, no band at its sides or at its foot; set as low as keeps the floor over the words, never so low that its
- * top (the spot of the ceiling, the lamps) leaves the frame. A bust that would leave the frame at a side is drawn a little smaller,
+ * top (the spot of the ceiling, the lamps) leaves the frame. (On a phone his 9:16 image has its floor prolonged downwards, 0.44 wide
+ * for 1 high: shown at the width of the screen it still covers a tall phone, its side plinths whole.) A bust that would leave the
+ * frame at a side is drawn a little smaller,
  * and hidden when even so it would not fit (MuseumHero.tsx). Nothing moves with the mouse.
  */
 .musee-frame {

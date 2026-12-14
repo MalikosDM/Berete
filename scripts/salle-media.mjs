@@ -67,6 +67,9 @@ const MUSEUM = {
   },
   phone: {
     file: "fond-musee-9x16.png",
+    // (14/12/2026) His floor prolonged downwards to these proportions (scripts/salle-floor.py, his image kept to the pixel): on a tall
+    // phone the room is shown at the width of the screen, its two side plinths and their busts whole, his floor down to the bottom.
+    floor: 0.44,
     widths: [750, 1170, 1536, 2048],
     plinths: [[0.056, 0.173, 0.59], [0.352, 0.649, 0.604], [0.835, 0.949, 0.59]],
     lamps: [[0.11, 0.425], [0.5, 0.179], [0.892, 0.425]],
@@ -118,9 +121,21 @@ const data = { museum: {}, safi: {} };
 const museumDir = join(OUT, "salle");
 clearOf(museumDir, "musee-");
 for (const [key, spec] of Object.entries(MUSEUM)) {
-  const file = join(MUSEUM_SRC, spec.file);
+  let file = join(MUSEUM_SRC, spec.file);
   if (!existsSync(file)) throw new Error("Missing: " + file);
-  const m = measure(file, { plinths: spec.plinths, lamps: spec.lamps });
+  // His floor prolonged (the phone): the rough places, given in shares of his image, in shares of the taller one.
+  let base = null;
+  let k = 1;
+  if (spec.floor) {
+    const work = join(ROOT, ".local", "salle-work");
+    mkdirSync(work, { recursive: true });
+    const taller = join(work, "musee-" + key + "-floor.png");
+    console.log("  " + execFileSync(PY, ["-I", join(ROOT, "scripts", "salle-floor.py"), file, taller, String(spec.floor)], { encoding: "utf8" }).trim());
+    base = (await sharp(file).metadata()).height;
+    k = base / (await sharp(taller).metadata()).height;
+    file = taller;
+  }
+  const m = measure(file, { plinths: spec.plinths.map(([a, b, y]) => [a, b, y * k]), lamps: spec.lamps.map(([x, y]) => [x, y * k]) });
   const { width: W, height: H } = m;
   const n = m.plinths.length;
   const plinths = m.plinths.map((p, i) => {
@@ -146,7 +161,8 @@ for (const [key, spec] of Object.entries(MUSEUM)) {
     };
   });
   const files = await encode(file, museumDir, "musee-" + key, spec.widths);
-  data.museum[key] = { width: W, height: H, ceiling: spec.ceiling, centre: spec.centre, plinths, ...files };
+  // base: the height of his image when its floor is prolonged under it (the room keeps its top and its floor in view by it).
+  data.museum[key] = { width: W, height: H, ...(base ? { base } : {}), ceiling: spec.ceiling, centre: spec.centre, plinths, ...files };
   console.log("  + musee " + key + " (" + W + " x " + H + "): " + plinths.map((p) => p.x.toFixed(3) + "/" + p.y.toFixed(3) + " w " + p.w.toFixed(3) + (p.lamp ? " lamp " + p.lamp.toFixed(3) : "")).join(" · "));
 }
 

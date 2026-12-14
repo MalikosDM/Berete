@@ -284,39 +284,40 @@
     },
     "phone": {
       "width": 3072,
-      "height": 5504,
+      "height": 6982,
+      "base": 5504,
       "ceiling": null,
       "centre": 1,
       "plinths": [
         {
           "x": 0.11344,
-          "y": 0.59182,
+          "y": 0.46654,
           "w": 0.10605,
-          "top": 0.58975,
-          "front": 0.5932,
-          "lamp": 0.42932,
+          "top": 0.46491,
+          "front": 0.46763,
+          "lamp": 0.33844,
           "lampX": 0.1097,
           "lampW": 0.06706,
           "depth": 0
         },
         {
-          "x": 0.50133,
-          "y": 0.60883,
-          "w": 0.28926,
-          "top": 0.60283,
-          "front": 0.61283,
-          "lamp": 0.18296,
+          "x": 0.50124,
+          "y": 0.47995,
+          "w": 0.28906,
+          "top": 0.47522,
+          "front": 0.4831,
+          "lamp": 0.14423,
           "lampX": 0.5,
           "lampW": 0.03158,
           "depth": -1
         },
         {
-          "x": 0.89372,
-          "y": 0.59182,
-          "w": 0.10423,
-          "top": 0.58975,
-          "front": 0.5932,
-          "lamp": 0.42914,
+          "x": 0.89362,
+          "y": 0.46654,
+          "w": 0.10443,
+          "top": 0.46491,
+          "front": 0.46763,
+          "lamp": 0.3383,
           "lampX": 0.89193,
           "lampW": 0.06738,
           "depth": 0
@@ -325,45 +326,45 @@
       "avif": [
         {
           "w": 750,
-          "src": "/media/pages/salle/musee-phone-750.b5a04e737a.avif"
+          "src": "/media/pages/salle/musee-phone-750.ea02cd153f.avif"
         },
         {
           "w": 1170,
-          "src": "/media/pages/salle/musee-phone-1170.b5a04e737a.avif"
+          "src": "/media/pages/salle/musee-phone-1170.ea02cd153f.avif"
         },
         {
           "w": 1536,
-          "src": "/media/pages/salle/musee-phone-1536.b5a04e737a.avif"
+          "src": "/media/pages/salle/musee-phone-1536.ea02cd153f.avif"
         },
         {
           "w": 2048,
-          "src": "/media/pages/salle/musee-phone-2048.b5a04e737a.avif"
+          "src": "/media/pages/salle/musee-phone-2048.ea02cd153f.avif"
         },
         {
           "w": 3072,
-          "src": "/media/pages/salle/musee-phone-3072.b5a04e737a.avif"
+          "src": "/media/pages/salle/musee-phone-3072.ea02cd153f.avif"
         }
       ],
       "webp": [
         {
           "w": 750,
-          "src": "/media/pages/salle/musee-phone-750.b5a04e737a.webp"
+          "src": "/media/pages/salle/musee-phone-750.ea02cd153f.webp"
         },
         {
           "w": 1170,
-          "src": "/media/pages/salle/musee-phone-1170.b5a04e737a.webp"
+          "src": "/media/pages/salle/musee-phone-1170.ea02cd153f.webp"
         },
         {
           "w": 1536,
-          "src": "/media/pages/salle/musee-phone-1536.b5a04e737a.webp"
+          "src": "/media/pages/salle/musee-phone-1536.ea02cd153f.webp"
         },
         {
           "w": 2048,
-          "src": "/media/pages/salle/musee-phone-2048.b5a04e737a.webp"
+          "src": "/media/pages/salle/musee-phone-2048.ea02cd153f.webp"
         },
         {
           "w": 3072,
-          "src": "/media/pages/salle/musee-phone-3072.b5a04e737a.webp"
+          "src": "/media/pages/salle/musee-phone-3072.ea02cd153f.webp"
         }
       ]
     }
