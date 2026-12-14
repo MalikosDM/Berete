@@ -22,8 +22,13 @@ import "@/styles/safi-1312.css";
  */
 
 const FORMATS: SalleFormat[] = ["wide", "tablet", "phone"];
-/** The height of the cut bust, in shares of the height of the image (his render da-16.51.21 on 16:9: about 0.62). */
-const BUST: Record<SalleFormat, number> = { wide: 0.62, tablet: 0.58, phone: 0.36 };
+/**
+ * The height of the cut bust, in shares of the height of the image (his render da-16.51.21 on 16:9: about 0.62). (14/12/2026, Yoni, of
+ * its page: « plus grand le buste, et les écritures à côté 40 % plus petites ») About a quarter larger here too (a little less on an
+ * iPad held flat, where its words beside it need their room); its words keep their size: they are already the size of the words of
+ * its page made 40 % smaller (src/styles/stage-1312.css).
+ */
+const BUST: Record<SalleFormat, number> = { wide: 0.78, tablet: 0.66, phone: 0.45 };
 const n = (v: number) => String(Math.round(v * 10000) / 10000);
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => s.src + " " + s.w + "w").join(", ");
 
@@ -69,7 +74,7 @@ export default function SafiSalon() {
   if (!piece || !bust) return null;
   const href = "/pieces/" + piece.slug;
   const room = SALLE.safi;
-  const vars = Object.assign({}, ...FORMATS.map((f) => formatVars(f, room[f], bust.ratio)), { "--foot": n(bust.footW), "--u-glow": "#e8b4a0" }) as CSSProperties;
+  const vars = Object.assign({}, ...FORMATS.map((f) => formatVars(f, room[f], bust.ratio)), { "--foot": n(bust.footW), "--br": n(bust.ratio), "--u-glow": "#e8b4a0" }) as CSSProperties;
   const sizes = "(max-aspect-ratio: 7/10) 112vw, (max-aspect-ratio: 1/1) 170vw, (max-aspect-ratio: 29/20) 105vw, 124vw";
   return (
     <section ref={section} id="home-safe-link" aria-labelledby="home-safe-link-title" data-home-story="safe-link" data-home-safe-link="" data-home-full="" data-safi-salon="" className="home-full safi-salon">
@@ -99,7 +104,7 @@ export default function SafiSalon() {
             <img
               src={bust.src}
               srcSet={srcset(bust.webp)}
-              sizes="(max-aspect-ratio: 7/10) 70vw, (max-aspect-ratio: 29/20) 60vw, 30vw"
+              sizes="(max-aspect-ratio: 7/10) 80vw, (max-aspect-ratio: 29/20) 70vw, 46vw"
               alt={piece.title}
               width={1280}
               height={Math.round(1280 * bust.ratio)}

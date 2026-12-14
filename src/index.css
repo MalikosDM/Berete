@@ -3562,32 +3562,30 @@ html[lang="ar"] [data-piece] [data-u-title] {
 
 /*
  * The opening of the home page as a museum (src/components/MuseumHero.tsx). (13/12/2026, the new direction of Yoni) His room in three
- * sizes, chosen by the proportions of the screen as the browser chooses its image (src/data/musee.ts: SALLE_PHONE, SALLE_TABLET): each
- * size writes on the frame the part of the room always seen (--sw its width and --sc its middle, --sy0 to --sy1 its height: shares of
- * the room; --ia its proportions); --cap is the height of the words at its foot. The room (`.musee-world`, its busts placed on it in
- * shares of it) is as large as covers the frame, never so large that a bust or a plinth leaves the frame at the sides, nor that the
- * words cover the floor under the plinths; set on the bottom of the frame (its top under the menu over its dark band), raised only
- * when the words need it; beyond its image, its edges fade into the black of the page (a wide or a high screen: no band). Nothing
- * moves with the mouse.
+ * sizes, chosen by the proportions of the screen as the browser chooses its image (src/data/musee.ts: MUSEE_PHONE, SALLE_TABLET): each
+ * size writes on the frame its proportions (--ia) and the part of its height kept in view (--sy0, its top under the menu, to --sy1,
+ * the floor under the plinths); --cap is the height of the words at its foot. (14/12/2026, Yoni: « juste en plein écran ») The room
+ * (`.musee-world`, its busts placed on it in shares of it) covers the frame, its middle in the middle, never smaller: no edge of the
+ * image, no fade, no veil, no band at its sides or at its foot; set as low as keeps the floor over the words, never so low that its
+ * top (the spot of the ceiling, the lamps) leaves the frame. A bust that would leave the frame at a side is drawn a little smaller,
+ * and hidden when even so it would not fit (MuseumHero.tsx). Nothing moves with the mouse.
  */
 .musee-frame {
   container-type: size;
   overflow: hidden;
   --cap: 11.5rem;
   --ia: var(--ia-wide);
-  --sw: var(--sw-wide);
-  --sc: var(--sc-wide);
   --sy0: var(--sy0-wide);
   --sy1: var(--sy1-wide);
 }
 .musee-world {
-  --w: min(max(100cqw, 100cqh * var(--ia)), 100cqw / var(--sw), (100cqh - var(--cap)) * var(--ia) / (var(--sy1) - var(--sy0)));
+  --w: max(100cqw, 100cqh * var(--ia));
   --h: calc(var(--w) / var(--ia));
   position: absolute;
   width: var(--w);
   height: var(--h);
-  left: calc(50cqw - var(--w) * var(--sc));
-  top: min(calc(100cqh - var(--cap) - var(--sy1) * var(--h)), max(calc(-1 * var(--sy0) * var(--h)), calc(100cqh - var(--h))));
+  left: calc(50cqw - var(--w) / 2);
+  top: clamp(calc(100cqh - var(--h)), max(calc(-1 * var(--sy0) * var(--h)), min(0px, calc(100cqh - var(--cap) - var(--sy1) * var(--h)))), 0px);
 }
 .musee-group {
   display: none;
@@ -3599,8 +3597,6 @@ html[lang="ar"] [data-piece] [data-u-title] {
   .musee-frame {
     --cap: 12rem;
     --ia: var(--ia-tablet);
-    --sw: var(--sw-tablet);
-    --sc: var(--sc-tablet);
     --sy0: var(--sy0-tablet);
     --sy1: var(--sy1-tablet);
   }
@@ -3611,12 +3607,10 @@ html[lang="ar"] [data-piece] [data-u-title] {
     display: block;
   }
 }
-@media (max-aspect-ratio: 7/10), (max-width: 639px) and (orientation: portrait) {
+@media (max-aspect-ratio: 4/5), (max-width: 639px) and (orientation: portrait) {
   .musee-frame {
     --cap: 13.5rem;
     --ia: var(--ia-phone);
-    --sw: var(--sw-phone);
-    --sc: var(--sc-phone);
     --sy0: var(--sy0-phone);
     --sy1: var(--sy1-phone);
   }
@@ -3629,28 +3623,22 @@ html[lang="ar"] [data-piece] [data-u-title] {
   }
 }
 .musee-decor {
-  --fade-top: 2.5%;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
-  mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 var(--fade-top), #000 97.5%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 var(--fade-top), #000 97.5%, transparent 100%);
-  -webkit-mask-composite: source-in;
-}
-/* Upright (an iPad, a phone): black above the room under the menu, its ceiling fades slowly into it (no band). */
-@media (max-aspect-ratio: 1/1) {
-  .musee-decor {
-    --fade-top: 10%;
-  }
 }
 .musee-bust {
   position: absolute;
   display: block;
+  transform: scale(var(--fit, 1));
+  transform-origin: 50% 100%;
   transition: filter 0.5s ease;
   -webkit-tap-highlight-color: transparent;
+}
+.musee-bust[data-out] {
+  visibility: hidden;
 }
 .musee-bust-img {
   position: relative;
@@ -3759,6 +3747,11 @@ html[lang="ar"] [data-piece] [data-u-title] {
    (Evening of 13/12/2026, Yoni: the colour of his room, nothing over it) No darkness under them any more: his floor is dark enough. */
 .musee-caption {
   background: none;
+}
+/* (14/12/2026) Readable on his floor without any veil: a soft shadow on the letters themselves. */
+.musee-tagline,
+.musee-line {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 14px rgb(0 0 0 / 0.6), 0 0 32px rgb(20 10 6 / 0.55);
 }
 .musee-tagline {
   font-size: clamp(1.25rem, min(3.4cqh, 5.6cqw), 2.5rem);

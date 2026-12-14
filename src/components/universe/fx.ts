@@ -315,6 +315,8 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
             : [rgba(glow, 1), rgba(mix(glow, white, 0.4), 1), "rgba(12,12,14,1)", rgba(mix(glow, [0, 0, 0], 0.35), 1)];
   /** The two victories: a light rain (their images already hold confetti). */
   const lightRain = opts.preset === "victoire-nuit" || opts.preset === "victoire-rouge" || opts.preset === "vfb-pokal";
+  // (14/12/2026, Yoni: « l'attention doit rester sur la pièce ») The Genki Dama and Bosnia: their effects fainter and rarer.
+  const quiet = opts.preset === "genki-yoni" || opts.preset === "bosnie";
   const slowRain = opts.preset === "vfb-pokal";
   const FEATHER = ["rgba(255,251,242,0.85)", "rgba(246,234,212,0.8)", "rgba(255,244,222,0.7)"];
   const petalColors =
@@ -374,7 +376,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
   const fill = () => {
     if (has("void")) while (streaks.length < count(72)) streaks.push(newStreak(true));
     // On a phone the light rises to the sphere as on a computer (Yoni, 23/11/2026): not thinned out like the other effects.
-    if (has("genkidama")) while (genki.length < (phone ? 60 : count(84))) genki.push(newGenki(true));
+    if (has("genkidama")) while (genki.length < (quiet ? (phone ? 26 : count(38)) : phone ? 60 : count(84))) genki.push(newGenki(true));
     if (has("dust")) while (dust.length < count(46)) dust.push(newDust(true));
     if (has("embers")) while (embers.length < count(64)) embers.push(newEmber(true));
     if (has("confetti")) while (falling.filter((p) => p.kind === 0).length < count(lightRain ? 16 : 26)) falling.push(newFalling(true, 0));
@@ -590,7 +592,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
         p.x += (dx / d) * v + (-dy / d) * Math.sin(p.spin + p.life * 0.01) * 0.18;
         p.y += (dy / d) * v + (dx / d) * Math.sin(p.spin + p.life * 0.01) * 0.18;
         const inside = d < sphere.r * 1.15 ? Math.max(0, (d - sphere.r * 0.7) / (sphere.r * 0.45)) : 1;
-        const a = Math.min(1, p.life / 60, (p.max - p.life) / 60) * inside * 0.85;
+        const a = Math.min(1, p.life / 60, (p.max - p.life) / 60) * inside * (quiet ? 0.42 : 0.85);
         ctx.globalAlpha = Math.max(0, a);
         ctx.drawImage(lightSprite, p.x - p.size * 3.2, p.y - p.size * 3.2, p.size * 6.4, p.size * 6.4);
         ctx.fillStyle = rgba(white, Math.max(0, a));
@@ -889,7 +891,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
         p.life++;
         p.x += p.vx;
         const t = p.life / p.max;
-        const a = Math.sin(Math.PI * t) * 0.55;
+        const a = Math.sin(Math.PI * t) * (quiet ? 0.32 : 0.55);
         ctx.globalAlpha = a;
         ctx.drawImage(warmSprite, p.x - p.size, p.y - 1.6, p.size * 2, 3.2);
         ctx.fillStyle = "rgba(255,236,200," + (a * 0.6).toFixed(3) + ")";
@@ -909,7 +911,7 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
         const s0 = (cityPhase[name] ??= { ph: rand(0, Math.PI * 2), f: rand(0.6, 1.6), dip: 0 });
         if (s0.dip <= 0 && Math.random() < 0.0016) s0.dip = 1;
         s0.dip = Math.max(0, s0.dip - 0.06);
-        const a = clamp(0.32 + 0.22 * Math.sin(tt * s0.f + s0.ph) + 0.1 * Math.sin(tt * s0.f * 3.1 + s0.ph * 2) - 0.4 * Math.sin(Math.PI * s0.dip), 0, 0.7);
+        const a = clamp(0.32 + 0.22 * Math.sin(tt * s0.f + s0.ph) + 0.1 * Math.sin(tt * s0.f * 3.1 + s0.ph * 2) - 0.4 * Math.sin(Math.PI * s0.dip), 0, 0.7) * (quiet ? 0.55 : 1);
         const sz = (phone ? 7 : 10) * clamp(w / 1440, 0.6, 1.6);
         const x = (b.x0 + b.x1) / 2;
         const y = (b.y0 + b.y1) / 2;
@@ -956,14 +958,14 @@ export function startFx(canvas: HTMLCanvasElement, opts: FxOptions): { stop: () 
     if (has("lightning")) {
       if (!bolt && now > nextBolt) {
         makeBolt();
-        nextBolt = now + (phone ? rand(5000, 9000) : sphereTop() ? rand(1100, 2800) : rand(2600, 6000));
+        nextBolt = now + (phone ? rand(5000, 9000) : sphereTop() ? rand(1100, 2800) : quiet ? rand(4800, 9000) : rand(2600, 6000));
       }
       if (bolt) {
         bolt.life++;
         // Around the whole sphere (11/12/2026): brighter, a wider glow, seen longer (it flickers twice, then fades).
         const bk = sphereTop() ? 2 : 1;
         const t = bk > 1 ? bolt.life / 1.6 : bolt.life;
-        const a = t < 3 ? 1 : t < 6 ? 0.35 : t < 9 ? 0.85 : Math.max(0, 1 - (t - 9) / 10);
+        const a = (t < 3 ? 1 : t < 6 ? 0.35 : t < 9 ? 0.85 : Math.max(0, 1 - (t - 9) / 10)) * (quiet ? 0.45 : 1);
         for (const pass of [
           { width: 7 * bk, alpha: Math.min(1, 0.12 * bk * a), color: glow },
           { width: 2.6 * bk, alpha: Math.min(1, 0.35 * bk * a), color: light },

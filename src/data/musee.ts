@@ -32,7 +32,7 @@ type Files = { avif: { w: number; src: string }[]; webp: { w: number; src: strin
  * back and front edges, lamp the bottom of the lamp hanging over it (null: the plinth of the middle under the light of the ceiling),
  * depth -1 the middle, 0 the front, 1, 2 the back.
  */
-export type SallePlinth = { x: number; y: number; w: number; top: number; front: number; lamp: number | null; lampX?: number | null; depth: number };
+export type SallePlinth = { x: number; y: number; w: number; top: number; front: number; lamp: number | null; lampX?: number | null; lampW?: number | null; depth: number };
 /** A size of the room: its image, its plinths left to right, the light of its ceiling (where it starts) and its plinth of the middle. */
 export type SalleRoom = Files & { width: number; height: number; ceiling: number | null; centre: number; plinths: SallePlinth[] };
 /** The podium of the room of The Safi Link: x its middle, y where the foot of the bust stands, w its width (shares of the image). */
@@ -51,6 +51,11 @@ export const SALLE = salle as { museum: Record<SalleFormat, SalleRoom>; safi: Re
  */
 export const SALLE_PHONE = ROOM_PHONE;
 export const SALLE_TABLET = ROOM_TABLET;
+/**
+ * (14/12/2026, Yoni: his room full screen) The museum of the opening covers its frame: an upright screen (an iPad held upright too, at
+ * most 4 wide for 5 high) takes its 9:16 room of three plinths, never a 4:3 room cut at its sides with half plinths left empty.
+ */
+export const MUSEE_PHONE = "(max-aspect-ratio: 4/5), (max-width: 639px) and (orientation: portrait)";
 
 export type MuseeVersion = "a" | "b";
 export const MUSEE_VERSIONS: MuseeVersion[] = ["a", "b"];

@@ -398,6 +398,8 @@ BACKDROPS.push(
  * Genki Dama 17.55.32 (the pendant under the sphere, its reflection on the floor), The Safi Link da-16.51.21 and his video 19.19.05.
  */
 const FINAL = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312-soir", "final");
+/** (14/12/2026, late on the 13th, Yoni) His darker Genki Dama, and Mostar at night without its flag: .local/yoni-1412/final. */
+const FINAL_1412 = process.env.YONI_1412_DIR ?? join(ROOT, ".local", "yoni-1412", "final");
 const ROOM = { widths: [960, 1600, 2560, 3840], mobileWidths: [720, 1080, 1440], quality: { avif: 72, webp: 88 } };
 BACKDROPS.push(
   {
@@ -413,26 +415,29 @@ BACKDROPS.push(
     tabletAnchor: [0.5038, 0.51],
     ...ROOM,
     tabletWidths: [1024, 1600, 2400, 3200],
-    // The bust cut under its necklace standing on the podium (its foot as on the home page: scripts/salle-media.mjs).
-    stage: { view: "bust", d: [0.5036, 0.8204, 0.62], t: [0.5038, 0.8198, 0.58], m: [0.5067, 0.6844, 0.36] },
+    // The bust cut under its necklace standing on the podium (its foot as on the home page: scripts/salle-media.mjs). (14/12/2026,
+    // Yoni: « plus grand le buste », on his MacBook 1280 × 800: the bust 353 px high there, drawn smaller to keep clear of the words)
+    // At the size of his render again (its words 40 % smaller, it is never drawn smaller for them now): 25 to 40 % larger on a
+    // computer, as much as the width allows on an iPad and a phone.
+    stage: { view: "bust", d: [0.5036, 0.8204, 0.62], t: [0.5038, 0.8198, 0.72], m: [0.5067, 0.6844, 0.46] },
   },
   {
     id: "bosnie",
-    name: "Bosnie-Herzégovine : le drapeau, le pont de Mostar de nuit, la rivière, un podium de marbre noir (bague de la Coupe du monde 2026)",
-    src: join(FINAL, "fond-bosnie-16x9.png"),
-    mobileSrc: join(FINAL, "fond-bosnie-9x16.png"),
-    focus: [0.59, 0.5],
-    anchor: [0.59, 0.54],
-    mobile: [0.51, 0.5],
-    mobileAnchor: [0.51, 0.48],
+    name: "Bosnie-Herzégovine : le pont de Mostar de nuit, la rivière, un podium de marbre noir, sans drapeau (bague de la Coupe du monde 2026)",
+    // (14/12/2026, Yoni: « enlever le drapeau… assombris l'univers ») His darker Mostar, no flag.
+    src: join(FINAL_1412, "fond-bosnie-16x9.png"),
+    mobileSrc: join(FINAL_1412, "fond-bosnie-9x16.png"),
+    focus: [0.583, 0.5],
+    anchor: [0.583, 0.54],
+    mobile: [0.505, 0.5],
+    mobileAnchor: [0.505, 0.5],
     ...ROOM,
-    stage: { view: "b04504", d: [0.59, 0.795, 0.52], m: [0.51, 0.663, 0.36] },
-    // The flag that ripples, the reflections on the river under the bridge, the lights of the town (src/components/universe/fx.ts).
+    stage: { view: "b04504", d: [0.583, 0.787, 0.52], m: [0.505, 0.69, 0.36] },
+    // The reflections on the river under the bridge, the lights of the town (src/components/universe/fx.ts), discreet.
     regions: {
-      flag: { d: [0, 0, 0.56, 0.52], m: [0, 0, 1, 0.33] },
-      water: { d: [0.68, 0.565, 1, 0.71], m: [0.3, 0.555, 1, 0.635] },
+      water: { d: [0.62, 0.56, 1, 0.72], m: [0.05, 0.38, 0.98, 0.58] },
     },
-    lights: { d: [0.69, 0.24, 0.995, 0.56], m: [0.36, 0.36, 1, 0.56], n: 16 },
+    lights: { d: [0.66, 0.2, 0.995, 0.56], m: [0.3, 0.2, 1, 0.37], n: 16 },
   },
   {
     id: "vfb-pokal",
@@ -450,15 +455,18 @@ BACKDROPS.push(
   },
   {
     id: "genki-yoni",
-    name: "Genki Dama : la sphère d'énergie bleue coupée en haut, ses éclairs, le sol qui reflète (13/12/2026)",
-    src: join(FINAL, "fond-genki-16x9.png"),
-    mobileSrc: join(FINAL, "fond-genki-9x16.png"),
+    name: "Genki Dama : la sphère d'énergie bleue coupée en haut, ses éclairs, le sol qui reflète (13/12/2026 ; plus sombre le 14/12)",
+    // (14/12/2026, Yoni: « agrandis bien la pièce et assombris l'univers ») His darker image, the pendant about a third larger.
+    src: join(FINAL_1412, "fond-genki-16x9.png"),
+    mobileSrc: join(FINAL_1412, "fond-genki-9x16.png"),
     focus: [0.665, 0.5],
     anchor: [0.665, 0.56],
     mobile: [0.55, 0.5],
     mobileAnchor: [0.55, 0.57],
     ...ROOM,
-    stage: { view: "p19", d: [0.665, 0.885, 0.62], m: [0.55, 0.86, 0.58], reflect: true },
+    // (14/12/2026) The pendant about a third larger, its foot lower on the screen (low), a clear space under the menu; on a phone
+    // about eight tenths of the width (it took three quarters of it already).
+    stage: { view: "p19", d: [0.665, 0.885, 0.84], m: [0.55, 0.86, 0.648], reflect: true, low: 0.94 },
     // The sphere: its centre (above the image) and its radius, shares of the width (x, r) and of the height (y): its rim pulses, its
     // particles rise to it (rim: the light on its edge only, the sphere being larger than the screen).
     core: [0.665, -0.5, 0.402],
@@ -511,7 +519,7 @@ async function stageOf(b) {
         if (y > bt) bt = y;
       }
   const box = [l / info.width, t / info.height, (r + 1) / info.width, (bt + 1) / info.height].map(r4);
-  return { view: b.stage.view, d: b.stage.d, ...(b.stage.t ? { t: b.stage.t } : {}), m, box, ratio: r4(info.height / info.width), ...(b.stage.reflect ? { reflect: true } : {}) };
+  return { view: b.stage.view, d: b.stage.d, ...(b.stage.t ? { t: b.stage.t } : {}), m, box, ratio: r4(info.height / info.width), ...(b.stage.reflect ? { reflect: true } : {}), ...(b.stage.low ? { low: b.stage.low } : {}) };
 }
 /** The piece of each room (its cut-outs). */
 const STAGE_PIECE = { "safi-salon": "the-safi-link", bosnie: "bosnia-and-herzegovina-world-cup-2026-ring", "vfb-pokal": "vfb-stuttgart-dfb-pokal-2025", "genki-yoni": "kevin-schade-dragon-ball-pendant" };

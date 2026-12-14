@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { useSearchParams } from "react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { isMuseeVersion, MUSEE, MUSEE_CENTRE, MUSEE_VERSION_DEFAULT, SALLE, SALLE_PHONE, SALLE_TABLET, type MuseeBust, type MuseeVersion, type SalleFormat, type SallePlinth, type SalleRoom } from "@/data/musee";
+import { isMuseeVersion, MUSEE, MUSEE_CENTRE, MUSEE_PHONE, MUSEE_VERSION_DEFAULT, SALLE, SALLE_TABLET, type MuseeBust, type MuseeVersion, type SalleFormat, type SallePlinth, type SalleRoom } from "@/data/musee";
 import { BACKDROPS, resolveTheme } from "@/data/themes";
 import type { Piece } from "@/data/types";
 import { Link, useI18n } from "@/i18n";
@@ -26,16 +26,21 @@ import { afterLoad } from "@/lib/idle";
  * the floor are those of the image (the lamps and the beams drawn by the site on 12/12 are gone); only their life is added: the lens of
  * each lamp breathes slowly, a few specks of golden dust drift down its beam, behind the busts (src/components/universe/fx.ts), both
  * resting out of sight and absent when the visitor asks for less motion. Nothing follows the mouse.
- * The room keeps its proportions on every screen: as large as covers the screen, never so large that a bust or a plinth leaves it at
- * the sides, nor that the words at its foot cover a plinth (the room of the words, --cap, measured); beyond the image, its edges fade
- * into the black of the page. The words stay at the bottom in the middle, on the dark floor; the menu over the dark band of the top.
+ * (14/12/2026, Yoni, his video 23.22.36: « juste en plein écran », « c'est pas chocolat », the busts too close to their lamps) His room in
+ * dark chocolate, small disc lamps hung high, a spot in the ceiling over the middle: it covers the whole opening, no edge, no fade, no
+ * veil (src/index.css); each bust a clear space under its lamp (UNDER_LAMP), smaller rather than near it; on a narrow screen a bust
+ * whose plinth is near the side of the screen is drawn smaller, then cut at its outer shoulder (fitBusts). The words stay at the bottom in the middle, on
+ * the dark floor, a soft shadow on their letters; the menu over the dark band of the top.
  * Each bust is a link to its piece: on a computer a small bubble over it on hover (the image of its universe, its name), a click
  * enters its world; on a phone a first touch opens the bubble, a second the piece. The three sizes are in the page, each shown only on
  * its screens (the decor one <picture>: the browser takes only the image of its size; the busts of the other sizes never load).
  */
 
-/** Under its lamp: the top of a bust this far under the bottom of the lamp (share of the height of the room). */
-const UNDER_LAMP = 0.012;
+/**
+ * Under its lamp: the top of a bust this far under the bottom of the lamp (share of the height of the room). (14/12/2026, Yoni: « très
+ * rapproché du buste ») A clear space: the room covers its frame, so a twentieth of its height is always more than 4 % of the screen.
+ */
+const UNDER_LAMP = 0.05;
 /** (A room with a light in its ceiling instead of a lamp over its middle plinth) The top of the bust this far under it. */
 const UNDER_CEILING = 0.035;
 /** The foot of a bust at most this share of the top of its plinth (never wider than it, never in the void). */
@@ -45,8 +50,14 @@ const FOOT_FILL = 0.94;
  * screen): their shoulders keep some air from the edges of the screen.
  */
 const FOOT_FILL_PHONE_SIDE = 0.8;
-/** Around the busts and the plinths at the sides of the room, a thin margin always seen (share of its width). */
-const MARGIN_X = 0.012;
+/**
+ * A bust never closer than this to a side of the frame (px): nearer, it is drawn smaller, down to MIN_FIT; below that, its outer
+ * shoulder is cut by the side of the screen like its plinth (a room that covers the screen), never its jewel (the middle JEWEL of
+ * its width kept on screen, else hidden).
+ */
+const EDGE = 8;
+const MIN_FIT = 0.72;
+const JEWEL = 0.6;
 /** The top of the room kept in view (share of its height): its dark band under the menu, the light of the ceiling whole. */
 const TOP: Record<SalleFormat, number> = { wide: 0.08, tablet: 0.1, phone: 0.1 };
 /** The floor under the rings of light at the foot of the plinths (share of its height): the words start under it. */
@@ -79,22 +90,38 @@ function placeIn(room: SalleRoom, pieces: (Piece | undefined)[], phone = false):
 }
 
 /**
- * The part of a size of the room always seen (shares of it): from the first bust or plinth on the left to the last on the right,
- * from the dark band of the top to the floor under the rings. Written as the variables of its size on the frame (src/index.css,
- * « The opening of the home page »: the room as large as covers the screen within them).
+ * The proportions of a size of the room and the part of its height kept in view (shares of it: from the dark band of the top to the
+ * floor under the rings), written as the variables of its size on the frame (src/index.css, « The opening of the home page »: the room
+ * covers the frame).
  */
-function stageVars(f: SalleFormat, room: SalleRoom, placed: Placed[]): Record<string, string> {
-  const edges = [...room.plinths.map((p) => [p.x - p.w / 2, p.x + p.w / 2]), ...placed.map((p) => [p.x - p.w / 2, p.x + p.w / 2])];
-  const x0 = Math.max(0, Math.min(...edges.map((e) => e[0])) - MARGIN_X);
-  const x1 = Math.min(1, Math.max(...edges.map((e) => e[1])) + MARGIN_X);
+function stageVars(f: SalleFormat, room: SalleRoom): Record<string, string> {
   const n = (v: number) => String(Math.round(v * 10000) / 10000);
   return {
     ["--ia-" + f]: n(room.width / room.height),
-    ["--sw-" + f]: n(x1 - x0),
-    ["--sc-" + f]: n((x0 + x1) / 2),
     ["--sy0-" + f]: n(TOP[f]),
     ["--sy1-" + f]: n(FLOOR[f]),
   };
+}
+
+/**
+ * (14/12/2026) The room covers its frame: on a narrow screen its sides are cut. A bust whose shoulders would leave the frame is drawn
+ * smaller around its foot (--fit, not under MIN_FIT), its outer shoulder then cut by the side like its plinth; hidden only when its
+ * jewel would be cut.
+ * Measured on the layout of the shown size (offsets: never the scale already set).
+ */
+function fitBusts(frame: HTMLElement, world: HTMLElement) {
+  const fw = frame.clientWidth;
+  for (const el of world.querySelectorAll<HTMLElement>(".musee-bust")) {
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    if (!w || !h) continue;
+    const foot = world.offsetLeft + el.offsetLeft + w / 2;
+    const bottom = world.offsetTop + el.offsetTop + h;
+    const side = Math.min(foot, fw - foot);
+    const fit = Math.min(1, (bottom - 4) / h, Math.max(MIN_FIT, (side - EDGE) / (w / 2)));
+    el.style.setProperty("--fit", String(Math.round(Math.max(0, fit) * 1000) / 1000));
+    el.toggleAttribute("data-out", side < (JEWEL / 2) * w * fit + 2);
+  }
 }
 
 /** The version written by the server in the page (the pre-render: A). */
@@ -105,8 +132,8 @@ function versionInPage(): MuseeVersion | null {
 }
 
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => s.src + " " + s.w + "w").join(", ");
-/** How wide the room is drawn (never more than the screen divided by the part of it always seen), for `sizes`. */
-const VW: Record<SalleFormat, number> = { wide: 114, tablet: 102, phone: 100 };
+/** How wide the room is drawn (it covers the frame: a little wider than the screen when the screen is narrower than it), for `sizes`. */
+const VW: Record<SalleFormat, number> = { wide: 110, tablet: 125, phone: 112 };
 
 /**
  * The image of the universe of a piece (its backdrop), small, for its bubble; else its own cover. An image placed freely around a
@@ -175,6 +202,19 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
     };
   }, []);
 
+  // The busts that would leave a side of the frame: smaller, or hidden (the room covers the frame; its sides cut on a narrow screen).
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const world = worldRef.current;
+    if (!frame || !world) return undefined;
+    const fit = () => fitBusts(frame, world);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(frame);
+    ro.observe(world);
+    return () => ro.disconnect();
+  }, []);
+
   // The room of the words at the foot of the room (--cap): the height of the words as they are drawn (their size follows the
   // screen, their language), so that they never cover a plinth (src/index.css).
   useLayoutEffect(() => {
@@ -208,9 +248,9 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
   // Left to right: three of the admin, The Safi Link in the middle, three of the admin; a phone: the first, The Safi Link, the last.
   const piecesOf = (f: SalleFormat): (Piece | undefined)[] => (f === "phone" ? [chosen[0], centre, chosen[5]] : [...chosen.slice(0, 3), centre, ...chosen.slice(3, 6)]);
   const placed = Object.fromEntries(FORMATS.map((f) => [f, placeIn(SALLE.museum[f], piecesOf(f), f === "phone")])) as Record<SalleFormat, Placed[]>;
-  const vars = Object.assign({}, ...FORMATS.map((f) => stageVars(f, SALLE.museum[f], placed[f]))) as CSSProperties;
+  const vars = Object.assign({}, ...FORMATS.map((f) => stageVars(f, SALLE.museum[f]))) as CSSProperties;
   const room = SALLE.museum;
-  const sizes = SALLE_PHONE.split(", ").map((q) => q + " " + VW.phone + "vw").join(", ") + ", " + SALLE_TABLET + " " + VW.tablet + "vw, " + VW.wide + "vw";
+  const sizes = MUSEE_PHONE.split(", ").map((q) => q + " " + VW.phone + "vw").join(", ") + ", " + SALLE_TABLET + " " + VW.tablet + "vw, " + VW.wide + "vw";
 
   /**
    * The bubble of a bust: centred over its top when there is room under the menu, else beside its shoulder, towards the middle of
@@ -252,8 +292,8 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
           <picture>
             {/* The room of the size of the screen (scripts/salle-media.mjs): every width up to its whole image, the browser takes the
                 one its screen needs. */}
-            <source media={SALLE_PHONE} type="image/avif" srcSet={srcset(room.phone.avif)} sizes={sizes} />
-            <source media={SALLE_PHONE} type="image/webp" srcSet={srcset(room.phone.webp)} sizes={sizes} />
+            <source media={MUSEE_PHONE} type="image/avif" srcSet={srcset(room.phone.avif)} sizes={sizes} />
+            <source media={MUSEE_PHONE} type="image/webp" srcSet={srcset(room.phone.webp)} sizes={sizes} />
             <source media={SALLE_TABLET} type="image/avif" srcSet={srcset(room.tablet.avif)} sizes={sizes} />
             <source media={SALLE_TABLET} type="image/webp" srcSet={srcset(room.tablet.webp)} sizes={sizes} />
             <source type="image/avif" srcSet={srcset(room.wide.avif)} sizes={sizes} />
@@ -283,7 +323,7 @@ export default function MuseumHero({ onDiscover }: { onDiscover: () => void }) {
                       aria-hidden="true"
                       data-musee-lamp-glow=""
                       className="musee-lamp-glow"
-                      style={{ left: (plinth.lampX ?? plinth.x) * 100 + "%", top: (plinth.lamp - 0.006) * 100 + "%", width: plinth.w * 62 + "%", "--i": i } as CSSProperties}
+                      style={{ left: (plinth.lampX ?? plinth.x) * 100 + "%", top: (plinth.lamp - 0.004) * 100 + "%", width: (plinth.lampW ?? plinth.w * 0.5) * 220 + "%", "--i": i } as CSSProperties}
                     />
                     <i
                       className="u-region musee-region"

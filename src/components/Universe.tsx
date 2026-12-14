@@ -333,16 +333,29 @@ export default function Universe({ theme, slug, preview = false, fixed = false }
       const u = el.getBoundingClientRect();
       const c = cover.getBoundingClientRect();
       const menu = Math.max(0, (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) - (u.top + window.scrollY));
-      const w = Math.max(sw, sh * ratio);
-      const h = w / ratio;
+      let w = Math.max(sw, sh * ratio);
+      let h = w / ratio;
       let left = (sw - w) / 2;
       let top = (sh - h) / 2;
       // The foot of the piece never at the very bottom of a very wide screen (the image cut above and below).
       if (top + fy * h > sh * 0.92) top = Math.max(sh - h, sh * 0.92 - fy * h);
+      // (14/12/2026, Yoni: « agrandis bien la pièce ») A piece taller than the screen leaves it under the menu (st.low): the room
+      // grows a little beyond its cover, its foot brought down to `low` of the screen, so that the piece takes more of its height;
+      // the piece keeps its size of the covering room (h0) and a clear space under the menu (gap), never reaching it.
+      const h0 = h;
+      const gap = st.low ? Math.max(10, sh * 0.035) : 10;
+      if (st.low && fk * h0 > top + fy * h - menu - gap) {
+        const F = sh * st.low;
+        const s = Math.max(1, F / (fy * h), (sh - F) / ((1 - fy) * h));
+        w *= s;
+        h *= s;
+        left = (sw - w) / 2;
+        top = Math.min(0, Math.max(sh - h, F - fy * h));
+      }
       const [bl, bt, br, bb] = st.box;
-      let vh = fk * h;
+      let vh = fk * h0;
       let footY = top + fy * h;
-      vh = Math.min(vh, footY - menu - 10);
+      vh = Math.min(vh, footY - menu - gap);
       if (!lg) vh = Math.min(vh, ((0.9 * sw) / (br - bl)) * st.ratio * (bb - bt));
       const pad = Math.max(12, sw * 0.04);
       const rtl = document.documentElement.dir === "rtl";

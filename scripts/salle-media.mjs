@@ -16,7 +16,8 @@
  *
  * The images of Yoni: SALLE_DIR (default .local/yoni-1312-soir/final since the evening of 13/12/2026: his rose-gold cylinder lamps with
  * their crystal rings, hung higher, a lamp over every plinth, the colours of his room; never in Git): fond-musee-16x9.png, fond-musee-4x3.png,
- * fond-musee-9x16.png, fond-safi-16x9.png, fond-safi-4x3.png, fond-safi-9x16.png.
+ * fond-musee-9x16.png, fond-safi-16x9.png, fond-safi-4x3.png, fond-safi-9x16.png. (14/12/2026, late on the 13th, Yoni: « c'est pas chocolat ») His room
+ * in dark chocolate, small disc lamps hung high, a spot in the ceiling over the middle: MUSEE_DIR (default .local/yoni-1412/final).
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -27,6 +28,8 @@ import sharp from "sharp";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const SRC = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312-soir", "final");
+/** (14/12/2026) His room in dark chocolate, its small disc lamps and the spot of its ceiling: MUSEE_DIR (the salon of The Safi Link stays). */
+const MUSEUM_SRC = process.env.MUSEE_DIR ?? join(ROOT, ".local", "yoni-1412", "final");
 const OUT = join(ROOT, "public", "media", "pages");
 const DATA = join(ROOT, "src", "data", "salle.generated.json");
 const PY = existsSync(join(ROOT, ".local", "venv-cutout", "bin", "python")) ? join(ROOT, ".local", "venv-cutout", "bin", "python") : "python3";
@@ -49,24 +52,24 @@ const MUSEUM = {
   wide: {
     file: "fond-musee-16x9.png",
     widths: [1280, 1920, 2560, 3200, 3840, 4800],
-    plinths: [[0.0936, 0.1729, 0.607], [0.2257, 0.28, 0.607], [0.327, 0.371, 0.611], [0.448, 0.555, 0.618], [0.633, 0.676, 0.611], [0.723, 0.779, 0.607], [0.832, 0.909, 0.607]],
-    lamps: [[0.134, 0.285], [0.251, 0.352], [0.346, 0.405], [0.5, 0.255], [0.654, 0.405], [0.749, 0.352], [0.866, 0.285]],
+    plinths: [[0.093, 0.173, 0.608], [0.225, 0.281, 0.608], [0.326, 0.371, 0.611], [0.448, 0.556, 0.62], [0.633, 0.677, 0.611], [0.723, 0.779, 0.608], [0.831, 0.909, 0.608]],
+    lamps: [[0.133, 0.275], [0.251, 0.347], [0.346, 0.408], [0.5, 0.125], [0.655, 0.408], [0.749, 0.347], [0.866, 0.275]],
     centre: 3,
     ceiling: null,
   },
   tablet: {
     file: "fond-musee-4x3.png",
     widths: [1024, 1536, 2048, 2732, 3600],
-    plinths: [[0.059, 0.147, 0.605], [0.201, 0.262, 0.605], [0.309, 0.358, 0.609], [0.442, 0.563, 0.617], [0.645, 0.693, 0.609], [0.741, 0.803, 0.605], [0.858, 0.943, 0.605]],
-    lamps: [[0.105, 0.282], [0.229, 0.352], [0.331, 0.407], [0.5, 0.256], [0.668, 0.407], [0.77, 0.352], [0.897, 0.282]],
+    plinths: [[0.052, 0.14, 0.607], [0.198, 0.259, 0.607], [0.309, 0.356, 0.611], [0.443, 0.561, 0.619], [0.646, 0.694, 0.611], [0.744, 0.806, 0.607], [0.864, 0.949, 0.607]],
+    lamps: [[0.097, 0.279], [0.226, 0.35], [0.331, 0.408], [0.5, 0.118], [0.669, 0.408], [0.774, 0.35], [0.901, 0.279]],
     centre: 3,
     ceiling: null,
   },
   phone: {
     file: "fond-musee-9x16.png",
     widths: [750, 1170, 1536, 2048],
-    plinths: [[0.074, 0.181, 0.579], [0.372, 0.635, 0.584], [0.827, 0.935, 0.579]],
-    lamps: [[0.121, 0.418], [0.5, 0.3], [0.88, 0.418]],
+    plinths: [[0.056, 0.173, 0.59], [0.352, 0.649, 0.604], [0.835, 0.949, 0.59]],
+    lamps: [[0.11, 0.425], [0.5, 0.179], [0.892, 0.425]],
     centre: 1,
     ceiling: null,
   },
@@ -115,7 +118,7 @@ const data = { museum: {}, safi: {} };
 const museumDir = join(OUT, "salle");
 clearOf(museumDir, "musee-");
 for (const [key, spec] of Object.entries(MUSEUM)) {
-  const file = join(SRC, spec.file);
+  const file = join(MUSEUM_SRC, spec.file);
   if (!existsSync(file)) throw new Error("Missing: " + file);
   const m = measure(file, { plinths: spec.plinths, lamps: spec.lamps });
   const { width: W, height: H } = m;
@@ -138,6 +141,7 @@ for (const [key, spec] of Object.entries(MUSEUM)) {
       front: share(p.front / H),
       lamp: lamp ? share(lamp.bottom / H) : null,
       lampX: lamp ? share(lamp.x / W) : null,
+      lampW: lamp ? share(lamp.w / W) : null,
       depth: i === spec.centre ? -1 : side,
     };
   });

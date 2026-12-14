@@ -1,16 +1,16 @@
 import { useSearchParams } from "react-router";
 import { ArrowRight } from "lucide-react";
-import PageIntro from "@/components/PageIntro";
-import PieceGrid from "@/components/PieceGrid";
+import ArchiveGrid from "@/components/ArchiveGrid";
 import { COLLECTIONS, collectionPath, piecesOfCollection, subcategoriesOf } from "@/data/collections";
 import type { PieceType } from "@/data/types";
 import { collectionWords, Link, useI18n } from "@/i18n";
 import { useCatalogue } from "@/lib/catalogue";
 
 /**
- * Every piece, filterable by type, then by sub-category (Pendants > Jesus Pieces, ?category=pendants&sub=jesus-pieces), in a
- * grid of equal cards, 3 by 3 (src/components/PieceGrid.tsx; Yoni, 23/11/2026: no carousel any more). Each opens
- * /pieces/:slug.
+ * Every piece, filterable by type, then by sub-category (Pendants > Jesus Pieces, ?category=pendants&sub=jesus-pieces). (14/12/2026,
+ * Yoni: his render 23.03.37 and his brief « The Creations ») The archive of a house of high jewellery, not a shop: one centred title,
+ * its sentence in italics and its invitation, discreet filters with their counts, then the gallery of cards (src/components/
+ * ArchiveGrid.tsx, src/styles/creations-1412.css). Each card opens /pieces/:slug.
  */
 export default function Creations() {
   const { t } = useI18n();
@@ -42,24 +42,31 @@ export default function Creations() {
   };
 
   return (
-    <>
-      <PageIntro eyebrow={t.creations.eyebrow} title={t.creations.title} lead={t.creations.lead} compact />
+    <div data-creations-archive className="creations-archive">
+      {/* (14/12/2026, Yoni) One title, centred, its sentence in italics, its invitation; no small label above it. */}
+      <header data-page-intro="archive" className="archive-head wrap pt-28 pb-8 sm:pt-32 lg:pt-36 lg:pb-10">
+        <h1 data-archive-title className="archive-title title-caps font-light text-white">
+          {t.creations.title}
+        </h1>
+        <p data-archive-tagline className="archive-tagline font-display italic text-bone">
+          {t.creations.tagline}
+        </p>
+        <p data-archive-intro className="archive-intro mx-auto max-w-2xl text-mist">
+          {t.creations.intro}
+        </p>
+      </header>
 
-      <section aria-label={t.creations.listLabel} className="wrap pb-20  lg:pb-28">
-        <div role="group" aria-label={t.creations.filterLabel} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+      <section aria-label={t.creations.listLabel} className="wrap pb-20 lg:pb-28">
+        {/* The filters: their counts are those of the published pieces, never written by hand. */}
+        <div role="group" aria-label={t.creations.filterLabel} data-archive-filters className="archive-filters no-scrollbar -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
           {FILTERS.map((f) => {
             const on = f.key === active;
             return (
-              <button
-                key={f.key}
-                type="button"
-                onClick={() => select(f.param)}
-                aria-pressed={on}
-                data-filter={f.key}
-                className={"inline-flex min-h-12 shrink-0 items-center border px-4 text-base font-normal uppercase tracking-[0.14em] transition-colors lg:min-h-10 lg:text-[0.75rem] " + (on ? "border-rose-light text-rose-light" : "border-white/20 text-white hover:border-rose-light hover:text-rose-light")}
-              >
+              <button key={f.key} type="button" onClick={() => select(f.param)} aria-pressed={on} data-filter={f.key} className="archive-filter">
                 {f.label}
-                <span data-filter-count className="ms-2.5 text-mist">{f.key === "all" ? pieces.length : pieces.filter((p) => p.type === f.key).length}</span>
+                <span data-filter-count className="archive-count">
+                  {f.key === "all" ? pieces.length : pieces.filter((p) => p.type === f.key).length}
+                </span>
               </button>
             );
           })}
@@ -67,7 +74,7 @@ export default function Creations() {
 
         {collection && subs.length > 0 ? (
           // Inside the chosen collection, its sub-categories (Pendants: all of them, Jesus Pieces).
-          <div role="group" aria-label={t.collections.subLabel(collectionName)} data-subfilters className="no-scrollbar -mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+          <div role="group" aria-label={t.collections.subLabel(collectionName)} data-subfilters className="no-scrollbar -mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
             {[null, ...subs].map((s) => {
               const on = (s?.slug ?? "") === (sub?.slug ?? "");
               return (
@@ -77,7 +84,7 @@ export default function Creations() {
                   onClick={() => select(collection.slug, s?.slug ?? "")}
                   aria-pressed={on}
                   data-subfilter={s?.slug ?? "all"}
-                  className={"inline-flex min-h-12 shrink-0 items-center gap-2.5 px-4 text-base font-normal uppercase tracking-[0.12em] transition-colors lg:min-h-10 lg:text-[0.75rem] " + (on ? "bg-rose-light/10 text-rose-light" : "text-bone hover:text-rose-light")}
+                  className={"inline-flex min-h-12 shrink-0 items-center gap-2.5 px-4 text-base font-normal uppercase tracking-[0.12em] transition-colors lg:min-h-10 lg:text-[0.75rem] " + (on ? "text-rose-light" : "text-bone hover:text-rose-light")}
                 >
                   <span aria-hidden="true" className={"h-px w-3 " + (on ? "bg-rose-light" : "bg-white/40")} />
                   {s ? collectionWords(t, s.slug, s).name : t.collections.subAll(collectionName)}
@@ -89,12 +96,14 @@ export default function Creations() {
         ) : null}
 
         {collection && list.length > 0 ? (
-          <Link to={collectionPath(sub ?? collection)} data-cta className="btn-secondary mt-3">
-            {sub ? collectionWords(t, sub.slug, sub).name : collectionName} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
-          </Link>
+          <div className="mt-3 flex justify-center">
+            <Link to={collectionPath(sub ?? collection)} data-cta className="btn-secondary">
+              {sub ? collectionWords(t, sub.slug, sub).name : collectionName} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+            </Link>
+          </div>
         ) : null}
 
-        <div className="mt-6 lg:mt-8" aria-live="polite">
+        <div className="mt-8 lg:mt-10" aria-live="polite">
           {list.length === 0 ? (
             <div className="border border-white/15 p-10 text-center">
               <p className="title-caps text-2xl tracking-[0.14em]">{t.common.newPiecesTitle}</p>
@@ -104,10 +113,10 @@ export default function Creations() {
               </Link>
             </div>
           ) : (
-            <PieceGrid key={active + "/" + (sub?.slug ?? "")} pieces={list} showType={active === "all"} />
+            <ArchiveGrid key={active + "/" + (sub?.slug ?? "")} pieces={list} />
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

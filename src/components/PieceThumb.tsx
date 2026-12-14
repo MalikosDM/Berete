@@ -43,7 +43,8 @@ const FADE = "linear-gradient(to bottom, transparent, #000 30%)";
  * whose edges fade into the page, never a rectangle; the jewel itself (scripts/thumbs.ts: where it is in its image) always at
  * the same share of the frame, centred. Fills the frame it is put in (`frame`: its width / its height).
  */
-export default function PieceThumb({ piece, sizes, frame = 4 / 5, eager = false, priority = false }: { piece: Piece; sizes: string; frame?: number; eager?: boolean; priority?: boolean }) {
+/** plain: the jewel alone on the black, without the decor of its universe (the archive of The Creations: one exposure for all). */
+export default function PieceThumb({ piece, sizes, frame = 4 / 5, eager = false, priority = false, plain = false }: { piece: Piece; sizes: string; frame?: number; eager?: boolean; priority?: boolean; plain?: boolean }) {
   const th = THUMBS[piece.slug];
   const alt = piece.cover.alt ?? piece.title;
   // A piece the list does not know yet (added in the admin): its cover, contained.
@@ -80,7 +81,7 @@ export default function PieceThumb({ piece, sizes, frame = 4 / 5, eager = false,
       style={style}
     />
   );
-  const decor = THUMB_DECOR[piece.slug];
+  const decor = plain ? undefined : THUMB_DECOR[piece.slug];
   if (th.kind === "cutout") {
     return (
       <span data-thumb="cutout" data-thumb-cut={cutTop ? "top" : undefined} className="absolute inset-0 overflow-hidden">

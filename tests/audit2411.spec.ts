@@ -136,9 +136,8 @@ test("8–10. the cards: one format, « Enter the World → » on one line with 
   await page.goto("/creations", { waitUntil: "load" });
   const card = page.locator("[data-piece-card='kevin-schade-dragon-ball-pendant']");
   await card.scrollIntoViewIfNeeded();
-  // (What is read on screen: the mention is hidden on a phone.)
-  if (phoneOf(info.project.name)) await expect(card.locator("[data-card-line]")).toHaveText("Pendant", { useInnerText: true });
-  else await expect(card.locator("[data-card-line]")).toHaveText("Pendant · Created exclusively for Kevin Schade", { useInnerText: true });
+  // (14/12/2026, the archive of The Creations: the same line on every screen, in small capitals on a computer.)
+  await expect(card.locator("[data-card-line]")).toHaveText(/^Pendant · Created exclusively for Kevin Schade$/i, { useInnerText: true });
   const enter = card.locator("[data-enter-world]");
   // One line: all its words (and its arrow) on the same row (its box is taller: the room of a finger, 48 px).
   const rows = await enter.evaluate((e) => {

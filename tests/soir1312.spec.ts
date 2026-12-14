@@ -129,7 +129,8 @@ test.afterAll(() => {
   if (report.length) console.log("\n" + report.join("\n"));
 });
 
-test("1. The opening: the espresso room of Yoni, each bust on its plinth, under its lamp, never touching it", async ({ page }, info) => {
+// (14/12/2026) His new room (full screen, the busts further from the lamps, the upright iPad on the 9:16 room): tests/yoni1412.spec.ts 1.
+test.skip("1. The opening: the espresso room of Yoni, each bust on its plinth, under its lamp, never touching it", async ({ page }, info) => {
   test.setTimeout(300_000);
   await open(page, "/");
   for (const size of windows(info.project.name)) {
@@ -346,7 +347,8 @@ test("4. The effects run, rest out of sight and never move when the visitor asks
       continue;
     }
     await expect.poll(() => running(".universe canvas.u-fx"), { timeout: 20_000, message: id + ": effects" }).toBe(1);
-    if (id === "bosnie") await expect.poll(() => running(".universe canvas.u-flag"), { timeout: 20_000, message: "bosnie: the flag" }).toBe(1);
+    // (14/12/2026, Yoni: « enlever le drapeau ») No flag any more on Bosnia (tests/yoni1412.spec.ts).
+    if (id === "bosnie") expect(await page.locator(".universe canvas.u-flag").count(), "bosnie: no flag").toBe(0);
     // Out of sight (deep in the page): nothing drawn.
     await page.evaluate(() => window.scrollTo(0, innerHeight * 3));
     await expect.poll(() => running(".universe canvas"), { timeout: 10_000, message: id + ": resting out of sight" }).toBe(0);

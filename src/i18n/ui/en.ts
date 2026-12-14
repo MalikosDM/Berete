@@ -236,6 +236,9 @@ export const en = {
     eyebrow: "The Portfolio",
     title: "The Creations",
     lead: "Every creation. A universe of its own.",
+    /* (14/12/2026, Yoni « The Creations, final content ») Under the title of the gallery: its sentence in italics, then its invitation. */
+    tagline: "A collection of singular expressions.",
+    intro: "Each creation tells its own story. Discover the world behind the piece.",
     listLabel: "All creations",
     filterLabel: "Filter the creations",
     all: "All Creations",

@@ -38,7 +38,7 @@ export default function StagePiece({ slug, title, stage, jewel, views }: { slug:
     <img
       src={src}
       srcSet={srcSet}
-      sizes="(min-width: 64rem) 40vw, 90vw"
+      sizes="(min-width: 64rem) 52vw, 90vw"
       alt={mirror ? "" : alt}
       aria-hidden={mirror ? true : undefined}
       decoding="async"

@@ -222,6 +222,9 @@ export const nl: Messages = {
     eyebrow: "Het portfolio",
     title: "De creaties",
     lead: "Elke creatie. Een universum op zich.",
+    /* (14/12/2026, Yoni « The Creations, final content ») Under the title of the gallery: its sentence in italics, then its invitation. */
+    tagline: "Een collectie van unieke expressies.",
+    intro: "Elke creatie vertelt haar eigen verhaal. Ontdek de wereld achter het stuk.",
     listLabel: "Alle creaties",
     filterLabel: "Creaties filteren",
     all: "Alle creaties",

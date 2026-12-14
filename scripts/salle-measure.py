@@ -60,15 +60,23 @@ for x0, x1, yt in spec.get("plinths", []):
 
 lamps = []
 for lx, ly in spec.get("lamps", []):
-    # (Evening of 13/12/2026) A rose-gold cylinder with its ring of crystal, its lit disc under it: its bottom is the sharpest fall of
-    # the light right under the brightest row (the disc), before the soft cone of its beam.
+    # A lamp (since 14/12/2026 a small disc hung from a rod, the middle one a spot in the ceiling): its bottom is the sharpest fall
+    # of the light right under its brightest row (the disc), before the soft cone of its beam.
     X, Y = int(lx * W), int(ly * H)
     hw = int(0.004 * W)
     y0, y1 = Y - int(0.05 * H), Y + int(0.06 * H)
     col = np.convolve(L[y0:y1, X - hw : X + hw + 1].mean(1), np.ones(5) / 5, mode="same")
     d = np.diff(col)
     m = int(np.argmax(col[5:-5])) + 5
-    lamps.append({"x": X, "bottom": y0 + m + int(np.argmin(d[m : m + int(0.02 * H)]))})
+    # (14/12/2026, his room in chocolate) A lamp is a small lit disc (or the spot in the ceiling): its width, the lit part of its
+    # brightest row (brighter than half way from the wall beside it to its brightest pixel).
+    ym = y0 + m
+    span = int(0.05 * W)
+    row = np.convolve(L[ym - 1 : ym + 2, X - span : X + span + 1].mean(0), np.ones(3) / 3, mode="same")
+    peak, wall = row[span - hw : span + hw + 1].max(), min(row[:5].mean(), row[-5:].mean())
+    lit = np.nonzero(row > wall + 0.5 * (peak - wall))[0]
+    near = lit[np.abs(lit - span) < span - 2]
+    lamps.append({"x": X, "bottom": ym + int(np.argmin(d[m : m + int(0.02 * H)])), "w": int(near.max() - near.min() + 1) if len(near) else 0})
 
 podium = None
 if "podium" in spec:

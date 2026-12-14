@@ -213,7 +213,8 @@ test("2. The Safi Link on the home page: the bust on the podium of Yoni, its wor
     } else {
       // About two thirds of the section; the words on the left, never over the bust.
       expect(m.bust.h / m.frame.h, label + ": the bust about two thirds of the section").toBeGreaterThan(0.55);
-      expect(m.bust.h / m.frame.h, label).toBeLessThan(0.8);
+      // (14/12/2026, Yoni: « plus grand le buste ») About a quarter larger: up to nine tenths of the section, never under the menu.
+      expect(m.bust.h / m.frame.h, label).toBeLessThan(0.95);
       expect(m.words.r, label + ": the words beside the bust").toBeLessThanOrEqual(m.bust.l - 8);
       expect(m.words.l, label).toBeGreaterThanOrEqual(0);
     }

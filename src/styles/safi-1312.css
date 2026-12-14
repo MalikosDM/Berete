@@ -74,7 +74,9 @@
   width: var(--w);
   height: var(--h);
   left: calc(50cqw - var(--w) * var(--px));
-  top: calc((100cqh - var(--h)) / 2);
+  /* The top of the room in the section (--rt: the bust reads it, never above the section). */
+  --rt: calc((100cqh - var(--h)) / 2);
+  top: var(--rt);
 }
 .safi-decor {
   position: absolute;
@@ -87,15 +89,17 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
   -webkit-mask-composite: source-in;
 }
-/* The bust: its foot on the top of the podium, in its middle. */
+/* The bust: its foot on the top of the podium, in its middle. (14/12/2026) Made larger (--k), but never higher than the section: its
+   top at least 0.75rem under the top of the section (the menu above it), its width following its height (--br, its proportions). */
 .safi-bust {
   position: absolute;
   z-index: 1;
   display: block;
-  left: calc((var(--px) - var(--bw) / 2) * 100%);
+  left: calc(var(--px) * 100%);
+  translate: -50% 0;
   bottom: calc((1 - var(--py)) * 100%);
-  width: calc(var(--bw) * 100%);
-  height: calc(var(--k) * 100%);
+  height: min(calc(var(--k) * 100%), calc(var(--rt) + var(--py) * var(--h) - 0.75rem));
+  aspect-ratio: 1 / var(--br);
   -webkit-tap-highlight-color: transparent;
 }
 .safi-bust-img {
@@ -150,7 +154,7 @@
     --w: min(max(100cqw, 100cqh * var(--ia)), 100cqw / var(--sw), (100cqh - var(--cap)) * var(--ia) / (var(--sy1) - var(--sy0)));
   }
   .safi-world {
-    top: min(calc(100cqh - var(--cap) - var(--sy1) * var(--h)), max(calc(-1 * var(--sy0) * var(--h)), calc(100cqh - var(--h))));
+    --rt: min(calc(100cqh - var(--cap) - var(--sy1) * var(--h)), max(calc(-1 * var(--sy0) * var(--h)), calc(100cqh - var(--h))));
   }
   /* Upright, the words stand on his floor and its reflections: a neutral darkness under them only (never over the bust). */
   .safi-shade {

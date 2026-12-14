@@ -217,6 +217,9 @@ export const ar: Messages = {
     eyebrow: "معرض الأعمال",
     title: "الإبداعات",
     lead: "كل إبداع، عالمٌ قائم بذاته.",
+    /* (14/12/2026, Yoni « The Creations, final content ») Under the title of the gallery: its sentence in italics, then its invitation. */
+    tagline: "مجموعة من التعابير الفريدة.",
+    intro: "لكل إبداع قصته الخاصة. اكتشفوا العالم الكامن وراء القطعة.",
     listLabel: "جميع الإبداعات",
     filterLabel: "تصفية الإبداعات",
     all: "جميع الإبداعات",

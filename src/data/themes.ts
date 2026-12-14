@@ -199,9 +199,10 @@ export type Backdrop = {
    * one (t) and of the 9:16 one (m); its cut-out (view: an id of src/data/cutouts.generated.json, « bust »: the bust of The Safi
    * Link cut under its necklace), the part of its file that holds it (box: left, top, right, bottom) and its proportions (ratio:
    * height / width); reflect: its reflection on the floor. A room takes its 9:16 image on a phone only (SALLE_PHONE), never on an
-   * iPad.
+   * iPad. low (14/12/2026): how low on the screen its foot may come when the piece is taller than the screen leaves under the menu
+   * (the room then grows a little beyond its cover).
    */
-  stage?: { view: string; d: [number, number, number]; t?: [number, number, number]; m: [number, number, number]; box: [number, number, number, number]; ratio: number; reflect?: boolean };
+  stage?: { view: string; d: [number, number, number]; t?: [number, number, number]; m: [number, number, number]; box: [number, number, number, number]; ratio: number; reflect?: boolean; low?: number };
   /** With `core`: only the edge of the sphere breathes (a sphere larger than the screen, the Genki Dama of 13/12/2026). */
   rim?: boolean;
   /** A sphere of light in the image (Genkidama): its centre and its radius, as shares of the width, landscape and portrait. */
@@ -503,9 +504,13 @@ THEME_PRESETS["safi-salon"] = {
 // the cup; fireworks now and then, red and white confetti falling slowly, a reflection on the ring. Genki Dama: the sphere of blue
 // energy cut at the top, the pendant under it and its reflection on the floor; the edge of the sphere pulses, lightning crackles,
 // blue grains rise to the sphere; its title in blue neon (as since 10/12).
+// (14/12/2026, Yoni: « enlever le drapeau… assombris l'univers, l'attention doit rester sur la bague ») Bosnia: his darker Mostar
+// without its flag (no ripple any more); the river and the lights of the town quieter (src/components/universe/fx.ts), the glint on
+// the ring kept. The Genki Dama: his darker image, its lightning and its grains of light fainter and rarer, the edge of the sphere
+// calmer: the pendant, a third larger, stays the brightest thing on the screen.
 THEME_PRESETS.bosnie = {
-  name: "Bosnie-Herzégovine : drapeau, pont de Mostar de nuit, podium de marbre noir (bague de la Coupe du monde 2026)",
-  theme: { base: "#05040a", tint: "#110d20", glow: "#f2cf86", texture: "none", light: "halo", font: "maison", backdrop: "bosnie", entrance: "glint", effects: ["flag", "water", "city", "jewel-sheen"], mark: "" },
+  name: "Bosnie-Herzégovine : pont de Mostar de nuit, podium de marbre noir, sans drapeau (bague de la Coupe du monde 2026)",
+  theme: { base: "#05040a", tint: "#110d20", glow: "#f2cf86", texture: "none", light: "halo", font: "maison", backdrop: "bosnie", entrance: "glint", effects: ["water", "city", "jewel-sheen"], mark: "" },
 };
 THEME_PRESETS["vfb-pokal"] = {
   name: "VfB Stuttgart : la DFB-Pokal, feux d'artifice, confettis rouges et blancs (bague DFB-Pokal 2025)",

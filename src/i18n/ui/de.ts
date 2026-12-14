@@ -232,6 +232,9 @@ export const de: Messages = {
     eyebrow: "Das Portfolio",
     title: "Die Kreationen",
     lead: "Jede Kreation. Eine eigene Welt.",
+    /* (14/12/2026, Yoni « The Creations, final content ») Under the title of the gallery: its sentence in italics, then its invitation. */
+    tagline: "Eine Sammlung einzigartiger Ausdrucksformen.",
+    intro: "Jede Kreation erzählt ihre eigene Geschichte. Entdecken Sie die Welt hinter dem Stück.",
     listLabel: "Alle Kreationen",
     filterLabel: "Kreationen filtern",
     all: "Alle Kreationen",

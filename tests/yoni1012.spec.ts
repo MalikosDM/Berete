@@ -114,8 +114,9 @@ test.describe("Retours de Yoni du 10/12", () => {
       });
       expect(order).toEqual(["/atelier", "/boxes", "/process", "/players", "/about", "/press"]);
     }
-    // The cards of the creations: « Enter the World » filled.
-    await open(page, "/creations");
+    // The cards of the creations: « Enter the World » filled. (14/12/2026, Yoni, his gallery « The Creations »: the whole card is the link,
+    // a small « ENTER THE WORLD › » under its name, no big button: tests/yoni1412.spec.ts.) The filled buttons on the cards of the home page.
+    await open(page, "/");
     const cards = await filled(page, ".card-enter");
     expect(cards.n, "cartes des créations").toBeGreaterThan(5);
     expect(cards.empty).toEqual([]);
@@ -148,7 +149,7 @@ test.describe("Retours de Yoni du 10/12", () => {
     await expect(page.locator("[data-home-innovation]"), "The Mechanism est passé dans l'Atelier").toHaveCount(0);
     // p07, the chain from the front: its photo of the site, or its copy on the deep black of the house (extra « front » = photo 07
     // of folder 16, scripts/extra-media.mjs).
-    expect(await page.locator("[data-home-safe-link-photo]").getAttribute("data-home-safe-link-photo")).toMatch(/\/the-safi-link\/(p07[.]|front[.])|\/bust-the-safi-link-/);
+    expect(await page.locator("[data-home-safe-link-photo]").getAttribute("data-home-safe-link-photo")).toMatch(/\/the-safi-link\/(p07[.]|front[.])|\/bust-the-safi-link-|\/safi\/bust-cut-/);
     // The two worlds in their decor, the piece on one side, then on the other.
     await expect(page.locator("#home-butterfly [data-home-world-decor]")).toHaveCount(1);
     await expect(page.locator("#home-genki [data-home-world-decor]")).toHaveCount(1);

@@ -50,10 +50,10 @@ test("Créations: four on a row on a computer, three on a tablet, two on a phone
   expect(width).toBeGreaterThan(phone ? 150 : 250);
   await shot(page, info.project.name + "-creations");
   if (!phone) {
-    // A tablet: three on a row.
+    // A tablet: three on a row. (14/12/2026, Yoni, his gallery « The Creations »: two on a tablet, tests/yoni1412.spec.ts.)
     await page.setViewportSize({ width: 820, height: 1180 });
     await page.waitForTimeout(500);
-    expect(await firstRow(page, "[data-creations-grid]")).toBe(3);
+    expect(await firstRow(page, "[data-creations-grid]")).toBe(2);
     await shot(page, "tablette-creations");
   }
   expect(problems.errors).toEqual([]);

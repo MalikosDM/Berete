@@ -94,15 +94,16 @@
   mix-blend-mode: screen;
   animation: u-genki-rim 3.6s ease-in-out infinite;
 }
+/* (14/12/2026, Yoni: the piece the brightest thing) Its pulse calmer than on the evening of 13/12. */
 @keyframes u-genki-rim {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.22;
     transform: translate(-50%, -50%) scale(0.995);
   }
   50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.012);
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1.008);
   }
 }
 .universe[data-deep] .u-genki-rim {
@@ -257,5 +258,17 @@
   }
   .stage-piece-frame {
     transition: none;
+  }
+}
+
+/* (14/12/2026, Yoni, of The Safi Link: « les écritures à côté 40 % plus petites ») On a computer, every word of the left column of its
+   opening at 60 % of its size: the way back, its collection, its name, « Chapter I », its sentence, its two buttons (their words and
+   their height), the space between them too; the column, its grid and its left edge unchanged. (Phones and iPads held upright keep
+   their sizes: words of 16 px at least, buttons of 48 px.) Its box 60 % as wide too: the words break where they did, only smaller, and
+   their box never reaches the bust made larger. */
+@media (min-width: 64rem) {
+  [data-piece="the-safi-link"] [data-piece-intro] > div {
+    zoom: 0.6;
+    width: 60%;
   }
 }
