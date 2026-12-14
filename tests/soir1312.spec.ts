@@ -347,8 +347,8 @@ test("4. The effects run, rest out of sight and never move when the visitor asks
       continue;
     }
     await expect.poll(() => running(".universe canvas.u-fx"), { timeout: 20_000, message: id + ": effects" }).toBe(1);
-    // (14/12/2026, Yoni: « enlever le drapeau ») No flag any more on Bosnia (tests/yoni1412.spec.ts).
-    if (id === "bosnie") expect(await page.locator(".universe canvas.u-flag").count(), "bosnie: no flag").toBe(0);
+    // The flag of Bosnia ripples (put back on 14/12/2026: tests/bosnie1412.spec.ts).
+    if (id === "bosnie") await expect.poll(() => running(".universe canvas.u-flag"), { timeout: 20_000, message: "bosnie: the flag" }).toBe(1);
     // Out of sight (deep in the page): nothing drawn.
     await page.evaluate(() => window.scrollTo(0, innerHeight * 3));
     await expect.poll(() => running(".universe canvas"), { timeout: 10_000, message: id + ": resting out of sight" }).toBe(0);

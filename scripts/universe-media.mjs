@@ -398,7 +398,7 @@ BACKDROPS.push(
  * Genki Dama 17.55.32 (the pendant under the sphere, its reflection on the floor), The Safi Link da-16.51.21 and his video 19.19.05.
  */
 const FINAL = process.env.SALLE_DIR ?? join(ROOT, ".local", "yoni-1312-soir", "final");
-/** (14/12/2026, late on the 13th, Yoni) His darker Genki Dama, and Mostar at night without its flag: .local/yoni-1412/final. */
+/** (14/12/2026, late on the 13th, Yoni) His darker Genki Dama, and his darker Mostar with its flag: .local/yoni-1412/final. */
 const FINAL_1412 = process.env.YONI_1412_DIR ?? join(ROOT, ".local", "yoni-1412", "final");
 const ROOM = { widths: [960, 1600, 2560, 3840], mobileWidths: [720, 1080, 1440], quality: { avif: 72, webp: 88 } };
 BACKDROPS.push(
@@ -423,21 +423,28 @@ BACKDROPS.push(
   },
   {
     id: "bosnie",
-    name: "Bosnie-Herzégovine : le pont de Mostar de nuit, la rivière, un podium de marbre noir, sans drapeau (bague de la Coupe du monde 2026)",
-    // (14/12/2026, Yoni: « enlever le drapeau… assombris l'univers ») His darker Mostar, no flag.
-    src: join(FINAL_1412, "fond-bosnie-16x9.png"),
-    mobileSrc: join(FINAL_1412, "fond-bosnie-9x16.png"),
+    name: "Bosnie-Herzégovine : le drapeau, le pont de Mostar de nuit, la rivière, un podium de marbre noir (bague de la Coupe du monde 2026)",
+    // (14/12/2026, correction of Malik: Yoni never asked to take the flag away, he wanted it kept and his universe darker so that the
+    // eye stays on the ring) His darker Mostar with its flag (his direction, 17.13.39), the same layout as on the evening of 13/12.
+    src: join(FINAL_1412, "fond-bosnie-drapeau-16x9.png"),
+    mobileSrc: join(FINAL_1412, "fond-bosnie-drapeau-9x16.png"),
     focus: [0.583, 0.5],
     anchor: [0.583, 0.54],
-    mobile: [0.505, 0.5],
-    mobileAnchor: [0.505, 0.5],
+    mobile: [0.511, 0.5],
+    mobileAnchor: [0.511, 0.5],
     ...ROOM,
-    stage: { view: "b04504", d: [0.583, 0.787, 0.52], m: [0.505, 0.69, 0.36] },
-    // The reflections on the river under the bridge, the lights of the town (src/components/universe/fx.ts), discreet.
+    // Measured on his image: the podium from 29.5 to 87.2 % of the width (its middle 58.3 %), its top from 75.5 to 82.5 % of the
+    // height (the foot of the ring in its middle, 79 %); 9:16: from 11.4 to 91 % (51.1 %), its top from 64.2 to 67.7 % (66 %).
+    // The ring as large as before (52 % of the height of the image, 36 % on a phone).
+    stage: { view: "b04504", d: [0.583, 0.79, 0.52], m: [0.511, 0.66, 0.36] },
+    // The flag that ripples, barely (its blue, its band of gold, its stars), behind the ring; the reflections on the river under the
+    // bridge, the lights of the town (src/components/universe/fx.ts), discreet.
     regions: {
-      water: { d: [0.62, 0.56, 1, 0.72], m: [0.05, 0.38, 0.98, 0.58] },
+      flag: { d: [0, 0, 0.64, 0.56], m: [0, 0.0135, 1, 0.34] },
+      water: { d: [0.68, 0.565, 1, 0.71], m: [0.3, 0.555, 1, 0.635] },
     },
-    lights: { d: [0.66, 0.2, 0.995, 0.56], m: [0.3, 0.2, 1, 0.37], n: 16 },
+    // min: his darker image (half as bright as on the 13/12): its lights found from a lower brightness.
+    lights: { d: [0.69, 0.24, 0.995, 0.56], m: [0.36, 0.36, 1, 0.56], n: 16, min: 110 },
   },
   {
     id: "vfb-pokal",
@@ -544,7 +551,7 @@ async function lightsOf(b) {
     for (let y = Math.max(2, y0); y < Math.min(H - 2, y1); y++)
       for (let x = Math.max(2, x0); x < Math.min(W - 2, x1); x++) {
         const v = lum(x, y);
-        if (v < 150) continue;
+        if (v < (b.lights.min ?? 150)) continue;
         let peak = true;
         for (let dy = -2; dy <= 2 && peak; dy++) for (let dx = -2; dx <= 2; dx++) if ((dx || dy) && lum(x + dx, y + dy) > v) peak = false;
         if (peak) found.push({ x, y, v });

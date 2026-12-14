@@ -504,13 +504,13 @@ THEME_PRESETS["safi-salon"] = {
 // the cup; fireworks now and then, red and white confetti falling slowly, a reflection on the ring. Genki Dama: the sphere of blue
 // energy cut at the top, the pendant under it and its reflection on the floor; the edge of the sphere pulses, lightning crackles,
 // blue grains rise to the sphere; its title in blue neon (as since 10/12).
-// (14/12/2026, Yoni: « enlever le drapeau… assombris l'univers, l'attention doit rester sur la bague ») Bosnia: his darker Mostar
-// without its flag (no ripple any more); the river and the lights of the town quieter (src/components/universe/fx.ts), the glint on
-// the ring kept. The Genki Dama: his darker image, its lightning and its grains of light fainter and rarer, the edge of the sphere
+// (14/12/2026, Yoni: « assombris l'univers, l'attention doit rester sur la bague »; the flag kept, a correction of Malik the same day:
+// it is part of his direction) Bosnia: his darker Mostar with its flag, which ripples barely, behind the ring; the river and the
+// lights of the town quieter (src/components/universe/fx.ts), the glint on the ring kept. The Genki Dama: his darker image, its lightning and its grains of light fainter and rarer, the edge of the sphere
 // calmer: the pendant, a third larger, stays the brightest thing on the screen.
 THEME_PRESETS.bosnie = {
-  name: "Bosnie-Herzégovine : pont de Mostar de nuit, podium de marbre noir, sans drapeau (bague de la Coupe du monde 2026)",
-  theme: { base: "#05040a", tint: "#110d20", glow: "#f2cf86", texture: "none", light: "halo", font: "maison", backdrop: "bosnie", entrance: "glint", effects: ["water", "city", "jewel-sheen"], mark: "" },
+  name: "Bosnie-Herzégovine : drapeau, pont de Mostar de nuit, podium de marbre noir (bague de la Coupe du monde 2026)",
+  theme: { base: "#05040a", tint: "#110d20", glow: "#f2cf86", texture: "none", light: "halo", font: "maison", backdrop: "bosnie", entrance: "glint", effects: ["flag", "water", "city", "jewel-sheen"], mark: "" },
 };
 THEME_PRESETS["vfb-pokal"] = {
   name: "VfB Stuttgart : la DFB-Pokal, feux d'artifice, confettis rouges et blancs (bague DFB-Pokal 2025)",

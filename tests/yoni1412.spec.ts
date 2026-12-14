@@ -8,7 +8,7 @@
 //    the words at 60 % of their size; only the salon of his file behind it;
 // 3. the Genki Dama: his darker decor, the pendant about a third larger, clear of the menu, the brightest thing on the screen, the
 //    effects behind it; on a phone at least 60 % of the width;
-// 4. Bosnia and Herzegovina: his decor without its flag, no flag drawn by the page, the ring on the podium, the words on the left;
+// 4. (skipped since the flag came back: tests/bosnie1412.spec.ts) Bosnia and Herzegovina: his decor without its flag, the ring on the podium;
 // 5. The Creations: the archive (centred header, filters with their counts, four cards on a row on a computer, two on a tablet, one
 //    or two on a phone, cards of a row of one height, the whole card a link), no long dash, no shift, nothing wider than the screen.
 // Silent (fixtures).
@@ -374,7 +374,8 @@ test("3. Genki Dama: his darker decor, the pendant about a third larger, clear o
   }
 });
 
-test("4. Bosnia and Herzegovina: his decor without its flag, no flag drawn, the ring on the podium, the words on the left", async ({ page }, info) => {
+// (14/12/2026, correction of Malik: the flag put back, his darker decor with its flag) Replaced by tests/bosnie1412.spec.ts.
+test.skip("4. Bosnia and Herzegovina: his decor without its flag, no flag drawn, the ring on the podium, the words on the left", async ({ page }, info) => {
   test.setTimeout(300_000);
   const id = "bosnie";
   const stage = BACKDROPS[id]!.stage;

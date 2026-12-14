@@ -8,6 +8,16 @@
 export function startFlag(canvas: HTMLCanvasElement, img: HTMLImageElement): { stop: () => void } {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { stop: () => undefined };
+  // (14/12/2026) The file the page shows, read as a plain image: with a srcset, naturalWidth gives the width of `sizes`, not the
+  // pixels of the file, and drawImage reads the pixels of the file (the flag was drawn magnified). Read again when the page takes
+  // another file (a window made larger).
+  const file = new Image();
+  file.decoding = "async";
+  const follow = () => {
+    const src = img.currentSrc || img.src;
+    if (src && file.src !== src) file.src = src;
+  };
+  follow();
   const phone = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
   const TILE_W = phone ? 10 : 8;
   const TILE_H = phone ? 36 : 30;
@@ -43,23 +53,25 @@ export function startFlag(canvas: HTMLCanvasElement, img: HTMLImageElement): { s
       return;
     }
     if ("resting" in canvas.dataset) delete canvas.dataset.resting;
-    if (!img.complete || img.naturalWidth === 0 || w < 4 || h < 4) return;
+    follow();
+    if (!img.complete || !file.complete || file.naturalWidth === 0 || w < 4 || h < 4) return;
     // Where the canvas is in the image (both move together with the scroll).
     const ir = img.getBoundingClientRect();
     const cr = canvas.getBoundingClientRect();
     if (ir.width <= 0 || ir.height <= 0) return;
-    const kx = img.naturalWidth / ir.width;
-    const ky = img.naturalHeight / ir.height;
+    const kx = file.naturalWidth / ir.width;
+    const ky = file.naturalHeight / ir.height;
     const ox = cr.left - ir.left;
     const oy = cr.top - ir.top;
     const t = (now - t0) / 1000;
-    // A wave as long as half the flag, travelling slowly, a few pixels high (larger on a larger flag).
-    const amp = Math.max(1.6, Math.min(4.2, h * 0.008));
+    // A wave as long as half the flag, travelling slowly, a few pixels high (larger on a larger flag). (14/12/2026, his darker image
+    // with its flag: very discreet, 1.2 to 2.4 pixels, slower, its light and its shadow fainter.)
+    const amp = Math.max(1.2, Math.min(2.4, h * 0.0045));
     const lambda = Math.max(160, w * 0.55);
     ctx.clearRect(0, 0, w, h);
     for (let x = 0; x < w; x += TILE_W) {
       const u = (x + TILE_W / 2) / w;
-      const phase = ((x / lambda) * 2 - t * 0.32) * Math.PI * 2;
+      const phase = ((x / lambda) * 2 - t * 0.24) * Math.PI * 2;
       const crest = Math.cos(phase);
       for (let y = 0; y < h; y += TILE_H) {
         const v = (y + TILE_H / 2) / h;
@@ -68,10 +80,10 @@ export function startFlag(canvas: HTMLCanvasElement, img: HTMLImageElement): { s
         const dy = amp * win * (Math.sin(phase + v * 1.4) + 0.35 * Math.sin(phase * 1.7 + 1.3));
         const sx = (ox + x) * kx;
         const sy = (oy + y - dy) * ky;
-        ctx.drawImage(img, sx, sy, TILE_W * kx, TILE_H * ky, x, y, TILE_W + 0.6, TILE_H + 0.6);
+        ctx.drawImage(file, sx, sy, TILE_W * kx, TILE_H * ky, x, y, TILE_W + 0.6, TILE_H + 0.6);
       }
       // The light on the crests, the shadow in the hollows: barely.
-      const shade = crest * 0.05 * Math.sin(Math.PI * u);
+      const shade = crest * 0.025 * Math.sin(Math.PI * u);
       if (Math.abs(shade) > 0.004) {
         ctx.fillStyle = shade > 0 ? "rgba(255,255,255," + shade.toFixed(3) + ")" : "rgba(0,0,0," + (-shade * 1.4).toFixed(3) + ")";
         ctx.fillRect(x, 0, TILE_W + 0.6, h);
