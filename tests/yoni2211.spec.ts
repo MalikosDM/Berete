@@ -44,7 +44,8 @@ test("Créations: four on a row on a computer, three on a tablet, two on a phone
   const grid = page.locator("[data-creations-grid]");
   await expect(grid.locator("> li").first()).toBeVisible();
   const phone = info.project.name !== "desktop";
-  expect(await firstRow(page, "[data-creations-grid]")).toBe(phone ? 2 : 4);
+  // (14/12/2026, his gallery « The Creations ») One large card on a row on an iPhone (two from 480 px), tests/yoni1412.spec.ts.
+  expect(await firstRow(page, "[data-creations-grid]")).toBe(phone ? 1 : 4);
   const width = await grid.locator("> li").first().evaluate((e) => e.getBoundingClientRect().width);
   // Before: six on a row (about 200 px on 1440); then three (about 420 px); since 24/11/2026 four, about 300 px.
   expect(width).toBeGreaterThan(phone ? 150 : 250);

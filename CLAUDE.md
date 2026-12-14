@@ -181,6 +181,48 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie sans drapeau, galerie The Creations » — état au 14/12/2026
+- Sources : `.local/yoni-1412/` (sa vidéo de l'accueil `23.22.36.mp4`, ses messages `msg-safi-2319.png`, `msg-genki-2331.png`,
+      `msg-bosnie-2333.png`, son rendu des Créations `23.03.37.jpeg`, `brief-the-creations.txt`, ses décors `final/` : `fond-musee-16x9|4x3|9x16`,
+      `fond-bosnie-16x9|9x16`, `fond-genki-16x9|9x16`, pris tels quels). Registre : ACC-37, BUS-10, SAF-24, GKD-25, BOS-02, CRE-04, EFF-02.
+- [x] **Salle chocolat plein écran** (`MuseumHero.tsx`, bloc musée de `src/index.css`) : ses nouveaux décors (`node scripts/salle-media.mjs`,
+      `MUSEUM_SRC` = `final/` de `.local/yoni-1412/` ; `salle-measure.py` mesure aussi la largeur du disque de chaque lampe : `lampW`) ; la salle
+      couvre tout le cadre (`--w: max(100cqw, 100cqh*ia)`), plus aucun masque, fondu ni voile, une ombre douce sous les mots seulement.
+      iPad debout = la salle 9:16 (`MUSEE_PHONE` de `src/data/musee.ts` : `(max-aspect-ratio: 4/5)`). Bustes : au moins 4 % de l'écran sous
+      chaque lampe (`UNDER_LAMP`), `fitBusts` les rapetisse (jamais sous 0,72) plutôt que de toucher la lampe ou de sortir de l'écran ; un buste
+      de côté sur téléphone peut avoir l'épaule coupée, il est caché seulement si son bijou le serait (`JEWEL`, `data-out`). Respiration des
+      lampes recalée sur ses lampes, poussière dorée gardée.
+- [x] **Page The Safi Link** (`stage` de `safi-salon` dans `scripts/universe-media.mjs` : `d` 0,62 = 62 % de l'écran sur ordinateur) : buste
+      +41 % en 1280 × 800 (353 → 496 px), +29 % en 1440, +22 % en 1920 (62 % de l'écran, comme son rendu), +16 % iPad debout et
+      +15 % iPhone (limités par la largeur), iPad couché inchangé (déjà 62 %) ; mots et boutons de gauche à 60 % (`zoom: 0.6` et `width: 60%` de `src/styles/stage-1312.css` : mêmes retours à la ligne,
+      plus petits ; Chrome et Safari identiques). Accueil, section The Safi Link (`BUST` de `SafiSalon.tsx`) : buste agrandi, jamais plus haut
+      que la section (`height: min(…)` de `.safi-bust`, `--rt` de `.safi-world`, `--br` ses proportions), ses mots gardés.
+- [x] **Genki Dama** (`genki-yoni`, décor plus sombre) : pendentif +27 % en 1280, +29 % en 1440, +32 % en 1920, +35 % iPad debout, +12 % iPhone (82 % de la largeur) ; `low` d'un `stage` (`Universe.tsx` : la salle grandit pour poser le
+      pied à `low` de la hauteur de l'écran, la pièce garde sa taille d'avant l'agrandissement, `gap` 3,5 % sous le menu) ; effets `quiet`
+      (`fx.ts` : moins de particules, éclairs, eau et lumières plus discrets) ; la pièce reste ce qu'il y a de plus clair (mesuré).
+- [x] **Bosnie** (`bosnie`) : décor sans drapeau, effet `flag` retiré du preset, eau et lumières plus discrètes, bague au centre du plateau.
+- [x] **Galerie The Creations** (`src/pages/Creations.tsx`, `src/components/ArchiveGrid.tsx`, `src/styles/creations-1412.css`) : en-tête
+      centré (`creations.tagline`, `creations.intro` des 6 langues), filtres avec leurs nombres calculés (`data-filter-count`), 4 / 2 / 1
+      colonnes (2 dès 480 px), cartes à nos photos (`PieceThumb plain` : sans le décor de l'univers), nom insécable au trait d'union (`whole`), une ligne tirée
+      de nos données (type · pour qui ou signature), « ENTER THE WORLD › » en petit, toute la carte est le lien. 16 pièces sans « pour qui »
+      (type seul) : The Hand, Tulips on Tour, Sirius, D&E, Jesus Cross, Baguette Cross, les deux Jesus Pieces, N°14, les chaînes Baguette Cuban,
+      Rose 14 et 20 mm, White Iced, Infinity Link, Oval Eternity, bague Bosnie.
+- Vérifié en ligne (commit a289c134, pass de test) : `tests/yoni1412.spec.ts` (Chrome, Safari, iPhone ; 1280 × 800, 1440, 1920, iPad debout et
+      couché), anciens tests mis à jour (`musee1312` 2, `soir1312` 2 à 4, `yoni1012` 1 et 2, `yoni2211` tablette, `audit2411`), `broken-media`
+      (`ONLY_PAGES`). Mesures : salle à l'écran 40,9 / 23,8 / 17,5 en 1280 (son fichier 40,6 / 23,5 / 17,2), à 1 près partout (iPad
+      debout 49,1 / 28,6 / 21,4 : le milieu plus clair de son 9:16) ; écart lampe / buste 4,5 à 9,7 % ; contraste du titre de The Safi Link 8,3. Captures `~/Downloads/_verif-1412/{avant,apres,planches}/` (`.local/scripts/shots-1412.mjs`,
+      `.local/scripts/planche-1412.py`, `.local/scripts/sizes-1412.mjs`, `.local/scripts/contrast-1412.mjs`).
+- Anciens tests passés en `skip` : `soir1312` 1 (remplacé par `yoni1412` 1).
+- **Pièges** : `node scripts/universe-media.mjs --meta` ignore `--only`, ne réécrit pas `stage` et change les régions d'autres univers :
+      ne jamais l'utiliser ; refaire `git checkout HEAD -- src/data/universes.generated.json` puis la commande complète `--only=…`. Avec CSS
+      `zoom`, une boîte en largeur auto garde la largeur de sa colonne (les mots ne passent plus à la ligne au même endroit) : lui donner
+      la même part en largeur (`width: 60%`). Une capture WebKit en ligne peut se bloquer une fois (iPad 810) : `SKIP_DONE=1` reprend.
+- Échecs anciens, déjà là avant ce passage (vérifiés sur la version d'avant) : `piecenav2711` (flèche précédente retirée le 11/12), `site` 143
+      (« Watch the making-of » devenu un bouton), `identity` 228 (maillot d'Okafor 2,61, octogone 4,40, montre de Radja 4,33 : mêmes valeurs
+      en ligne avant), `making` 50, `retours2711b`, `yoni2311`, `yoni2411`, `languages` 72 (anglais restant sur /boxes), `coherence2411` 106 et 122.
+- [ ] Yoni : relire la traduction des deux phrases de l'en-tête des Créations ; dire s'il veut une ligne « pour qui » sur les 16 pièces qui
+      n'en ont pas (nous n'avons rien inventé).
+
 ## Passe « retours de Yoni du 13/12 au soir : couleurs exactes, lampes plus hautes, buste Safi coupé, 3 univers » — état au 13/12/2026
 - Sources : `.local/yoni-1312-soir/final/` (ses décors définitifs, pris tels quels : `fond-musee|safi-16x9|4x3|9x16.png`,
       `fond-bosnie|vfb|genki-16x9|9x16.png`) ; rendus pour comparer seulement (`18.24.48`, `17.13.39`, `17.39.05`, `17.55.32`, `19.19.05.mp4`).

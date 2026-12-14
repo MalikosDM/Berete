@@ -1497,3 +1497,43 @@ pages The Safi Link, Bosnie, VfB, Genki Dama ; Chrome et Safari 1440 et 1920, iP
 
 Remarques : la règle des calques est tenue partout (aucune pièce fondue dans un décor : chaque pièce se survole, s'ouvre en grand, se
 zoome). Anciens univers gardés dans l'admin (Genkidama d'origine, stade VfB), plus utilisés par défaut.
+
+## Retours de Yoni du 13/12 tard le soir : salle chocolat plein écran, page The Safi Link, Genki Dama, Bosnie sans drapeau, galerie The Creations (prompt de Malik du 14/12)
+
+Sources : `.local/yoni-1412/` (sa vidéo de l'accueil `23.22.36.mp4` et ses images, ses messages `msg-safi-2319.png`,
+`msg-genki-2331.png`, `msg-bosnie-2333.png`, son rendu des Créations `23.03.37.jpeg`, `brief-the-creations.txt`, ses décors `final/`).
+Captures en ligne avant / après et planches à côté de ses images : `~/Downloads/_verif-1412/{avant,apres,planches}/`.
+
+- **ACC-37** — « Pourquoi les côtés sont comme ça ? … plein écran », « c'est pas chocolat » : la salle de l'accueil sur tout l'écran,
+  sans bandes ni bords sombres, ses nouveaux décors chocolat (`fond-musee-16x9|4x3|9x16`) — **FAIT** (14/12) — la salle couvre l'écran
+  à toutes les tailles (16:9 ordinateur, 4:3 iPad couché, 9:16 iPad debout et téléphone) ; plus aucun voile, vignette ni dégradé, une
+  ombre douce sous les mots seulement ; couleur à l'écran mesurée : en 1280 40,9 / 23,8 / 17,5 (son fichier au même endroit 40,6 / 23,5 / 17,2), en 1440 40,6 / 23,6 / 17,3, en 1920 42,6 / 24,9 / 18,4, iPad
+  couché 43,0 / 25,5 / 18,6, iPhone 40,9 / 23,6 / 16,8 (Safari pareil) ; iPad debout 49,1 / 28,6 / 21,4 : le milieu plus clair de son
+  fichier 9:16, même teinte ; partout à 1 près de son fichier
+- **BUS-10** — « très rapproché du buste… soit on les met plus haut… soit on les enlève » : les bustes loin des lampes — **FAIT**
+  (14/12) — au moins 4 % de la hauteur de l'écran entre chaque lampe et le haut de son buste (un buste rapetisse plutôt que de toucher) ;
+  plus aucune lampe dessinée par le site (celles de son décor seulement, qui respirent) ; The Safi Link au centre, le plus grand, sous
+  le spot ; iPad couché : chaque socle visible a son buste ; téléphone : trois socles, The Safi Link au centre ; écart lampe / buste mesuré : 4,5 % en 1280 et 1440, 5 % en 1920, 6,7 % sur iPad debout, 4,9 à 9,7 % sur iPad couché, 4,6
+  à 7,5 % sur iPhone
+- **SAF-24** — « Plus grand le buste, et les écritures à côté 40 % plus petites » (page The Safi Link) — **FAIT** (14/12) — buste
+  plus grand : +41 % sur le MacBook 1280 × 800 (353 → 496 px), +29 % en 1440 (433 → 558), +22 % en 1920 (549 → 670),
+  soit 62 % de la hauteur de l'écran comme son rendu ; +16 % sur iPad debout et +15 % sur iPhone (limités par la largeur de l'écran) ;
+  iPad couché inchangé (il était déjà à 62 %) ; sur le podium, jamais sous le menu ni contre les mots ; tous les mots et les boutons de gauche à 60 % (même colonne, même bord) ;
+  section The Safi Link de l'accueil : buste agrandi aussi, ses mots gardés (déjà petits) ; aucun ancien fond possible (adresses
+  versionnées, page jamais gardée en cache)
+- **GKD-25** — « Agrandis bien la pièce et assombris l'univers » — **FAIT** (14/12) — son décor plus sombre ; pendentif plus grand : +27 % en 1280 (496 → 629 px), +29 % en 1440 (558 → 720), +32 % en 1920 (670 → 883), +35 % sur iPad debout,
+  +27 % sur iPad couché, +12 % sur iPhone (82 % de la largeur de l'écran) ; à droite
+  du centre, sous la sphère, avec son reflet au sol, jamais sous le menu ; téléphone : plus de 60 % de la largeur de l'écran ; effets
+  plus discrets, jamais devant la pièce (mesuré : la pièce identique avec et sans eux) ; la pièce est ce qu'il y a de plus clair
+- **BOS-02** — « enlever le drapeau… assombris l'univers, l'attention doit rester sur la bague » — **FAIT** (14/12) — son décor sans
+  drapeau, plus sombre ; l'effet du drapeau retiré ; reflets sur l'eau, lumières de la ville et éclat sur la bague gardés, plus discrets ;
+  bague au centre du plateau du podium, mots à gauche
+- **CRE-04** — la galerie The Creations comme son rendu 23.03.37 : une archive de maison, pas une boutique — **FAIT** (14/12) — en-tête
+  centré « THE CREATIONS », « A collection of singular expressions. » en italique, « Each creation tells its own story. Discover the
+  world behind the piece. » (traduits en 5 langues, à faire relire) ; filtres à fin contour avec leur nombre calculé (ALL CREATIONS 43,
+  PENDANTS 27, CHAINS 9, RINGS 4, WATCHES 3), le filtre choisi en or rose ; 4 colonnes sur ordinateur, 2 sur tablette, 1 grande carte sur iPhone (2 dès 480 px) ;
+  cartes : nos photos, zone d'image sombre, bord presque invisible, nom en Cormorant, une ligne sous le nom tirée de nos données
+  seulement (type · pour qui ou signature), un petit trait or rose, « ENTER THE WORLD › » en petit ; toute la carte est le lien, aucun
+  gros bouton, cartes d'une même hauteur ; aucun saut de mise en page (mesuré : 0) ; 16 pièces n'ont que leur type sous le nom (aucun « pour qui » ni signature dans nos données, rien inventé) : The Hand, Tulips on Tour Medallion, Sirius Nameplate, D&E Pendant, Jesus Cross, Baguette Cross, Red Crown Jesus Piece, N°14 · Astralis, Red Flowers Jesus Piece, Baguette Cuban Chain, Rose Cuban Chain 14 mm et 20 mm, White Iced Cuban Chain, Infinity Link, Oval Eternity Ring, Bosnia and Herzegovina · World Cup 2026 Ring
+- **EFF-02** — effets recalibrés : la respiration des lampes de la salle sur ses nouvelles lampes, la poussière dorée gardée ; Genki Dama
+  et Bosnie plus discrets — **FAIT** (14/12)
