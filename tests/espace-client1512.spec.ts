@@ -479,15 +479,19 @@ test("the demo client: marked DEMO everywhere, no payment, no e-mail, deleted in
     const ctx = await clientContext(browser, isPhone());
     const c = await ctx.newPage();
     await c.goto("/vip");
-    const form = c.locator("[data-atelier-signin]");
+    // Online, a device without the private access of the site gets the door of the server (#signin), which reloads the
+    // page once signed in; on the Mac, the sign-in of the space itself ([data-atelier-signin]).
+    const form = c.locator("#signin, [data-atelier-signin]").first();
     await form.locator("input[name=email]").fill(demo.email);
     await form.locator("input[name=password]").fill(demo.password);
     await form.locator("button[type=submit]").click();
-    await expect(c.locator("[data-demo-badge]:visible").first()).toBeVisible({ timeout: 15_000 });
+    await expect(c.locator("[data-demo-badge]:visible").first()).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-salon-card='" + demo.projectId + "']")).toBeVisible();
     await shot(c, "15-demo-salon");
-    await c.goto("/vip/project/" + demo.projectId + "/design");
-    await expect(c.locator("[data-client-project][data-demo='true']")).toBeVisible();
+    await expect(async () => {
+      await c.goto("/vip/project/" + demo.projectId + "/design");
+      await expect(c.locator("[data-client-project][data-demo='true']")).toBeVisible({ timeout: 8_000 });
+    }).toPass({ timeout: 40_000 });
     await expect(c.locator("[data-version-timeline] [data-version]")).toHaveCount(2);
     await c.goto("/vip/project/" + demo.projectId + "/quotation");
     await expect(c.locator("[data-payment-demo]")).toBeVisible();

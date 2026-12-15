@@ -1604,7 +1604,7 @@ libellés à relire : `docs/audit-espace-client-1512.md`. Captures (client et ad
   inspiration, devis, paiements, étapes), journal rapide depuis le téléphone, matières autorisées en cases à cocher, documents, journal
   des actions — **FAIT** (15/12)
 - **PAT-37** — client de démonstration (Réglages → Client de démonstration) : DEMO partout, montants fictifs, vraies photos et films de
-  fabrication, un fil de messages, aucun paiement ni e-mail, supprimé en un clic — **FAIT** (15/12) ; en ligne, à créer par Malik dans
-  l'admin (le mot de passe s'affiche une seule fois)
+  fabrication, un fil de messages, aucun paiement ni e-mail, supprimé en un clic — **FAIT** (15/12) ; créé en ligne le 15/12 sur la bague
+  VfB (la pièce qui a un modèle 3D en ligne), identifiants sur le Mac de Malik (`.local/demo-espace-client.txt`, jamais dans Git)
 - **PAT-38** — nouveaux libellés en anglais sobre puis traduits en 5 langues — **ATTEND YONI** (relecture : liste dans
   `docs/audit-espace-client-1512.md`)

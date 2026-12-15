@@ -202,15 +202,22 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       `tests/espace-client1512-online.spec.ts` 9 réussis (porte des clients sur chaque adresse, rien à lire sans session, API fermée, section
       du site). Captures et planches : `~/Downloads/_verif-espace-client/{client,admin,planches}/` (`.local/scripts/shots-1512-espace.mjs`,
       `.local/scripts/planche-1512-espace.py`).
-- **Vérifier en ligne avec un compte** : le mot de passe admin en ligne n'est pas celui du `.env` du Mac. `node dist-server/server/access-cli.js
-      adminpass 90` (dans le conteneur, via `.local/scripts/adminpass.sh` → `.local/scripts/.adminpass`, jamais affiché) fabrique une session
-      admin de 2 h au plus ; les tests la prennent dans `ADMIN_TOKEN`, `node .local/scripts/demo-create.mjs` crée la démo en ligne (identifiants
-      dans `.local/demo-espace-client.txt`). Pas encore lancé : à autoriser par Malik.
+- **Vérifié en ligne avec un compte** (15/12, commits be361565 et suivant) : `espace-client1512` 21 réussis et `private-atelier-online`
+      4 réussis (Chrome, Safari, iPhone). Le mot de passe admin en ligne n'est pas celui du `.env` du Mac : `bash .local/scripts/adminpass.sh 90`
+      (à autoriser par Malik : il entre dans le serveur) fabrique une session admin de 2 h au plus dans `.local/scripts/.adminpass`, jamais
+      affichée ; les tests la prennent dans `ADMIN_TOKEN` (`ATELIER_E2E=1 ADMIN_TOKEN="$(cat .local/scripts/.adminpass)"
+      ACCESS_TEST_TOKEN="$(cat .local/scripts/.testpass)" BASE_URL=https://beretejewellers.com`). Démo en ligne : `node .local/scripts/demo-create.mjs`
+      (identifiants dans `.local/demo-espace-client.txt`, lisible seulement par Malik sur le Mac). En ligne, un appareil sans le pass voit la
+      porte du serveur (`#signin`), pas celle du site (`[data-atelier-signin]`) : les tests prennent l'une ou l'autre.
 - **Pièges** : une animation CSS en `fill-mode: both` garde sa transformation et un enfant `position: fixed` se place alors dans la page,
       pas dans l'écran (`backwards`, ou un portail vers `body`). Un élément de grille qui contient une rangée qui défile a besoin de
       `minmax(0,1fr)` et `min-w-0`, sinon il pousse la page (2 044 px sur iPhone). Un visualiseur 3D où l'on tire pour tourner : prop `alone`
-      (rien par-dessus le bijou), sinon le doigt tombe sur une pastille.
-- [ ] Malik : clés Stripe et webhook (`https://beretejewellers.com/api/stripe/webhook`), boîte e-mail ; créer la démo en ligne. Yoni :
+      (rien par-dessus le bijou), sinon le doigt tombe sur une pastille. En ligne, les limites d'essais comptent par adresse IP
+      (`limiter` de `server/security.ts` : 20 invitations acceptées par 15 min, 8 connexions…) et le Mac n'en est exempté qu'en local :
+      lancer les tests en ligne un appareil à la fois, 15 min d'écart, sinon « wait ». La porte du serveur (`server/access.ts`) ne
+      s'applique pas au Mac en local : une page de l'espace se vérifie aussi en ligne (un client connecté sur la commande d'un autre
+      voyait la porte de connexion : corrigé le 15/12, commit be361565).
+- [ ] Malik : clés Stripe et webhook (`https://beretejewellers.com/api/stripe/webhook`), boîte e-mail. Yoni :
       conditions commerciales, échéancier, calcul de l'acompte, relire les nouveaux libellés.
 
 ## Passe « Bosnie : le drapeau revient » (correction de Malik du 14/12) — état au 14/12/2026

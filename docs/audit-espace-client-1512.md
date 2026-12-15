@@ -9,7 +9,10 @@ Où c'est vérifié :
   Safari, iPhone) et `tests/private-atelier.spec.ts` (parcours complet avec paiement de test) ;
 - **en ligne sans compte** : `tests/espace-client1512-online.spec.ts` (9 réussis : Chrome, Safari, iPhone) : la porte des clients sur
   chaque adresse de l'espace, rien à lire sans session, l'API fermée, la section du site ;
-- **en ligne avec un compte** : attend une session admin (voir la fin).
+- **en ligne avec un compte** (15/12, avec une session admin courte fabriquée dans le serveur) : `tests/espace-client1512.spec.ts`
+  21 réussis et `tests/private-atelier-online.spec.ts` 4 réussis (Chrome, Safari, iPhone). Corrigé en chemin : un client connecté qui
+  ouvrait l'adresse d'une commande d'un autre voyait la porte de connexion ; il voit maintenant « cette commande n'est pas dans votre
+  espace » (rien ne dit si elle existe).
 
 | Demande | État | Où, comment |
 |---|---|---|
@@ -50,10 +53,8 @@ marqué DEMO partout, sans paiement ni e-mail, supprimé en un clic.
   `https://beretejewellers.com/api/stripe/webhook` ; la boîte e-mail (`npm run vps -- set SMTP_USER SMTP_PASS ALERT_TO`).
 - **Yoni** : ses conditions commerciales et son échéancier ; confirmer le calcul de l'acompte (50 % du total, les 1 000 € de design
   comptés dedans) ; relire les nouveaux libellés (ci-dessous) et leurs traductions.
-- **Vérification en ligne avec un compte** : elle demande une session admin. Soit Malik crée le client de démonstration lui-même (admin →
-  Private Atelier → Réglages → Client de démonstration → « Créer la démonstration », le mot de passe s'affiche une seule fois), soit il
-  autorise la petite session admin de 90 minutes (`.local/scripts/adminpass.sh`), puis `node .local/scripts/demo-create.mjs` et
-  `ADMIN_TOKEN=… npx playwright test tests/espace-client1512.spec.ts tests/private-atelier-online.spec.ts` sur le site en ligne.
+- **Client de démonstration en ligne** : créé le 15/12 ; ses identifiants sont dans `.local/demo-espace-client.txt` sur le Mac de Malik
+  (jamais dans Git). À supprimer dans l'admin : Private Atelier → Réglages → Client de démonstration → Supprimer.
 
 ## Nouveaux libellés à faire relire par Yoni (anglais, puis français)
 
