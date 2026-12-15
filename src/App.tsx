@@ -4,6 +4,8 @@ import Layout from "@/components/Layout";
 import Logo from "@/components/Logo";
 import { lazyPart } from "@/lib/lazy";
 import { PRIVATE_ONLY } from "@/lib/private";
+import { PREVIEW } from "@/lib/preview";
+import PreviewGuard from "@/components/atelier/PreviewGuard";
 import { DEFAULT_LOCALE, LOCALES, Navigate } from "@/i18n";
 import About from "@/pages/About";
 import Atelier from "@/pages/Atelier";
@@ -110,21 +112,32 @@ function Elsewhere() {
 
 /**
  * A private page opened alone, while the site is under construction (src/lib/private.ts): the 3D link (or its embed code)
- * or the client space, with the logo of the house only; no menu, no other page of the site.
+ * or the client space, with the mark and the name of the house only; no menu, no other page of the site.
  */
 function PrivateApp() {
   const viewLink = <Suspense fallback={null}><ViewLink /></Suspense>;
   const sealed = <Suspense fallback={null}><SealedView /></Suspense>;
   const embed = <Suspense fallback={null}><Embed3D /></Suspense>;
-  const alone = (page: ReactNode) => (
+  // The client space alone (a client without the site under construction): the same thin line as inside the site, the mark and the
+  // name of the house, then the bell, the security of his access and signing out (data-space-actions), without the menu of the site.
+  const space = (page: ReactNode) => (
     <div className="min-h-svh bg-ink" data-private-page>
-      <header className="flex justify-center px-5 pt-8">
-        <Logo variant="full" position="center" className="h-12 w-48 sm:h-14 sm:w-56" />
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink" data-site-header="space">
+        <div className="mx-auto flex h-14 max-w-frame items-center justify-between gap-2 px-4 sm:px-8 lg:px-12" data-space-header>
+          <span className="flex min-h-11 min-w-0 items-center gap-2.5">
+            <Logo variant="mark" className="h-7 w-9 shrink-0" />
+            <Logo variant="wordmark" className="aspect-[10.152] w-[min(9.5rem,calc(100vw-14rem))]" />
+          </span>
+          <div className="flex shrink-0 items-center" data-space-actions />
+        </div>
       </header>
-      <Suspense fallback={null}>{page}</Suspense>
+      <div className="pt-14">
+        <Suspense fallback={null}>{page}</Suspense>
+      </div>
+      {PREVIEW ? <PreviewGuard /> : null}
     </div>
   );
-  const vip = alone(<Vip />);
+  const vip = space(<Vip />);
   return (
     <Routes>
       {["", ...LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((l) => l + "/")].map((prefix) => (
@@ -134,16 +147,16 @@ function PrivateApp() {
           <Route path={prefix + "s/:token"} element={sealed} />
           <Route path={prefix + "vip"} element={vip} />
           <Route path={prefix + "vip/:token"} element={vip} />
-          <Route path={prefix + "vip/invite/:token"} element={alone(<ClientInvite />)} />
-          <Route path={prefix + "vip/signin/:token"} element={alone(<ClientSignin />)} />
-          <Route path={prefix + "vip/project/:id"} element={alone(<ClientProject />)} />
-          <Route path={prefix + "vip/project/:id/:tab"} element={alone(<ClientProject />)} />
-          <Route path={prefix + "vip/security"} element={alone(<VipSecurity />)} />
-          <Route path={prefix + "vip/art-of-setting"} element={alone(<SpaceSettings />)} />
-          <Route path={prefix + "vip/art-of-setting/:setting"} element={alone(<SpaceSettings />)} />
-          <Route path={prefix + "vip/from-the-atelier"} element={alone(<SpaceAtelier />)} />
-          <Route path={prefix + "vip/from-the-atelier/:slug"} element={alone(<SpaceAtelier />)} />
-          <Route path={prefix + "vip/inspiration"} element={alone(<SpaceInspiration />)} />
+          <Route path={prefix + "vip/invite/:token"} element={space(<ClientInvite />)} />
+          <Route path={prefix + "vip/signin/:token"} element={space(<ClientSignin />)} />
+          <Route path={prefix + "vip/project/:id"} element={space(<ClientProject />)} />
+          <Route path={prefix + "vip/project/:id/:tab"} element={space(<ClientProject />)} />
+          <Route path={prefix + "vip/security"} element={space(<VipSecurity />)} />
+          <Route path={prefix + "vip/art-of-setting"} element={space(<SpaceSettings />)} />
+          <Route path={prefix + "vip/art-of-setting/:setting"} element={space(<SpaceSettings />)} />
+          <Route path={prefix + "vip/from-the-atelier"} element={space(<SpaceAtelier />)} />
+          <Route path={prefix + "vip/from-the-atelier/:slug"} element={space(<SpaceAtelier />)} />
+          <Route path={prefix + "vip/inspiration"} element={space(<SpaceInspiration />)} />
         </Fragment>
       ))}
       <Route path="*" element={<Elsewhere />} />

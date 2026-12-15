@@ -132,7 +132,7 @@ export function ConfirmDialog({
         </h2>
         <div className="piece-text mt-5">{children}</div>
         <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button ref={cancel} type="button" onClick={onNo} className="btn-secondary justify-center px-4">
+          <button ref={cancel} type="button" onClick={onNo} className="btn-line justify-center px-4">
             {t.privateAtelier.project.cancel}
           </button>
           <button type="button" onClick={onYes} disabled={busy} data-confirm-yes className="btn-primary disabled:opacity-60">

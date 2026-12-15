@@ -131,6 +131,16 @@ button.link:hover,button.link:focus-visible{color:var(--rose)}
 .panel .eyebrow{margin:0 0 6px;font-size:1rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
 :focus-visible{outline:1px solid var(--rose);outline-offset:4px}
 @media (min-width:1024px){.soon,.panel .eyebrow{font-size:.75rem;letter-spacing:.3em}summary{font-size:.75rem;letter-spacing:.24em}.ig,input,.msg{font-size:.9375rem}button{min-height:44px;font-size:.75rem;letter-spacing:.2em}}
+/* The door of the clients (16/12/2026): the monogram small above the title, the panel close under it; its one main button full
+   rose gold (dark words), grey while a field is empty; the other ways in as quiet links. */
+body[data-door="vip"] main{justify-content:flex-start;padding-top:max(48px,env(safe-area-inset-top))}
+body[data-door="vip"] .mono{width:64px}
+body[data-door="vip"] h1{margin-top:20px;font-size:clamp(1.25rem,2vw,1.625rem)}
+body[data-door="vip"] .rule{margin-top:18px}
+body[data-door="vip"] .panel{margin-top:28px}
+body[data-door="vip"] form button[type=submit]{border:0;background:linear-gradient(135deg,#9C5B4F 0%,#E8B4A0 52%,#B76E79 100%);color:#0A0A0A;font-weight:600}
+body[data-door="vip"] form button[type=submit]:hover,body[data-door="vip"] form button[type=submit]:focus-visible{color:#0A0A0A;filter:brightness(1.06)}
+body[data-door="vip"] form button[type=submit][data-empty]{background:rgb(255 255 255 / .07);color:rgb(244 242 239 / .55);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12);cursor:not-allowed;filter:none}
 @keyframes in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){main,footer{animation:none}}
 `;
@@ -162,6 +172,7 @@ fail(c,j.state==="wait"?${J(w.tooMany)}:${J(w.wrongCodeShort)})}).catch(function
 d.addEventListener("submit",function(e){e.preventDefault();m.textContent="";busy(d,true);post("/api/vip/login",{code:d.code.value}).then(function(j){if(j.state==="ok"){location.reload();return}fail(d,${J(w.wrongCode)})}).catch(function(){fail(d,${J(w.failed)})})});
 $("magic").addEventListener("click",function(){if(!s.email.value){s.email.focus();return}m.textContent="";post("/api/vip/atelier/magic",{email:s.email.value}).then(function(j){m.textContent=j.state==="wait"?${J(w.tooMany)}:${J(w.magicSent)}}).catch(function(){m.textContent=${J(w.failed)}})});
 $("legacy").addEventListener("click",function(){var l=d.hidden;d.hidden=!l;s.hidden=l;c.hidden=true;this.textContent=l?${J(w.usePassword)}:${J(w.useCode)};m.textContent=""});
+[s,c,d].forEach(function(f){var b=f.querySelector("button[type=submit]");function mark(){var empty=Array.prototype.some.call(f.querySelectorAll("input[required]"),function(i){return!i.value.trim()});if(empty)b.setAttribute("data-empty","");else b.removeAttribute("data-empty")}f.addEventListener("input",mark);mark();setTimeout(mark,600)});
 })();</script>`;
 }
 

@@ -42,8 +42,8 @@ function BoardPage() {
   if (!data || !cat) return <SpaceSkeleton />;
 
   return (
-    <section className="wrap pt-10 lg:pt-14" data-space-inspiration aria-labelledby="space-inspiration-title">
-      <h1 id="space-inspiration-title" className="title-caps t-hero tracking-[0.1em] text-white">
+    <section className="wrap pt-6 lg:pt-12" data-space-inspiration aria-labelledby="space-inspiration-title">
+      <h1 id="space-inspiration-title" className="title-caps t-title tracking-[0.1em] text-white lg:t-hero">
         {t.privateAtelier.space.nav.inspiration}
       </h1>
       <p className="piece-text mt-5 max-w-2xl">{w.intro}</p>
@@ -52,10 +52,10 @@ function BoardPage() {
         <div className="mt-12 grid gap-6 border border-white/10 p-8 sm:p-10" data-board-empty>
           <p className="piece-text">{w.empty}</p>
           <div className="flex flex-wrap gap-4">
-            <Link to="/vip/art-of-setting" className="btn-secondary">
+            <Link to="/vip/art-of-setting" className="btn-quiet">
               {t.privateAtelier.space.nav.settings} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
-            <Link to="/vip/from-the-atelier" className="btn-secondary">
+            <Link to="/vip/from-the-atelier" className="btn-quiet">
               {t.privateAtelier.space.nav.atelier} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
           </div>
@@ -145,10 +145,10 @@ function Item({ item, cat, onBoard }: { item: BoardItem; cat: NonNullable<Return
         />
       </label>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <button type="button" onClick={() => void keep()} disabled={busy !== null || note.trim() === item.note} className="btn-secondary disabled:opacity-50" data-board-note-save>
+        <button type="button" onClick={() => void keep()} disabled={busy !== null || note.trim() === item.note} className="btn-line disabled:opacity-50" data-board-note-save>
           {busy === "note" ? <Spinner /> : null} {w.saveNote}
         </button>
-        <button type="button" onClick={() => void drop()} disabled={busy !== null} className="btn-secondary text-mist hover:text-white disabled:opacity-50" data-board-remove>
+        <button type="button" onClick={() => void drop()} disabled={busy !== null} className="btn-quiet text-mist hover:text-white disabled:opacity-50" data-board-remove>
           {busy === "remove" ? <Spinner /> : <Trash2 className="size-4" aria-hidden="true" />} {w.remove}
         </button>
         {saved ? (

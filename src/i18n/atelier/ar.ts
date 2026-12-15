@@ -28,6 +28,7 @@ export const ar: AtelierWords = {
     byInvitation: "الدخول بدعوة شخصية من الدار.",
     legacyTitle: "هل لديك رمز دخول من الدار؟",
     legacyIntro: "إذا منحتك الدار رمز دخول، فلا يزال بإمكانك استخدامه هنا.",
+    haveCode: "لديّ رمز دخول",
   },
 
   code: {
@@ -297,6 +298,7 @@ export const ar: AtelierWords = {
     nav: { salon: "الصالون", settings: "فن الترصيع", atelier: "من المشغل", inspiration: "لوحة الإلهام", security: "الأمان", signout: "تسجيل الخروج", menu: "Private Atelier الخاص بك" },
     loading: "جارٍ التحميل",
     demo: "DEMO",
+    breadcrumb: "أنت هنا",
     demoNote: "عرض توضيحي: مبالغ افتراضية، دون أي دفع حقيقي ودون أي بريد إلكتروني.",
     bell: {
       title: "الإشعارات",
@@ -420,6 +422,7 @@ export const ar: AtelierWords = {
       setting: "الترصيع",
       metal: "المعدن",
       all: "الكل",
+      clear: "مسح عوامل التصفية",
       types: { pendant: "القلادات", chain: "السلاسل", ring: "الخواتم", bracelet: "الأساور", watch: "الساعات" } as Record<string, string>,
       metals: { yellow: "ذهب أصفر", white: "ذهب أبيض", rose: "ذهب وردي" } as Record<string, string>,
       none: "لا يوجد إبداع يطابق هذه الاختيارات.",

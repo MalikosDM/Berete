@@ -73,7 +73,7 @@ export function SaveButton({ kind, refId, className = "" }: { kind: BoardItem["k
       disabled={busy}
       data-board-save={kind + ":" + refId}
       data-saved={saved ? "true" : undefined}
-      className={"btn-secondary disabled:opacity-60 " + (saved ? "text-rose-light" : "") + " " + className}
+      className={"btn-line disabled:opacity-60 " + (saved ? "text-rose-light" : "") + " " + className}
     >
       {busy ? <Spinner /> : saved ? <BookmarkCheck className="size-4" aria-hidden="true" /> : <Bookmark className="size-4" aria-hidden="true" />} {saved ? w.saved : w.save}
     </button>

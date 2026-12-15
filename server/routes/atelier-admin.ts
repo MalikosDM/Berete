@@ -31,7 +31,7 @@ import { atelierSettings, saveAtelierSettings, WHATSAPP_NEEDS } from "../atelier
 import { stripeKeys, stripeTestMode } from "../atelier/stripe.js";
 import { approvalOf, audit, authorizeProduction, currentQuote, event, moneyOfProject, notifyClient, projectView, reachStep, STEPS, versionLabel } from "../atelier/project.js";
 import { MESSAGE_BODY, saveMessage } from "./atelier-client.js";
-import { logLogin } from "../atelier/auth.js";
+import { logLogin, previewToken } from "../atelier/auth.js";
 
 export const atelierAdmin = Router();
 atelierAdmin.use("/admin/atelier", requireAdmin);
@@ -277,6 +277,18 @@ atelierAdmin.get("/admin/atelier/projects/:id", async (req, res) => {
   const auditRows = req.query.preview === "1" ? [] : await prisma.auditLog.findMany({ where: { target: p.id }, orderBy: { createdAt: "desc" }, take: 100 });
   const settings = await atelierSettings();
   res.json({ project: view, audit: auditRows, termsWritten: Boolean(settings.terms.trim()) });
+});
+
+/**
+ * « Aperçu client » (16/12/2026): a short token for the frame of the admin, which opens the real space of the client on this
+ * commission, read only (server/atelier/auth.ts: previewOf; every write refused). Not a session of the client: nothing is seen
+ * by him, nothing changes for him.
+ */
+atelierAdmin.post("/admin/atelier/projects/:id/preview", async (req, res) => {
+  const p = await projectOr404(req, res);
+  if (!p) return;
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ token: previewToken(p.clientId, p.id), path: "/vip/project/" + p.id });
 });
 
 atelierAdmin.put("/admin/atelier/projects/:id", async (req, res) => {

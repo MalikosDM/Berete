@@ -28,6 +28,7 @@ export const fr: AtelierWords = {
     byInvitation: "L’accès se fait sur invitation personnelle de la maison.",
     legacyTitle: "Un code d’accès de la maison ?",
     legacyIntro: "Si la maison vous a remis un code d’accès, vous pouvez toujours l’utiliser ici.",
+    haveCode: "J’ai un code d’accès",
   },
 
   code: {
@@ -297,6 +298,7 @@ export const fr: AtelierWords = {
     nav: { salon: "Le Salon", settings: "L’Art du sertissage", atelier: "Depuis l’atelier", inspiration: "Carnet d’inspiration", security: "Sécurité", signout: "Se déconnecter", menu: "Votre Private Atelier" },
     loading: "Chargement",
     demo: "DEMO",
+    breadcrumb: "Vous êtes ici",
     demoNote: "Démonstration : montants fictifs, aucun paiement réel et aucun e-mail.",
     bell: {
       title: "Notifications",
@@ -420,6 +422,7 @@ export const fr: AtelierWords = {
       setting: "Sertissage",
       metal: "Métal",
       all: "Tout",
+      clear: "Effacer les filtres",
       types: { pendant: "Pendentifs", chain: "Chaînes", ring: "Bagues", bracelet: "Bracelets", watch: "Montres" } as Record<string, string>,
       metals: { yellow: "Or jaune", white: "Or blanc", rose: "Or rose" } as Record<string, string>,
       none: "Aucune création ne correspond à ces choix.",

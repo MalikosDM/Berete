@@ -197,16 +197,18 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     await c.goto("/vip/project/" + projectId + "/design?debug3d");
     const main = c.locator("[data-tab-panel='design'] [data-viewer]").first();
 
-    // The metals Berete allows, nothing else; the stones of the jeweller in the colours allowed.
-    const metals = main.locator("[data-viewer-panel] [data-metal]");
+    // The metals Berete allows, nothing else (at the foot of the jewel since 16/12/2026); the stones in the colours allowed.
+    const metals = main.locator("[data-metal-layer] [data-metal]");
     await expect(metals.first()).toBeVisible({ timeout: 90_000 });
-    expect((await metals.evaluateAll((els) => els.map((e) => e.getAttribute("data-metal")))).sort()).toEqual(["rose-gold", "white-gold"]);
+    expect([...new Set(await metals.evaluateAll((els) => els.map((e) => e.getAttribute("data-metal"))))].sort()).toEqual(["rose-gold", "white-gold"]);
+    // Nothing else to choose: no background, no lighting, no panel (the background and the lighting are those Berete set).
+    await expect(main.locator("[data-viewer-panel], [data-background], [data-ambiance], [data-try-on], [data-views-tour]")).toHaveCount(0);
     const stones = main.locator("[data-configurator-group='berete-stones'] [data-config-option]");
     expect((await stones.evaluateAll((els) => els.map((e) => e.getAttribute("data-config-option")))).sort()).toEqual(["gem/diamond", "gem/diamond-black"]);
     await stones.filter({ has: c.locator("xpath=self::*[@data-config-option='gem/diamond-black']") }).first().click();
     await expect(main.locator("[data-config-option='gem/diamond-black']")).toHaveAttribute("aria-checked", "true");
     await metals.filter({ has: c.locator("xpath=self::*[@data-metal='white-gold']") }).first().click();
-    await expect(main.locator("[data-viewer-panel] [data-metal='white-gold']")).toHaveAttribute("aria-checked", "true");
+    await expect(main.locator("[data-metal-layer] [data-metal='white-gold']").first()).toHaveAttribute("aria-checked", "true");
     // The timeline, newest last; « What changed » of each version.
     await expect(c.locator("[data-version-timeline] [data-version]")).toHaveCount(2);
     await expect(c.locator("[data-version-timeline] [data-version='2']")).toContainText("A thinner shank.");

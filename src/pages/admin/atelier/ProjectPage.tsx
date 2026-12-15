@@ -11,6 +11,7 @@ import Messages from "./Messages";
 import Documents from "./Documents";
 import Preview from "./Preview";
 import { AuditList } from "./AuditLog";
+import ScrollRow from "@/components/ScrollRow";
 import { Block, ErrorLine, Loading, stepFr, Tag, useFail, type AuditRow, type Go, type ProjectView } from "./shared";
 
 /*
@@ -138,12 +139,15 @@ export default function ProjectPage({ id, token, onExpired, go }: { id: string; 
         {p.client.email ? <p className="text-base text-mist">E-mail du client : {p.client.email}</p> : <p className="text-base text-rose-light">Ce client n'a pas d'e-mail : ajoutez-le sur sa fiche pour l'inviter et le prévenir.</p>}
       </header>
 
-      <nav aria-label="Parties du projet" style={{ top: navTop }} className="no-scrollbar sticky z-30 -mx-5 flex gap-1 overflow-x-auto border-y border-white/10 bg-ink px-5 py-1 sm:mx-0 sm:px-2">
-        {JUMPS.map(([anchor, label]) => (
-          <a key={anchor} href={"#" + anchor} className="inline-flex min-h-12 shrink-0 items-center px-3 text-base whitespace-nowrap text-bone hover:text-rose-light">
-            {label}
-          </a>
-        ))}
+      {/* The parts of the project: on a phone a row that scrolls with a fade; wider, they pass to the line (16/12/2026: « Actior » was cut). */}
+      <nav aria-label="Parties du projet" style={{ top: navTop }} className="sticky z-30 -mx-5 border-y border-white/10 bg-ink sm:mx-0" data-project-jumps>
+        <ScrollRow className="flex gap-1 px-5 py-1 sm:flex-wrap sm:px-2">
+          {JUMPS.map(([anchor, label]) => (
+            <a key={anchor} href={"#" + anchor} className="inline-flex min-h-12 shrink-0 items-center px-3 text-base whitespace-nowrap text-bone hover:text-rose-light">
+              {label}
+            </a>
+          ))}
+        </ScrollRow>
       </nav>
 
       <ErrorLine text={err} />

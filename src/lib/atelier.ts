@@ -6,18 +6,21 @@
  */
 import type { PublicModel } from "@/data/models";
 import { HAS_SERVER } from "@/lib/site";
+import { PREVIEW, PREVIEW_TOKEN } from "@/lib/preview";
 
 export type Out = { state: "out" };
 export type Failed = { state: "error" } | { state: "bad" } | { state: "missing" };
 
 export async function call<T>(method: "GET" | "POST" | "PUT" | "DELETE", path: string, body?: unknown): Promise<T | Out | Failed> {
   if (!HAS_SERVER) return { state: "error" };
+  // The admin's preview reads, never writes (the server refuses it too).
+  if (PREVIEW && method !== "GET") return { state: "error" };
   try {
     const res = await fetch("/api/vip/atelier/" + path, {
       method,
       credentials: "same-origin",
       cache: "no-store",
-      headers: { Accept: "application/json", ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
+      headers: { Accept: "application/json", ...(PREVIEW_TOKEN ? { "X-Atelier-Preview": PREVIEW_TOKEN } : {}), ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
     if (res.status === 401) return { state: "out" };

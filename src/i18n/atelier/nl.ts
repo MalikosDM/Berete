@@ -28,6 +28,7 @@ export const nl: AtelierWords = {
     byInvitation: "Toegang verloopt via een persoonlijke uitnodiging van het huis.",
     legacyTitle: "Een toegangscode van het huis?",
     legacyIntro: "Als het huis u een toegangscode heeft gegeven, kunt u die hier nog steeds gebruiken.",
+    haveCode: "Ik heb een toegangscode",
   },
 
   code: {
@@ -297,6 +298,7 @@ export const nl: AtelierWords = {
     nav: { salon: "De Salon", settings: "De kunst van het zetten", atelier: "Uit het atelier", inspiration: "Inspiratiemap", security: "Beveiliging", signout: "Afmelden", menu: "Uw Private Atelier" },
     loading: "Bezig met laden",
     demo: "DEMO",
+    breadcrumb: "U bent hier",
     demoNote: "Demonstratie: fictieve bedragen, geen echte betaling en geen e-mail.",
     bell: {
       title: "Meldingen",
@@ -420,6 +422,7 @@ export const nl: AtelierWords = {
       setting: "Zetting",
       metal: "Metaal",
       all: "Alle",
+      clear: "Filters wissen",
       types: { pendant: "Hangers", chain: "Kettingen", ring: "Ringen", bracelet: "Armbanden", watch: "Horloges" } as Record<string, string>,
       metals: { yellow: "Geelgoud", white: "Witgoud", rose: "Roségoud" } as Record<string, string>,
       none: "Geen enkele creatie beantwoordt aan deze keuze.",

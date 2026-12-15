@@ -59,7 +59,7 @@ export function OverviewSection({ p }: { p: Project }) {
             </div>
           )}
           {latest ? (
-            <Link to={base + "/design"} className="absolute end-3 bottom-3 inline-flex min-h-11 items-center gap-2 border border-white/20 bg-ink/70 px-4 text-sm font-medium tracking-[0.16em] text-white uppercase backdrop-blur-sm hover:border-rose-light hover:text-rose-light" data-overview-design>
+            <Link to={base + "/design"} className="absolute end-3 top-3 inline-flex min-h-11 items-center gap-2 border border-white/20 bg-ink/70 px-4 text-sm font-medium tracking-[0.16em] text-white uppercase backdrop-blur-sm hover:border-rose-light hover:text-rose-light" data-overview-design>
               {s.overview.latestDesign} · v{latest.number} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
           ) : null}

@@ -28,6 +28,7 @@ export const de: AtelierWords = {
     byInvitation: "Der Zugang erfolgt über eine persönliche Einladung des Hauses.",
     legacyTitle: "Ein Zugangscode des Hauses?",
     legacyIntro: "Wenn Ihnen das Haus einen Zugangscode gegeben hat, können Sie ihn hier weiterhin verwenden.",
+    haveCode: "Ich habe einen Zugangscode",
   },
 
   code: {
@@ -297,6 +298,7 @@ export const de: AtelierWords = {
     nav: { salon: "Der Salon", settings: "Die Kunst des Fassens", atelier: "Aus dem Atelier", inspiration: "Inspirationsmappe", security: "Sicherheit", signout: "Abmelden", menu: "Ihr Private Atelier" },
     loading: "Wird geladen",
     demo: "DEMO",
+    breadcrumb: "Sie sind hier",
     demoNote: "Demonstration: fiktive Beträge, keine echte Zahlung und keine E-Mail.",
     bell: {
       title: "Benachrichtigungen",
@@ -420,6 +422,7 @@ export const de: AtelierWords = {
       setting: "Fassung",
       metal: "Metall",
       all: "Alle",
+      clear: "Filter zurücksetzen",
       types: { pendant: "Anhänger", chain: "Ketten", ring: "Ringe", bracelet: "Armbänder", watch: "Uhren" } as Record<string, string>,
       metals: { yellow: "Gelbgold", white: "Weißgold", rose: "Roségold" } as Record<string, string>,
       none: "Keine Kreation entspricht dieser Auswahl.",

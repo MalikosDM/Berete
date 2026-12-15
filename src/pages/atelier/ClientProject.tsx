@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams, useSearchParams } from "react-router";
-import { ArrowLeft, Box, FileText, Gem, Hammer, MessageCircle, Receipt } from "lucide-react";
+import { ArrowLeft, Box, ChevronRight, FileText, Gem, Hammer, MessageCircle, Receipt } from "lucide-react";
 import { SpaceGate, Skel, useSpace } from "@/components/atelier/space/Shell";
 import { Msg, WhatsAppLink } from "@/components/atelier/ui";
 import { DesignSection } from "@/components/atelier/project/Design";
@@ -23,6 +23,7 @@ import { QuoteSection } from "@/components/atelier/project/Quote";
 import { Link, useI18n } from "@/i18n";
 import { markRead, project as fetchProject, type Project } from "@/lib/atelier";
 import { notifications, noticesChanged, readNotices, tabOf, TABS, type Tab } from "@/lib/space";
+import { keepDot } from "@/lib/pieceName";
 
 type State = { s: "loading" } | { s: "ok"; p: Project } | { s: "out" } | { s: "missing" } | { s: "error" };
 
@@ -185,7 +186,7 @@ function ProjectRoom() {
 
   if (state.s === "loading") {
     return (
-      <div className="wrap pt-10" data-client-project-loading>
+      <div className="wrap pt-6" data-client-project-loading>
         <Skel className="h-10 w-2/3 max-w-lg" />
         <div className="mt-10 grid gap-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-14">
           <Skel className="hidden h-72 lg:block" />
@@ -210,7 +211,7 @@ function ProjectRoom() {
               {w.retry}
             </button>
           ) : null}
-          <Link to="/vip" className="btn-secondary">
+          <Link to="/vip" className="btn-quiet" data-back>
             <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" /> {w.space.nav.salon}
           </Link>
         </div>
@@ -223,27 +224,27 @@ function ProjectRoom() {
   const href = (to: Tab) => "/vip/project/" + p.id + (to === "overview" ? "" : "/" + to);
 
   return (
-    <div ref={top} className="wrap scroll-mt-28 pt-8 lg:pt-12" data-client-project={p.id} data-tab={tab} data-demo={p.demo ? "true" : undefined}>
-      <Link to="/vip" className="btn-secondary text-mist" data-back>
-        <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" /> {w.space.nav.salon}
-      </Link>
-      <header className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0">
-          <p className="eyebrow flex flex-wrap items-center gap-3">
-            {w.eyebrow}
-            {p.demo ? <span className="border border-rose-light/50 px-2 py-0.5 text-xs tracking-[0.2em] text-rose-light">{w.space.demo}</span> : null}
-          </p>
-          <h1 className="title-caps mt-4 t-hero tracking-[0.12em] break-words">{p.title}</h1>
-        </div>
-        <WhatsAppLink message={w.whatsappProject(p.title)} className="btn-secondary hidden shrink-0 lg:inline-flex" data-project-whatsapp>
+    <div ref={top} className="wrap scroll-mt-20 pt-3 lg:pt-6" data-client-project={p.id} data-tab={tab} data-demo={p.demo ? "true" : undefined}>
+      {/* Where he is (16/12/2026): a thin line « The Salon › the commission », in place of a large button back to the Salon. */}
+      <nav aria-label={w.space.breadcrumb} className="flex min-w-0 items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase sm:text-sm" data-breadcrumb>
+        <Link to="/vip" className="inline-flex min-h-11 shrink-0 items-center text-mist transition-colors hover:text-white" data-back>
+          {w.space.nav.salon}
+        </Link>
+        <ChevronRight className="size-3.5 shrink-0 text-mist rtl:-scale-x-100" aria-hidden="true" />
+        <span className="min-w-0 truncate text-white/80" aria-current="page">{p.title}</span>
+        {p.demo ? <span className="ms-1 shrink-0 border border-rose-light/50 px-2 py-0.5 text-[0.6875rem] tracking-[0.2em] text-rose-light sm:hidden" data-demo-badge>{w.space.demo}</span> : null}
+      </nav>
+      <header className="mt-3 flex flex-col gap-5 lg:mt-5 lg:flex-row lg:items-end lg:justify-between">
+        <h1 className="title-caps min-w-0 text-[1.375rem] leading-tight tracking-[0.1em] text-balance break-words sm:text-[1.75rem] lg:t-title" data-project-title>{keepDot(p.title)}</h1>
+        <WhatsAppLink message={w.whatsappProject(p.title)} className="btn-quiet hidden shrink-0 lg:inline-flex" data-project-whatsapp>
           {w.whatsappHouse}
         </WhatsAppLink>
       </header>
 
-      <div className="mt-10 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-14">
+      <div className="mt-5 lg:mt-8 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-14">
         {/* Computer: the tabs in a thin column, kept in view. */}
         <nav className="hidden lg:block" aria-label={w.space.tabs.label}>
-          <ul className="sticky top-28 grid border-s border-white/10" data-tabs="side">
+          <ul className="sticky top-20 grid border-s border-white/10" data-tabs="side">
             {TABS.map((to) => {
               const on = to === tab;
               return (

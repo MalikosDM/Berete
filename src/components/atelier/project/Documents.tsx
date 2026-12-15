@@ -49,7 +49,7 @@ export function DocumentsSection({ p }: { p: Project }) {
                   <p className="mt-1 text-sm text-mist">{[day(r.at, intl), r.size ? sizeOf(r.size, intl) : ""].filter(Boolean).join(" · ")}</p>
                 </div>
               </div>
-              <a href={r.url} target="_blank" rel="noreferrer" className="btn-secondary shrink-0" data-document-open>
+              <a href={r.url} target="_blank" rel="noreferrer" className="btn-quiet shrink-0" data-document-open>
                 {d.open}
               </a>
             </li>

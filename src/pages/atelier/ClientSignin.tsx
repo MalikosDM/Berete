@@ -9,6 +9,7 @@ import { CodeStep } from "@/components/atelier/SignIn";
 import { Msg, Waiting } from "@/components/atelier/ui";
 import { Link, useI18n } from "@/i18n";
 import { magicUse, type CodeAsked } from "@/lib/atelier";
+import { PRIVATE_ONLY } from "@/lib/private";
 
 export default function ClientSignin() {
   const { token = "" } = useParams();
@@ -35,7 +36,7 @@ export default function ClientSignin() {
   if (stage.s === "checking") return <Waiting>{w.checking}</Waiting>;
 
   return (
-    <section className="mx-auto max-w-xl px-5 pt-36 pb-24 sm:px-8 lg:pt-44" data-atelier-magic-page data-state={stage.s}>
+    <section className={"mx-auto max-w-xl px-5 pb-24 sm:px-8 " + (PRIVATE_ONLY ? "pt-10" : "pt-24 lg:pt-32")} data-atelier-magic-page data-state={stage.s}>
       <p className="eyebrow">{t.privateAtelier.nav}</p>
       <h1 className="title-caps mt-4 t-hero tracking-[0.12em]">{t.privateAtelier.signin.title}</h1>
       {stage.s === "code" ? (

@@ -156,7 +156,7 @@ export function SecurityPanel({ onOut }: { onOut: () => void }) {
                   {s.ip ? " · " + s.ip : ""}
                 </p>
               </div>
-              <button type="button" onClick={() => void revoke(s.id, s.current)} disabled={busy !== ""} data-session-revoke className="btn-secondary shrink-0 disabled:opacity-60">
+              <button type="button" onClick={() => void revoke(s.id, s.current)} disabled={busy !== ""} data-session-revoke className="btn-line shrink-0 disabled:opacity-60">
                 {busy === "session-" + s.id ? <Spinner /> : <LogOut className="size-4" aria-hidden="true" />} {w.revoke}
               </button>
             </li>

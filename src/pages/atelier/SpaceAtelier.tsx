@@ -20,6 +20,7 @@ import { Link, Navigate, useI18n } from "@/i18n";
 import { KeepCase, keepDot, TitleLines } from "@/lib/pieceName";
 import { PRIVATE_ONLY } from "@/lib/private";
 import { frameSizes } from "@/lib/responsive";
+import { useScrollRow } from "@/lib/scrollRow";
 import { goldsOf, useSpaceCatalogue, type GoldTone } from "@/lib/space";
 import { BoardProvider, SaveButton, useBoard } from "@/components/atelier/space/Board";
 import { SpaceGate, SpaceSkeleton } from "@/components/atelier/space/Shell";
@@ -36,14 +37,19 @@ export default function SpaceAtelierPage() {
 
 const GOLDS: GoldTone[] = ["yellow", "white", "rose"];
 
+/**
+ * A row of filters (16/12/2026): on a computer its chips pass to the line; on a phone the row scrolls sideways with a fade on the side
+ * where there is more, the chip chosen kept in view.
+ */
 function Chips<T extends string>({ label, value, options, onChange, name }: { label: string; value: T | ""; options: { id: T; label: string }[]; onChange: (v: T | "") => void; name: string }) {
   const { t } = useI18n();
   const all = t.privateAtelier.space.gallery.all;
+  const row = useScrollRow<HTMLDivElement>('[aria-checked="true"]', value);
   const chip = (on: boolean) => "min-h-11 shrink-0 rounded-full border px-4 text-sm whitespace-nowrap transition-colors " + (on ? "border-rose-light bg-rose-light/10 text-white" : "border-white/15 text-bone hover:border-rose-light/60");
   return (
-    <div role="radiogroup" aria-label={label} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4" data-filter={name}>
-      <span className="w-20 shrink-0 text-xs font-medium tracking-[0.22em] text-mist uppercase">{label}</span>
-      <div className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+    <div role="radiogroup" aria-label={label} className="flex min-w-0 flex-col gap-2 lg:flex-row lg:items-start lg:gap-4" data-filter={name}>
+      <span className="w-20 shrink-0 text-xs font-medium tracking-[0.22em] text-mist uppercase lg:pt-4">{label}</span>
+      <div ref={row} className="-mx-1 flex min-w-0 gap-2 px-1 py-0.5 lg:flex-wrap" data-filter-row>
         <button type="button" role="radio" aria-checked={value === ""} onClick={() => onChange("")} className={chip(value === "")} data-filter-option="">
           {all}
         </button>
@@ -87,20 +93,27 @@ function Gallery() {
   const shown = facts.filter((f) => (!type || f.p.type === type) && (!setting || f.settings.includes(setting)) && (!metal || f.golds.includes(metal)));
 
   return (
-    <section className="wrap pt-10 lg:pt-14" data-space-gallery aria-labelledby="space-gallery-title">
-      <h1 id="space-gallery-title" className="title-caps t-hero tracking-[0.1em] text-white">
+    <section className="wrap pt-6 lg:pt-12" data-space-gallery aria-labelledby="space-gallery-title">
+      <h1 id="space-gallery-title" className="title-caps t-title tracking-[0.1em] text-white lg:t-hero">
         {t.privateAtelier.space.nav.atelier}
       </h1>
-      <p className="piece-text mt-5 max-w-2xl">{w.intro}</p>
+      <p className="piece-text mt-3 max-w-2xl lg:mt-5">{w.intro}</p>
 
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 border-y border-white/10 py-6">
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 border-y border-white/10 py-5 lg:mt-10 lg:py-6">
         <Chips label={w.type} name="type" value={type} options={types.map((ty) => ({ id: ty, label: w.types[ty] ?? ty }))} onChange={(v) => set("type", v)} />
         <Chips label={w.setting} name="setting" value={setting} options={settings.map((s) => ({ id: s.slug, label: s.name }))} onChange={(v) => set("setting", v)} />
         {golds.length > 0 ? <Chips label={w.metal} name="metal" value={metal} options={golds.map((g) => ({ id: g, label: w.metals[g] ?? g }))} onChange={(v) => set("metal", v)} /> : null}
       </div>
-      <p className="mt-6 text-sm text-mist" aria-live="polite" data-gallery-count={shown.length}>
-        {w.count(shown.length)}
-      </p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6">
+        <p className="text-sm text-mist" aria-live="polite" data-gallery-count={shown.length}>
+          {w.count(shown.length)}
+        </p>
+        {type || setting || metal ? (
+          <button type="button" onClick={() => setQuery(new URLSearchParams(), { replace: true })} className="btn-quiet text-mist hover:text-white" data-filter-clear>
+            {w.clear}
+          </button>
+        ) : null}
+      </div>
 
       {shown.length === 0 ? (
         <p className="piece-text mt-10" data-gallery-none>
@@ -147,7 +160,7 @@ function PieceRoom({ slug }: { slug: string }) {
   return (
     <article data-space-piece={piece.slug}>
       <div className="wrap pt-8">
-        <Link to="/vip/from-the-atelier" className="btn-secondary inline-flex min-h-11 text-mist hover:text-white" data-gallery-back>
+        <Link to="/vip/from-the-atelier" className="btn-quiet text-mist hover:text-white" data-gallery-back>
           <ArrowLeft className="size-3.5 rtl:-scale-x-100" aria-hidden="true" /> {w.back}
         </Link>
       </div>
@@ -173,7 +186,7 @@ function PieceRoom({ slug }: { slug: string }) {
           <div className="mt-8 flex flex-col items-start gap-3">
             <SaveButton kind="piece" refId={piece.slug} />
             {PRIVATE_ONLY ? null : (
-              <Link to={"/pieces/" + piece.slug} className="btn-secondary" data-piece-page>
+              <Link to={"/pieces/" + piece.slug} className="btn-quiet" data-piece-page>
                 {w.page} <ExternalLink className="size-4" aria-hidden="true" />
               </Link>
             )}

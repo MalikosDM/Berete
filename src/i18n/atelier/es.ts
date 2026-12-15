@@ -28,6 +28,7 @@ export const es: AtelierWords = {
     byInvitation: "El acceso se concede por invitación personal de la casa.",
     legacyTitle: "¿Un código de acceso de la casa?",
     legacyIntro: "Si la casa le dio un código de acceso, todavía puede usarlo aquí.",
+    haveCode: "Tengo un código de acceso",
   },
 
   code: {
@@ -297,6 +298,7 @@ export const es: AtelierWords = {
     nav: { salon: "El Salón", settings: "El arte del engaste", atelier: "Desde el taller", inspiration: "Cuaderno de inspiración", security: "Seguridad", signout: "Cerrar sesión", menu: "Su Private Atelier" },
     loading: "Cargando",
     demo: "DEMO",
+    breadcrumb: "Usted está aquí",
     demoNote: "Demostración: importes ficticios, sin pago real y sin correo electrónico.",
     bell: {
       title: "Notificaciones",
@@ -420,6 +422,7 @@ export const es: AtelierWords = {
       setting: "Engaste",
       metal: "Metal",
       all: "Todo",
+      clear: "Borrar los filtros",
       types: { pendant: "Colgantes", chain: "Cadenas", ring: "Anillos", bracelet: "Pulseras", watch: "Relojes" } as Record<string, string>,
       metals: { yellow: "Oro amarillo", white: "Oro blanco", rose: "Oro rosa" } as Record<string, string>,
       none: "Ninguna creación corresponde a esta selección.",

@@ -5,7 +5,8 @@
  * the house turned it on), the bell, the security of his access and signing out; WhatsApp of the house always at hand. The
  * look of the site: black, white, a restrained rose gold, fine lines, a lot of air.
  */
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 import { Bell, LogOut, ShieldCheck, X } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
@@ -19,6 +20,8 @@ import { waLink } from "@/lib/site";
 import { claimLegacy, notifications, NOTICES_CHANGED, noticesChanged, readNotices, type Notice } from "@/lib/space";
 import { vipLeave, vipMe } from "@/lib/models";
 import "@/styles/space-1512.css";
+import "@/styles/space-1612.css";
+import { useScrollRow } from "@/lib/scrollRow";
 
 export type Area = "salon" | "project" | "settings" | "atelier" | "inspiration" | "security";
 
@@ -76,6 +79,11 @@ export function SpaceGate({ area, children, whatsapp }: { area: Area; children: 
 
 /* ---------- The frame ---------- */
 
+/**
+ * The frame of a page of the space (16/12/2026): the bell, the security of his access and signing out stand in the thin line of the
+ * site at the top (data-space-actions, src/components/Navbar.tsx; alone on the page of a client without the site: src/App.tsx), then
+ * the four rooms on one line (on a phone a line that scrolls sideways, a soft fade where there is more), then the page.
+ */
 function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Area; me: Me; onOut: () => void; footBar: boolean; whatsapp?: string; children: ReactNode }) {
   const { t } = useI18n();
   const w = t.privateAtelier;
@@ -85,62 +93,55 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
     { area: "atelier", to: "/vip/from-the-atelier", label: w.space.nav.atelier },
     ...(me.features?.inspiration ? [{ area: "inspiration" as Area, to: "/vip/inspiration", label: w.space.nav.inspiration }] : []),
   ];
+  const row = useScrollRow<HTMLDivElement>('[aria-current="page"]', area);
+  // The place of the icons in the thin line at the top of the page (found once it is drawn).
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffectSafe(() => {
+    setSlot(document.querySelector<HTMLElement>("[data-space-actions]"));
+  }, []);
   const leave = async () => {
     await Promise.all([signout(), vipLeave()]);
     onOut();
   };
-  const link = (l: (typeof links)[number], extra = "") => {
-    const on = l.area === area || (area === "project" && l.area === "salon");
-    return (
-      <Link
-        key={l.area}
-        to={l.to}
-        aria-current={on ? "page" : undefined}
-        data-space-link={l.area}
-        className={"space-link inline-flex min-h-11 shrink-0 items-center text-sm font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors " + (on ? "text-white" : "text-mist hover:text-white") + " " + extra}
-      >
-        {l.label}
+
+  const actions = (
+    <>
+      {me.demo ? (
+        <span className="me-2 hidden border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light sm:inline-block" data-demo-badge>
+          {w.space.demo}
+        </span>
+      ) : null}
+      <BellButton />
+      <Link to="/vip/security" aria-current={area === "security" ? "page" : undefined} aria-label={w.space.nav.security} title={w.space.nav.security} className={"inline-flex size-11 items-center justify-center rounded-full transition-colors " + (area === "security" ? "text-rose-light" : "text-mist hover:text-white")} data-space-link="security">
+        <ShieldCheck className="size-5" aria-hidden="true" />
       </Link>
-    );
-  };
+      <button type="button" onClick={() => void leave()} aria-label={w.space.nav.signout} title={w.space.nav.signout} className="inline-flex size-11 items-center justify-center rounded-full text-mist transition-colors hover:text-white" data-signout>
+        <LogOut className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+      </button>
+    </>
+  );
 
   return (
-    <div data-space-shell data-space-area={area} className={(PRIVATE_ONLY ? "pt-6" : "pt-24 lg:pt-28") + " " + (footBar ? "pb-36 lg:pb-24" : "pb-24")}>
-      <header className="wrap">
-        <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-          <Link to="/vip" className="flex min-h-11 min-w-0 items-center gap-3" data-space-home aria-label={w.space.nav.salon}>
-            {PRIVATE_ONLY ? null : <Logo variant="mark" className="h-7 w-9 shrink-0" />}
-            {/* On a narrow phone the name of the space goes on two lines rather than pushing the icons out of the screen. */}
-            <span className="eyebrow min-w-0 leading-snug sm:whitespace-nowrap">{w.eyebrow}</span>
-          </Link>
-          <nav className="hidden items-center gap-8 lg:flex" aria-label={w.space.nav.menu}>
-            {links.map((l) => link(l))}
-          </nav>
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            {me.demo ? (
-              <span className="me-1 hidden border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light sm:inline-block" data-demo-badge>
-                {w.space.demo}
-              </span>
-            ) : null}
-            <BellButton />
-            <Link to="/vip/security" aria-current={area === "security" ? "page" : undefined} aria-label={w.space.nav.security} title={w.space.nav.security} className={"inline-flex size-11 items-center justify-center rounded-full transition-colors " + (area === "security" ? "text-rose-light" : "text-mist hover:text-white")} data-space-link="security">
-              <ShieldCheck className="size-5" aria-hidden="true" />
-            </Link>
-            <button type="button" onClick={() => void leave()} aria-label={w.space.nav.signout} title={w.space.nav.signout} className="inline-flex size-11 items-center justify-center rounded-full text-mist transition-colors hover:text-white" data-signout>
-              <LogOut className="size-5 rtl:-scale-x-100" aria-hidden="true" />
-            </button>
-          </div>
+    <div data-space-shell data-space-area={area} className={(PRIVATE_ONLY ? "" : "pt-14") + " " + (footBar ? "pb-36 lg:pb-24" : "pb-24")}>
+      {slot ? createPortal(actions, slot) : <div className="wrap flex justify-end pt-2">{actions}</div>}
+      <nav className="wrap" aria-label={w.space.nav.menu}>
+        <div ref={row} className="flex items-center gap-x-7 border-b border-white/10 sm:gap-x-9 lg:justify-center lg:gap-x-12" data-space-nav>
+          {links.map((l) => {
+            const on = l.area === area || (area === "project" && l.area === "salon");
+            return (
+              <Link
+                key={l.area}
+                to={l.to}
+                aria-current={on ? "page" : undefined}
+                data-space-link={l.area}
+                className={"relative inline-flex min-h-12 shrink-0 items-center text-sm font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors " + (on ? "text-white" : "text-mist hover:text-white")}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </div>
-        <nav className="flex flex-wrap items-center gap-x-6 pt-1 lg:hidden" aria-label={w.space.nav.menu}>
-          {links.map((l) => link(l))}
-          {/* On a narrow phone the DEMO mark leaves the top line (it ran into the name of the space) and closes the menu. */}
-          {me.demo ? (
-            <span className="border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light sm:hidden" data-demo-badge>
-              {w.space.demo}
-            </span>
-          ) : null}
-        </nav>
-      </header>
+      </nav>
 
       <div className="space-in">{children}</div>
 
@@ -159,6 +160,9 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
     </div>
   );
 }
+
+/** useLayoutEffect in the browser, useEffect while the page is made on the server (no warning there). */
+const useLayoutEffectSafe = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* ---------- The bell ---------- */
 
@@ -258,7 +262,7 @@ function BellButton() {
           role="dialog"
           aria-label={w.title}
           data-bell-panel
-          className="fixed inset-x-3 top-20 z-[80] max-h-[70svh] overflow-y-auto border border-white/12 bg-ink-soft shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[24rem]"
+          className="fixed inset-x-3 top-16 z-[80] max-h-[70svh] overflow-y-auto border border-white/12 bg-ink-soft shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[24rem]"
         >
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
             <p className="text-xs font-medium tracking-[0.22em] text-rose-light uppercase">{w.title}</p>
@@ -309,7 +313,7 @@ function BellButton() {
 export function SpaceSkeleton({ rows = 3 }: { rows?: number }) {
   const { t } = useI18n();
   return (
-    <div className={(PRIVATE_ONLY ? "pt-6" : "pt-24 lg:pt-28") + " wrap pb-24"} role="status" aria-label={t.privateAtelier.space.loading} data-space-skeleton>
+    <div className={(PRIVATE_ONLY ? "pt-6" : "pt-20 lg:pt-24") + " wrap pb-24"} role="status" aria-label={t.privateAtelier.space.loading} data-space-skeleton>
       <div className="space-skel h-11 w-full max-w-sm" />
       <div className="space-skel mt-14 h-10 w-3/4 max-w-xl" />
       <div className="space-skel mt-4 h-5 w-1/2 max-w-md" />
@@ -329,20 +333,31 @@ export function Skel({ className = "" }: { className?: string }) {
 
 /* ---------- The door: CLIENT ACCESS ---------- */
 
+/**
+ * The door of the clients (16/12/2026): the small monogram of the house centred above the title (never drawn behind a field), his
+ * e-mail and his password, SIGN IN filled in rose gold once both are written (grey until then), a sign-in link by e-mail in
+ * discreet words; the access code of the older space behind a small link « I have an access code ».
+ */
 export function SpaceDoor({ onSignedIn, lost = false }: { onSignedIn: () => void; lost?: boolean }) {
   const { t } = useI18n();
   const w = t.privateAtelier.signin;
   return (
-    <section className={"mx-auto max-w-xl px-5 pb-24 sm:px-8 " + (PRIVATE_ONLY ? "pt-12" : "pt-36 lg:pt-44")} data-atelier-login>
-      <p className="eyebrow">{t.privateAtelier.nav}</p>
-      <h1 className="title-caps mt-4 t-hero tracking-[0.12em]">{w.title}</h1>
-      <p className="mt-5 text-base text-bone">{lost ? t.vip.linkMissing : w.intro}</p>
-      <div className="mt-10">
+    // On a phone the fields start in the first third of the screen (16/12/2026): a tighter top, a smaller monogram.
+    <section className={"mx-auto max-w-md px-5 pb-24 sm:px-8 " + (PRIVATE_ONLY ? "pt-6 sm:pt-10" : "pt-[4.25rem] sm:pt-24 lg:pt-32")} data-atelier-login>
+      <header className="flex flex-col items-center text-center">
+        <span data-door-mark>
+          <Logo variant="mark" position="center" className="h-8 w-11 sm:h-10 sm:w-14" />
+        </span>
+        <p className="eyebrow mt-3 sm:mt-6">{t.privateAtelier.nav}</p>
+        <h1 className="title-caps mt-1.5 t-title tracking-[0.12em] text-white sm:mt-3">{w.title}</h1>
+        <p className="mt-3 text-base leading-normal text-bone sm:mt-4">{lost ? t.vip.linkMissing : w.intro}</p>
+      </header>
+      <div className="mt-6 sm:mt-10">
         <SignInPanel onSignedIn={onSignedIn} />
       </div>
-      <p className="mt-6 text-sm text-mist">{w.byInvitation}</p>
+      <p className="mt-4 text-center text-sm text-mist">{w.byInvitation}</p>
       <LegacyCode />
-      <div className="mt-10 border-t border-white/10 pt-6">
+      <div className="mt-10 flex justify-center border-t border-white/10 pt-6">
         <WhatsAppLink message={t.privateAtelier.whatsappMessage}>{t.privateAtelier.whatsappHouse}</WhatsAppLink>
       </div>
     </section>
@@ -354,6 +369,7 @@ function LegacyCode() {
   const { t, path } = useI18n();
   const w = t.vip;
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
   const [code, setCode] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -371,11 +387,20 @@ function LegacyCode() {
     setNote(w.wrong);
   };
 
+  if (!open) {
+    return (
+      <p className="mt-2 text-center" data-vip-login>
+        <button type="button" onClick={() => setOpen(true)} aria-expanded={false} className="inline-flex min-h-11 items-center text-sm text-mist underline decoration-white/25 underline-offset-4 transition-colors hover:text-white" data-legacy-open>
+          {t.privateAtelier.signin.haveCode}
+        </button>
+      </p>
+    );
+  }
+
   return (
-    <div className="mt-14 border-t border-white/10 pt-8" data-vip-login>
-      <h2 className="text-xs font-medium tracking-[0.22em] text-mist uppercase">{t.privateAtelier.signin.legacyTitle}</h2>
-      <p className="mt-3 text-sm text-mist">{t.privateAtelier.signin.legacyIntro}</p>
-      <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+    <div className="mt-6 border-t border-white/10 pt-6" data-vip-login data-legacy-form>
+      <p className="text-sm text-mist">{t.privateAtelier.signin.legacyIntro}</p>
+      <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <label className="block text-base text-bone">
           {w.code}
           <input
@@ -385,10 +410,11 @@ function LegacyCode() {
             autoCapitalize="characters"
             spellCheck={false}
             placeholder="XXXX-XXXX"
+            autoFocus
             className="mt-2 block min-h-12 w-full border border-white/20 bg-ink px-4 text-base tracking-[0.2em] text-white placeholder:text-mist/50 focus:border-rose-light focus:outline-none"
           />
         </label>
-        <button type="submit" disabled={busy || code.replace(/[^0-9A-Z]/g, "").length < 8} className="btn-secondary min-h-12 justify-center border border-white/20 px-6 disabled:opacity-50">
+        <button type="submit" disabled={busy || code.replace(/[^0-9A-Z]/g, "").length < 8} className="btn-line min-h-12 disabled:opacity-50">
           {busy ? <Spinner /> : null} {w.enter}
         </button>
         <span className="text-sm text-mist sm:col-span-2">{w.codeHint}</span>

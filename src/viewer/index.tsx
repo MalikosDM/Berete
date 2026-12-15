@@ -39,6 +39,8 @@ type Props = {
   crossfade?: boolean;
   /** false: no free colour for the coloured stones (only the configurator's). */
   freeStones?: boolean;
+  /** With bare, the 3D of a commission for its client: the metals and stones allowed, Front / Side / Top, View in your space. */
+  client?: boolean;
   ref?: Ref<ViewerHandle>;
 };
 

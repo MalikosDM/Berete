@@ -40,7 +40,7 @@ export function MessagesSection({ p, onChanged, onOut }: { p: Project; onChanged
       <div className="mt-10 grid gap-10 lg:mx-auto lg:max-w-3xl">
         {p.thread.length === 0 ? <p className="piece-text">{w.empty}</p> : null}
         {hidden ? (
-          <button type="button" onClick={() => setAll(true)} className="btn-secondary justify-self-center" data-thread-earlier={hidden}>
+          <button type="button" onClick={() => setAll(true)} className="btn-quiet justify-self-center" data-thread-earlier={hidden}>
             {w.earlier}
           </button>
         ) : null}
@@ -289,7 +289,7 @@ function Composer({ p, onChanged, onOut }: { p: Project; onChanged: () => Promis
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <label className={"btn-secondary cursor-pointer " + (files.length >= MAX_FILES || preparing ? "pointer-events-none opacity-50" : "")}>
+          <label className={"btn-line cursor-pointer " + (files.length >= MAX_FILES || preparing ? "pointer-events-none opacity-50" : "")}>
             {preparing ? <Spinner /> : <Paperclip className="size-4" aria-hidden="true" />} {preparing ? w.preparing : w.attach}
             <input type="file" accept={ACCEPT} multiple onChange={(e) => void pick(e)} disabled={files.length >= MAX_FILES || preparing} className="sr-only" data-attach />
           </label>

@@ -37,6 +37,7 @@ import StudioRequests from "./admin/StudioRequests";
 import Models3D from "@/pages/admin/Models3D";
 import { adminCall, btn, btnMain, iconBtn, inputCls, readyModels, type ModelSummary } from "@/pages/admin/ui";
 import { HAS_SERVER } from "@/lib/site";
+import ScrollRow from "@/components/ScrollRow";
 
 /*
  * Back-office of the site (/admin), in French for the owner. It edits the same
@@ -1569,7 +1570,8 @@ export default function Admin() {
         </div>
         {token ? (
           <nav aria-label="Rubriques" className="mx-auto max-w-6xl">
-            <div role="tablist" className="no-scrollbar flex gap-1 overflow-x-auto px-3 sm:px-6">
+            {/* On a phone the row scrolls with a fade on the side where there is more; wider, the tabs pass to the line (16/12/2026). */}
+            <ScrollRow role="tablist" active='[aria-selected="true"]' activeKey={tab} className="flex gap-1 px-3 sm:flex-wrap sm:px-6" data-admin-tabs>
               {TABS.map((t) => (
                 <button
                   key={t.key}
@@ -1582,7 +1584,7 @@ export default function Admin() {
                   {t.label}
                 </button>
               ))}
-            </div>
+            </ScrollRow>
           </nav>
         ) : null}
       </header>

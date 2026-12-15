@@ -12,6 +12,7 @@ import { TotpSetup } from "@/components/atelier/TotpSetup";
 import { Field, Msg, Spinner, Waiting, WhatsAppLink } from "@/components/atelier/ui";
 import { Link, useI18n } from "@/i18n";
 import { inviteAccept, inviteCheck, setTwoFactor } from "@/lib/atelier";
+import { PRIVATE_ONLY } from "@/lib/private";
 
 type Stage = { s: "checking" } | { s: "form"; name: string; email: string; needsEmail: boolean } | { s: "offer" } | { s: "app" } | { s: "closed"; why: "expired" | "used" | "missing" | "wait" } | { s: "error" };
 
@@ -93,7 +94,7 @@ export default function ClientInvite() {
   if (stage.s === "checking") return <Waiting>{w.checking}</Waiting>;
 
   return (
-    <section className="mx-auto max-w-xl px-5 pt-36 pb-24 sm:px-8 lg:pt-44" data-atelier-invite-page>
+    <section className={"mx-auto max-w-xl px-5 pb-24 sm:px-8 " + (PRIVATE_ONLY ? "pt-10" : "pt-24 lg:pt-32")} data-atelier-invite-page>
       <p className="eyebrow">{t.privateAtelier.eyebrow}</p>
 
       {stage.s === "closed" || stage.s === "error" ? (
@@ -179,7 +180,7 @@ export default function ClientInvite() {
                 <Smartphone className="size-5 text-rose-light" aria-hidden="true" />
                 {w.chooseApp}
               </button>
-              <button type="button" onClick={() => toSpace()} disabled={busy !== ""} data-2fa-choice="skip" className="btn-secondary mt-2 justify-center">
+              <button type="button" onClick={() => toSpace()} disabled={busy !== ""} data-2fa-choice="skip" className="btn-quiet mt-2 justify-center">
                 {w.skip}
               </button>
             </div>

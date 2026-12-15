@@ -76,7 +76,7 @@ export function TotpSetup({ onDone, onCancel }: { onDone: () => void; onCancel: 
           <button type="submit" disabled={busy || code.length !== 6} className="btn-primary disabled:opacity-60" data-totp-confirm>
             {busy ? <Spinner /> : null} {w.appConfirm}
           </button>
-          <button type="button" onClick={onCancel} className="btn-secondary justify-center">
+          <button type="button" onClick={onCancel} className="btn-quiet justify-center">
             {w.appCancel}
           </button>
         </div>

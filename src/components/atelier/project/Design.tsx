@@ -2,7 +2,8 @@
  * The design of a commission (data-project-section="design", tab /vip/project/<id>/design, 15/12/2026). The versions Berete
  * published in a timeline (« Design v3 · 12 Dec 2026 », what changed); the 3D of the version chosen, full frame: turn, zoom,
  * a double tap frames it again, « View in your space » only when the device can; the metals and the stones limited to those
- * Berete allows for this project, a soft fade from one choice to the next; « Save this view » (the image of the jewel as the
+ * Berete allows for this project (at the foot of the jewel; since 16/12/2026 no background nor lighting to choose: those Berete
+ * set), a soft fade from one choice to the next; « Save this view » (the image of the jewel as the
  * client sees it, the BRT monogram in a corner). Two versions compared: side by side or one over the other with a slider,
  * turning together (the last one touched leads). A change asked on a version: a comment, a rose-gold marker placed on the 3D;
  * the markers stay on the jewel with the answer of the house. « APPROVE FINAL DESIGN » on the latest version only, after a
@@ -92,7 +93,7 @@ export function DesignSection({ p, onChanged, onOut }: { p: Project; onChanged: 
           <div className="mt-8">
             {versions.length > 1 ? (
               <div className="mb-5 flex justify-end">
-                <button type="button" onClick={() => setComparing((c) => !c)} aria-pressed={comparing} data-compare className="btn-secondary">
+                <button type="button" onClick={() => setComparing((c) => !c)} aria-pressed={comparing} data-compare className="btn-quiet">
                   {comparing ? <X className="size-4" aria-hidden="true" /> : <GitCompareArrows className="size-4" aria-hidden="true" />} {comparing ? w.closeCompare : w.compare}
                 </button>
               </div>
@@ -101,7 +102,11 @@ export function DesignSection({ p, onChanged, onOut }: { p: Project; onChanged: 
               <Compare p={p} first={selected} label={label} />
             ) : shown ? (
               <div data-version-viewer={selected.number}>
-                <Jewel3D key={selected.id} ref={main} model={shown} words={t.viewer} recenter crossfade freeStones={false} eager />
+                {/* The jewel full frame, only its choices over it: the metals and stones allowed, Front / Side / Top, View in your
+                    space (16/12/2026). The background and the lighting are those Berete set. */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/10 sm:aspect-[16/10] lg:aspect-auto lg:h-[min(40rem,72svh)]" data-client-3d>
+                  <Jewel3D key={selected.id} ref={main} model={shown} words={t.viewer} bare client recenter crossfade freeStones={false} eager className="h-full" />
+                </div>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm text-mist">{s.hint}</p>
                   <SaveView viewer={main} name={p.title} version={selected.number} />
@@ -136,7 +141,7 @@ export function DesignSection({ p, onChanged, onOut }: { p: Project; onChanged: 
               {error ? <Msg tone="error" className="mt-4">{error}</Msg> : null}
             </div>
 
-            <ChangeRequest p={p} version={selected} versionLabel={label(selected)} onChanged={onChanged} onOut={onOut} />
+            <ChangeRequest p={p} version={selected} versionLabel={label(selected)} onChanged={onChanged} onOut={onOut} quiet={canApprove} />
           </div>
 
           <Requests p={p} selected={selected} />
@@ -273,7 +278,7 @@ function SaveView({ viewer, name, version }: { viewer: RefObject<ViewerHandle | 
     }
   };
   return (
-    <button type="button" onClick={() => void save()} disabled={busy} className="btn-secondary self-start disabled:opacity-60" data-save-view>
+    <button type="button" onClick={() => void save()} disabled={busy} className="btn-quiet self-start disabled:opacity-60" data-save-view>
       {busy ? <Spinner /> : <Download className="size-4" aria-hidden="true" />} {busy ? s.saving : s.saveView}
     </button>
   );
@@ -574,7 +579,7 @@ function Requests({ p, selected }: { p: Project; selected: Version }) {
 }
 
 /** A change asked on the version shown: a comment, and a spot of the jewel when he wants (a tap on the 3D). */
-function ChangeRequest({ p, version, versionLabel, onChanged, onOut }: { p: Project; version: Version; versionLabel: string; onChanged: () => Promise<void>; onOut: () => void }) {
+function ChangeRequest({ p, version, versionLabel, onChanged, onOut, quiet = false }: { p: Project; version: Version; versionLabel: string; onChanged: () => Promise<void>; onOut: () => void; quiet?: boolean }) {
   const { t } = useI18n();
   const w = t.privateAtelier.design;
   const [comment, setComment] = useState("");
@@ -626,20 +631,21 @@ function ChangeRequest({ p, version, versionLabel, onChanged, onOut }: { p: Proj
               <Detail3D model={version.model} marks={marks} words={t.viewer} mode="admin" onPick={(at) => setPoint({ x: at[0], y: at[1], z: at[2] })} active={point ? 1 : null} className="aspect-square w-full border border-white/10 sm:aspect-[4/3]" />
               <div className="flex flex-wrap gap-x-6">
                 {point ? (
-                  <button type="button" onClick={() => setPoint(null)} className="btn-secondary" data-remove-point>
+                  <button type="button" onClick={() => setPoint(null)} className="btn-quiet" data-remove-point>
                     <X className="size-4" aria-hidden="true" /> {w.removePoint}
                   </button>
                 ) : null}
               </div>
             </div>
           ) : (
-            <button type="button" onClick={() => setPicking(true)} className="btn-secondary" data-place-point>
+            <button type="button" onClick={() => setPicking(true)} className="btn-line" data-place-point>
               <Crosshair className="size-4" aria-hidden="true" /> {w.placePoint}
             </button>
           )}
         </div>
       ) : null}
-      <button type="submit" disabled={busy} className="btn-primary w-full sm:w-auto sm:justify-self-start disabled:opacity-60" data-change-send>
+      {/* One full button on the screen: APPROVE when it stands beside, else sending the change. */}
+      <button type="submit" disabled={busy} className={(quiet ? "btn-line" : "btn-primary") + " w-full sm:w-auto sm:justify-self-start disabled:opacity-60"} data-change-send>
         {busy ? <Spinner /> : null} {w.send}
       </button>
       {note ? <Msg tone={note.tone}>{note.text}</Msg> : null}

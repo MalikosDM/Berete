@@ -48,8 +48,8 @@ function SettingsGrid() {
   const b = useBoard();
   if (!macro) return <SpaceSkeleton />;
   return (
-    <section className="wrap pt-10 lg:pt-14" data-space-settings aria-labelledby="space-settings-title">
-      <h1 id="space-settings-title" className="title-caps t-hero tracking-[0.1em] text-white">
+    <section className="wrap pt-6 lg:pt-12" data-space-settings aria-labelledby="space-settings-title">
+      <h1 id="space-settings-title" className="title-caps t-title tracking-[0.1em] text-white lg:t-hero">
         {tc(ART_OF_SETTING_TITLE)}
       </h1>
       <p className="piece-text mt-5 max-w-2xl">{w.settings.intro}</p>
@@ -93,6 +93,7 @@ function SettingRoom({ slug }: { slug: string }) {
   if (!setting) return <Navigate to="/vip/art-of-setting" replace />;
   if (!cat || !macro) return <SpaceSkeleton />;
   const m = macro(setting);
+  const ratio = m?.width && m.height ? m.width / m.height : 4 / 5;
   const index = SETTINGS.indexOf(setting);
   const prev = SETTINGS[(index - 1 + SETTINGS.length) % SETTINGS.length]!;
   const next = SETTINGS[(index + 1) % SETTINGS.length]!;
@@ -103,19 +104,28 @@ function SettingRoom({ slug }: { slug: string }) {
 
   return (
     <article data-space-setting={setting.slug}>
-      <div className="wrap pt-8">
-        <Link to="/vip/art-of-setting" className="btn-secondary inline-flex min-h-11 text-mist hover:text-white" data-all-settings>
+      <div className="wrap pt-4 lg:pt-8">
+        <Link to="/vip/art-of-setting" className="btn-quiet text-mist hover:text-white" data-all-settings>
           <ArrowLeft className="size-3.5 rtl:-scale-x-100" aria-hidden="true" /> {tc(ART_OF_SETTING_TITLE)}
         </Link>
       </div>
-      <header className="wrap grid gap-10 pt-8 pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pb-20">
+      <header className="wrap grid gap-8 pt-4 pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-8 lg:pb-20">
         <div className="lg:col-span-6">
           {m ? (
-            <button type="button" onClick={() => setZoom(true)} className="group relative block w-full cursor-zoom-in overflow-hidden bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-light" aria-label={w.settings.zoom} data-setting-macro>
-              <span className="block aspect-[4/5] lg:max-h-[78svh]">
-                <MediaView item={m} alt={setting.name} fit="cover" sizes="(max-width: 1023px) 92vw, 42rem" frame={4 / 5} priority />
+            // The macro whole in its frame, at its own proportions, never taller than the screen (16/12/2026: it was cut at the side);
+            // the magnifier inside the frame.
+            <button
+              type="button"
+              onClick={() => setZoom(true)}
+              className="group relative mx-auto block w-full cursor-zoom-in overflow-hidden border border-white/10 bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-light"
+              style={{ aspectRatio: String(ratio), maxWidth: "min(100%, calc((100svh - 15rem) * " + ratio.toFixed(4) + "))" }}
+              aria-label={w.settings.zoom}
+              data-setting-macro
+            >
+              <span className="absolute inset-0 block">
+                <MediaView item={m} alt={setting.name} fit="contain" sizes="(max-width: 1023px) 92vw, 42rem" frame={ratio} priority />
               </span>
-              <span className="absolute end-4 bottom-4 flex size-11 items-center justify-center rounded-full border border-white/25 bg-ink/70 text-white transition-colors group-hover:border-rose-light group-hover:text-rose-light">
+              <span className="absolute end-3 bottom-3 flex size-11 items-center justify-center rounded-full border border-white/25 bg-ink/70 text-white transition-colors group-hover:border-rose-light group-hover:text-rose-light" data-setting-zoom>
                 <ZoomIn className="size-5" aria-hidden="true" />
               </span>
             </button>
@@ -151,7 +161,7 @@ function SettingRoom({ slug }: { slug: string }) {
                     <KeepCase title={p.title}>{keepDot}</KeepCase>
                   </span>
                   {/* Two columns on a phone: less padding and no arrow there, so the words take two lines, never three. */}
-                  <span className="btn-secondary mt-2 text-rose-light group-hover:text-white max-sm:px-3 max-sm:text-center">
+                  <span className="btn-quiet mt-2 group-hover:text-white max-sm:text-center">
                     {tc(EXPLORE_CREATION)} <ArrowRight className="size-3.5 max-sm:hidden rtl:-scale-x-100" aria-hidden="true" />
                   </span>
                 </Link>
@@ -162,13 +172,13 @@ function SettingRoom({ slug }: { slug: string }) {
       ) : null}
 
       <nav className="wrap flex flex-col items-stretch gap-4 border-t border-white/10 py-12 sm:flex-row sm:items-center sm:justify-between" aria-label={tc(ART_OF_SETTING_TITLE)}>
-        <Link to={spaceSettingHref(prev)} className="btn-secondary min-h-12" data-setting-prev={prev.slug}>
+        <Link to={spaceSettingHref(prev)} className="btn-quiet" data-setting-prev={prev.slug}>
           <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" /> {prev.name}
         </Link>
-        <Link to="/vip/art-of-setting" className="btn-primary justify-center">
+        <Link to="/vip/art-of-setting" className="btn-quiet justify-center">
           {tc(ALL_SETTINGS)}
         </Link>
-        <Link to={spaceSettingHref(next)} className="btn-secondary min-h-12 sm:justify-end" data-setting-next={next.slug}>
+        <Link to={spaceSettingHref(next)} className="btn-quiet sm:justify-end" data-setting-next={next.slug}>
           {next.name} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
         </Link>
       </nav>
@@ -221,7 +231,7 @@ function Love({ setting }: { setting: Setting }) {
               <ArrowRight className="size-4 shrink-0 text-rose-light rtl:-scale-x-100" aria-hidden="true" />
             </button>
           ))}
-          <button type="button" onClick={() => void go(null)} disabled={busy} className="btn-secondary justify-self-start disabled:opacity-60" data-love-board-only>
+          <button type="button" onClick={() => void go(null)} disabled={busy} className="btn-quiet justify-self-start disabled:opacity-60" data-love-board-only>
             {w.settings.boardOnly}
           </button>
         </fieldset>

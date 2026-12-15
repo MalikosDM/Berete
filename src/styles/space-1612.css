@@ -1,0 +1,48 @@
+/*
+ * The client space of The Private Atelier, lighter (16/12/2026, prompt of Malik after the captures of 15/12): read and handled at
+ * first sight, like the app of a house of luxury. Plain CSS (not in a layer): a rule here wins over a utility class of the element.
+ */
+
+/* SIGN IN (and every main button of a form of the space) grey until its fields are written: never a dull rose. */
+.btn-primary[data-empty] {
+  background: rgb(255 255 255 / 0.07);
+  color: var(--color-mist);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  filter: none;
+  cursor: not-allowed;
+}
+
+/*
+ * A row that scrolls sideways on a phone (the four rooms of the space, the filters of From the Atelier, the tabs of the admin):
+ * a soft fade where there is more to see (data-more="right", "left" or "both", written by src/lib/scrollRow.ts), none once its end is reached.
+ */
+[data-scroll-row] {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+[data-scroll-row]::-webkit-scrollbar {
+  display: none;
+}
+[data-scroll-row][data-more="right"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+[data-scroll-row][data-more="left"] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+}
+[data-scroll-row][data-more="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+/* The four rooms of the space: a thin rose gold line under the room where one is. */
+[data-space-nav] a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, #9c5b4f, #e8b4a0, #b76e79);
+}

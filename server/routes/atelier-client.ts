@@ -242,6 +242,8 @@ atelierClient.get("/vip/atelier/me", async (req, res) => {
     email: client.loginEmail,
     twoFactor: client.twoFactor || "off",
     demo: client.demo,
+    // The admin's preview (read only): the space says so, nothing it does is sent.
+    ...(c.preview ? { preview: true } : {}),
     projects: client.projects.map((p) => ({ id: p.id, title: p.title, step: p.step, versions: p.versions.length, unread: p.messages.length, createdAt: p.createdAt })),
     // The switches the space follows: only what works is offered (15/12/2026).
     features: await spaceFeatures(),
@@ -323,7 +325,7 @@ async function ownProject(req: Request, res: Response): Promise<string | null> {
 atelierClient.get("/vip/atelier/projects/:id", requireClient, async (req, res) => {
   const id = await ownProject(req, res);
   if (!id) return;
-  res.json({ state: "ok", project: await projectView(id, { admin: false }) });
+  res.json({ state: "ok", project: await projectView(id, { admin: false, preview: Boolean(req.atelierClient?.preview) }) });
 });
 
 atelierClient.post("/vip/atelier/projects/:id/requests", requireClient, async (req, res) => {

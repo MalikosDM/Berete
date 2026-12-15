@@ -8,10 +8,11 @@
     <meta name="description" content="Berete Jewellers, Dubai. Custom high jewellery for champions: diamond chains, pendants and championship rings for clubs, footballers and stars. Made by us. Inspired by you." />
     <link rel="icon" type="image/svg+xml" href="/media/brand/logo-mark.svg" />
     <!-- The first visit of the session opens on the intro of the house (src/components/Preloader.tsx): until it leaves,
-         the entrance of a universe waits (src/index.css, html[data-intro]). -->
+         the entrance of a universe waits (src/index.css, html[data-intro]). Never on a page of the client space. -->
     <script>
       try {
-        if (!sessionStorage.getItem("bj-intro-seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.setAttribute("data-intro", "");
+        // Never in the client space (/vip…, 16/12/2026): its door is a form, nothing is drawn over its fields.
+        if (!/(^|\/)vip(\/|$)/.test(location.pathname) && !sessionStorage.getItem("bj-intro-seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.setAttribute("data-intro", "");
       } catch (e) {}
     </script>
     <!-- The intro itself (scripts/intro-markup.mjs writes its monogram): there from the first paint, on the first page of a

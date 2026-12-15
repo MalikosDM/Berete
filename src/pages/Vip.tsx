@@ -58,10 +58,9 @@ function SecurityRoom() {
   const { t } = useI18n();
   const { refresh } = useSpace();
   return (
-    <section className="wrap pt-14 lg:pt-20" data-space-security>
-      <p className="eyebrow">{t.privateAtelier.eyebrow}</p>
-      <h1 className="title-caps mt-4 t-hero tracking-[0.12em]">{t.privateAtelier.security.title}</h1>
-      <div className="mt-12">
+    <section className="wrap pt-6 lg:pt-12" data-space-security>
+      <h1 className="title-caps t-title tracking-[0.12em] lg:t-hero">{t.privateAtelier.security.title}</h1>
+      <div className="mt-8 lg:mt-12">
         <SecurityPanel onOut={() => void refresh()} />
       </div>
     </section>
@@ -97,13 +96,13 @@ function OlderLink({ token }: { token: string }) {
   if (state.s === "signin") {
     return (
       <div data-legacy-signin>
-        <p className={"mx-auto max-w-xl px-5 text-base text-white sm:px-8 " + (PRIVATE_ONLY ? "pt-10" : "pt-36")}>{w.hasAccess}</p>
+        <p className={"mx-auto max-w-xl px-5 text-base text-white sm:px-8 " + (PRIVATE_ONLY ? "pt-10" : "pt-24")}>{w.hasAccess}</p>
         <SpaceDoor onSignedIn={() => navigate(path("/vip"), { replace: true })} />
       </div>
     );
   }
   return (
-    <section className={"mx-auto max-w-xl px-5 pb-24 sm:px-8 " + (PRIVATE_ONLY ? "pt-12" : "pt-36 lg:pt-44")} data-legacy-state={state.s}>
+    <section className={"mx-auto max-w-xl px-5 pb-24 sm:px-8 " + (PRIVATE_ONLY ? "pt-10" : "pt-24 lg:pt-32")} data-legacy-state={state.s}>
       <p className="eyebrow">{t.privateAtelier.nav}</p>
       <Msg tone="error" className="mt-6">
         {state.s === "paused" ? w.paused : t.privateAtelier.signin.wait}

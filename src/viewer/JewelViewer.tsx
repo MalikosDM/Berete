@@ -74,6 +74,12 @@ type Props = {
   crossfade?: boolean;
   /** false: no free colour for the coloured stones (the client space: only the stones Berete allows, by the configurator). */
   freeStones?: boolean;
+  /**
+   * With bare, the 3D of a commission seen by its client (16/12/2026): only the metals and the stones Berete allows (at the foot
+   * of the jewel), Front / Side / Top, and View in your space when the device can. No background, no lighting to choose, no tour,
+   * no buttons in a corner: the background and the lighting are those Berete set. Saving the view stays under the 3D (the page).
+   */
+  client?: boolean;
   ref?: Ref<ViewerHandle>;
 };
 
@@ -133,7 +139,7 @@ function metalOfMaterial(id: string | undefined): MetalId | null {
 /** How long the still image takes to give way to the 3D (ms). */
 const FADE_MS = 700;
 
-export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, ref }: Props) {
+export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, ref }: Props) {
   const settings = edited ?? model.settings;
   const phone = useMemo(() => isPhone(), []);
   const webgl = useMemo(() => hasWebgl(), []);
@@ -560,7 +566,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
             {/* At the top: the views on the left, try it on and see it at home on the right (never over one another) */}
             <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
             <div className="pointer-events-auto flex min-w-0 flex-wrap gap-2" data-viewer-views>
-              {options.views && views.list.length > 0 ? (
+              {options.views && views.list.length > 0 && !client ? (
                 <>
                   {views.list.map((v) => (
                     <button key={v.id} type="button" className={viewBtn} data-saved-view={v.id} onClick={() => (setTouring(false), api.current?.goTo(v, views.duration, views.ease, views.interpolation))}>
@@ -581,9 +587,9 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                 </>
               )}
             </div>
-            {(options.tryOn && tryOn.enabled) || showAr ? (
+            {(options.tryOn && tryOn.enabled && !client) || showAr ? (
               <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-2">
-                {options.tryOn && tryOn.enabled ? (
+                {options.tryOn && tryOn.enabled && !client ? (
                   <button type="button" className={viewBtn} onClick={() => setTrying(api.current?.handles.jewel() ?? null)} data-try-on>
                     <Hand className="me-2 size-4" aria-hidden="true" /> {tryWords.tryOn}
                   </button>
@@ -653,7 +659,8 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                   : null}
               </div>
             ) : null}
-            {/* Actions */}
+            {/* Actions (none for the client of a commission: the jewel, its choices and nothing else) */}
+            {client ? null : (
             <div className="flex items-end justify-between gap-3">
               {logo ? (
                 <span className={"pointer-events-none flex shrink-0 items-center self-center rounded-full " + (transparent || BACKGROUND_LOOKS[background].light ? "bg-ink/60 px-3 py-1.5 backdrop-blur-sm" : "")} data-viewer-logo>
@@ -700,6 +707,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
               ) : null}
             </div>
               </div>
+            )}
             </div>
             </>
             )}

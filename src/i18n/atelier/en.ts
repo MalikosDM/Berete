@@ -32,6 +32,7 @@ export const en = {
     byInvitation: "Access is by personal invitation from the house.",
     legacyTitle: "An access code from the house?",
     legacyIntro: "If the house gave you an access code, you can still use it here.",
+    haveCode: "I have an access code",
   },
 
   code: {
@@ -303,6 +304,7 @@ export const en = {
     nav: { salon: "The Salon", settings: "The Art of Setting", atelier: "From the Atelier", inspiration: "Inspiration Board", security: "Security", signout: "Sign out", menu: "Your Private Atelier" },
     loading: "Loading",
     demo: "DEMO",
+    breadcrumb: "Where you are",
     demoNote: "Demonstration: fictitious amounts, no real payment and no e-mail.",
     bell: {
       title: "Notifications",
@@ -426,6 +428,7 @@ export const en = {
       setting: "Setting",
       metal: "Metal",
       all: "All",
+      clear: "Clear filters",
       types: { pendant: "Pendants", chain: "Chains", ring: "Rings", bracelet: "Bracelets", watch: "Watches" } as Record<string, string>,
       metals: { yellow: "Yellow gold", white: "White gold", rose: "Rose gold" } as Record<string, string>,
       none: "No creation matches these choices.",

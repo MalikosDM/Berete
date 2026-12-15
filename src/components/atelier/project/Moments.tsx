@@ -42,7 +42,7 @@ export function Moments({ p }: { p: Project }) {
     <section data-project-section="journal" className="border-t border-white/10 py-16 lg:py-20" aria-labelledby="moments-title">
       <SectionHead id="moments-title" eyebrow="" title={s.moments}>
         {slides.length > 0 ? (
-          <button type="button" onClick={() => setStory(0)} className="btn-secondary" data-stories-open>
+          <button type="button" onClick={() => setStory(0)} className="btn-quiet" data-stories-open>
             <Play className="size-4" aria-hidden="true" /> {s.stories}
           </button>
         ) : null}

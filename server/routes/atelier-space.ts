@@ -68,7 +68,7 @@ atelierSpace.get("/vip/atelier/salon", requireClient, async (req, res) => {
   if (!client) return void res.json({ state: "out" });
   const cards = [];
   for (const { id } of client.projects) {
-    const v = await projectView(id, { admin: false });
+    const v = await projectView(id, { admin: false, preview: Boolean(c.preview) });
     if (!v) continue;
     const latest = v.versions.find((x) => x.id === v.latestVersionId) ?? null;
     const reached = v.steps.filter((s) => s.state !== "pending");

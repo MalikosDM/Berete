@@ -161,8 +161,9 @@ async function validClientPage(req: Request, kind: string, token: string): Promi
     // A signed-in client always gets the page of his space: for a commission that is not his (or no longer exists) it says
     // so (« not in your space ») and offers the way back, the same answer for both, so nothing tells whether it exists. The
     // API checks that the commission is his before giving anything of it. Without a session: the door of the clients.
+    // The admin's preview (a header sent by the space's own requests, never by a page load) opens the API only, never a page.
     const c = await currentClient(req);
-    return c !== null && /^[a-z0-9]{10,40}$/i.test(token);
+    return c !== null && !c.preview && /^[a-z0-9]{10,40}$/i.test(token);
   }
   if (!/^[A-Za-z0-9_-]{30,80}$/.test(token)) return false;
   if (kind === "invite") {
@@ -227,7 +228,7 @@ export function gate(dist: string): RequestHandler {
     if (SPACE_PAGE.test(p) || (SPACE_MEDIA.test(p) && !PRIVATE_FILES.test(p) && !p.includes(".."))) {
       void currentClient(req).then(
         (c) => {
-          if (!c) return sendDoor(req, res, SPACE_PAGE.test(p) ? "vip" : "soon", 200);
+          if (!c || c.preview) return sendDoor(req, res, SPACE_PAGE.test(p) ? "vip" : "soon", 200);
           if (!SPACE_PAGE.test(p)) return next();
           fs.readFile(shell, "utf8", (error, html) => {
             if (error) return sendDoor(req, res, "soon", 200);
@@ -249,7 +250,11 @@ export function gate(dist: string): RequestHandler {
         : token
           ? validPrivateToken(kind, token)
           : kind === "vip"
-            ? (async () => sessionClient(req) !== null || (await currentClient(req)) !== null)()
+            ? (async () => {
+                if (sessionClient(req) !== null) return true;
+                const c = await currentClient(req);
+                return c !== null && !c.preview;
+              })()
             : Promise.resolve(false);
       void open.then(
         (ok) => {

@@ -45,7 +45,8 @@ export default function Layout() {
       <main id="main" className="relative">
         <Outlet />
       </main>
-      <Footer />
+      {/* The client space reads like an app (16/12/2026): its thin line at the top, no large footer of the site under it. */}
+      {inSpace ? null : <Footer />}
 
       {/* Mobile: always-visible conversion bar */}
       {inSpace ? null : (

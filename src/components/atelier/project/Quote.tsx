@@ -92,7 +92,7 @@ export function QuoteSection({ p, onChanged, onOut }: { p: Project; onChanged: (
 
             {current.pdfUrl ? (
               <div className="mt-8">
-                <a href={current.pdfUrl} target="_blank" rel="noreferrer" className="btn-secondary" data-quote-pdf>
+                <a href={current.pdfUrl} target="_blank" rel="noreferrer" className="btn-quiet" data-quote-pdf>
                   <FileText className="size-4" aria-hidden="true" /> {w.pdf}
                 </a>
                 {current.sha256 ? (
@@ -144,7 +144,7 @@ export function QuoteSection({ p, onChanged, onOut }: { p: Project; onChanged: (
                   </p>
                 </div>
                 {q.pdfUrl ? (
-                  <a href={q.pdfUrl} target="_blank" rel="noreferrer" className="btn-secondary shrink-0" data-history-pdf>
+                  <a href={q.pdfUrl} target="_blank" rel="noreferrer" className="btn-quiet shrink-0" data-history-pdf>
                     <FileText className="size-4" aria-hidden="true" /> {w.pdf}
                   </a>
                 ) : null}

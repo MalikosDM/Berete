@@ -173,7 +173,7 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
                     <p className="mt-1 text-sm text-mist">{[x.paidAt ? w.paidOn(day(x.paidAt, intl)) : "", x.method ?? ""].filter(Boolean).join(" · ")}</p>
                   </div>
                   {x.receiptUrl ? (
-                    <a href={x.receiptUrl} target="_blank" rel="noreferrer" className="btn-secondary shrink-0" data-receipt>
+                    <a href={x.receiptUrl} target="_blank" rel="noreferrer" className="btn-quiet shrink-0" data-receipt>
                       <FileText className="size-4" aria-hidden="true" /> {w.receipt(x.receiptNumber ?? "")}
                     </a>
                   ) : null}

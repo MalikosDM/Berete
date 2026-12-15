@@ -1608,3 +1608,33 @@ libellés à relire : `docs/audit-espace-client-1512.md`. Captures (client et ad
   VfB (la pièce qui a un modèle 3D en ligne), identifiants sur le Mac de Malik (`.local/demo-espace-client.txt`, jamais dans Git)
 - **PAT-38** — nouveaux libellés en anglais sobre puis traduits en 5 langues — **ATTEND YONI** (relecture : liste dans
   `docs/audit-espace-client-1512.md`)
+
+## The Private Atelier : finitions après les captures du 15/12 (prompt de Malik du 16/12)
+
+Le but : un espace qui se lit et se manipule au premier coup d'œil, comme une appli de maison de luxe. Tout ce qui marchait le 15/12
+est gardé. Captures (client et admin ; ordinateur 1440 et 1280 × 800, iPhone 390) et planches avant / après par écran :
+`~/Downloads/_verif-espace-client-1612/{client,admin,planches}/` (`.local/scripts/shots-1612-espace.mjs`,
+`.local/scripts/planche-1612-espace.py`) ; captures des tests : `~/Downloads/_verif-espace-client-1612/tests/`.
+
+- **PAT-39** — la porte (CLIENT ACCESS) : le monogramme BRT petit et centré au-dessus du titre, jamais derrière un champ (l'animation
+  d'arrivée du site ne se joue plus sur /vip) ; SIGN IN or rose plein et net, grisé seulement tant qu'un champ est vide ; « I have an
+  access code » devient un petit lien qui ouvre le champ du code (les anciens codes marchent toujours) ; sur iPhone les champs dans le
+  premier tiers de l'écran — **FAIT** (16/12)
+- **PAT-40** — moins de barres : en haut une seule ligne fine (monogramme et BERETE JEWELLERS, puis cloche, sécurité, se déconnecter,
+  menu ; plus de pied de page du site dans l'espace) ; les 4 pièces de l'espace sur une ligne (ordinateur), une ligne qui défile avec
+  un fondu sur iPhone ; dans une commande, le fil d'Ariane « The Salon › nom de la commande » remplace « ← THE SALON », « THE PRIVATE
+  ATELIER » n'est plus répété, DEMO est une petite pastille ; le titre sur 2 lignes au plus sur iPhone, 1 sur ordinateur, le point
+  « · » jamais en début de ligne — **FAIT** (16/12)
+- **PAT-41** — le Salon sur ordinateur : accueil compact, la carte de la commande entière dans le premier écran en 1440 × 900 et en
+  1280 × 800 ; sur iPhone, la carte dans le premier tiers (l'accueil seul, la phrase de démonstration) — **FAIT** (16/12)
+- **PAT-42** — la 3D du client : seulement les métaux autorisés, les couleurs de pierres autorisées, Front / Side / Top, « Save this
+  view » et « View in your space » ; plus de fond ni de lumière à choisir — **FAIT** (16/12)
+- **PAT-43** — un seul bouton or rose plein par écran (l'action principale) ; le reste discret (capitales et flèche, ou contour fin) ;
+  les cartes entières restent cliquables — **FAIT** (16/12)
+- **PAT-44** — From the Atelier : les filtres passent à la ligne sur ordinateur ; sur iPhone chaque rangée défile avec un fondu, le
+  filtre choisi reste visible ; « Clear filters » dès qu'un filtre est choisi — **FAIT** (16/12)
+- **PAT-45** — The Art of Setting : la macro d'une technique entière dans son cadre, à ses proportions, la loupe dans le cadre, le cadre
+  entier dans le premier écran d'un ordinateur — **FAIT** (16/12)
+- **PAT-46** — admin : la barre des onglets et celle des parties d'une commande passent à la ligne (ordinateur) ou défilent avec un
+  fondu (téléphone) ; « Aperçu client » = le vrai espace du client, en lecture seule (bandeau « Aperçu : vu par le client », rien
+  n'est envoyé ni enregistré, refusé aussi par le serveur), ordinateur ou iPhone au choix — **FAIT** (16/12)

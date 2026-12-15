@@ -86,13 +86,30 @@ export default function Navbar() {
   }, [open]);
 
   const creationsActive = stripLocale(location.pathname).startsWith("/creations");
+  // The client space (/vip…, 16/12/2026): one thin line only, the logo and the name of the house, then the bell, the security
+  // of his access and signing out (put there by the space: data-space-actions) and the menu, which holds the whole site.
+  const space = /^\/vip(\/|$)/.test(stripLocale(location.pathname));
+  const menuButton = (
+    <button
+      type="button"
+      onClick={() => setOpen((v) => !v)}
+      aria-expanded={open}
+      aria-controls="mobile-menu"
+      aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+      className={space ? "inline-flex size-11 items-center justify-center text-white" : "inline-flex size-12 items-center justify-center text-white desk:hidden"}
+      data-menu-button
+    >
+      {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+    </button>
+  );
 
   return (
     <header
       className={[
         "fixed inset-x-0 top-0 z-50 border-b transition-[border-color] duration-500",
-        scrolled || open ? "border-white/10" : "border-transparent",
+        scrolled || open || space ? "border-white/10" : "border-transparent",
       ].join(" ")}
+      data-site-header={space ? "space" : "site"}
     >
       {/* The frosted background sits in its own layer: a blur on the header itself would make it the frame of the
           mobile menu (position: fixed), which would then open with no height. */}
@@ -103,6 +120,18 @@ export default function Navbar() {
           language, WhatsApp and, on a phone or a tablet, the menu button. */}
       {/* The name of the house sits exactly in the middle of the width of the page (Yoni, 24/11/2026: it was off centre, set
           between the logo and the buttons, which are not as wide), smaller; the logo at the start, the buttons at the end. */}
+      {space ? (
+        <div className="relative mx-auto flex h-14 max-w-frame items-center justify-between gap-2 px-4 sm:px-8 lg:px-12" data-space-header>
+          <Link to="/" data-brand className="flex min-h-11 min-w-0 items-center gap-2.5" aria-label={t.site.homeLabel}>
+            <Logo variant="mark" className="h-7 w-9 shrink-0" />
+            <Logo variant="wordmark" className="aspect-[10.152] w-[min(9.5rem,calc(100vw-16.5rem))]" />
+          </Link>
+          <div className="flex shrink-0 items-center">
+            <div className="flex items-center" data-space-actions />
+            {menuButton}
+          </div>
+        </div>
+      ) : (
       <div className="relative mx-auto flex h-16 max-w-frame items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8 desk:h-15 lg:px-12">
         <Link to="/" data-brand className="group relative z-10 flex min-h-12 items-center" aria-label={t.site.homeLabel}>
           <Logo className="h-10 w-[3.5rem] shrink-0 desk:h-11 desk:w-[3.875rem]" />
@@ -136,21 +165,14 @@ export default function Navbar() {
           >
             {t.common.startPiece}
           </Link>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex size-12 items-center justify-center text-white desk:hidden"
-          >
-            {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
-          </button>
+          {menuButton}
         </div>
       </div>
+      )}
 
       {/* The whole menu on every computer (Yoni, 23/11/2026: a laptop under Safari at a middle width showed the menu button):
           its own row under the name of the house, so the long names (The Berete Circle, The Bespoke Journey…) always fit. */}
+      {space ? null : (
       <nav aria-label={t.nav.main} data-desktop-nav className="mx-auto hidden h-10 max-w-frame items-center justify-center gap-x-3 px-4 desk:flex xl:gap-x-5 xl:px-8 roomy:gap-x-8 wide:gap-x-10">
         <div className="group relative">
           <NavLink
@@ -187,12 +209,13 @@ export default function Navbar() {
           </NavLink>
         ))}
       </nav>
+      )}
 
       <div
         id="mobile-menu"
         data-lenis-prevent
         className={[
-          "fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink transition-[opacity,visibility] duration-500 desk:hidden",
+          "fixed inset-x-0 bottom-0 overflow-y-auto bg-ink transition-[opacity,visibility] duration-500 " + (space ? "top-14" : "top-16 desk:hidden"),
           open ? "visible opacity-100" : "invisible opacity-0",
         ].join(" ")}
       >

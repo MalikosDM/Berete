@@ -170,6 +170,9 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
   const p = await full(projectId);
   if (!p) return null;
   const admin = opts.admin && !opts.preview;
+  // The files signed for the admin: his own view, and the preview of the client's space (16/12/2026: the frame of the admin
+  // carries no session of the client, its images and films are read by these addresses).
+  const signed = opts.admin || Boolean(opts.preview);
   const owner = p.clientId;
   const exp = Math.floor(Date.now() / 1000 / 3600) * 3600 + 86400;
   const versions = p.versions.filter((v) => admin || v.publishedAt);
@@ -192,7 +195,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
     body: m.body,
     at: iso(m.createdAt)!,
     readAt: iso(m.readAt),
-    files: m.files.map((f) => ({ id: f.id, name: f.name, kind: f.kind, mime: f.mime, size: f.size, url: atelierFileUrl("message", f.id, owner, admin) })),
+    files: m.files.map((f) => ({ id: f.id, name: f.name, kind: f.kind, mime: f.mime, size: f.size, url: atelierFileUrl("message", f.id, owner, signed) })),
   }));
   const view = {
     id: p.id,
@@ -242,7 +245,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
       acceptedAt: iso(x.acceptedAt),
       supersededAt: iso(x.supersededAt),
       sha256: x.pdfSha256,
-      pdfUrl: x.pdfSha256 ? atelierFileUrl("quote", x.id, owner, admin) : null,
+      pdfUrl: x.pdfSha256 ? atelierFileUrl("quote", x.id, owner, signed) : null,
       ...(admin ? { acceptedEmail: x.acceptedEmail, acceptedIp: x.acceptedIp, acceptedUa: x.acceptedUa } : {}),
     })),
     currentQuoteId: q?.id ?? null,
@@ -252,7 +255,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
     payment: { block, testMode: stripeTestMode(), options, methods: settings.methods },
     payments: p.payments
       .filter((x) => admin || x.status === "paid")
-      .map((x) => ({ id: x.id, kind: x.kind, amountCents: x.amountCents, currency: x.currency, status: x.status, paidAt: iso(x.paidAt), method: x.method, receiptNumber: x.receiptNumber, receiptUrl: x.receiptSha256 ? atelierFileUrl("receipt", x.id, owner, admin) : null, createdAt: iso(x.createdAt) })),
+      .map((x) => ({ id: x.id, kind: x.kind, amountCents: x.amountCents, currency: x.currency, status: x.status, paidAt: iso(x.paidAt), method: x.method, receiptNumber: x.receiptNumber, receiptUrl: x.receiptSha256 ? atelierFileUrl("receipt", x.id, owner, signed) : null, createdAt: iso(x.createdAt) })),
     order: { acceptedAt: iso(p.orderAcceptedAt), productionAt: iso(p.productionAt) },
     step: p.step,
     steps: stepsOf(p),
@@ -266,7 +269,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
         draft: u.draft,
         step: u.step,
         createdAt: iso(u.createdAt),
-        files: u.files.map((f) => ({ id: f.id, kind: f.kind as "image" | "video", url: journalFileUrl(f.id, admin), poster: f.posterExt ? journalFileUrl(f.id, admin) + (admin ? "&" : "?") + "poster=1" : null, width: f.width, height: f.height })),
+        files: u.files.map((f) => ({ id: f.id, kind: f.kind as "image" | "video", url: journalFileUrl(f.id, signed), poster: f.posterExt ? journalFileUrl(f.id, signed) + (signed ? "&" : "?") + "poster=1" : null, width: f.width, height: f.height })),
       })),
     thread: [...messages, ...decisions].sort((a, b) => a.at.localeCompare(b.at)),
   };
@@ -285,8 +288,8 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
     pending: { design: next?.tab === "design", quotation: next?.tab === "quotation", messages: unread > 0 },
     documents: p.documents
       .filter((d) => admin || d.publishedAt)
-      .map((d) => ({ id: d.id, kind: d.kind, title: d.title, name: d.name, size: d.size, mime: d.mime, publishedAt: iso(d.publishedAt), createdAt: iso(d.createdAt), url: atelierFileUrl("document", d.id, owner, admin) })),
-    concepts: concepts.map((c) => ({ id: c.id, prompt: c.prompt, variant: c.variant, url: atelierFileUrl("concept", c.id, owner, admin) })),
+      .map((d) => ({ id: d.id, kind: d.kind, title: d.title, name: d.name, size: d.size, mime: d.mime, publishedAt: iso(d.publishedAt), createdAt: iso(d.createdAt), url: atelierFileUrl("document", d.id, owner, signed) })),
+    concepts: concepts.map((c) => ({ id: c.id, prompt: c.prompt, variant: c.variant, url: atelierFileUrl("concept", c.id, owner, signed) })),
   };
 }
 

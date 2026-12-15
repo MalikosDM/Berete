@@ -4,9 +4,11 @@
  * authenticator app (data-atelier-code). Every answer of the server is said in one line (data-atelier-msg).
  */
 import { useState, type FormEvent } from "react";
+import { Mail } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { sendMagic, signin, signinCode, type CodeAsked } from "@/lib/atelier";
 import { Field, Msg, Spinner } from "./ui";
+import "@/styles/space-1612.css";
 
 type Note = { tone: "info" | "error" | "ok"; text: string } | null;
 
@@ -70,14 +72,17 @@ export function SignInPanel({ onSignedIn }: { onSignedIn: () => void }) {
       <form onSubmit={submit} className="grid gap-5" data-atelier-signin noValidate>
         <Field label={w.email} name="email" type="email" autoComplete="username" inputMode="email" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
         <Field label={w.password} name="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <button type="submit" disabled={busy !== "" || !email.trim() || !password} className="btn-primary mt-1 w-full disabled:opacity-60">
+        {/* Filled in rose gold once both fields are written; grey until then (data-empty), never a dull rose. */}
+        <button type="submit" disabled={busy !== "" || !email.trim() || !password} data-empty={!email.trim() || !password ? "" : undefined} className="btn-primary mt-1 w-full">
           {busy === "signin" ? <Spinner /> : null} {w.submit}
         </button>
       </form>
-      <button type="button" onClick={() => void magic()} disabled={busy !== ""} data-atelier-magic className="btn-secondary mt-3 w-full justify-center text-center disabled:opacity-60">
-        {busy === "magic" ? <Spinner /> : null} {w.magic}
-      </button>
-      <div className="mt-4 min-h-6" aria-live="polite">
+      <div className="mt-2 flex justify-center">
+        <button type="button" onClick={() => void magic()} disabled={busy !== ""} data-atelier-magic className="btn-quiet justify-center text-center disabled:opacity-60">
+          {busy === "magic" ? <Spinner /> : <Mail className="size-4 shrink-0" aria-hidden="true" />} {w.magic}
+        </button>
+      </div>
+      <div className="mt-2 min-h-6" aria-live="polite">
         {note ? <Msg tone={note.tone}>{note.text}</Msg> : null}
       </div>
     </div>
@@ -124,10 +129,10 @@ export function CodeStep({ asked, onDone, onBack }: { asked: CodeAsked; onDone: 
         autoFocus
         className="text-center text-xl tracking-[0.5em] tabular-nums"
       />
-      <button type="submit" disabled={busy || code.length !== 6} className="btn-primary w-full disabled:opacity-60">
+      <button type="submit" disabled={busy || code.length !== 6} data-empty={code.length !== 6 ? "" : undefined} className="btn-primary w-full">
         {busy ? <Spinner /> : null} {w.submit}
       </button>
-      <button type="button" onClick={() => onBack()} className="btn-secondary justify-center">
+      <button type="button" onClick={() => onBack()} className="btn-quiet justify-center">
         {w.back}
       </button>
       <div className="min-h-6" aria-live="polite">

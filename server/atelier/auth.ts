@@ -48,10 +48,42 @@ export function cookieSession(req: Request): string | null {
   return sameText(sig, sign(id)) ? id : null;
 }
 
-export type ClientSessionInfo = { sessionId: string; clientId: string; email: string; name: string };
+export type ClientSessionInfo = { sessionId: string; clientId: string; email: string; name: string; preview?: boolean };
 
-/** The client of this request: his session alive (not revoked, not expired) and his access open. */
+/* ---------- The preview of the admin (16/12/2026): the real space of the client, read only ---------- */
+
+/** The header the space sends from the frame of the admin's preview (src/lib/preview.ts). */
+export const PREVIEW_HEADER = "x-atelier-preview";
+const PREVIEW_MINUTES = 30;
+
+function previewSig(value: string): string {
+  return createHmac("sha256", serverSecret()).update("atelier-preview:" + value).digest("base64url");
+}
+
+/** A short token (30 minutes) for the admin to see the space of a client as he sees it, on this commission. */
+export function previewToken(clientId: string, projectId: string): string {
+  const value = clientId + "." + projectId + "." + (Math.floor(Date.now() / 1000) + PREVIEW_MINUTES * 60);
+  return value + "." + previewSig(value);
+}
+
+/** The client and the commission of a preview, when its token is signed and not expired. */
+export function previewOf(req: Request): { clientId: string; projectId: string } | null {
+  const raw = String(req.headers[PREVIEW_HEADER] ?? "");
+  if (!raw || raw.length > 200) return null;
+  const [clientId = "", projectId = "", exp = "", sig = "", ...rest] = raw.split(".");
+  if (rest.length > 0 || !/^[a-z0-9]{10,40}$/i.test(clientId) || !/^[a-z0-9]{10,40}$/i.test(projectId) || !/^\d{9,11}$/.test(exp)) return null;
+  if (Number(exp) < Date.now() / 1000) return null;
+  return sameText(sig, previewSig(clientId + "." + projectId + "." + exp)) ? { clientId, projectId } : null;
+}
+
+/** The client of this request: his session alive (not revoked, not expired) and his access open; or the preview of the admin. */
 export async function currentClient(req: Request): Promise<ClientSessionInfo | null> {
+  const preview = previewOf(req);
+  if (preview) {
+    // Never a session, never « last seen »: the admin looks, the client is not there.
+    const client = await prisma.client.findUnique({ where: { id: preview.clientId }, select: { id: true, name: true, loginEmail: true, email: true } });
+    return client ? { sessionId: "preview", clientId: client.id, email: client.loginEmail ?? client.email ?? "", name: client.name, preview: true } : null;
+  }
   const id = cookieSession(req);
   if (!id) return null;
   const s = await prisma.clientSession.findUnique({ where: { id }, include: { client: { select: { id: true, name: true, loginEmail: true, email: true, accessEnabled: true } } } });
@@ -74,6 +106,11 @@ export async function requireClient(req: Request, res: Response, next: NextFunct
   const c = await currentClient(req);
   if (!c) {
     res.status(401).json({ state: "out" });
+    return;
+  }
+  // The preview of the admin reads, never writes (nothing sent to the client, nothing recorded).
+  if (c.preview && req.method !== "GET" && req.method !== "HEAD") {
+    res.status(403).json({ state: "preview" });
     return;
   }
   req.atelierClient = c;
