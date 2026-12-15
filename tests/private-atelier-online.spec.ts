@@ -6,11 +6,11 @@ import { expect, test, type APIRequestContext } from "./fixtures";
 // the payment stays hidden, « Contact BERETE to confirm your commission » instead; the section of The Bespoke Journey and
 // « Client Access ». A test client is made and deleted, the settings put back as they were.
 //   ADMIN_PASSWORD=… ACCESS_PASSWORD=… BASE_URL=https://beretejewellers.com npx playwright test tests/private-atelier-online.spec.ts
-test.skip(!process.env.ADMIN_PASSWORD, "needs the admin password");
+//   Or, without the password: ADMIN_TOKEN="$(cat .local/scripts/.adminpass)" (a short session minted on the server, 15/12/2026).
+test.skip(!process.env.ADMIN_PASSWORD && !process.env.ADMIN_TOKEN, "needs the admin password or a minted session");
 
 async function admin(req: APIRequestContext) {
-  const r = await req.post("/api/admin/login", { data: { password: process.env.ADMIN_PASSWORD } });
-  const token = ((await r.json()) as { token: string }).token;
+  const token = process.env.ADMIN_TOKEN || ((await (await req.post("/api/admin/login", { data: { password: process.env.ADMIN_PASSWORD } })).json()) as { token: string }).token;
   return async <T = Record<string, unknown>>(method: string, path: string, data?: unknown): Promise<T> => {
     const res = await req.fetch(path, { method, headers: { Authorization: "Bearer " + token }, data });
     const body = (await res.json().catch(() => ({}))) as T;
@@ -66,10 +66,13 @@ test("a client signs in, sees his design and his quotation; no payment without t
     await page.locator("#code input[name=code], [data-atelier-code] input[name=code]").first().fill(code);
     await page.locator("#code button[type=submit], [data-atelier-code] button[type=submit]").first().click();
     await expect(page.locator("[data-project-link='" + project.id + "']")).toBeVisible({ timeout: 20_000 });
-    await page.goto("/vip/project/" + project.id);
+    // A commission in tabs (15/12): the design, then the quotation and the payment, each at its address.
+    await page.goto("/vip/project/" + project.id + "/design");
     await expect(page.locator("[data-version='1']")).toBeVisible();
     await page.locator("[data-approve-design]").click();
     await page.locator("[role=dialog][data-confirm] [data-confirm-yes]").click();
+    await expect(page.locator("[data-design-approved]")).toBeVisible();
+    await page.goto("/vip/project/" + project.id + "/quotation");
     await page.locator("[data-accept-quote]").click();
     await page.locator("[role=dialog][data-confirm] [data-confirm-yes]").click();
     await expect(page.locator("[data-quote='1'][data-status='accepted']")).toBeVisible();
@@ -85,8 +88,9 @@ test("a client signs in, sees his design and his quotation; no payment without t
 });
 
 test("the site: The Private Atelier in The Bespoke Journey, « Beyond the Creation », « Client Access »", async ({ page }, info) => {
-  await page.goto("/process");
-  await expect(page.locator("[data-private-atelier] h2")).toHaveText(/The Private Atelier/i);
+  // Since 10/12/2026 one question of the page (opened by its address).
+  await page.goto("/process#private-atelier");
+  await expect(page.locator("[data-faq='private-atelier'] summary")).toContainText(/The Private Atelier/i);
   await expect(page.locator("[data-private-atelier-lead]")).toHaveText("Your vision. Your creation. Every step of the journey.");
   // The steps that wait for a switch (the AI studio, the payment) are not shown while they do not really work.
   await expect(page.locator("[data-private-step='payment']")).toHaveCount(0);

@@ -1,5 +1,5 @@
 import express, { Router, type NextFunction, type Request, type Response } from "express";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { HOUSE_PHOTO_PLACES } from "../../src/data/house.js";
 import { publicCatalogue } from "../../src/data/relations.js";
@@ -15,7 +15,7 @@ import { prisma } from "../db.js";
 import { Prisma } from "../generated/prisma/client.js";
 import { grantAccess } from "../access-state.js";
 import { alertHouse } from "../alerts.js";
-import { serverSecret } from "../secret.js";
+import { adminToken } from "../admin-token.js";
 import { limiter } from "../security.js";
 
 /**
@@ -185,21 +185,6 @@ const ADMIN_HOURS = 12;
 /** 5 wrong passwords, then 15 minutes to wait (per visitor). */
 const adminTries = limiter(5, 15);
 
-/**
- * The key of the admin sessions: the secret of the server and the password. A new password closes every session
- * opened with the old one.
- */
-function adminKey(): string | null {
-  const password = process.env.ADMIN_PASSWORD;
-  if (!password) return null;
-  return createHmac("sha256", serverSecret()).update("berete-admin:" + password).digest("hex");
-}
-
-/** A session token: "<expiry in seconds>.<signature>". */
-function adminToken(exp: number): string | null {
-  const key = adminKey();
-  return key === null ? null : exp + "." + createHmac("sha256", key).update("admin-session:" + exp).digest("base64url");
-}
 
 export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
   const header = req.headers.authorization ?? "";

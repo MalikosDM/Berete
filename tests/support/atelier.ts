@@ -1,6 +1,6 @@
 /*
- * What the tests of The Private Atelier share (15/12/2026): the admin by its API (the password from the environment, never
- * written), the e-mails caught in its outbox, a client made, invited and signed in by the API in his own browser context.
+ * What the tests of The Private Atelier share (15/12/2026): the admin by its API (a short session minted on the server, or
+ * the password from the environment, never written), the e-mails caught in its outbox, a client made, invited and signed in by the API in his own browser context.
  */
 import { expect, test, type APIRequestContext, type Browser, type BrowserContext } from "../fixtures";
 import { silence } from "../fixtures";
@@ -8,6 +8,8 @@ import { silence } from "../fixtures";
 export type Admin = { req: APIRequestContext; token: string };
 
 export async function admin(req: APIRequestContext): Promise<Admin> {
+  // Online: a short session minted on the server (.local/scripts/adminpass.sh → ADMIN_TOKEN), the password never used.
+  if (process.env.ADMIN_TOKEN) return { req, token: process.env.ADMIN_TOKEN };
   const r = await req.post("/api/admin/login", { data: { password: process.env.ADMIN_PASSWORD } });
   expect(r.ok(), "admin login").toBeTruthy();
   return { req, token: ((await r.json()) as { token: string }).token };
