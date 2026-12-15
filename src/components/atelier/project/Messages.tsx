@@ -156,16 +156,17 @@ function Event({ e }: { e: ThreadEvent }) {
   const text = useEventText()(e);
   if (!text) return null;
   return (
-    <li className="flex items-center gap-4 py-1" data-thread-event={e.kind}>
-      <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
-      <p className="max-w-[80%] text-center text-sm text-mist">
+    <li className="flex items-center justify-center gap-4 py-1" data-thread-event={e.kind}>
+      {/* The side rules only where there is room: on a phone they squeezed the line to a few words. */}
+      <span className="hidden h-px flex-1 bg-white/10 sm:block" aria-hidden="true" />
+      <p className="text-center text-sm text-mist sm:max-w-[80%]">
         <span className="me-2 inline-block size-1.5 rounded-full bg-rose-light align-middle" aria-hidden="true" />
         {text}
         <time dateTime={e.at} className="ms-2 whitespace-nowrap text-mist/70">
           {moment(e.at, intl)}
         </time>
       </p>
-      <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
+      <span className="hidden h-px flex-1 bg-white/10 sm:block" aria-hidden="true" />
     </li>
   );
 }

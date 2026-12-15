@@ -483,7 +483,7 @@ test("the demo client: marked DEMO everywhere, no payment, no e-mail, deleted in
     await form.locator("input[name=email]").fill(demo.email);
     await form.locator("input[name=password]").fill(demo.password);
     await form.locator("button[type=submit]").click();
-    await expect(c.locator("[data-demo-badge]").first()).toBeVisible({ timeout: 15_000 });
+    await expect(c.locator("[data-demo-badge]:visible").first()).toBeVisible({ timeout: 15_000 });
     await expect(c.locator("[data-salon-card='" + demo.projectId + "']")).toBeVisible();
     await shot(c, "15-demo-salon");
     await c.goto("/vip/project/" + demo.projectId + "/design");

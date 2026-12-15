@@ -252,7 +252,7 @@ function Waiting({ overview, unseen, go }: { overview: Overview[]; unseen: numbe
                       {o.title} <span className="text-mist">· {o.client.name}</span>
                     </span>
                     <span className="mt-1 block text-base text-bone">
-                      {[o.quoteStatus ? "Devis Q" + o.quoteStatus.number + " : " + QUOTE_STATUS_FR[o.quoteStatus.status].toLowerCase() : "Pas encore de devis", o.lastPayment ? "dernier paiement " + money(o.lastPayment.amountCents, o.lastPayment.currency) + " (" + (PAYMENT_KIND_FR[o.lastPayment.kind] ?? o.lastPayment.kind).toLowerCase() + ") le " + when(o.lastPayment.paidAt) : "aucun paiement", "étape : " + stepFr(o.step).toLowerCase()].join(" · ")}
+                      {[o.quoteStatus ? "Devis Q" + o.quoteStatus.number + " : " + QUOTE_STATUS_FR[o.quoteStatus.status].toLowerCase() : "Pas encore de devis", o.lastPayment ? "dernier paiement " + money(o.lastPayment.amountCents, o.lastPayment.currency) + ", " + (PAYMENT_KIND_FR[o.lastPayment.kind] ?? o.lastPayment.kind).toLowerCase() + ", le " + when(o.lastPayment.paidAt) : "aucun paiement", "étape : " + stepFr(o.step).toLowerCase()].join(" · ")}
                     </span>
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-rose-light" aria-hidden="true" />

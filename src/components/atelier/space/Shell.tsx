@@ -118,7 +118,7 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
           </nav>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {me.demo ? (
-              <span className="me-1 border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light" data-demo-badge>
+              <span className="me-1 hidden border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light sm:inline-block" data-demo-badge>
                 {w.space.demo}
               </span>
             ) : null}
@@ -131,8 +131,14 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
             </button>
           </div>
         </div>
-        <nav className="flex flex-wrap gap-x-6 pt-1 lg:hidden" aria-label={w.space.nav.menu}>
+        <nav className="flex flex-wrap items-center gap-x-6 pt-1 lg:hidden" aria-label={w.space.nav.menu}>
           {links.map((l) => link(l))}
+          {/* On a narrow phone the DEMO mark leaves the top line (it ran into the name of the space) and closes the menu. */}
+          {me.demo ? (
+            <span className="border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light sm:hidden" data-demo-badge>
+              {w.space.demo}
+            </span>
+          ) : null}
         </nav>
       </header>
 

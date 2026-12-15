@@ -150,8 +150,9 @@ function SettingRoom({ slug }: { slug: string }) {
                   <span className="title-caps mt-4 block text-[1.0625rem] leading-snug tracking-[0.08em] break-words text-white transition-colors group-hover:text-rose-light">
                     <KeepCase title={p.title}>{keepDot}</KeepCase>
                   </span>
-                  <span className="btn-secondary mt-2 text-rose-light group-hover:text-white">
-                    {tc(EXPLORE_CREATION)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                  {/* Two columns on a phone: less padding and no arrow there, so the words take two lines, never three. */}
+                  <span className="btn-secondary mt-2 text-rose-light group-hover:text-white max-sm:px-3 max-sm:text-center">
+                    {tc(EXPLORE_CREATION)} <ArrowRight className="size-3.5 max-sm:hidden rtl:-scale-x-100" aria-hidden="true" />
                   </span>
                 </Link>
               </li>
