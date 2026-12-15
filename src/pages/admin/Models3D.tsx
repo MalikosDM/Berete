@@ -507,7 +507,7 @@ function Editor({ id, token, onExpired, onClose }: { id: string; token: string; 
   const takeApi = useCallback((a: StageApi | null) => {
     stage.current = a;
   }, []);
-  const viewer = useRef<ViewerHandle>({ getView: () => stage.current?.getView() ?? null, capture: () => stage.current?.capture() ?? null, isReady: () => Boolean(stage.current?.handles.jewel()), seek: () => undefined });
+  const viewer = useRef<ViewerHandle>({ getView: () => stage.current?.getView() ?? null, capture: () => stage.current?.capture() ?? null, isReady: () => Boolean(stage.current?.handles.jewel()), seek: () => undefined, setView: (v) => stage.current?.goTo(v, 0), reset: () => stage.current?.view("reset") });
   // « Annuler »: back to the settings saved last.
   const [saved, setSaved] = useState<ModelSettings | null>(null);
   // « Annuler » / « Rétablir » every change of the editor (editor3d/history.ts, up to 100 steps), the settings shown

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, CircleCheck, CircleAlert, LoaderCircle } from "lucide-react";
 import { adminCall, btnMain, inputCls } from "../ui";
+import Demo from "./Demo";
 import { areaCls, Block, CopyButton, ErrorLine, labelCls, Loading, Saved, Switch, useFail, useFlash, type Go, type Settings, type SettingsStatus } from "./shared";
 
 /*
@@ -12,7 +13,7 @@ import { areaCls, Block, CopyButton, ErrorLine, labelCls, Loading, Saved, Switch
 
 const STRIPE_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed", "checkout.session.expired"];
 
-export default function SettingsView({ token, onExpired }: { token: string; onExpired: () => void; go: Go }) {
+export default function SettingsView({ token, onExpired, go }: { token: string; onExpired: () => void; go: Go }) {
   const [saved, setSaved] = useState<Settings | null>(null);
   const [d, setD] = useState<Settings | null>(null);
   const [status, setStatus] = useState<SettingsStatus | null>(null);
@@ -45,7 +46,7 @@ export default function SettingsView({ token, onExpired }: { token: string; onEx
     setBusy(true);
     setErr("");
     try {
-      const r = await adminCall(token, "PUT", "/api/admin/atelier/settings", { terms: d.terms, features: { payment: d.features.payment, aiStudio: d.features.aiStudio, siteTexts: d.features.siteTexts, clientAccess: d.features.clientAccess }, methods: d.methods, inviteDays: d.inviteDays, ai: d.ai });
+      const r = await adminCall(token, "PUT", "/api/admin/atelier/settings", { terms: d.terms, features: { payment: d.features.payment, aiStudio: d.features.aiStudio, siteTexts: d.features.siteTexts, clientAccess: d.features.clientAccess, inspiration: d.features.inspiration !== false }, methods: d.methods, inviteDays: d.inviteDays, ai: d.ai });
       setSaved(r.settings as Settings);
       setD(r.settings as Settings);
       flash("saved");
@@ -82,6 +83,7 @@ export default function SettingsView({ token, onExpired }: { token: string; onEx
           <Switch label="AI Creation Studio" hint={status.openai ? "Les visiteurs imaginent leur pièce avec l'IA." : "Il faut aussi la clé OpenAI sur le serveur : sans elle, le studio reste caché."} checked={d.features.aiStudio} onChange={(v) => feature("aiStudio", v)} data-feature="aiStudio" />
           <Switch label="Textes du site" hint="La section « The Private Atelier » de The Bespoke Journey et « Beyond the Creation » sur l'accueil." checked={d.features.siteTexts} onChange={(v) => feature("siteTexts", v)} data-feature="siteTexts" />
           <Switch label="« Client Access » dans le menu" hint="Le lien vers l'espace des clients, en haut du site." checked={d.features.clientAccess} onChange={(v) => feature("clientAccess", v)} data-feature="clientAccess" />
+          <Switch label="Inspiration Board" hint="Dans son espace, le client garde des techniques de serti et des créations, y ajoute ses notes et vous les envoie (menu « Inspiration »)." checked={d.features.inspiration !== false} onChange={(v) => feature("inspiration", v)} data-feature="inspiration" />
           <Switch
             label="Notifications WhatsApp automatiques"
             hint={
@@ -132,6 +134,8 @@ export default function SettingsView({ token, onExpired }: { token: string; onEx
         <Saved show={flashKey === "saved"} />
         <ErrorLine text={err} />
       </div>
+
+      <Demo token={token} onExpired={onExpired} go={go} />
 
       <Block title="État des clés" intro="Ce que le serveur a déjà. Les clés ne s'écrivent jamais ici.">
         <ul className="grid gap-3 text-base">

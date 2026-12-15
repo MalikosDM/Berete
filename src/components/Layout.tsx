@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 
 import BrandMark from "@/components/BrandMark";
 import Navbar from "@/components/Navbar";
@@ -18,6 +18,8 @@ export default function Layout() {
   useEffect(() => prefetchOnIntent(), []);
   const waMessage = useWhatsAppMessage();
   const [showBar, setShowBar] = useState(false);
+  // The client space (/vip…) has its own bar at the foot of a phone (the tabs of a commission) and its own WhatsApp.
+  const inSpace = /(^|\/)vip(\/|$)/.test(useLocation().pathname);
 
   useEffect(() => {
     const onScroll = () => setShowBar(window.scrollY > 120);
@@ -28,7 +30,7 @@ export default function Layout() {
 
   return (
     // Isolated: the watermark BERETE (z-index -1) is drawn over its black and under all its content.
-    <div className="relative isolate min-h-svh bg-ink pb-[calc(76px+env(safe-area-inset-bottom))] text-white md:pb-0">
+    <div className={"relative isolate min-h-svh bg-ink text-white md:pb-0 " + (inSpace ? "" : "pb-[calc(76px+env(safe-area-inset-bottom))]")}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-5 focus:py-3 focus:text-ink"
@@ -46,6 +48,7 @@ export default function Layout() {
       <Footer />
 
       {/* Mobile: always-visible conversion bar */}
+      {inSpace ? null : (
       <div
         data-mobile-bar
         className={
@@ -75,6 +78,7 @@ export default function Layout() {
           </Link>
         </div>
       </div>
+      )}
     </div>
   );
 }

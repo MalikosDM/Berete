@@ -2,10 +2,11 @@
  * The conversation of a commission (data-thread): the messages of the client and of the house, and the decisions of the
  * commission (a version published, the design approved, a quotation sent or accepted, a payment received, a step…) in one
  * line each, in the order they happened. Under it, the composer (data-composer): a text and up to 4 attachments, photos (made
- * lighter in the browser, src/lib/photos.ts) or PDF, 10 MB each.
+ * lighter in the browser, src/lib/photos.ts) or PDF, 10 MB each. A message of the client the house has read: « Seen by the
+ * house ». A text begun and left (another tab, another page) is kept for this visit (sessionStorage, per commission).
  */
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { FileText, Paperclip, X } from "lucide-react";
+import { CheckCheck, FileText, Paperclip, X } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
 import type { MediaItem } from "@/data/types";
 import { useI18n } from "@/i18n";
@@ -34,8 +35,8 @@ export function MessagesSection({ p, onChanged, onOut }: { p: Project; onChanged
   const shown = hidden ? p.thread.slice(hidden) : p.thread;
 
   return (
-    <section id="messages" data-project-section="messages" className="scroll-mt-28 border-t border-white/10 py-16 lg:py-20" aria-labelledby="messages-title">
-      <SectionHead id="messages-title" eyebrow="06" title={w.title} />
+    <section id="messages" data-project-section="messages" className="scroll-mt-28 pb-16 lg:pb-20" aria-labelledby="messages-title">
+      <SectionHead id="messages-title" eyebrow="" title={w.title} />
       <div className="mt-10 grid gap-10 lg:mx-auto lg:max-w-3xl">
         {p.thread.length === 0 ? <p className="piece-text">{w.empty}</p> : null}
         {hidden ? (
@@ -91,6 +92,11 @@ function Message({ m, onOpen }: { m: ThreadMessage; onOpen: (items: MediaItem[],
               </li>
             ))}
           </ul>
+        ) : null}
+        {mine && m.readAt ? (
+          <p className="mt-2 flex items-center justify-end gap-1.5 text-xs text-mist" data-message-seen>
+            <CheckCheck className="size-3.5 text-rose-light" aria-hidden="true" /> {t.privateAtelier.space.messages.seen}
+          </p>
         ) : null}
       </div>
     </li>
@@ -167,7 +173,25 @@ function Event({ e }: { e: ThreadEvent }) {
 function Composer({ p, onChanged, onOut }: { p: Project; onChanged: () => Promise<void>; onOut: () => void }) {
   const { t } = useI18n();
   const w = t.privateAtelier.messages;
-  const [body, setBody] = useState("");
+  const draftKey = "bj-draft-" + p.id;
+  // The draft of this commission, back when he returns to the tab.
+  const [body, setBodyNow] = useState(() => {
+    try {
+      return typeof window === "undefined" ? "" : (sessionStorage.getItem(draftKey) ?? "");
+    } catch {
+      return "";
+    }
+  });
+  const [kept, setKept] = useState(() => body !== "");
+  const setBody = (text: string) => {
+    setBodyNow(text);
+    try {
+      if (text.trim()) sessionStorage.setItem(draftKey, text);
+      else sessionStorage.removeItem(draftKey);
+    } catch {
+      /* no storage */
+    }
+  };
   const [files, setFiles] = useState<Picked[]>([]);
   const [preparing, setPreparing] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -221,6 +245,7 @@ function Composer({ p, onChanged, onOut }: { p: Project; onChanged: () => Promis
     if (a.state !== "ok") return setNote(w.failed);
     files.forEach((f) => f.preview && URL.revokeObjectURL(f.preview));
     setBody("");
+    setKept(false);
     setFiles([]);
     await onChanged();
   };
@@ -238,8 +263,14 @@ function Composer({ p, onChanged, onOut }: { p: Project; onChanged: () => Promis
           dir="auto"
           placeholder={w.placeholder}
           className="mt-2 block w-full border border-white/30 bg-ink px-4 py-3 text-base text-white placeholder:text-mist/50 focus:border-rose-light focus:outline-none"
+          data-composer-body
         />
       </label>
+      {kept && body.trim() ? (
+        <p className="-mt-2 text-sm text-mist" data-draft-kept>
+          {t.privateAtelier.space.messages.draft}
+        </p>
+      ) : null}
 
       {files.length > 0 ? (
         <ul className="flex flex-wrap gap-3" data-attached>

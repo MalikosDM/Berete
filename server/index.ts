@@ -21,6 +21,8 @@ import { shares } from "./routes/shares.js";
 import { vip } from "./routes/vip.js";
 import { atelierClient, stripeWebhook } from "./routes/atelier-client.js";
 import { atelierAdmin } from "./routes/atelier-admin.js";
+import { atelierSpace, atelierSpaceAdmin } from "./routes/atelier-space.js";
+import { migrateLegacySpaces } from "./atelier/legacy.js";
 import { studio } from "./routes/studio.js";
 import { loadSecret } from "./secret.js";
 import { protect } from "./security.js";
@@ -44,7 +46,8 @@ const smallJson = express.json({ limit: "2mb" });
 const contactJson = express.json({ limit: "34mb" });
 // The messages of The Private Atelier carry their attachments (photos, PDF: 4 of 10 MB at most).
 const messageJson = express.json({ limit: "60mb" });
-const MESSAGES = /^\/api\/(?:vip\/atelier|admin\/atelier)\/projects\/[a-z0-9]+\/messages$/i;
+// (and the documents Berete publishes for a commission: a PDF or a photo of 20 MB at most, 15/12/2026; the still image of a film).
+const MESSAGES = /^\/api\/(?:(?:vip\/atelier|admin\/atelier)\/projects\/[a-z0-9]+\/(?:messages|documents)|admin\/atelier\/journal-files\/[a-z0-9]+\/poster)$/i;
 app.use((req, res, next) => (req.method === "POST" && req.path === "/api/contact" ? contactJson : req.method === "POST" && MESSAGES.test(req.path) ? messageJson : smallJson)(req, res, next));
 
 // The private access of the site under construction (the form of « Coming soon ») and its settings in the admin (before
@@ -62,6 +65,8 @@ app.use("/api", vip);
 // The Private Atelier (27/11/2026): the client's space for his commissions, and its admin (server/routes/atelier-*.ts).
 app.use("/api", atelierClient);
 app.use("/api", atelierAdmin);
+app.use("/api", atelierSpace);
+app.use("/api", atelierSpaceAdmin);
 // The AI Creation Studio (Phase 2, 27/11/2026): « Create your own piece » (server/routes/studio.ts).
 app.use("/api", studio);
 // The texts beside the pieces of the home page (before the routes of the site: /admin/:kind would take /admin/home-texts).
@@ -90,9 +95,9 @@ function cacheFor(file: string): string {
   return PAGE_CACHE;
 }
 
-// A private link to a 3D model (/view/<token>) and the client space (/vip, /vip/<token>), in every
-// language: the empty page of the app, which asks the API. Never indexed.
-app.get(/^\/(?:(?:fr|es|de|nl|ar)\/)?(?:view\/[A-Za-z0-9_-]+|vip(?:\/[A-Za-z0-9_-]+)?|vip\/(?:invite|signin|project)\/[A-Za-z0-9_-]+|create(?:\/[A-Za-z0-9_-]+)?)\/?$/, (_req, res, next) => {
+// A private link to a 3D model (/view/<token>) and the client space (/vip, /vip/<token>, a tab of a commission, The Art of
+// Setting, From the Atelier, the Inspiration Board), in every language: the empty page of the app, which asks the API. Never indexed.
+app.get(/^\/(?:(?:fr|es|de|nl|ar)\/)?(?:view\/[A-Za-z0-9_-]+|vip(?:\/[A-Za-z0-9_-]+)?|vip\/(?:invite|signin)\/[A-Za-z0-9_-]+|vip\/project\/[A-Za-z0-9_-]+(?:\/(?:overview|design|quotation|making|messages|documents))?|vip\/(?:art-of-setting|from-the-atelier)\/[a-z0-9-]{1,120}|create(?:\/[A-Za-z0-9_-]+)?)\/?$/, (_req, res, next) => {
   const shell = path.join(dist, "app.html");
   fs.stat(shell, (error) => (error ? next() : res.sendFile(shell, { headers: { "Cache-Control": PAGE_CACHE, "X-Robots-Tag": "noindex, nofollow" } })));
 });
@@ -181,6 +186,8 @@ await loadSecret();
 await loadAccess();
 await syncCatalogue();
 await seedDemo();
+// The older client spaces moved into their commissions of The Private Atelier (once each; nothing doubled when run again).
+await migrateLegacySpaces().catch((e: unknown) => console.error("legacy spaces:", e instanceof Error ? e.message : e));
 await resumeJobs();
 
 const port = Number(process.env.PORT ?? 3001);

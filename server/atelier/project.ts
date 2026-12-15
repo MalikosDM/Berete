@@ -40,12 +40,24 @@ export async function audit(req: Request | null, actor: string, action: string, 
   await prisma.auditLog.create({ data: { actor, action, target, data: data as object, ip: req ? visitor(req) : "" } });
 }
 
-/** An e-mail to the client: only that something waits in his Private Atelier, and the way there. */
-export async function notifyClient(projectId: string, what: string): Promise<void> {
+/** What waits in the space (the bell, 15/12/2026): its kind and the tab of the commission it opens. */
+export type Notice = { kind: "version" | "quote" | "payment" | "step" | "journal" | "message" | "document" | "reply" | "house"; tab: string; data?: Record<string, unknown> };
+
+/** The tabs of a commission in the space (their addresses: /vip/project/<id>/<tab>; the overview: /vip/project/<id>). */
+export const TABS = ["overview", "design", "quotation", "making", "messages", "documents"] as const;
+
+/**
+ * Something waits for the client: the bell of his space (always), and an e-mail that only says so with the way to the
+ * exact tab (never the e-mail of the demonstration, never to an access cut).
+ */
+export async function notifyClient(projectId: string, what: string, notice: Notice = { kind: "house", tab: "overview" }): Promise<void> {
   const p = await prisma.project.findUnique({ where: { id: projectId }, include: { client: true } });
-  const to = p?.client.loginEmail ?? p?.client.email;
-  if (!p || !to || !p.client.accessEnabled) return;
-  const m = MAILS.notice(p.client.name, what, siteOrigin() + "/vip/project/" + p.id);
+  if (!p) return;
+  const tab = (TABS as readonly string[]).includes(notice.tab) ? notice.tab : "overview";
+  await prisma.clientNotification.create({ data: { clientId: p.clientId, projectId: p.id, kind: notice.kind, tab, data: { what, ...(notice.data ?? {}) } as object } });
+  const to = p.client.loginEmail ?? p.client.email;
+  if (!to || !p.client.accessEnabled || p.client.demo || p.demo) return;
+  const m = MAILS.notice(p.client.name, what, siteOrigin() + "/vip/project/" + p.id + (tab === "overview" ? "" : "/" + tab));
   await sendMail(to, m.subject, m.text, "notice");
 }
 
@@ -86,6 +98,7 @@ async function full(projectId: string) {
       messages: { include: { files: true }, orderBy: { createdAt: "asc" } },
       events: { orderBy: { createdAt: "asc" } },
       updates: { include: { files: { orderBy: { position: "asc" } } }, orderBy: [{ date: "desc" }, { createdAt: "desc" }] },
+      documents: { orderBy: { createdAt: "desc" } },
     },
   });
 }
@@ -111,15 +124,36 @@ export function moneyOfProject(p: Pick<Full, "quotes" | "payments" | "currency" 
 }
 
 /** Why the payment cannot be offered now (null: it can). */
-export async function paymentBlock(p: Pick<Full, "quotes" | "payments" | "approvals" | "currency" | "designFeeCents">): Promise<"off" | "keys" | "approve" | "quote" | "paid" | null> {
+export async function paymentBlock(p: Pick<Full, "quotes" | "payments" | "approvals" | "currency" | "designFeeCents"> & { demo?: boolean }): Promise<"off" | "keys" | "approve" | "quote" | "paid" | "demo" | null> {
+  const q = currentQuote(p);
+  if (p.demo) {
+    // The demonstration: the whole recap, the two choices shown, never a payment (15/12/2026).
+    if (!q || q.status !== "accepted") return "quote";
+    if (!approvalOf(p, q.versionId)) return "approve";
+    const m = moneyOfProject(p);
+    return !m || m.remaining <= 0 ? "paid" : "demo";
+  }
   const settings = await atelierSettings();
   if (!settings.features.payment) return "off";
   if (!stripeKeys()) return "keys";
-  const q = currentQuote(p);
   if (!q || q.status !== "accepted") return "quote";
   if (!approvalOf(p, q.versionId)) return "approve";
   const m = moneyOfProject(p);
   if (!m || m.remaining <= 0) return "paid";
+  return null;
+}
+
+/**
+ * The one thing that waits for the client now (15/12/2026), in this order: approve the final design, accept the quotation,
+ * pay, read the messages of the house; null: nothing waits for him (the house is working).
+ */
+export function nextActionOf(v: { versions: { id: string; publishedAt: string | null; approved: boolean }[]; latestVersionId: string | null; approval: unknown; canAccept: string | null; payment: { block: string | null; options: unknown[] }; unread: number; currentQuoteId: string | null; quotes: { id: string; status: string }[] }): { kind: "approve" | "accept" | "pay" | "read"; tab: "design" | "quotation" | "messages" } | null {
+  const latest = v.versions.find((x) => x.id === v.latestVersionId);
+  const accepted = v.quotes.some((q) => q.id === v.currentQuoteId && q.status === "accepted");
+  if (latest && !latest.approved && !accepted) return { kind: "approve", tab: "design" };
+  if (v.canAccept === "ok") return { kind: "accept", tab: "quotation" };
+  if ((v.payment.block === null || v.payment.block === "demo") && v.payment.options.length > 0) return { kind: "pay", tab: "quotation" };
+  if (v.unread > 0) return { kind: "read", tab: "messages" };
   return null;
 }
 
@@ -147,7 +181,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
   const settings = await atelierSettings();
   const block = await paymentBlock(p);
   const approvalOfCurrent = q ? approvalOf(p, q.versionId) : null;
-  const options = !block && money ? (money.depositPaid ? [{ kind: "balance" as const, amount: money.remaining }] : [{ kind: "deposit" as const, amount: money.deposit }, { kind: "full" as const, amount: money.remaining }]) : [];
+  const options = (!block || block === "demo") && money ? (money.depositPaid ? [{ kind: "balance" as const, amount: money.remaining }] : [{ kind: "deposit" as const, amount: money.deposit }, { kind: "full" as const, amount: money.remaining }]) : [];
   const decisions = p.events
     .filter((e) => admin || !["version-draft", "quote-draft", "update-draft"].includes(e.kind))
     .map((e) => ({ type: "event" as const, id: e.id, kind: e.kind, at: iso(e.createdAt)!, data: e.data, ...(admin ? { actor: e.actor } : {}) }));
@@ -160,7 +194,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
     readAt: iso(m.readAt),
     files: m.files.map((f) => ({ id: f.id, name: f.name, kind: f.kind, mime: f.mime, size: f.size, url: atelierFileUrl("message", f.id, owner, admin) })),
   }));
-  return {
+  const view = {
     id: p.id,
     title: p.title,
     currency: p.currency,
@@ -189,7 +223,7 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
         }
       : null,
     approvals: admin ? p.approvals.map((a) => ({ versionId: a.versionId, at: iso(a.createdAt), email: a.email, ip: a.ip, userAgent: a.userAgent })) : undefined,
-    requests: p.changeRequests.map((r) => ({ id: r.id, versionId: r.versionId, number: p.versions.find((v) => v.id === r.versionId)?.number ?? null, comment: r.comment, point: r.point, at: iso(r.createdAt) })),
+    requests: p.changeRequests.map((r) => ({ id: r.id, versionId: r.versionId, number: p.versions.find((v) => v.id === r.versionId)?.number ?? null, comment: r.comment, point: r.point, at: iso(r.createdAt), reply: r.reply, repliedAt: iso(r.repliedAt) })),
     quotes: quotes.map((x) => ({
       id: x.id,
       number: x.number,
@@ -230,10 +264,29 @@ export async function projectView(projectId: string, opts: { admin: boolean; pre
         date: dayOf(u.date),
         note: u.note,
         draft: u.draft,
+        step: u.step,
         createdAt: iso(u.createdAt),
-        files: u.files.map((f) => ({ id: f.id, kind: f.kind as "image" | "video", url: journalFileUrl(f.id, admin), width: f.width, height: f.height })),
+        files: u.files.map((f) => ({ id: f.id, kind: f.kind as "image" | "video", url: journalFileUrl(f.id, admin), poster: f.posterExt ? journalFileUrl(f.id, admin) + (admin ? "&" : "?") + "poster=1" : null, width: f.width, height: f.height })),
       })),
     thread: [...messages, ...decisions].sort((a, b) => a.at.localeCompare(b.at)),
+  };
+  const unread = p.messages.filter((m) => m.author === "house" && !m.readAt).length;
+  const next = nextActionOf({ ...view, unread });
+  // The first concepts of the AI studio, when his request became this commission (inspiration, never a piece of Berete).
+  const requests = await prisma.aiRequest.findMany({ where: { projectId: p.id }, orderBy: { createdAt: "asc" } });
+  const conceptIds = [...new Set(requests.flatMap((r) => (Array.isArray(r.conceptIds) ? (r.conceptIds as string[]) : [])))];
+  const concepts = conceptIds.length ? await prisma.aiConcept.findMany({ where: { id: { in: conceptIds } }, select: { id: true, prompt: true, variant: true } }) : [];
+  return {
+    ...view,
+    demo: p.demo || p.client.demo,
+    unread,
+    next,
+    // A rose gold dot on a tab where something waits for him.
+    pending: { design: next?.tab === "design", quotation: next?.tab === "quotation", messages: unread > 0 },
+    documents: p.documents
+      .filter((d) => admin || d.publishedAt)
+      .map((d) => ({ id: d.id, kind: d.kind, title: d.title, name: d.name, size: d.size, mime: d.mime, publishedAt: iso(d.publishedAt), createdAt: iso(d.createdAt), url: atelierFileUrl("document", d.id, owner, admin) })),
+    concepts: concepts.map((c) => ({ id: c.id, prompt: c.prompt, variant: c.variant, url: atelierFileUrl("concept", c.id, owner, admin) })),
   };
 }
 
@@ -279,7 +332,8 @@ export async function confirmPayment(paymentId: string, info: { sessionId: strin
   await reachStep(project.id, 1, "stripe");
   await event(project.id, "payment-confirmed", "stripe", { paymentId: pay.id, kind: pay.kind, amountCents: pay.amountCents, currency: pay.currency, receipt: number });
   await authorizeProduction(project.id);
-  const to = project.client.loginEmail ?? project.client.email;
+  await prisma.clientNotification.create({ data: { clientId: project.clientId, projectId: project.id, kind: "payment", tab: "quotation", data: { what: "Payment received", receipt: number } } });
+  const to = project.client.demo || project.demo ? null : (project.client.loginEmail ?? project.client.email);
   if (to) {
     const m = MAILS.receipt(project.client.name, number, siteOrigin() + "/vip/project/" + project.id);
     await sendMail(to, m.subject, m.text, "receipt", [{ filename: "BERETE-receipt-" + number + ".pdf", content: r.data, contentType: "application/pdf" }]);

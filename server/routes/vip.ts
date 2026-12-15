@@ -193,7 +193,9 @@ vip.get("/vip/files/:id", async (req, res) => {
   // His own file: the session of the older space, or his session of The Private Atelier (the journal of his project).
   // (A page of the journal still a draft: the admin only.)
   const mine = file && !file.update.draft ? sessionClient(req) === file.update.clientId || (await currentClient(req))?.clientId === file.update.clientId : false;
-  const found = file && (admin || mine) ? clientFiles.file(file.update.clientId, file.id, file.ext) : null;
+  // The still image of a film (?poster=1), kept beside it.
+  const poster = req.query.poster === "1" && file?.posterExt ? file.posterExt : null;
+  const found = file && (admin || mine) ? (poster ? clientFiles.file(file.update.clientId, file.id + "-poster", poster) : clientFiles.file(file.update.clientId, file.id, file.ext)) : null;
   // Someone else's file, or none: the same answer (nothing says that it exists).
   if (!file || !found) {
     res.setHeader("Cache-Control", "no-store");
@@ -204,7 +206,7 @@ vip.get("/vip/files/:id", async (req, res) => {
   // iPhone video) is announced as MP4: the same container, which Chrome and Firefox then play too.
   res.sendFile(found, {
     headers: {
-      "Content-Type": file.mime === "video/quicktime" ? "video/mp4" : file.mime,
+      "Content-Type": poster ? (poster === "png" ? "image/png" : poster === "webp" ? "image/webp" : "image/jpeg") : file.mime === "video/quicktime" ? "video/mp4" : file.mime,
       "Cache-Control": "private, max-age=86400, no-transform",
       "Content-Disposition": "inline",
       "X-Content-Type-Options": "nosniff",
@@ -475,6 +477,8 @@ const UpdateIn = z.object({
   /** The Private Atelier: the project whose journal it is, and a draft until Berete publishes it. */
   projectId: z.string().max(40).nullable().optional(),
   draft: z.boolean().optional(),
+  /** The step of the making it shows (0 … 9; for the filters of the client), none: null. */
+  step: z.number().int().min(0).max(9).nullable().optional(),
   files: z
     .array(
       z.object({
@@ -525,6 +529,7 @@ vip.post("/admin/clients/:id/updates", requireAdmin, async (req, res) => {
       clientId,
       projectId: project?.id ?? null,
       draft: Boolean(project && body.data.draft),
+      step: project ? (body.data.step ?? null) : null,
       note: body.data.note,
       date,
       files: { create: files.map((f, position) => ({ position, kind: f.kind, mime: f.mime, ext: f.ext, name: f.name, size: f.size, width: f.width, height: f.height })) },
@@ -542,7 +547,7 @@ vip.post("/admin/clients/:id/updates", requireAdmin, async (req, res) => {
   // A page of the journal of a project, published at once: the client is told.
   if (project && !update.draft) {
     await event(project.id, "journal", "admin", { updateId: update.id });
-    await notifyClient(project.id, "A new update from the workshop is waiting for you");
+    await notifyClient(project.id, "A new update from the workshop is waiting for you", { kind: "journal", tab: "making" });
   }
   res.status(201).json(updateView(update, true));
 });

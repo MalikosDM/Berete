@@ -22,6 +22,9 @@ const ONLINE = /vercel\.app/.test(process.env.BASE_URL ?? "");
 const shot = (page: Page, name: string, full = false) => page.screenshot({ path: DIR + "/" + name + ".jpg", type: "jpeg", quality: 70, fullPage: full });
 
 test.skip(ONLINE, "The client space needs the server (the version on Vercel has none).");
+// Since 15/12/2026 the older space (/vip/<token>, the code) has moved into a commission of The Private Atelier: its link
+// leads to the creation of the access, then the Salon (tests/espace-client1512.spec.ts, « an older space moves… »).
+test.skip(true, "the older client space moved into The Private Atelier (tests/espace-client1512.spec.ts)");
 
 test("the follow-up of a commission: the admin sets the step, the date and the news, the client follows them", async ({ page, request }, info) => {
   const password = process.env.ADMIN_PASSWORD;

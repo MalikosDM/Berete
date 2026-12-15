@@ -4,6 +4,8 @@
  * (« PAY 50% DEPOSIT », « PAY 100% », then the balance): the server opens the page of Stripe, the card never passes here. When
  * the payment online is not open (switched off, or the keys of Stripe missing): « Contact BERETE to confirm your commission ».
  * Back from Stripe (?payment=done): the page waits for the notification of Stripe (the only confirmation of a payment).
+ * The summary (15/12/2026): paid (the design fee included), remaining, due now; the history with each receipt. A demo
+ * commission shows its options, never payable.
  */
 import { useState } from "react";
 import { Check, FileText, ShieldCheck } from "lucide-react";
@@ -20,7 +22,11 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
   const [note, setNote] = useState("");
   const m = p.money;
   const block = p.payment.block;
+  const sp = t.privateAtelier.space.money;
   const fmt = (cents: number, currency = p.currency) => money(cents, currency, intl);
+  const demo = block === "demo";
+  // What is asked now: the deposit while it is not received, else the balance (nothing once all is paid, or before the payment opens).
+  const dueNow = block === null || demo ? (p.payment.options.find((o) => o.kind === "deposit" || o.kind === "balance")?.amount ?? 0) : 0;
 
   const start = async (option: PayOption) => {
     setBusy(option);
@@ -40,7 +46,7 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
   return (
     <section id="payment" data-project-section="payment" className="scroll-mt-28 border-t border-white/10 py-16 lg:py-20" aria-labelledby="payment-title">
       <div data-payment data-block={block ?? "none"}>
-        <SectionHead id="payment-title" eyebrow="03" title={w.title} />
+        <SectionHead id="payment-title" eyebrow="" title={w.title} />
 
         {returned?.kind === "done" ? (
           <p role="status" className="mt-8 flex items-start gap-3 border border-rose-light/40 px-5 py-4 text-base text-white" data-payment-done data-confirmed={returned.confirmed ? "true" : undefined}>
@@ -62,7 +68,7 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
           </p>
         ) : (
           <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-            <dl className="grid content-start border-t border-white/10">
+            <dl className="grid content-start border-t border-white/10" data-money-summary aria-label={sp.title}>
               <div className="flex items-baseline justify-between gap-6 border-b border-white/10 py-4">
                 <dt className="text-base text-bone">{w.total}</dt>
                 <dd className="text-end text-lg text-white tabular-nums" data-money-total>
@@ -70,17 +76,28 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-6 border-b border-white/10 py-4">
-                <dt className="text-base text-bone">{w.credited}</dt>
+                <dt className="text-base text-bone">
+                  {sp.paid}
+                  <span className="mt-0.5 block text-sm text-mist">{sp.paidNote}</span>
+                </dt>
                 <dd className="text-end text-base text-bone tabular-nums" data-money-credited>
                   <bdi>{fmt(m.credited, m.currency)}</bdi>
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-6 border-b border-white/10 py-4">
-                <dt className="text-base text-white">{w.remaining}</dt>
+                <dt className="text-base text-white">{sp.remaining}</dt>
                 <dd className="text-end text-lg text-white tabular-nums" data-money-remaining>
                   <bdi>{fmt(m.remaining, m.currency)}</bdi>
                 </dd>
               </div>
+              {dueNow > 0 ? (
+                <div className="flex items-baseline justify-between gap-6 border-b border-rose-light/40 py-4">
+                  <dt className="text-base text-rose-light">{sp.dueNow}</dt>
+                  <dd className="text-end text-lg text-white tabular-nums" data-money-due>
+                    <bdi>{fmt(dueNow, m.currency)}</bdi>
+                  </dd>
+                </div>
+              ) : null}
             </dl>
 
             <div className="min-w-0">
@@ -100,8 +117,9 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
                     <button
                       key={o.kind}
                       type="button"
-                      onClick={() => void start(o.kind)}
-                      disabled={busy !== null}
+                      onClick={() => (demo ? undefined : void start(o.kind))}
+                      disabled={busy !== null || demo}
+                      aria-disabled={demo || undefined}
                       data-pay-option={o.kind}
                       className="group flex min-h-16 w-full items-center justify-between gap-4 border border-rose-light/55 px-6 py-4 text-start transition-colors hover:border-rose-light disabled:opacity-60"
                     >
@@ -112,6 +130,11 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
                       </span>
                     </button>
                   ))}
+                  {demo ? (
+                    <p className="text-sm text-rose-light" data-payment-demo>
+                      {sp.demo}
+                    </p>
+                  ) : null}
                   {busy ? (
                     <p role="status" className="text-sm text-mist">
                       {w.redirecting}
@@ -138,7 +161,7 @@ export function PaymentSection({ p, returned, onChanged, onOut }: { p: Project; 
 
         {p.payments.length > 0 ? (
           <div className="mt-14">
-            <h3 className="text-xs font-medium uppercase tracking-[0.22em] text-mist">{w.received}</h3>
+            <h3 className="text-xs font-medium uppercase tracking-[0.22em] text-mist">{sp.history}</h3>
             <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
               {p.payments.map((x) => (
                 <li key={x.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between" data-paid={x.kind}>

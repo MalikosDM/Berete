@@ -110,7 +110,14 @@ const OPEN_API = /^\/api\/(?:health$|access$|admin\/|vip\/|view\/|s\/[A-Za-z0-9_
  * The pages of The Private Atelier (27/11/2026): an invitation and a sign-in link (their token valid), a project (the client
  * signed in), alone like the client space.
  */
-const CLIENT_PAGE = /^\/(?:(?:fr|es|de|nl|ar)\/)?vip\/(invite|signin|project)\/([A-Za-z0-9_-]+)\/?$/;
+const CLIENT_PAGE = /^\/(?:(?:fr|es|de|nl|ar)\/)?vip\/(invite|signin|project)\/([A-Za-z0-9_-]+)(?:\/(?:overview|design|quotation|making|messages|documents))?\/?$/;
+/**
+ * The rooms of the client space (15/12/2026): The Art of Setting, From the Atelier (a creation told by its making), his
+ * Inspiration Board, his security: open to a client signed in.
+ */
+const SPACE_PAGE = /^\/(?:(?:fr|es|de|nl|ar)\/)?vip\/(?:art-of-setting|from-the-atelier|inspiration|security)(?:\/[a-z0-9-]{1,120})?\/?$/;
+/** The photos and films of the creations, for a client signed in (his gallery, the macros of the settings). */
+const SPACE_MEDIA = /^\/media\/[A-Za-z0-9_-][A-Za-z0-9._/-]*$/;
 /** The private pages, in every language: a 3D link, a sealed share link, the client space (with his link, or once entered). */
 const PRIVATE_PAGE = /^\/(?:(?:fr|es|de|nl|ar)\/)?(view|vip|s)(?:\/([A-Za-z0-9_-]+))?\/?$/;
 /**
@@ -215,6 +222,22 @@ export function gate(dist: string): RequestHandler {
     if (hasAccess(req)) return next();
     if (req.method !== "GET" && req.method !== "HEAD") return sendDoor(req, res, "soon", 403);
     if (/^\/admin\/?$/.test(p)) return sendDoor(req, res, "admin", 200);
+    if (SPACE_PAGE.test(p) || (SPACE_MEDIA.test(p) && !PRIVATE_FILES.test(p) && !p.includes(".."))) {
+      void currentClient(req).then(
+        (c) => {
+          if (!c) return sendDoor(req, res, SPACE_PAGE.test(p) ? "vip" : "soon", 200);
+          if (!SPACE_PAGE.test(p)) return next();
+          fs.readFile(shell, "utf8", (error, html) => {
+            if (error) return sendDoor(req, res, "soon", 200);
+            grantPass(req, res);
+            res.setHeader("Cache-Control", "no-store");
+            res.type("html").send(html.replace("<head>", '<head>\n    <meta name="bj-private" content="1" />'));
+          });
+        },
+        () => sendDoor(req, res, "soon", 200),
+      );
+      return;
+    }
     const client = CLIENT_PAGE.exec(p);
     const page = client ? ([p, "vip", ""] as const) : PRIVATE_PAGE.exec(p);
     if (page) {

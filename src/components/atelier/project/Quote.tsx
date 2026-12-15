@@ -36,8 +36,8 @@ export function QuoteSection({ p, onChanged, onOut }: { p: Project; onChanged: (
   };
 
   return (
-    <section id="quote" data-project-section="quote" className="scroll-mt-28 border-t border-white/10 py-16 lg:py-20" aria-labelledby="quote-title">
-      <SectionHead id="quote-title" eyebrow="02" title={w.title} />
+    <section id="quote" data-project-section="quote" className="scroll-mt-28 pb-16 lg:pb-20" aria-labelledby="quote-title">
+      <SectionHead id="quote-title" eyebrow="" title={w.title} />
 
       {!current && history.length === 0 ? <p className="piece-text mt-8 max-w-2xl">{w.none}</p> : null}
 

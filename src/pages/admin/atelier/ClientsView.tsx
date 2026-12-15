@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Check, LoaderCircle, Lock, LogOut, Mail, Pencil, Plus, Unlock, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FolderInput, LoaderCircle, Lock, LogOut, Mail, Pencil, Plus, Unlock, X } from "lucide-react";
 import { adminCall, BrandIconLink, btn, btnMain, inputCls } from "../ui";
 import { Block, centsToText, CopyButton, dayShort, deviceOf, ErrorLine, FEE_METHODS, labelCls, Loading, LOGIN_FR, stepFr, Tag, toCents, today, useFail, when, type ClientRow, type Go } from "./shared";
 
@@ -81,6 +81,8 @@ function ClientList({ token, onExpired, go }: Props) {
           </button>
         </form>
 
+      <LegacyMigrate token={token} fail={fail} />
+
       {clients.length > 0 ? (
         <ul className="grid gap-2">
           {clients.map((c) => (
@@ -97,6 +99,56 @@ function ClientList({ token, onExpired, go }: Props) {
         </ul>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * The older spaces (a personal link, an access code: the follow-up of the commission and the pieces in 3D) moved into a
+ * commission of The Private Atelier (15/12/2026): the steps, the date, the news and the 3D models kept. Done by itself at
+ * each start of the site; this button does it again at once and says what it did (twice in a row changes nothing).
+ */
+type LegacyReport = { clients: number; created: number; updated: number; updatesMoved: number; versions: number };
+
+function LegacyMigrate({ token, fail }: { token: string; fail: (x: unknown) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [report, setReport] = useState<LegacyReport | null>(null);
+
+  const run = async () => {
+    setBusy(true);
+    setReport(null);
+    try {
+      setReport((await adminCall(token, "POST", "/api/admin/atelier/legacy/migrate")) as unknown as LegacyReport);
+    } catch (x) {
+      fail(x);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const words = (r: LegacyReport) => {
+    if (r.clients === 0) return "Aucun ancien espace à ranger.";
+    const parts = [
+      r.clients + (r.clients > 1 ? " anciens espaces vérifiés" : " ancien espace vérifié"),
+      r.created + (r.created > 1 ? " commandes créées" : " commande créée"),
+      r.versions + (r.versions > 1 ? " modèles 3D ajoutés en versions" : " modèle 3D ajouté en version"),
+      r.updatesMoved + (r.updatesMoved > 1 ? " nouvelles rangées dans leur journal" : " nouvelle rangée dans son journal"),
+    ];
+    return parts.join(", ") + ". Rien n'est supprimé ; refaire ne change rien.";
+  };
+
+  return (
+    <section className="grid gap-3 border border-white/15 p-5 sm:p-7" data-admin-legacy>
+      <h3 className="title-caps t-sub tracking-[0.12em]">Anciens espaces clients</h3>
+      <p className="max-w-3xl text-base text-mist">Les clients de l'ancien espace (lien personnel ou code d'accès) retrouvent leur suivi, leur date, leurs nouvelles et leurs pièces en 3D dans une commande de The Private Atelier. Le site le fait seul à chaque démarrage ; ce bouton le refait tout de suite.</p>
+      <button type="button" className={btn + " w-full sm:w-auto sm:justify-self-start"} onClick={() => void run()} disabled={busy} data-admin-legacy-migrate>
+        {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <FolderInput className="size-4" aria-hidden="true" />} Migrer les anciens espaces
+      </button>
+      {report ? (
+        <p className="text-base text-white" role="status" data-admin-legacy-report>
+          {words(report)}
+        </p>
+      ) : null}
+    </section>
   );
 }
 

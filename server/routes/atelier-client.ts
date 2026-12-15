@@ -64,19 +64,25 @@ atelierClient.post("/vip/atelier/invite/check", async (req, res) => {
   if (inv.usedAt) return void res.json({ state: "used" });
   if (inv.expiresAt.getTime() < Date.now()) return void res.json({ state: "expired" });
   if (!inv.client.accessEnabled) return void res.json({ state: "missing" });
-  res.json({ state: "ok", name: inv.client.name, email: inv.client.loginEmail ?? inv.client.email ?? "" });
+  // An older client of the house may have no e-mail yet (his older link, 15/12/2026): he writes it here.
+  const email = inv.client.loginEmail ?? inv.client.email ?? "";
+  res.json({ state: "ok", name: inv.client.name, email, needsEmail: !email });
 });
 
 atelierClient.post("/vip/atelier/invite/accept", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  const body = z.object({ token: z.string().max(100), password: z.string().max(200) }).safeParse(req.body);
+  const body = z.object({ token: z.string().max(100), password: z.string().max(200), email: z.string().max(200).optional() }).safeParse(req.body);
   if (!inviteTries.hit(req)) return void res.json({ state: "wait" });
   const inv = body.success ? await inviteOf(body.data.token) : null;
   if (!inv || !inv.client.accessEnabled) return void res.json({ state: "missing" });
   if (inv.usedAt) return void res.json({ state: "used" });
   if (inv.expiresAt.getTime() < Date.now()) return void res.json({ state: "expired" });
-  const email = lower(inv.client.loginEmail ?? inv.client.email ?? "");
-  if (!email) return void res.json({ state: "missing" });
+  const known = lower(inv.client.loginEmail ?? inv.client.email ?? "");
+  // No e-mail known for him (an older client): the one he writes, when it is an address and no one else's.
+  const given = lower(body.data!.email ?? "");
+  const email = known || (/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(given) ? given : "");
+  if (!email) return void res.json({ state: known ? "missing" : "email" });
+  if (!known && (await prisma.client.findFirst({ where: { loginEmail: email, NOT: { id: inv.clientId } }, select: { id: true } }))) return void res.json({ state: "email" });
   const weak = weakPassword(body.data!.password, email);
   if (weak) return void res.json({ state: "weak", reason: weak });
   // Used once: the first to use it wins.
@@ -174,7 +180,8 @@ atelierClient.post("/vip/atelier/magic", async (req, res) => {
   if (!magicTries.hit(req)) return void res.json({ state: "wait", minutes: magicTries.wait(req) });
   const email = body.success ? lower(body.data.email) : "";
   const client = email ? await prisma.client.findUnique({ where: { loginEmail: email } }) : null;
-  if (client && client.accessEnabled && client.passwordHash) {
+  // (Never an e-mail for the demonstration: its address is not a mailbox.)
+  if (client && client.accessEnabled && client.passwordHash && !client.demo) {
     const token = newToken();
     await prisma.clientCode.create({ data: { clientId: client.id, purpose: "magic", codeKey: keyOf("magic", token), expiresAt: new Date(Date.now() + 15 * 60_000) } });
     const m = MAILS.magic(siteOrigin() + "/vip/signin/" + token);
@@ -212,6 +219,14 @@ atelierClient.post("/vip/atelier/signout", async (req, res) => {
   res.json({ state: "out" });
 });
 
+/** The switches of the space (only what works is offered): the Inspiration Board, the payment (with its keys), the AI studio. */
+async function spaceFeatures() {
+  const { atelierSettings } = await import("../atelier/settings.js");
+  const { stripeKeys } = await import("../atelier/stripe.js");
+  const s = await atelierSettings();
+  return { inspiration: s.features.inspiration, payment: s.features.payment && stripeKeys(), aiStudio: s.features.aiStudio && Boolean(process.env.OPENAI_API_KEY?.trim()) };
+}
+
 /* ---------- His space ---------- */
 
 atelierClient.get("/vip/atelier/me", async (req, res) => {
@@ -226,7 +241,10 @@ atelierClient.get("/vip/atelier/me", async (req, res) => {
     name: client.name,
     email: client.loginEmail,
     twoFactor: client.twoFactor || "off",
+    demo: client.demo,
     projects: client.projects.map((p) => ({ id: p.id, title: p.title, step: p.step, versions: p.versions.length, unread: p.messages.length, createdAt: p.createdAt })),
+    // The switches the space follows: only what works is offered (15/12/2026).
+    features: await spaceFeatures(),
   });
 });
 
@@ -389,8 +407,8 @@ atelierClient.post("/vip/atelier/projects/:id/pay", requireClient, async (req, r
       currency: p.currency,
       label: "BERETE · " + p.title + " · " + PAYMENT_KINDS[kind] + " (Q" + q.number + ")",
       email: p.client.loginEmail ?? p.client.email,
-      successUrl: origin + "/vip/project/" + id + "?payment=done",
-      cancelUrl: origin + "/vip/project/" + id + "?payment=cancelled",
+      successUrl: origin + "/vip/project/" + id + "/quotation?payment=done",
+      cancelUrl: origin + "/vip/project/" + id + "/quotation?payment=cancelled",
       methods: settings.methods,
     });
     await prisma.payment.update({ where: { id: pay.id }, data: { stripeSession: session.id } });
@@ -496,8 +514,30 @@ atelierClient.get("/vip/atelier/files/:kind/:id", async (req, res) => {
     const f = await prisma.clientUpdateFile.findUnique({ where: { id }, include: { update: true } });
     if (!f) return missing();
     owner = f.update.clientId;
-    file = clientFiles.file(owner, f.id, f.ext);
-    mime = f.mime === "video/quicktime" ? "video/mp4" : f.mime;
+    const poster = req.query.poster === "1" && f.posterExt ? f.posterExt : null;
+    file = poster ? clientFiles.file(owner, f.id + "-poster", poster) : clientFiles.file(owner, f.id, f.ext);
+    mime = poster ? (poster === "png" ? "image/png" : poster === "webp" ? "image/webp" : "image/jpeg") : f.mime === "video/quicktime" ? "video/mp4" : f.mime;
+  } else if (kind === "document") {
+    // A document Berete published (a certificate, a care guide, the PDF of a version): his own, published (the admin: all).
+    const d = await prisma.projectDocument.findUnique({ where: { id }, include: { project: true } });
+    if (!d || (!asAdmin && !d.publishedAt)) return missing();
+    owner = d.project.clientId;
+    file = atelierFiles.path(owner, d.projectId, "doc-" + d.id + "." + d.ext);
+    mime = d.mime;
+    name = d.name;
+  } else if (kind === "concept") {
+    // A first concept of the AI studio, when his request became his commission.
+    const c = await prisma.aiConcept.findUnique({ where: { id }, select: { id: true, studioId: true, ext: true } });
+    const reqs = c ? await prisma.aiRequest.findMany({ where: { studioId: c.studioId, projectId: { not: null } }, select: { projectId: true, conceptIds: true } }) : [];
+    const ofProject = reqs.find((r) => Array.isArray(r.conceptIds) && (r.conceptIds as string[]).includes(id));
+    const project = ofProject?.projectId ? await prisma.project.findUnique({ where: { id: ofProject.projectId }, select: { clientId: true } }) : null;
+    if (!c || !project) return missing();
+    owner = project.clientId;
+    const { studioFiles } = await import("../atelier/ai.js");
+    const f = studioFiles.file(c.studioId, "c", c.id, c.ext);
+    file = f && fs.existsSync(f) ? f : null;
+    mime = c.ext === "png" ? "image/png" : c.ext === "webp" ? "image/webp" : "image/jpeg";
+    name = "ai-concept-" + c.id + "." + c.ext;
   } else return missing();
   if (!file) return missing();
   // The signature is bound to the one who may read it, and he must be the one asking (his session), or the admin.

@@ -39,11 +39,54 @@ export async function sendMail(to: string, subject: string, text: string, kind: 
   const mail = mailer();
   if (!mail) return;
   try {
-    await mail.sendMail({ from: process.env.ALERT_FROM || process.env.SMTP_USER, to, subject: clean, text, attachments });
+    await mail.sendMail({ from: process.env.ALERT_FROM || process.env.SMTP_USER, to, subject: clean, text, html: htmlOf(text), attachments });
     await prisma.outboxEmail.update({ where: { id: row.id }, data: { sentAt: new Date() } });
   } catch (e) {
     await prisma.outboxEmail.update({ where: { id: row.id }, data: { error: String(e instanceof Error ? e.message : e).slice(0, 300) } });
   }
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * The same e-mail in the colours of the house (15/12/2026): the deep black, the name BERETE in spaced capitals, a thin rose
+ * gold line, the words in ivory, the way to the space as a rose gold button (the first link; the others as links), a code in
+ * large spaced figures. Written from the text itself: nothing more is said in the HTML than in the text (never anything
+ * sensitive, always a link). Tables and inline styles only: what every mailbox shows.
+ */
+export function htmlOf(text: string): string {
+  const [body = "", sign = ""] = text.split(SIGN_SPLIT);
+  let button = false;
+  const blocks = body
+    .split(/\n{2,}/)
+    .map((block) => {
+      const lines = block.split("\n").map((line) => {
+        const url = /^(https?:\/\/\S+)$/.exec(line.trim());
+        if (url) {
+          if (!button) {
+            button = true;
+            return '<a href="' + esc(url[1]!) + '" style="display:inline-block;margin:6px 0;padding:14px 28px;background:#b76e79;background-image:linear-gradient(90deg,#9c5b4f,#e8b4a0,#b76e79);color:#0a0a0a;font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none">Open your Private Atelier</a>';
+          }
+          return '<a href="' + esc(url[1]!) + '" style="color:#e8b4a0;word-break:break-all">' + esc(url[1]!) + "</a>";
+        }
+        const code = /: (\d{6})$/.exec(line);
+        if (code) return esc(line.slice(0, code.index + 1)) + '<br><span style="display:inline-block;margin-top:12px;font-family:Georgia,serif;font-size:34px;letter-spacing:0.32em;color:#ffffff">' + code[1] + "</span>";
+        return esc(line);
+      });
+      return '<p style="margin:0 0 20px;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#f4f2ef">' + lines.join("<br>") + "</p>";
+    })
+    .join("");
+  const motto = sign.split("\n").filter((l) => l && l !== "BERETE").join(" ");
+  return (
+    '<!doctype html><html><body style="margin:0;padding:0;background:#0a0a0a">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0a0a0a"><tr><td align="center" style="padding:40px 16px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">' +
+    '<tr><td align="center" style="padding-bottom:6px;font-family:Georgia,\'Times New Roman\',serif;font-size:22px;letter-spacing:0.5em;color:#ffffff">BERETE</td></tr>' +
+    '<tr><td align="center" style="padding-bottom:28px;font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:0.42em;color:#e8b4a0">THE PRIVATE ATELIER</td></tr>' +
+    '<tr><td style="border-top:1px solid #b76e79;padding-top:32px">' + blocks + "</td></tr>" +
+    '<tr><td align="center" style="border-top:1px solid #2a2a2a;padding-top:24px;font-family:Georgia,serif;font-style:italic;font-size:14px;color:#a8a29e">' + esc(motto) + "</td></tr>" +
+    "</table></td></tr></table></body></html>"
+  );
 }
 
 /** The team of the house (ALERT_TO), told of a payment, a message, a validation. */
@@ -52,6 +95,7 @@ export function teamAddress(): string | null {
 }
 
 const SIGN = "\n\nBERETE\nMade by us. Inspired by you.";
+const SIGN_SPLIT = "\n\nBERETE\n";
 
 /** The texts of the e-mails to the clients (English: the language of Berete's commissions). */
 export const MAILS = {

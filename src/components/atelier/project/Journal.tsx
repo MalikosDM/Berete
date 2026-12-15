@@ -16,8 +16,8 @@ export function JournalSection({ p }: { p: Project }) {
   const [open, setOpen] = useState<{ items: MediaItem[]; index: number } | null>(null);
 
   return (
-    <section id="journal" data-project-section="journal" className="scroll-mt-28 border-t border-white/10 py-16 lg:py-20" aria-labelledby="journal-title">
-      <SectionHead id="journal-title" eyebrow="05" title={w.title} />
+    <section id="journal" data-project-section="journal" className="scroll-mt-28 pb-16 lg:pb-20" aria-labelledby="journal-title">
+      <SectionHead id="journal-title" eyebrow="" title={w.title} />
       <div data-journal>
         {p.journal.length === 0 ? (
           <p className="piece-text mt-8 max-w-2xl">{w.empty}</p>

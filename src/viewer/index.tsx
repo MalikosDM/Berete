@@ -27,11 +27,32 @@ type Props = {
   className?: string;
   /** Load at once (private link, admin) instead of when it comes near the screen. */
   eager?: boolean;
+  /** The jewel alone in its frame, without the panel (the cards of the client space, the comparison). */
+  bare?: boolean;
+  /** With bare: nothing over the jewel (no views, no chips, no buttons). */
+  alone?: boolean;
+  transparent?: boolean;
+  autoRotate?: boolean;
+  /** Double-click or double tap: the jewel framed again. */
+  recenter?: boolean;
+  /** A metal or a stone chosen: a soft fade from before to after. */
+  crossfade?: boolean;
+  /** false: no free colour for the coloured stones (only the configurator's). */
+  freeStones?: boolean;
   ref?: Ref<ViewerHandle>;
 };
 
 /** In the viewer's place while it loads (or when it could not): the same frame, and the panel of choices beside it (computer). */
-function Waiting({ model, words, className = "", failed = false }: { model: PublicModel; words: Messages["viewer"]; className?: string; failed?: boolean }) {
+function Waiting({ model, words, className = "", failed = false, bare = false }: { model: PublicModel; words: Messages["viewer"]; className?: string; failed?: boolean; bare?: boolean }) {
+  if (bare) {
+    // The jewel alone in its frame (a card, a comparison): its still image, as large as the frame.
+    return (
+      <div className={"relative flex h-full w-full items-center justify-center overflow-hidden " + className} role="status" data-viewer-failed={failed || undefined}>
+        {model.poster ? <img src={model.poster} alt="" className="absolute inset-0 h-full w-full object-contain" /> : null}
+        <span className="relative px-4 text-center text-base text-bone">{failed ? words.failed : model.poster ? "" : words.preparing}</span>
+      </div>
+    );
+  }
   return (
     <div className={VIEWER_GRID + " lg:gap-4 " + className} data-viewer-failed={failed || undefined}>
       <div className={"relative flex w-full items-center justify-center overflow-hidden bg-ink " + CANVAS_SIZE} role="status">
@@ -76,14 +97,14 @@ export function Jewel3D({ eager = false, ...props }: Props) {
   }, [near]);
   if (!near) {
     return (
-      <div ref={spot}>
-        <Waiting model={props.model} words={props.words} className={props.className} />
+      <div ref={spot} className={props.bare ? "h-full w-full" : undefined}>
+        <Waiting model={props.model} words={props.words} className={props.className} bare={props.bare} />
       </div>
     );
   }
   return (
-    <Guard fallback={<Waiting model={props.model} words={props.words} className={props.className} failed />}>
-      <Suspense fallback={<Waiting model={props.model} words={props.words} className={props.className} />}>
+    <Guard fallback={<Waiting model={props.model} words={props.words} className={props.className} bare={props.bare} failed />}>
+      <Suspense fallback={<Waiting model={props.model} words={props.words} className={props.className} bare={props.bare} />}>
         <JewelViewer {...props} />
       </Suspense>
     </Guard>

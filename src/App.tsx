@@ -32,6 +32,10 @@ const Vip = lazyPart(() => import("@/pages/Vip"));
 const ClientInvite = lazyPart(() => import("@/pages/atelier/ClientInvite"));
 const ClientSignin = lazyPart(() => import("@/pages/atelier/ClientSignin"));
 const ClientProject = lazyPart(() => import("@/pages/atelier/ClientProject"));
+const VipSecurity = lazyPart(() => import("@/pages/Vip").then((m) => ({ default: m.VipSecurity })));
+const SpaceSettings = lazyPart(() => import("@/pages/atelier/SpaceSettings"));
+const SpaceAtelier = lazyPart(() => import("@/pages/atelier/SpaceAtelier"));
+const SpaceInspiration = lazyPart(() => import("@/pages/atelier/SpaceInspiration"));
 // The AI Creation Studio (Phase 2, 27/11/2026): « Create your own piece », and a studio reached again by its private link.
 const Studio = lazyPart(() => import("@/pages/Studio"));
 // The 3D lab (pictures of the editor, comparisons of the diamonds): on the Mac only, never in the built site.
@@ -80,6 +84,15 @@ function pages(prefix: string) {
       <Route path="vip/invite/:token" element={<Suspense fallback={null}><ClientInvite /></Suspense>} />
       <Route path="vip/signin/:token" element={<Suspense fallback={null}><ClientSignin /></Suspense>} />
       <Route path="vip/project/:id" element={<Suspense fallback={null}><ClientProject /></Suspense>} />
+      {/* The client space of 15/12/2026: a tab of a commission at its own address, the security of the access, The Art of
+          Setting, From the Atelier and the Inspiration Board (these addresses before vip/:token, an older link). */}
+      <Route path="vip/project/:id/:tab" element={<Suspense fallback={null}><ClientProject /></Suspense>} />
+      <Route path="vip/security" element={<Suspense fallback={null}><VipSecurity /></Suspense>} />
+      <Route path="vip/art-of-setting" element={<Suspense fallback={null}><SpaceSettings /></Suspense>} />
+      <Route path="vip/art-of-setting/:setting" element={<Suspense fallback={null}><SpaceSettings /></Suspense>} />
+      <Route path="vip/from-the-atelier" element={<Suspense fallback={null}><SpaceAtelier /></Suspense>} />
+      <Route path="vip/from-the-atelier/:slug" element={<Suspense fallback={null}><SpaceAtelier /></Suspense>} />
+      <Route path="vip/inspiration" element={<Suspense fallback={null}><SpaceInspiration /></Suspense>} />
       <Route path="create" element={<Suspense fallback={null}><Studio /></Suspense>} />
       <Route path="create/:token" element={<Suspense fallback={null}><Studio /></Suspense>} />
       <Route path="*" element={<NotFound />} key={prefix + "*"} />
@@ -124,6 +137,13 @@ function PrivateApp() {
           <Route path={prefix + "vip/invite/:token"} element={alone(<ClientInvite />)} />
           <Route path={prefix + "vip/signin/:token"} element={alone(<ClientSignin />)} />
           <Route path={prefix + "vip/project/:id"} element={alone(<ClientProject />)} />
+          <Route path={prefix + "vip/project/:id/:tab"} element={alone(<ClientProject />)} />
+          <Route path={prefix + "vip/security"} element={alone(<VipSecurity />)} />
+          <Route path={prefix + "vip/art-of-setting"} element={alone(<SpaceSettings />)} />
+          <Route path={prefix + "vip/art-of-setting/:setting"} element={alone(<SpaceSettings />)} />
+          <Route path={prefix + "vip/from-the-atelier"} element={alone(<SpaceAtelier />)} />
+          <Route path={prefix + "vip/from-the-atelier/:slug"} element={alone(<SpaceAtelier />)} />
+          <Route path={prefix + "vip/inspiration"} element={alone(<SpaceInspiration />)} />
         </Fragment>
       ))}
       <Route path="*" element={<Elsewhere />} />

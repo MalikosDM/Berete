@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { Eye, EyeOff, LoaderCircle, RefreshCw } from "lucide-react";
 import { adminCall, btn } from "../ui";
 import { ErrorLine, Loading, Tag, useFail, when, type Go } from "./shared";
 
@@ -61,6 +61,7 @@ export default function Outbox({ token, onExpired }: { token: string; onExpired:
                 <span className="shrink-0">{m.sentAt ? <Tag tone="good">Envoyé le {when(m.sentAt)}</Tag> : m.error ? <Tag tone="wait">Échec</Tag> : <Tag>En attente (pas de boîte e-mail)</Tag>}</span>
               </summary>
               <div className="grid gap-2 border-t border-white/10 p-4">
+                <MailPreview token={token} id={m.id} onExpired={onExpired} />
                 {m.error ? <p className="text-base text-rose-light">Erreur : {m.error}</p> : null}
                 <pre className="overflow-x-auto font-sans text-base break-words whitespace-pre-wrap text-bone">{m.text}</pre>
               </div>
@@ -69,5 +70,48 @@ export default function Outbox({ token, onExpired }: { token: string; onExpired:
         ))}
       </ul>
     </section>
+  );
+}
+
+/**
+ * « Voir l'e-mail » (15/12/2026): the e-mail as the client receives it (black, rose gold, the mark of the house), read with
+ * the session of the admin and shown here in a closed frame (no script, no link followed inside it).
+ */
+function MailPreview({ token, id, onExpired }: { token: string; id: string; onExpired: () => void }) {
+  const [html, setHtml] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  const toggle = async () => {
+    if (open) return setOpen(false);
+    if (html !== null) return setOpen(true);
+    setBusy(true);
+    setErr("");
+    try {
+      const res = await fetch("/api/admin/atelier/outbox/" + encodeURIComponent(id) + "/html", { headers: { Authorization: "Bearer " + token } });
+      if (res.status === 401) return onExpired();
+      if (!res.ok) throw new Error();
+      setHtml(await res.text());
+      setOpen(true);
+    } catch {
+      setErr("L'e-mail n'a pas pu être affiché, réessayez.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="grid gap-3">
+      <button type="button" className={btn + " w-full sm:w-auto sm:justify-self-start"} onClick={() => void toggle()} disabled={busy} data-admin-outbox-html={id}>
+        {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : open ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />} {open ? "Fermer l'aperçu" : "Voir l'e-mail"}
+      </button>
+      {err ? (
+        <p role="alert" className="text-base text-rose-light">
+          {err}
+        </p>
+      ) : null}
+      {open && html !== null ? <iframe title="L'e-mail tel que le client le reçoit" sandbox="" srcDoc={html} className="h-[36rem] w-full max-w-2xl border border-white/15 bg-ink" data-admin-outbox-frame /> : null}
+    </div>
   );
 }

@@ -36,6 +36,10 @@ export type ViewerHandle = {
   isReady(): boolean;
   /** The camera at t ∈ [0, 1] of the path through the saved views (the page's scrolling). */
   seek(t: number): void;
+  /** The camera put at once where another viewer looks (two versions compared, turning together). */
+  setView(view: ModelView): void;
+  /** The whole jewel framed again, as at first. */
+  reset(): void;
 };
 
 const TryOn = lazy(() => import("./tryon/TryOn"));
@@ -56,14 +60,36 @@ type Props = {
   className?: string;
   /** The jewel alone, as large as its frame, without the panel of choices (the embed code). */
   bare?: boolean;
+  /** With bare: the jewel alone, nothing over it (no views, no chips, no buttons): the cards and the comparison of the client space. */
+  alone?: boolean;
   /** No background behind the jewel: the page under it shows through. */
   transparent?: boolean;
   /** The small logo of the house in a corner. */
   logo?: boolean;
   /** Turning by itself at first (else the jeweller's choice). */
   autoRotate?: boolean;
+  /** A double-click (a double tap on a phone) frames the whole jewel again (the client space, 15/12/2026). */
+  recenter?: boolean;
+  /** A metal or a stone chosen: the jewel before fades into the jewel after (the client space). */
+  crossfade?: boolean;
+  /** false: no free colour for the coloured stones (the client space: only the stones Berete allows, by the configurator). */
+  freeStones?: boolean;
   ref?: Ref<ViewerHandle>;
 };
+
+/** The image of the jewel before a choice, over the 3D, fading away in a breath (never with « reduce motion »). */
+function FadeOut({ src, onDone }: { src: string; onDone: () => void }) {
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setGone(true)));
+    const timer = window.setTimeout(onDone, 700);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [onDone]);
+  return <img src={src} alt="" aria-hidden="true" data-viewer-crossfade className={"pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500 ease-out " + (gone ? "opacity-0" : "opacity-100")} />;
+}
 
 /** A phone or a small tablet: the light version, a lighter stone material, no glow, at most 1.5 pixels per point. */
 function isPhone(): boolean {
@@ -107,7 +133,7 @@ function metalOfMaterial(id: string | undefined): MetalId | null {
 /** How long the still image takes to give way to the 3D (ms). */
 const FADE_MS = 700;
 
-export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, transparent = false, logo = false, autoRotate: rotateAtFirst, ref }: Props) {
+export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, ref }: Props) {
   const settings = edited ?? model.settings;
   const phone = useMemo(() => isPhone(), []);
   const webgl = useMemo(() => hasWebgl(), []);
@@ -132,10 +158,23 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
   // The visitor's own choice of turning; until then, the jeweller's (viewer options).
   const [rotateChoice, setRotateChoice] = useState<boolean | null>(rotateAtFirst ?? null);
   const [full, setFull] = useState(false);
-  const [choices, setChoices] = useState<Choices>({ metals: {}, colors: {}, materials: {} });
+  const [choices, setChoicesNow] = useState<Choices>({ metals: {}, colors: {}, materials: {} });
+  // The jewel before a choice, fading away over the jewel after (crossfade).
+  const [fade, setFade] = useState<{ src: string; key: number } | null>(null);
+  const clearFade = useCallback(() => setFade(null), []);
+  const api = useRef<StageApi | null>(null);
+  const setChoices = useCallback(
+    (update: (c: Choices) => Choices) => {
+      if (crossfade && readyAt.current > 0 && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        const src = api.current?.capture();
+        if (src) setFade({ src, key: performance.now() });
+      }
+      setChoicesNow(update);
+    },
+    [crossfade],
+  );
   const [present, setPresent] = useState<string[]>([]);
   const wrap = useRef<HTMLDivElement>(null);
-  const api = useRef<StageApi | null>(null);
   const panelTitle = useId();
   // The hint over the jewel fades at the first touch of it.
   const [touched, setTouched] = useState(false);
@@ -161,7 +200,31 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
     setBackground(backgroundOf(settings.background));
   }
 
-  useImperativeHandle(ref, () => ({ getView: () => api.current?.getView() ?? null, capture: () => api.current?.capture() ?? null, isReady: () => readyAt.current > 0 && api.current !== null, seek: (t: number) => api.current?.seek(t) }), []);
+  useImperativeHandle(
+    ref,
+    () => ({
+      getView: () => api.current?.getView() ?? null,
+      capture: () => api.current?.capture() ?? null,
+      isReady: () => readyAt.current > 0 && api.current !== null,
+      seek: (t: number) => api.current?.seek(t),
+      setView: (view: ModelView) => api.current?.goTo(view, 0),
+      reset: () => api.current?.view("reset"),
+    }),
+    [],
+  );
+  // A double tap on a phone (two touches within 320 ms, close together): the jewel framed again (recenter).
+  const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
+  const onTap = (e: React.PointerEvent) => {
+    if (!recenter || e.pointerType === "mouse") return;
+    const now = performance.now();
+    const before = lastTap.current;
+    if (before && now - before.t < 320 && Math.hypot(e.clientX - before.x, e.clientY - before.y) < 30) {
+      lastTap.current = null;
+      api.current?.view("reset");
+      return;
+    }
+    lastTap.current = { t: now, x: e.clientX, y: e.clientY };
+  };
 
   // The scene the jeweller set (lightings, effects, ground...); the client's choice of lighting stands for one of the three first ones.
   const options = useMemo(() => viewerOf(settings), [settings]);
@@ -390,6 +453,9 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
         ref={frameBox}
         data-lenis-prevent
         onPointerDownCapture={() => setTouched(true)}
+        onPointerUpCapture={onTap}
+        onDoubleClick={recenter ? () => api.current?.view("reset") : undefined}
+        data-recenter={recenter || undefined}
         onWheelCapture={() => setTouched(true)}
         className={"relative w-full overflow-hidden " + (isFull ? "min-h-[60svh] flex-1 lg:h-full lg:min-h-0" : bare ? "h-full" : CANVAS_SIZE)}
         style={{ background: transparent ? "transparent" : backgroundCss(background) }}
@@ -444,6 +510,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
             />
           </Canvas>
         ) : null}
+        {fade ? <FadeOut key={fade.key} src={fade.src} onDone={clearFade} /> : null}
 
         {/* Loading: the still image of the jewel (else the mark of the house) and a thin bar of rose gold; once the 3D is
             drawn, the image fades away over it. */}
@@ -487,6 +554,9 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
 
         {status === "ready" ? (
           <>
+            {/* `alone`: the jewel and nothing over it (a card, a comparison): no views, no chips, no buttons. */}
+            {alone ? null : (
+            <>
             {/* At the top: the views on the left, try it on and see it at home on the right (never over one another) */}
             <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
             <div className="pointer-events-auto flex min-w-0 flex-wrap gap-2" data-viewer-views>
@@ -631,6 +701,8 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
             </div>
               </div>
             </div>
+            </>
+            )}
             {copied ? <p role="status" className="absolute start-1/2 top-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-2 text-base text-ink">{words.copied}</p> : null}
             {/* "Drag to turn", at the first sight of the jewel */}
             {options.prompt && !touched ? (
@@ -687,7 +759,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                     </Group>
                   );
                 })}
-                {stoneLayers.filter((name) => !covered.has(name)).map((name) => {
+                {stoneLayers.filter((name) => freeStones && !covered.has(name)).map((name) => {
                   const current = choices.colors[name] ?? settings.layers[name]?.color ?? "#9b111e";
                   const colors = [...new Set([settings.layers[name]?.color ?? "#9b111e", ...STONE_COLORS])];
                   return (

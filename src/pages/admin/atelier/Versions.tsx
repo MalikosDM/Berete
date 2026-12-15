@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import { Check, Eye, LoaderCircle, Plus, Send, Trash2, Upload } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { Check, Crosshair, Eye, LoaderCircle, MessageSquareReply, Plus, Send, Trash2, Upload } from "lucide-react";
+import type { PublicModel } from "@/data/models";
+import { fr } from "@/i18n/ui/fr";
+import { Detail3D } from "@/viewer";
 import { adminCall, btn, btnMain, inputCls, readyModels, type ModelSummary } from "../ui";
 import type { Section } from "./ProjectPage";
-import { areaCls, Block, deviceOf, ErrorLine, labelCls, Saved, Tag, useFail, useFlash, when, type VersionView } from "./shared";
+import { areaCls, Block, deviceOf, ErrorLine, labelCls, pointOf, Saved, Tag, useFail, useFlash, when, type RequestView, type VersionView } from "./shared";
 import { sendModelFile } from "./upload";
 
 /*
@@ -64,6 +67,7 @@ export default function Versions({ token, project: p, reload, onExpired }: Secti
       <ErrorLine text={err} />
       <Saved show={saved === "created"} text="Brouillon créé" />
       <Saved show={saved === "published"} text="Version publiée : le client est prévenu" />
+      <Saved show={saved === "replied"} text="Réponse enregistrée : le client est prévenu" />
       {p.versions.length === 0 ? <p className="text-base text-mist">Aucune version pour l'instant.</p> : null}
       <ul className="grid gap-4">
         {p.versions.map((v) => (
@@ -112,20 +116,7 @@ export default function Versions({ token, project: p, reload, onExpired }: Secti
               </div>
             ) : null}
 
-            {requestsOf(v).length > 0 ? (
-              <div className="grid gap-2 border-t border-white/10 pt-3" data-version-requests>
-                <p className="text-base text-white">Modifications demandées par le client</p>
-                {requestsOf(v).map((r) => (
-                  <div key={r.id} className="border-l-2 border-rose-light/60 pl-3">
-                    <p className="text-base text-mist">
-                      Le {when(r.at)}
-                      {r.point ? " · avec un point posé sur la 3D" : ""}
-                    </p>
-                    <p className="text-base whitespace-pre-line text-white">{r.comment}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
+            {requestsOf(v).length > 0 ? <Requests token={token} projectId={p.id} v={v} requests={requestsOf(v)} onSaved={() => act("r" + v.id, async () => undefined, "replied")} fail={fail} /> : null}
           </li>
         ))}
       </ul>
@@ -298,6 +289,95 @@ function DraftEditor({ token, projectId, v, models, busy, onSaved, onPublish, on
           </span>
         ) : null}
       </div>
+    </form>
+  );
+}
+
+/**
+ * The changes the client asked on a published version: the 3D of the version with the spots he marked (numbered, the same
+ * numbers as the list), his comment and its day, and the answer of the house under each (the client sees it beside his
+ * marker, and is told). An answer can be written again; emptied, it is taken away.
+ */
+function Requests({ token, projectId, v, requests, onSaved, fail }: { token: string; projectId: string; v: VersionView; requests: RequestView[]; onSaved: () => void; fail: (x: unknown) => void }) {
+  const [active, setActive] = useState<number | null>(null);
+  // The numbers follow the list (oldest first); only the requests with a spot have a mark.
+  const ordered = useMemo(() => [...requests].sort((a, b) => (a.at ?? "").localeCompare(b.at ?? "")), [requests]);
+  const marks = useMemo(
+    () =>
+      ordered.flatMap((r, i) => {
+        const at = pointOf(r.point);
+        return at ? [{ n: i + 1, title: r.comment.slice(0, 60), at }] : [];
+      }),
+    [ordered],
+  );
+  const model = v.model as unknown as PublicModel | null;
+  const showModel = Boolean(model && (model as PublicModel).files && marks.length > 0);
+
+  return (
+    <div className="grid gap-4 border-t border-white/10 pt-3" data-version-requests>
+      <p className="text-base text-white">Modifications demandées par le client</p>
+      <div className={showModel ? "grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "grid gap-5"}>
+        {showModel && model ? (
+          <div className="grid content-start gap-2" data-admin-request-marks={marks.length}>
+            <Detail3D model={model} marks={marks} words={fr.viewer} active={active} className="aspect-square w-full border border-white/10 bg-ink-soft" />
+            <p className="text-base text-mist">Les points posés par le client, numérotés comme la liste.</p>
+          </div>
+        ) : null}
+        <ol className="grid content-start gap-4">
+          {ordered.map((r, i) => (
+            <li key={r.id} onMouseEnter={() => setActive(pointOf(r.point) ? i + 1 : null)} onFocus={() => setActive(pointOf(r.point) ? i + 1 : null)}>
+              <RequestItem token={token} projectId={projectId} n={i + 1} r={r} onSaved={onSaved} fail={fail} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+function RequestItem({ token, projectId, n, r, onSaved, fail }: { token: string; projectId: string; n: number; r: RequestView; onSaved: () => void; fail: (x: unknown) => void }) {
+  const [reply, setReply] = useState(r.reply ?? "");
+  const [busy, setBusy] = useState(false);
+  const dirty = reply.trim() !== (r.reply ?? "").trim();
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await adminCall(token, "PUT", "/api/admin/atelier/projects/" + projectId + "/requests/" + r.id, { reply: reply.trim() });
+      onSaved();
+    } catch (x) {
+      fail(x);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={save} className="grid gap-3 border-l-2 border-rose-light/60 pl-3" data-admin-request={r.id}>
+      <p className="flex flex-wrap items-center gap-2 text-base text-mist">
+        <span className="inline-flex size-7 items-center justify-center rounded-full border border-rose-light/70 text-base text-rose-light">{n}</span>
+        Le {when(r.at)}
+        {pointOf(r.point) ? (
+          <span className="inline-flex items-center gap-1 text-rose-light">
+            <Crosshair className="size-4" aria-hidden="true" /> point posé sur la 3D
+          </span>
+        ) : null}
+      </p>
+      <p className="text-base whitespace-pre-line text-white">{r.comment}</p>
+      {r.reply ? (
+        <p className="border border-white/10 bg-ink-soft px-3 py-2 text-base whitespace-pre-line text-bone" data-admin-request-replied>
+          <span className="block text-rose-light">Réponse de la maison{r.repliedAt ? ", le " + when(r.repliedAt) : ""}</span>
+          {r.reply}
+        </p>
+      ) : null}
+      <label className={labelCls}>
+        {r.reply ? "Changer la réponse (le client la lit, en anglais de préférence)" : "Votre réponse (le client la lit, en anglais de préférence)"}
+        <textarea value={reply} onChange={(e) => setReply(e.target.value)} rows={2} maxLength={2000} className={inputCls + " " + areaCls} placeholder="Noted: the band will be thinner in the next version." data-admin-request-reply={r.id} />
+      </label>
+      <button type="submit" className={btn + " w-full sm:w-auto sm:justify-self-start"} disabled={busy || !dirty} data-admin-request-send={r.id}>
+        {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <MessageSquareReply className="size-4" aria-hidden="true" />} Répondre
+      </button>
     </form>
   );
 }

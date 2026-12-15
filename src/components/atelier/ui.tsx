@@ -149,8 +149,8 @@ export function SectionHead({ id, eyebrow, title, children }: { id?: string; eye
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 id={id} className="title-caps t-title mt-3 tracking-[0.12em] break-words">
+        {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
+        <h2 id={id} className="title-caps t-title tracking-[0.12em] break-words">
           {title}
         </h2>
       </div>

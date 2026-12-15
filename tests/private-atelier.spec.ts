@@ -12,7 +12,7 @@ import { silence } from "./fixtures";
 // Local only, against the built site started with a local stand-in of Stripe (tests/support/fake-stripe.mjs):
 //   STRIPE_SECRET_KEY=sk_test_local STRIPE_PUBLISHABLE_KEY=pk_test_local STRIPE_WEBHOOK_SECRET=whsec_local \
 //   STRIPE_API_HOST=localhost STRIPE_API_PORT=12111 npm start            (and the stand-in: node tests/support/fake-stripe.mjs)
-//   ATELIER_E2E=1 BASE_URL=http://localhost:3001 npx playwright test tests/private-atelier.spec.ts --workers=1
+//   ATELIER_E2E=1 BASE_URL=http://localhost:3002 npx playwright test tests/private-atelier.spec.ts --workers=1
 test.skip(!process.env.ATELIER_E2E, "needs the local server with the stand-in of Stripe (ATELIER_E2E=1)");
 test.describe.configure({ mode: "serial" });
 
@@ -122,7 +122,8 @@ test("the whole journey of a commission, from the invitation to the balance", as
     const model = await readyModel(a);
     const v1 = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + project.id + "/versions", { modelId: model, changes: "First design." });
     await call(a, "POST", "/api/admin/atelier/projects/" + project.id + "/versions/" + v1.id + "/publish");
-    await c.goto("/vip/project/" + project.id);
+    // A commission in tabs (15/12): the design has its own address.
+    await c.goto("/vip/project/" + project.id + "/design");
     await expect(c.locator("[data-version='1']")).toBeVisible();
     const change = c.locator("[data-change-request]");
     await change.locator("textarea[name=comment]").fill("Could the bail be a little thinner?");
@@ -147,7 +148,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     await call(a, "PUT", "/api/admin/atelier/settings", { terms: "TEST TERMS, written by Yoni in the admin (test)." });
     const q1 = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + project.id + "/quotes", { versionId: v2.id, materials: "18k white gold, round diamonds.", priceCents: 1_200_000, feesCents: 0, leadTime: "About ten weeks.", schedule: "50% deposit, balance before delivery." });
     await call(a, "POST", "/api/admin/atelier/projects/" + project.id + "/quotes/" + q1.id + "/send");
-    await c.reload();
+    await c.goto("/vip/project/" + project.id + "/quotation");
     await expect(c.locator("[data-quote='1'][data-status='sent']")).toBeVisible();
     await expect(c.locator("[data-pay-option]")).toHaveCount(0);
     await shot(c, "05-devis");
@@ -190,15 +191,17 @@ test("the whole journey of a commission, from the invitation to the balance", as
     const photo = await upload(a, client.id, "setting.jpg", JPEG);
     const film = await upload(a, client.id, "polish.mp4", Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from("ftypisom"), Buffer.alloc(64)]));
     await call(a, "POST", "/api/admin/clients/" + client.id + "/updates", { note: "The stones are being set.", files: [photo, film], projectId: project.id, draft: false });
-    await c.reload();
+    await c.goto("/vip/project/" + project.id);
     await expect(c.locator("[data-step='4'][data-state='current']")).toBeVisible();
     await expect(c.locator("[data-step='2'][data-state='done']")).toBeVisible();
+    await c.goto("/vip/project/" + project.id + "/making");
     await expect(c.locator("[data-journal-entry]")).toHaveCount(1);
     expect((await lastMail(a, email, "notice")).text).not.toMatch(/€|price|stone/i);
     await c.locator("[data-project-section='making']").scrollIntoViewIfNeeded();
     await shot(c, "08-fabrication");
 
     // 7. Messages both ways, with an attachment.
+    await c.goto("/vip/project/" + project.id + "/messages");
     const composer = c.locator("[data-composer]");
     await composer.locator("textarea[name=body]").fill("Thank you, the photos are beautiful.");
     await composer.locator("input[type=file][data-attach]").setInputFiles({ name: "idea.pdf", mimeType: "application/pdf", buffer: PDF });
@@ -210,6 +213,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     await shot(c, "09-messages");
 
     // 8. The balance.
+    await c.goto("/vip/project/" + project.id + "/quotation");
     await expect(c.locator("[data-pay-option='balance']")).toBeVisible();
     expect(await amountOf("[data-pay-option='balance']")).toBe(600000);
     await c.locator("[data-pay-option='balance']").click();

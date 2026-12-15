@@ -10,7 +10,7 @@ import { HAS_SERVER } from "@/lib/site";
 export type Out = { state: "out" };
 export type Failed = { state: "error" } | { state: "bad" } | { state: "missing" };
 
-async function call<T>(method: "GET" | "POST" | "DELETE", path: string, body?: unknown): Promise<T | Out | Failed> {
+export async function call<T>(method: "GET" | "POST" | "PUT" | "DELETE", path: string, body?: unknown): Promise<T | Out | Failed> {
   if (!HAS_SERVER) return { state: "error" };
   try {
     const res = await fetch("/api/vip/atelier/" + path, {
@@ -32,12 +32,12 @@ async function call<T>(method: "GET" | "POST" | "DELETE", path: string, body?: u
 
 /* ---------- The invitation, signing in ---------- */
 
-export type InviteCheck = { state: "ok"; name: string; email: string } | { state: "used" | "expired" | "missing" | "wait" };
+export type InviteCheck = { state: "ok"; name: string; email: string; needsEmail?: boolean } | { state: "used" | "expired" | "missing" | "wait" };
 export const inviteCheck = (token: string) => call<InviteCheck>("POST", "invite/check", { token });
 
 export type WeakReason = "short" | "simple" | "common";
-export type InviteAccept = { state: "ok" } | { state: "weak"; reason: WeakReason } | { state: "used" | "expired" | "missing" | "wait" };
-export const inviteAccept = (token: string, password: string) => call<InviteAccept>("POST", "invite/accept", { token, password });
+export type InviteAccept = { state: "ok" } | { state: "weak"; reason: WeakReason } | { state: "used" | "expired" | "missing" | "wait" | "email" };
+export const inviteAccept = (token: string, password: string, email?: string) => call<InviteAccept>("POST", "invite/accept", email ? { token, password, email } : { token, password });
 
 export type CodeVia = "email" | "totp";
 export type CodeAsked = { state: "code"; via: CodeVia; challenge: string };
@@ -59,7 +59,7 @@ export const signout = () => call<Out>("POST", "signout", {});
 
 export type TwoFactor = "off" | "email" | "totp";
 export type ProjectCard = { id: string; title: string; step: number; versions: number; unread: number; createdAt: string };
-export type Me = { state: "ok"; name: string; email: string | null; twoFactor: TwoFactor; projects: ProjectCard[] };
+export type Me = { state: "ok"; name: string; email: string | null; twoFactor: TwoFactor; projects: ProjectCard[]; demo?: boolean; features?: { inspiration: boolean; payment: boolean; aiStudio: boolean } };
 export const atelierMe = () => call<Me>("GET", "me");
 
 export type SessionRow = { id: string; current: boolean; userAgent: string; ip: string; createdAt: string; lastSeenAt: string };
@@ -112,14 +112,14 @@ export type Quote = {
 
 export type Money = { currency: string; total: number; designFee: number; paid: number; credited: number; remaining: number; deposit: number; depositPaid: boolean };
 export type PayOption = "deposit" | "full" | "balance";
-export type PaymentBlock = "off" | "keys" | "approve" | "quote" | "paid" | null;
+export type PaymentBlock = "off" | "keys" | "approve" | "quote" | "paid" | "demo" | null;
 export type Payment = { id: string; kind: PayOption; amountCents: number; currency: string; status: string; paidAt: string | null; method: string | null; receiptNumber: string | null; receiptUrl: string | null; createdAt: string | null };
 
 export type StepState = "done" | "current" | "pending";
 export type Step = { index: number; label: string; state: StepState; updatedAt: string | null; note: string };
 
-export type JournalFile = { id: string; kind: "image" | "video"; url: string; width: number | null; height: number | null };
-export type JournalEntry = { id: string; date: string | null; note: string; createdAt: string | null; files: JournalFile[] };
+export type JournalFile = { id: string; kind: "image" | "video"; url: string; width: number | null; height: number | null; poster?: string | null };
+export type JournalEntry = { id: string; date: string | null; note: string; createdAt: string | null; step?: number | null; files: JournalFile[] };
 
 export type MessageFile = { id: string; name: string; kind: string; mime: string; size: number; url: string };
 export type ThreadMessage = { type: "message"; id: string; author: "client" | "house"; body: string; at: string; readAt: string | null; files: MessageFile[] };
@@ -137,7 +137,7 @@ export type Project = {
   versions: Version[];
   latestVersionId: string | null;
   approval: { versionId: string; number: number | null; at: string | null } | null;
-  requests: { id: string; versionId: string; number: number | null; comment: string; point: Point | null; at: string | null }[];
+  requests: { id: string; versionId: string; number: number | null; comment: string; point: Point | null; at: string | null; reply?: string; repliedAt?: string | null }[];
   quotes: Quote[];
   currentQuoteId: string | null;
   canAccept: "ok" | "approve-first" | "terms-missing" | null;
@@ -150,7 +150,17 @@ export type Project = {
   delivery: { from: string | null; to: string | null } | null;
   journal: JournalEntry[];
   thread: (ThreadMessage | ThreadEvent)[];
+  /* The client space of 15/12/2026 (server/atelier/project.ts projectView). */
+  demo?: boolean;
+  unread?: number;
+  next?: NextAction | null;
+  pending?: { design: boolean; quotation: boolean; messages: boolean };
+  documents?: ProjectDocument[];
+  concepts?: { id: string; prompt: string; variant: string; url: string }[];
 };
+
+export type NextAction = { kind: "approve" | "accept" | "pay" | "read"; tab: string; count?: number };
+export type ProjectDocument = { id: string; kind: string; title: string; name: string; size: number; mime: string; publishedAt: string | null; createdAt: string | null; url: string };
 
 export const project = (id: string) => call<{ state: "ok"; project: Project }>("GET", "projects/" + encodeURIComponent(id));
 

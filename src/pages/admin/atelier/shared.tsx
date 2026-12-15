@@ -12,7 +12,7 @@ import { btn } from "../ui";
 
 /* ---------- Where we are ---------- */
 
-export type Nav = "dashboard" | "clients" | "settings" | "outbox" | "audit";
+export type Nav = "dashboard" | "clients" | "inspiration" | "settings" | "outbox" | "audit";
 export type Place = { nav: Nav; clientId: string | null; projectId: string | null };
 export type Go = (next: Partial<Place> & { nav?: Nav }) => void;
 
@@ -67,7 +67,7 @@ export type ThreadItem =
   | { type: "message"; id: string; author: "client" | "house"; body: string; at: string; readAt: string | null; files: FileView[] }
   | { type: "event"; id: string; kind: string; at: string; data: Record<string, unknown> | null; actor?: string };
 
-export type JournalView = { id: string; date: string | null; note: string; draft: boolean; createdAt: string | null; files: { id: string; kind: "image" | "video"; url: string; width: number | null; height: number | null }[] };
+export type JournalView = { id: string; date: string | null; note: string; draft: boolean; step?: number | null; createdAt: string | null; files: { id: string; kind: "image" | "video"; url: string; poster?: string | null; width: number | null; height: number | null }[] };
 
 export type StepView = { index: number; label: string; state: "done" | "current" | "pending"; updatedAt: string | null; note: string };
 
@@ -84,7 +84,7 @@ export type ProjectView = {
   latestVersionId: string | null;
   approval: { versionId: string; number: number | null; at: string | null; email?: string; ip?: string; userAgent?: string } | null;
   approvals?: { versionId: string; at: string | null; email: string; ip: string; userAgent: string }[];
-  requests: { id: string; versionId: string; number: number | null; comment: string; point: unknown; at: string | null }[];
+  requests: RequestView[];
   quotes: QuoteView[];
   currentQuoteId: string | null;
   canAccept: "approve-first" | "terms-missing" | "ok" | null;
@@ -97,7 +97,37 @@ export type ProjectView = {
   delivery: { from: string | null; to: string | null } | null;
   journal: JournalView[];
   thread: ThreadItem[];
+  /** (15/12/2026) A demonstration, the one action that waits for the client, his documents. */
+  demo?: boolean;
+  next?: NextAction | null;
+  documents?: DocumentView[];
 };
+
+/** A change the client asked on a version: his comment, the spot on the 3D, the answer of the house. */
+export type RequestView = { id: string; versionId: string; number: number | null; comment: string; point: unknown; at: string | null; reply?: string; repliedAt?: string | null };
+
+/** What waits for the client (server/atelier/project.ts, nextActionOf). */
+export type NextAction = { kind: "approve" | "accept" | "pay" | "read"; tab: string };
+
+export type DocumentView = { id: string; kind: string; title: string; name: string; size: number; mime: string; publishedAt: string | null; createdAt: string | null; url: string };
+
+/** A spot of the 3D model ({ x, y, z }) read safely from what the server kept. */
+export function pointOf(v: unknown): [number, number, number] | null {
+  if (!v || typeof v !== "object") return null;
+  const o = v as Record<string, unknown>;
+  return typeof o.x === "number" && typeof o.y === "number" && typeof o.z === "number" ? [o.x, o.y, o.z] : null;
+}
+
+/** What waits for the client, in French. */
+export const NEXT_FR: Record<NextAction["kind"], string> = {
+  approve: "Valider le design",
+  accept: "Accepter le devis",
+  pay: "Régler le paiement",
+  read: "Lire les messages de la maison",
+};
+
+/** The documents a commission may carry (uploaded by Berete only, never written by the site). */
+export const DOC_KIND_FR: Record<string, string> = { certificate: "Certificat", care: "Guide d'entretien", version: "Fiche d'une version (PDF)", other: "Autre document" };
 
 export type AuditRow = { id: string; actor: string; action: string; target: string; data: Record<string, unknown> | null; ip: string; createdAt: string };
 
@@ -105,7 +135,7 @@ export type ClientRow = { id: string; name: string; email: string | null; phone:
 
 export type Settings = {
   terms: string;
-  features: { payment: boolean; aiStudio: boolean; whatsappNotify: boolean; siteTexts: boolean; clientAccess: boolean };
+  features: { payment: boolean; aiStudio: boolean; whatsappNotify: boolean; siteTexts: boolean; clientAccess: boolean; inspiration?: boolean };
   methods: string[];
   inviteDays: number;
   ai: { perVisitorDaily: number; dailyTotal: number };
@@ -182,6 +212,10 @@ export function eventFr(kind: string, data: Record<string, unknown> | null): str
       return "Paiement reçu : " + (typeof d.amountCents === "number" ? money(d.amountCents, String(d.currency ?? "EUR")) : "") + (d.receipt ? " (reçu " + String(d.receipt) + ")" : "");
     case "payment-review":
       return "Paiement à vérifier : montant différent de celui demandé";
+    case "inspiration-sent":
+      return "Le client a envoyé son Inspiration Board (" + num(d.count) + ")";
+    case "inspiration-setting":
+      return "Le client aimerait explorer le " + (typeof d.name === "string" ? d.name : "serti choisi") + " pour sa pièce";
     default:
       return kind;
   }
@@ -213,6 +247,15 @@ export const ACTION_FR: Record<string, string> = {
   "change-requested": "Modification demandée par le client",
   "design-approved": "Design validé par le client",
   "payment-started": "Paiement commencé par le client",
+  "change-replied": "Réponse à une demande de modification",
+  "document-added": "Document ajouté (brouillon)",
+  "document-published": "Document publié",
+  "document-deleted": "Document supprimé",
+  "inspiration-sent": "Inspiration Board envoyé par le client",
+  "inspiration-setting": "Technique de serti demandée par le client",
+  "demo-created": "Démonstration créée",
+  "demo-deleted": "Démonstration supprimée",
+  "legacy-migrated": "Anciens espaces rangés dans leurs commandes",
 };
 
 export const LOGIN_FR: Record<string, string> = {

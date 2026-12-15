@@ -1,6 +1,7 @@
 /*
  * The Private Atelier, the side of Berete (27/11/2026), mounted on /api, every route behind the password of the admin:
  *   GET  /admin/atelier/dashboard                       what waits: designs to approve, quotations sent, payments, the making
+ *   GET  /admin/atelier/overview                        per project: the action that waits for the client, the changes without an answer
  *   GET  /admin/atelier/settings, PUT                   Yoni's commercial terms, the switches, the means of payment, the limits
  *   GET  /admin/atelier/outbox                          the e-mails sent (caught here without a mailbox)
  *   GET  /admin/atelier/audit                           who did what, when
@@ -83,6 +84,34 @@ atelierAdmin.get("/admin/atelier/dashboard", async (_req, res) => {
     balanceDue: overdue,
     inProduction: rows.filter((r) => r.production && r.step < 9),
   });
+});
+
+/**
+ * What waits for each client (15/12/2026), read from the view he has of his commission: the one action asked of him, the
+ * changes he asked without an answer yet, the quotation in force, the last payment received.
+ */
+atelierAdmin.get("/admin/atelier/overview", async (_req, res) => {
+  const projects = await prisma.project.findMany({ where: { archivedAt: null }, orderBy: { updatedAt: "desc" }, select: { id: true } });
+  const items = [];
+  for (const { id } of projects) {
+    const v = await projectView(id, { admin: true });
+    if (!v) continue;
+    const quote = v.quotes.find((q) => q.id === v.currentQuoteId) ?? null;
+    const paid = v.payments.filter((x) => x.status === "paid" && x.paidAt).sort((a, b) => (b.paidAt ?? "").localeCompare(a.paidAt ?? ""))[0] ?? null;
+    items.push({
+      id: v.id,
+      title: v.title,
+      client: { id: v.client.id, name: v.client.name },
+      demo: v.demo,
+      next: v.next,
+      step: v.step,
+      unread: v.unread,
+      pendingRequests: v.requests.filter((r) => !r.reply).map((r) => ({ id: r.id, version: r.number, comment: r.comment.slice(0, 280), at: r.at, point: Boolean(r.point) })),
+      quoteStatus: quote ? { number: quote.number, status: quote.status } : null,
+      lastPayment: paid ? { amountCents: paid.amountCents, currency: paid.currency, paidAt: paid.paidAt, kind: paid.kind } : null,
+    });
+  }
+  res.json({ items });
 });
 
 atelierAdmin.get("/admin/atelier/settings", async (_req, res) => {
@@ -305,7 +334,7 @@ atelierAdmin.post("/admin/atelier/projects/:id/versions/:vid/publish", async (re
     await prisma.designVersion.update({ where: { id: v.id }, data: { publishedAt: at } });
     await event(p.id, "version-published", ADMIN, { version: v.number, label: versionLabel(v.number, at) });
     await audit(req, ADMIN, "version-published", p.id, { version: v.number });
-    await notifyClient(p.id, "A new design version is ready (" + versionLabel(v.number, at) + ")");
+    await notifyClient(p.id, "A new design version is ready (" + versionLabel(v.number, at) + ")", { kind: "version", tab: "design", data: { number: v.number } });
   }
   res.json({ ok: true });
 });
@@ -397,7 +426,7 @@ atelierAdmin.post("/admin/atelier/projects/:id/quotes/:qid/send", async (req, re
   for (const o of older) await event(p.id, "quote-superseded", ADMIN, { quote: o.number, by: q.number });
   await event(p.id, "quote-sent", ADMIN, { quote: q.number, sha256: pdf.sha256 });
   await audit(req, ADMIN, "quote-sent", p.id, { quote: q.number, sha256: pdf.sha256 });
-  await notifyClient(p.id, "Your quotation Q" + q.number + " is ready");
+  await notifyClient(p.id, "Your quotation Q" + q.number + " is ready", { kind: "quote", tab: "quotation", data: { number: q.number } });
   res.json({ ok: true, sha256: pdf.sha256 });
 });
 
@@ -427,7 +456,7 @@ atelierAdmin.put("/admin/atelier/projects/:id/step", async (req, res) => {
   if (body.data.step >= 2 && !p.productionAt) return void res.status(400).json({ error: "La fabrication n'est pas encore autorisée : il faut la commande acceptée et l'acompte reçu." });
   await reachStep(p.id, body.data.step, ADMIN, body.data.note ?? "");
   await audit(req, ADMIN, "step", p.id, { step: body.data.step });
-  if (body.data.notify !== false) await notifyClient(p.id, "Your piece has reached a new step: " + STEPS[body.data.step]);
+  if (body.data.notify !== false) await notifyClient(p.id, "Your piece has reached a new step: " + STEPS[body.data.step], { kind: "step", tab: "making", data: { step: body.data.step } });
   res.json({ ok: true });
 });
 
@@ -440,7 +469,7 @@ atelierAdmin.post("/admin/atelier/projects/:id/updates/:uid/publish", async (req
     await prisma.clientUpdate.update({ where: { id: u.id }, data: { draft: false } });
     await event(p.id, "journal", ADMIN, { updateId: u.id });
     await audit(req, ADMIN, "journal-published", p.id);
-    await notifyClient(p.id, "A new update from the workshop is waiting for you");
+    await notifyClient(p.id, "A new update from the workshop is waiting for you", { kind: "journal", tab: "making" });
   }
   res.json({ ok: true });
 });
@@ -452,7 +481,7 @@ atelierAdmin.post("/admin/atelier/projects/:id/messages", async (req, res) => {
   const saved = body.success ? await saveMessage(p.id, p.clientId, "house", body.data) : null;
   if (!saved) return void res.status(400).json({ error: "Écrivez un message ou joignez une photo / un PDF (10 Mo au plus)." });
   await audit(req, ADMIN, "message", p.id);
-  await notifyClient(p.id, "You have a new message from BERETE");
+  await notifyClient(p.id, "You have a new message from BERETE", { kind: "message", tab: "messages" });
   // His messages read by Berete.
   await prisma.projectMessage.updateMany({ where: { projectId: p.id, author: "client", readAt: null }, data: { readAt: new Date() } });
   res.json({ ok: true });

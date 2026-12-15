@@ -6,14 +6,14 @@
  * WhatsApp of the house.
  */
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { Check, Mail, Smartphone } from "lucide-react";
 import { TotpSetup } from "@/components/atelier/TotpSetup";
 import { Field, Msg, Spinner, Waiting, WhatsAppLink } from "@/components/atelier/ui";
 import { Link, useI18n } from "@/i18n";
 import { inviteAccept, inviteCheck, setTwoFactor } from "@/lib/atelier";
 
-type Stage = { s: "checking" } | { s: "form"; name: string; email: string } | { s: "offer" } | { s: "app" } | { s: "closed"; why: "expired" | "used" | "missing" | "wait" } | { s: "error" };
+type Stage = { s: "checking" } | { s: "form"; name: string; email: string; needsEmail: boolean } | { s: "offer" } | { s: "app" } | { s: "closed"; why: "expired" | "used" | "missing" | "wait" } | { s: "error" };
 
 /** The two rules of the server a client can see as he types (the third, "common", is said when the server refuses). */
 export function passwordRules(password: string): { length: boolean; kinds: boolean } {
@@ -31,13 +31,16 @@ export default function ClientInvite() {
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState<string>("");
   const [note, setNote] = useState("");
+  // An older space of the house has no e-mail yet: he gives the one he will sign in with.
+  const [email, setEmail] = useState("");
+  const moved = Boolean((useLocation().state as { moved?: boolean } | null)?.moved);
 
   useEffect(() => {
     let alive = true;
     void (async () => {
       const a = await inviteCheck(token);
       if (!alive) return;
-      if (a.state === "ok") setStage({ s: "form", name: a.name, email: a.email });
+      if (a.state === "ok") setStage({ s: "form", name: a.name, email: a.email, needsEmail: Boolean(a.needsEmail) });
       else if (a.state === "expired" || a.state === "used" || a.state === "missing" || a.state === "wait") setStage({ s: "closed", why: a.state });
       else setStage({ s: "error" });
     })();
@@ -59,7 +62,12 @@ export default function ClientInvite() {
     if (password !== confirm) return setNote(w.mismatch);
     setBusy("create");
     setNote("");
-    const a = await inviteAccept(token, password);
+    const needsEmail = stage.s === "form" && stage.needsEmail;
+    if (needsEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      setBusy("");
+      return setNote(t.privateAtelier.space.invite.emailRefused);
+    }
+    const a = await inviteAccept(token, password, needsEmail ? email.trim() : undefined);
     setBusy("");
     if (a.state === "ok") {
       setPassword("");
@@ -67,6 +75,7 @@ export default function ClientInvite() {
       return setStage({ s: "offer" });
     }
     if (a.state === "weak") return setNote(w.weak[a.reason] ?? w.weak.simple);
+    if (a.state === "email") return setNote(t.privateAtelier.space.invite.emailRefused);
     if (a.state === "expired" || a.state === "used" || a.state === "missing" || a.state === "wait") return setStage({ s: "closed", why: a.state });
     setNote(t.privateAtelier.error);
   };
@@ -107,13 +116,28 @@ export default function ClientInvite() {
       {stage.s === "form" ? (
         <>
           <h1 className="title-caps mt-4 t-hero tracking-[0.12em] break-words">{w.hello(stage.name)}</h1>
-          <p className="mt-5 text-base text-bone">{w.intro}</p>
-          <p className="mt-2 text-base break-all text-white" data-invite-email>
-            {stage.email}
-          </p>
+          {moved ? (
+            <p className="mt-5 border-s border-rose-light/50 ps-4 text-base text-white" data-invite-moved>
+              {t.privateAtelier.space.legacy.moved}
+            </p>
+          ) : null}
+          {stage.needsEmail ? (
+            <p className="mt-5 text-base text-bone">{t.privateAtelier.space.invite.emailIntro}</p>
+          ) : (
+            <>
+              <p className="mt-5 text-base text-bone">{w.intro}</p>
+              <p className="mt-2 text-base break-all text-white" data-invite-email>
+                {stage.email}
+              </p>
+            </>
+          )}
           <form onSubmit={submit} className="mt-10 grid gap-5" data-atelier-invite>
-            {/* The e-mail, for the password managers that keep the pair. */}
-            <input type="email" name="username" autoComplete="username" value={stage.email} readOnly hidden />
+            {stage.needsEmail ? (
+              <Field label={t.privateAtelier.space.invite.email} name="username" type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} data-invite-email-field />
+            ) : (
+              // The e-mail, for the password managers that keep the pair.
+              <input type="email" name="username" autoComplete="username" value={stage.email} readOnly hidden />
+            )}
             <Field label={w.password} name="password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-describedby="invite-rules" />
             <ul id="invite-rules" className="grid gap-2 text-sm" aria-label={w.rules} data-invite-rules>
               {[

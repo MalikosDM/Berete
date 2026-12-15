@@ -19,6 +19,8 @@ export type AtelierSettings = {
     siteTexts: boolean;
     /** « Client Access » in the menu. */
     clientAccess: boolean;
+    /** The Inspiration Board of the client space (15/12/2026): save techniques and creations, a note, send them to Berete. */
+    inspiration: boolean;
   };
   /** Besides the card (with Apple Pay and Google Pay): "bank_transfer". */
   methods: string[];
@@ -28,7 +30,7 @@ export type AtelierSettings = {
 
 export const DEFAULT_SETTINGS: AtelierSettings = {
   terms: "",
-  features: { payment: true, aiStudio: false, whatsappNotify: false, siteTexts: true, clientAccess: true },
+  features: { payment: true, aiStudio: false, whatsappNotify: false, siteTexts: true, clientAccess: true, inspiration: true },
   methods: [],
   inviteDays: 7,
   ai: { perVisitorDaily: 10, dailyTotal: 200 },
@@ -50,6 +52,7 @@ function merge(raw: unknown): AtelierSettings {
       whatsappNotify: typeof f.whatsappNotify === "boolean" ? f.whatsappNotify : false,
       siteTexts: typeof f.siteTexts === "boolean" ? f.siteTexts : DEFAULT_SETTINGS.features.siteTexts,
       clientAccess: typeof f.clientAccess === "boolean" ? f.clientAccess : DEFAULT_SETTINGS.features.clientAccess,
+      inspiration: typeof f.inspiration === "boolean" ? f.inspiration : DEFAULT_SETTINGS.features.inspiration,
     },
     methods: Array.isArray(r.methods) ? r.methods.filter((m): m is string => m === "bank_transfer") : [],
     inviteDays: n(r.inviteDays, 7, 1, 30),

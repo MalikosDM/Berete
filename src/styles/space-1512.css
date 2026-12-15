@@ -1,0 +1,53 @@
+/*
+ * The client space of The Private Atelier (15/12/2026, src/components/atelier/space/): soft entrances of a tab, thin lines that
+ * breathe while a page comes, the step in progress that pulses, the rose gold line traced when a step is validated. Nothing
+ * moves with « reduce motion ».
+ */
+@keyframes space-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes space-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+@keyframes space-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 180, 160, 0.38); }
+  70% { box-shadow: 0 0 0 10px rgba(232, 180, 160, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 180, 160, 0); }
+}
+@keyframes space-trace {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes space-trace-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.space-in > * { animation: space-in 420ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+.space-tab { animation: space-in 360ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+.space-skel { background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08), rgba(255,255,255,0.04)); animation: space-breathe 1.8s ease-in-out infinite; }
+.space-pulse { animation: space-pulse 2.4s ease-out infinite; }
+.space-trace { transform-origin: left center; animation: space-trace 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+[dir="rtl"] .space-trace { transform-origin: right center; }
+.space-trace-y { transform-origin: top center; animation: space-trace-y 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* The link of the space where one is: a thin rose gold line under it. */
+.space-link { position: relative; }
+.space-link[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 6px; height: 1px; background: linear-gradient(90deg, #9c5b4f, #e8b4a0, #b76e79); }
+
+@media (prefers-reduced-motion: reduce) {
+  .space-in > *, .space-tab, .space-skel, .space-pulse, .space-trace, .space-trace-y { animation: none !important; }
+  .space-skel { opacity: 0.6; }
+}
+
+/* The line between two steps: drawn downwards on a phone, across on a computer. */
+.space-line { transform-origin: top center; animation: space-trace-y 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@media (min-width: 1024px) {
+  .space-line { transform-origin: left center; animation-name: space-trace; }
+  [dir="rtl"] .space-line { transform-origin: right center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-line { animation: none !important; }
+}

@@ -16,8 +16,8 @@ export function MakingSection({ p }: { p: Project }) {
   const when = from && to && from !== to ? w.between(day(from, intl), day(to, intl)) : from || to ? w.on(day(from ?? to, intl)) : "";
 
   return (
-    <section id="making" data-project-section="making" className="scroll-mt-28 border-t border-white/10 py-16 lg:py-20" aria-labelledby="making-title">
-      <SectionHead id="making-title" eyebrow="04" title={w.title} />
+    <section id="making" data-project-section="making" className="scroll-mt-28 pb-16 lg:pb-20" aria-labelledby="making-title">
+      <SectionHead id="making-title" eyebrow="" title={w.title} />
       <p className="mt-4 max-w-2xl text-base text-bone">{w.intro}</p>
 
       <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">

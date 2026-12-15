@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import Dashboard from "./Dashboard";
 import ClientsView from "./ClientsView";
+import Inspiration from "./Inspiration";
 import ProjectPage from "./ProjectPage";
 import SettingsView from "./SettingsView";
 import Outbox from "./Outbox";
@@ -9,7 +10,8 @@ import type { Nav, Place } from "./shared";
 
 /*
  * Admin « Private Atelier » (27/11/2026): the commissions of the clients, end to end. Its own small menu: the dashboard
- * (what waits), the clients (their invitation, their access, their projects), the settings (Yoni's commercial terms, the
+ * (what waits), the clients (their invitation, their access, their projects), the Inspiration Boards of the clients
+ * (15/12/2026), the settings (Yoni's commercial terms, the
  * switches, the keys), the e-mails sent, the journal of who did what. A project opens on its own page (versions of the
  * design, quotations, payments, order, making, journal of the atelier, messages, the client's view). The place is kept for
  * the visit (a reload comes back to the same project).
@@ -18,6 +20,7 @@ import type { Nav, Place } from "./shared";
 const NAV: { key: Nav; label: string }[] = [
   { key: "dashboard", label: "Tableau de bord" },
   { key: "clients", label: "Clients" },
+  { key: "inspiration", label: "Inspiration" },
   { key: "settings", label: "Réglages" },
   { key: "outbox", label: "E-mails envoyés" },
   { key: "audit", label: "Journal des actions" },
@@ -95,6 +98,8 @@ export default function PrivateAtelier({ token, onExpired }: { token: string; on
         <Dashboard {...props} />
       ) : place.nav === "clients" ? (
         <ClientsView key={place.clientId ?? "list"} clientId={place.clientId} {...props} />
+      ) : place.nav === "inspiration" ? (
+        <Inspiration {...props} />
       ) : place.nav === "settings" ? (
         <SettingsView {...props} />
       ) : place.nav === "outbox" ? (

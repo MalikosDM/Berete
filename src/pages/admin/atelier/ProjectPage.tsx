@@ -8,6 +8,7 @@ import Payments from "./Payments";
 import Making from "./Making";
 import Journal from "./Journal";
 import Messages from "./Messages";
+import Documents from "./Documents";
 import Preview from "./Preview";
 import { AuditList } from "./AuditLog";
 import { Block, ErrorLine, Loading, stepFr, Tag, useFail, type AuditRow, type Go, type ProjectView } from "./shared";
@@ -32,6 +33,7 @@ const JUMPS = [
   ["fabrication", "Fabrication"],
   ["journal", "Journal"],
   ["messages", "Messages"],
+  ["documents", "Documents"],
   ["apercu", "Aperçu client"],
   ["actions", "Actions"],
 ] as const;
@@ -123,6 +125,7 @@ export default function ProjectPage({ id, token, onExpired, go }: { id: string; 
           {p.title}
         </h3>
         <div className="flex flex-wrap gap-2">
+          {p.demo ? <Tag tone="wait">Démonstration</Tag> : null}
           <Tag>Client : {p.client.name}</Tag>
           <Tag tone={p.client.accessEnabled === false ? "wait" : p.client.activated ? "good" : "neutral"}>{accessText}</Tag>
           <Tag tone={p.step >= 0 ? "good" : "neutral"}>Étape : {stepFr(p.step)}</Tag>
@@ -152,6 +155,7 @@ export default function ProjectPage({ id, token, onExpired, go }: { id: string; 
       <Making {...section} />
       <Journal {...section} />
       <Messages {...section} unreadIds={unreadIds} />
+      <Documents {...section} />
       <Preview {...section} />
       <Block id="actions" title="Journal des actions" intro="Qui a fait quoi sur ce projet, et quand (Berete, le client, Stripe).">
         <AuditList rows={data.audit} />

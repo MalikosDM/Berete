@@ -117,6 +117,12 @@ export const clientFiles = {
   remove(clientId: string, fileId: string, ext: string): void {
     fs.rmSync(path.join(CLIENTS, check(clientId), check(fileId) + "." + check(ext)), { force: true });
   },
+  /** Writes a file of a client (a film's still image made by the admin, the files of the demonstration). */
+  write(clientId: string, fileId: string, ext: string, data: Buffer | Uint8Array): void {
+    const dir = path.join(CLIENTS, check(clientId));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, check(fileId) + "." + check(ext)), data);
+  },
   /** Every file of a client (the client deleted). */
   removeClient(clientId: string): void {
     fs.rmSync(path.join(CLIENTS, check(clientId)), { recursive: true, force: true });
