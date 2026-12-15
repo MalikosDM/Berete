@@ -181,6 +181,38 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « The Private Atelier : l'espace client complet » (prompt de Malik du 15/12) — état au 15/12/2026
+- Référence : « Y copie 23 » de Yoni et PAT-01 à PAT-26. Audit demande par demande et nouveaux libellés : `docs/audit-espace-client-1512.md`.
+      Registre : PAT-27 à PAT-38. Univers non touchés.
+- [x] **Une seule porte** (CLIENT ACCESS, `/vip`) : e-mail et mot de passe ou lien de connexion, 2e facteur proposé. Les anciens espaces
+      `/vip/<lien>` (et leurs codes) passent une fois dans une commande (`server/atelier/legacy.ts` : étape 3 → 2, 4 → 7, 5 → 8, 6 et plus → 9,
+      la date, les nouvelles en journal, la 3D en version 1, titre « Your commission » que Berete renomme) ; l'ancien lien mène à la création
+      de l'accès. Migration essayée sur une copie de la base (`pg_dump`, 6 sortes d'espaces) : relancée deux fois, rien en double.
+- [x] **Espace** (`src/pages/Vip.tsx`, `src/pages/atelier/`, `src/components/atelier/space/`, `src/components/atelier/project/`,
+      `src/styles/space-1512.css`, migration `20261215100000_client_space`, `server/routes/atelier-space.ts`) : le Salon (`Salon.tsx`), chaque
+      commande en onglets (`ClientProject.tsx` : `/vip/project/<id>/<onglet>`, barre du bas de l'iPhone rendue dans `body`), The Art of
+      Setting (`SpaceSettings.tsx`), From the Atelier (`SpaceAtelier.tsx`), Inspiration Board (`SpaceInspiration.tsx`), cloche (`Shell.tsx`).
+      Mots : bloc `space` de `src/i18n/atelier/<langue>.ts` (157, six langues). Chaque partie derrière son interrupteur (admin → Réglages).
+- [x] **Admin** (`src/pages/admin/atelier/`) : tableau de bord, aperçu vu par le client onglet par onglet, journal rapide, documents,
+      Inspiration Boards, matières autorisées, client de démonstration (Réglages → Client de démonstration : DEMO partout, aucun paiement ni
+      e-mail, supprimé en un clic ; le mot de passe s'affiche une seule fois).
+- Vérifié : en local (site construit, Stripe de test simulé) `tests/espace-client1512.spec.ts` 21 réussis (Chrome, Safari, iPhone :
+      onglets, cloche, points, brouillon, 3D et matières, point sur la 3D vu par la maison, comparer, inspiration, migration, isolement d'un
+      2e client, démo, e-mails) et `tests/private-atelier.spec.ts` (parcours complet avec paiement) ; en ligne (commit 27e0a385)
+      `tests/espace-client1512-online.spec.ts` 9 réussis (porte des clients sur chaque adresse, rien à lire sans session, API fermée, section
+      du site). Captures et planches : `~/Downloads/_verif-espace-client/{client,admin,planches}/` (`.local/scripts/shots-1512-espace.mjs`,
+      `.local/scripts/planche-1512-espace.py`).
+- **Vérifier en ligne avec un compte** : le mot de passe admin en ligne n'est pas celui du `.env` du Mac. `node dist-server/server/access-cli.js
+      adminpass 90` (dans le conteneur, via `.local/scripts/adminpass.sh` → `.local/scripts/.adminpass`, jamais affiché) fabrique une session
+      admin de 2 h au plus ; les tests la prennent dans `ADMIN_TOKEN`, `node .local/scripts/demo-create.mjs` crée la démo en ligne (identifiants
+      dans `.local/demo-espace-client.txt`). Pas encore lancé : à autoriser par Malik.
+- **Pièges** : une animation CSS en `fill-mode: both` garde sa transformation et un enfant `position: fixed` se place alors dans la page,
+      pas dans l'écran (`backwards`, ou un portail vers `body`). Un élément de grille qui contient une rangée qui défile a besoin de
+      `minmax(0,1fr)` et `min-w-0`, sinon il pousse la page (2 044 px sur iPhone). Un visualiseur 3D où l'on tire pour tourner : prop `alone`
+      (rien par-dessus le bijou), sinon le doigt tombe sur une pastille.
+- [ ] Malik : clés Stripe et webhook (`https://beretejewellers.com/api/stripe/webhook`), boîte e-mail ; créer la démo en ligne. Yoni :
+      conditions commerciales, échéancier, calcul de l'acompte, relire les nouveaux libellés.
+
 ## Passe « Bosnie : le drapeau revient » (correction de Malik du 14/12) — état au 14/12/2026
 - Le prompt du matin se trompait : Yoni voulait garder le drapeau (sa direction `.local/yoni-1312-soir/17.13.39.jpeg`), l'univers seulement
       plus sombre. Sources : `.local/yoni-1412/final/fond-bosnie-drapeau-16x9|9x16.png`, prises telles quelles. Registre : BOS-03, EFF-03.

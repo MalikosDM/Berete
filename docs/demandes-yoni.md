@@ -1569,3 +1569,42 @@ sombre (sa direction : `.local/yoni-1312-soir/17.13.39.jpeg`). Sources : `.local
 - **EFF-03** — le drapeau ondule à nouveau, très doucement (1,2 à 2,4 px), derrière la bague, jamais devant (mesuré) ; reflets sur l'eau
   et lumières de Mostar gardés, discrets ; rien ne bouge avec « réduire les animations » — **FAIT** (14/12) — corrigé au passage :
   l'ondulation redessinait le drapeau grossi (sur iPad et iPhone, des étoiles énormes) ; elle le redessine maintenant à sa taille
+
+## The Private Atelier : l'espace client complet (prompt de Malik du 15/12)
+
+Référence : son cahier des charges « Y copie 23 » et PAT-01 à PAT-26 (plus haut). Audit complet, demande par demande, et nouveaux
+libellés à relire : `docs/audit-espace-client-1512.md`. Captures (client et admin, 1440 et iPhone) et planches :
+`~/Downloads/_verif-espace-client/`.
+
+- **PAT-27** — une seule porte, CLIENT ACCESS (e-mail et mot de passe, ou lien de connexion, 2e facteur proposé) ; les anciens espaces
+  `/vip/<lien>` et leurs codes passent une fois dans une commande (étape, date, nouvelles, 3D) et leur ancien lien mène à la création de
+  l'accès, jamais à une page morte — **FAIT** (15/12) — migration essayée sur une copie de la base : relancée, elle ne crée rien en double
+- **PAT-28** — « Le Salon » : « Welcome back », le monogramme, une carte par commande (la 3D qui tourne, l'étape et sa date, la jauge des
+  10 étapes, la date de livraison seulement si elle est confirmée), une seule prochaine action ou « Your piece is in the hands of our
+  artisans », les nouvelles, deux portes (The Art of Setting, From the Atelier), WhatsApp — **FAIT** (15/12)
+- **PAT-29** — chaque commande en onglets (Overview, Design, Quotation & Payment, The Making, Messages, Documents) : une adresse par
+  onglet, colonne fine sur ordinateur, barre en bas sur iPhone, point or rose quand une action attend — **FAIT** (15/12)
+- **PAT-30** — Design : métaux et pierres autorisés seulement, « Save this view » au monogramme, frise des versions et « What changed »,
+  comparer (les deux tournent ensemble, ou un curseur avant / après), demande de modification avec un point or rose sur la 3D et la
+  réponse de la maison, APPROVE FINAL DESIGN sur la dernière version seulement — **FAIT** (15/12)
+- **PAT-31** — Quotation & Payment : récapitulatif payé (1 000 € de design déduits), reste, à régler maintenant ; historique et reçus ;
+  sans clés Stripe « Contact BERETE to confirm your commission » et WhatsApp — **FAIT** (15/12) ; paiement en ligne **EN COURS** (clés)
+- **PAT-32** — The Making (grands moments, loupe, films jamais avec le son tout seul, vue Stories sur iPhone, filtre par étape),
+  Messages (lu par la maison, brouillon gardé), Documents (publiés seulement, liens signés ; certificat et guide d'entretien seulement
+  s'ils sont déposés) — **FAIT** (15/12)
+- **PAT-33** — cloche des nouvelles (chacune mène au bon onglet, marquée lue) ; e-mails sobres avec un lien ; messages WhatsApp
+  automatiques préparés mais éteints — **FAIT** (15/12)
+- **PAT-34** — The Art of Setting dans l'espace (12 techniques, noms officiels jamais traduits, ses phrases mot pour mot, vraies macros,
+  « CREATIONS FEATURING THIS SETTING ») et « I'd love this for my piece » (carnet d'inspiration ; avec une commande, « The client would
+  like to explore the Phantom Setting for this piece » et la macro dans le fil, vu dans l'admin) — **FAIT** (15/12)
+- **PAT-35** — From the Atelier (pièces publiées racontées par leur fabrication, films, filtres type / sertissage / métal, « You may
+  also like ») et Inspiration Board (enregistrer, noter, envoyer à une commande ou pour une nouvelle consultation ; vu dans l'admin) —
+  **FAIT** (15/12)
+- **PAT-36** — admin : aperçu « vu par le client » onglet par onglet, tableau de bord (actions du client, demandes avec leurs points,
+  inspiration, devis, paiements, étapes), journal rapide depuis le téléphone, matières autorisées en cases à cocher, documents, journal
+  des actions — **FAIT** (15/12)
+- **PAT-37** — client de démonstration (Réglages → Client de démonstration) : DEMO partout, montants fictifs, vraies photos et films de
+  fabrication, un fil de messages, aucun paiement ni e-mail, supprimé en un clic — **FAIT** (15/12) ; en ligne, à créer par Malik dans
+  l'admin (le mot de passe s'affiche une seule fois)
+- **PAT-38** — nouveaux libellés en anglais sobre puis traduits en 5 langues — **ATTEND YONI** (relecture : liste dans
+  `docs/audit-espace-client-1512.md`)
