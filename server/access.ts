@@ -158,9 +158,11 @@ function sendDoor(req: Request, res: Response, mode: DoorMode, status: number, m
 /** An invitation not used and not expired, a sign-in link not used, or a project of the client signed in. */
 async function validClientPage(req: Request, kind: string, token: string): Promise<boolean> {
   if (kind === "project") {
+    // A signed-in client always gets the page of his space: for a commission that is not his (or no longer exists) it says
+    // so (« not in your space ») and offers the way back, the same answer for both, so nothing tells whether it exists. The
+    // API checks that the commission is his before giving anything of it. Without a session: the door of the clients.
     const c = await currentClient(req);
-    if (!c || !/^[a-z0-9]{10,40}$/i.test(token)) return false;
-    return (await prisma.project.findFirst({ where: { id: token, clientId: c.clientId }, select: { id: true } })) !== null;
+    return c !== null && /^[a-z0-9]{10,40}$/i.test(token);
   }
   if (!/^[A-Za-z0-9_-]{30,80}$/.test(token)) return false;
   if (kind === "invite") {

@@ -67,8 +67,11 @@ test("a client signs in, sees his design and his quotation; no payment without t
     await page.locator("#code button[type=submit], [data-atelier-code] button[type=submit]").first().click();
     await expect(page.locator("[data-project-link='" + project.id + "']")).toBeVisible({ timeout: 20_000 });
     // A commission in tabs (15/12): the design, then the quotation and the payment, each at its address.
-    await page.goto("/vip/project/" + project.id + "/design");
-    await expect(page.locator("[data-version='1']")).toBeVisible();
+    // The door reloads the page once the code is right; WebKit may still be finishing that reload: try again until it settles.
+    await expect(async () => {
+      await page.goto("/vip/project/" + project.id + "/design");
+      await expect(page.locator("[data-version='1']")).toBeVisible({ timeout: 8_000 });
+    }).toPass({ timeout: 40_000 });
     await page.locator("[data-approve-design]").click();
     await page.locator("[role=dialog][data-confirm] [data-confirm-yes]").click();
     await expect(page.locator("[data-design-approved]")).toBeVisible();
