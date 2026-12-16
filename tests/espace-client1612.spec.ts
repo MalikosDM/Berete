@@ -134,7 +134,7 @@ async function audit(page: Page, useful?: string): Promise<Audit> {
 
     // 4. The bars on one line: every item at the same height.
     const lines: string[] = [];
-    for (const row of document.querySelectorAll("[data-space-nav], [data-space-header], [data-breadcrumb], [data-tabs='bar'], [data-filter-row]")) {
+    for (const row of document.querySelectorAll("[data-space-nav], [data-space-header], [data-crumb-row], [data-breadcrumb], [data-tabs='bar'], [data-filter-row]")) {
       if (!visible(row)) continue;
       const items = Array.from(row.children).filter(visible);
       const tops = items.map((i) => Math.round(i.getBoundingClientRect().top + i.getBoundingClientRect().height / 2));
@@ -161,7 +161,90 @@ async function check(page: Page, where: string, useful?: string) {
       expect.soft(a.useful, where + ": " + useful).not.toBeNull();
       expect.soft(a.useful!, where + ": useful content at " + a.useful + " px").toBeLessThan(page.viewportSize()!.height / 3);
     }
+    expect.soft(await underBubble(page), where + ": under the WhatsApp bubble").toEqual([]);
   }
+}
+
+/**
+ * The WhatsApp bubble of a phone never over a text, a button, a field, a picture or the 3D (16/12/2026), the page read from its
+ * top to its end (a stop every half screen). What is seen of each thing: its box cut by the screen, by a parent that clips it,
+ * and by the band of black at the foot where the bubble rests (data-wa-dock: solid from 15 % of its height). Returns what was
+ * covered (« name @ scroll »), and ends back at the top of the page.
+ */
+async function underBubble(page: Page): Promise<string[]> {
+  const found = await page.evaluate(async () => {
+    const out: string[] = [];
+    const bubble = document.querySelector<HTMLElement>("[data-whatsapp-float]");
+    const shown = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return false;
+      const cs = getComputedStyle(el);
+      return cs.display !== "none" && cs.visibility !== "hidden";
+    };
+    if (!bubble || !shown(bubble)) return out;
+    const name = (el: Element) => {
+      const d = Array.from(el.attributes).find((x) => x.name.startsWith("data-"));
+      const text = (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 32);
+      return el.tagName.toLowerCase() + (d ? "[" + d.name + "]" : "") + (text ? " « " + text + " »" : "");
+    };
+    // The box of an element as seen: cut by every parent that clips (overflow other than visible).
+    const seen = (el: Element, r: DOMRect | { left: number; top: number; right: number; bottom: number }) => {
+      let { left, top, right, bottom } = r;
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (cs.overflowX !== "visible" || cs.overflowY !== "visible") {
+          const q = p.getBoundingClientRect();
+          left = Math.max(left, q.left);
+          right = Math.min(right, q.right);
+          top = Math.max(top, q.top);
+          bottom = Math.min(bottom, q.bottom);
+        }
+        if (Number(cs.opacity) === 0) return null;
+      }
+      return { left, top, right, bottom };
+    };
+    const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const stops = new Set<number>([0, end]);
+    for (let y = 0; y < end; y += Math.round(innerHeight / 2)) stops.add(y);
+    for (const y of Array.from(stops).sort((a, b) => a - b).slice(0, 40)) {
+      window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+      await new Promise((r) => setTimeout(r, 120));
+      const b = bubble.getBoundingClientRect();
+      const dock = document.querySelector("[data-wa-dock]");
+      let floor = innerHeight;
+      if (dock && shown(dock)) {
+        const d = dock.getBoundingClientRect();
+        floor = d.top + d.height * 0.15;
+      }
+      const things: [Element, DOMRect][] = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        const el = n.parentElement;
+        if (!el || !(n.textContent ?? "").trim() || el.closest("[data-whatsapp-float], [data-wa-dock], script, style, noscript, [aria-hidden='true'], .sr-only")) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        for (const r of Array.from(range.getClientRects())) things.push([el, r]);
+      }
+      for (const el of document.querySelectorAll("a, button, input, select, textarea, [role=button], img, canvas, video, [data-client-3d]")) {
+        if (el.closest("[data-whatsapp-float], [aria-hidden='true']") || !shown(el)) continue;
+        things.push([el, el.getBoundingClientRect()]);
+      }
+      for (const [el, r] of things) {
+        const s = seen(el, r);
+        if (!s) continue;
+        const top = Math.max(s.top, 0), bottom = Math.min(s.bottom, floor);
+        const left = Math.max(s.left, 0), right = Math.min(s.right, innerWidth);
+        if (bottom - top < 1 || right - left < 1) continue;
+        const x = Math.min(right, b.right) - Math.max(left, b.left);
+        const yy = Math.min(bottom, b.bottom) - Math.max(top, b.top);
+        if (x > 1 && yy > 1) out.push(name(el) + " @ " + Math.round(scrollY));
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    return Array.from(new Set(out));
+  });
+  await page.waitForTimeout(300);
+  return found;
 }
 
 test("the door: the monogram small above the title, SIGN IN grey until written, then full; « I have an access code »", async ({ browser }) => {
@@ -230,8 +313,19 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
     for (const tab of ["", "/design", "/quotation", "/making", "/messages", "/documents"]) {
       await go(c, "/vip/project/" + demo.projectId + tab);
       await expect(c.locator("[data-client-project]")).toBeVisible({ timeout: 20_000 });
+      await expect(c.locator("[data-tab-panel]")).toBeVisible({ timeout: 20_000 });
       const crumb = c.locator("[data-breadcrumb]");
       await expect(crumb.locator("[data-back]")).toBeVisible();
+      // WhatsApp (16/12/2026): on a phone at the end of the line of the breadcrumb, no bubble over the page; a computer as before.
+      const crumbWa = c.locator("[data-crumb-whatsapp]");
+      if (isPhone()) {
+        await expect(crumbWa).toBeVisible();
+        expect(await crumbWa.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/971585930211\?text=/);
+        await expect(c.locator("[data-whatsapp-float]")).toBeHidden();
+      } else {
+        await expect(crumbWa).toBeHidden();
+        await expect(c.locator("[data-whatsapp-float]")).toBeVisible();
+      }
       await expect(c.locator("[data-client-project] .eyebrow").filter({ hasText: /private atelier/i })).toHaveCount(0);
       const h1 = (await c.locator("[data-project-title]").boundingBox())!;
       const lineHeight = await c.locator("[data-project-title]").evaluate((e) => parseFloat(getComputedStyle(e).lineHeight));

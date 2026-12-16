@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams, useSearchParams } from "react-router";
 import { ArrowLeft, Box, ChevronRight, FileText, Gem, Hammer, MessageCircle, Receipt } from "lucide-react";
+import BrandIcon from "@/components/BrandIcon";
 import { SpaceGate, Skel, useSpace } from "@/components/atelier/space/Shell";
 import { Msg, WhatsAppLink } from "@/components/atelier/ui";
 import { DesignSection } from "@/components/atelier/project/Design";
@@ -24,6 +25,7 @@ import { Link, useI18n } from "@/i18n";
 import { markRead, project as fetchProject, type Project } from "@/lib/atelier";
 import { notifications, noticesChanged, readNotices, tabOf, TABS, type Tab } from "@/lib/space";
 import { keepDot } from "@/lib/pieceName";
+import { waLink } from "@/lib/site";
 
 type State = { s: "loading" } | { s: "ok"; p: Project } | { s: "out" } | { s: "missing" } | { s: "error" };
 
@@ -225,15 +227,30 @@ function ProjectRoom() {
 
   return (
     <div ref={top} className="wrap scroll-mt-20 pt-3 lg:pt-6" data-client-project={p.id} data-tab={tab} data-demo={p.demo ? "true" : undefined}>
-      {/* Where he is (16/12/2026): a thin line « The Salon › the commission », in place of a large button back to the Salon. */}
-      <nav aria-label={w.space.breadcrumb} className="flex min-w-0 items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase sm:text-sm" data-breadcrumb>
-        <Link to="/vip" className="inline-flex min-h-11 shrink-0 items-center text-mist transition-colors hover:text-white" data-back>
-          {w.space.nav.salon}
-        </Link>
-        <ChevronRight className="size-3.5 shrink-0 text-mist rtl:-scale-x-100" aria-hidden="true" />
-        <span className="min-w-0 truncate text-white/80" aria-current="page">{p.title}</span>
-        {p.demo ? <span className="ms-1 shrink-0 border border-rose-light/50 px-2 py-0.5 text-[0.6875rem] tracking-[0.2em] text-rose-light sm:hidden" data-demo-badge>{w.space.demo}</span> : null}
-      </nav>
+      {/* Where he is (16/12/2026): a thin line « The Salon › the commission », in place of a large button back to the Salon. On a
+          phone, WhatsApp at its end (the bubble of the space is not drawn in a commission: it covered the page above the bar of
+          the tabs); a computer keeps « WhatsApp the house » beside the name and the bubble in the corner. */}
+      <div className="flex min-w-0 items-center gap-3" data-crumb-row>
+        <nav aria-label={w.space.breadcrumb} className="flex min-w-0 flex-1 items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase sm:text-sm" data-breadcrumb>
+          <Link to="/vip" className="inline-flex min-h-11 shrink-0 items-center text-mist transition-colors hover:text-white" data-back>
+            {w.space.nav.salon}
+          </Link>
+          <ChevronRight className="size-3.5 shrink-0 text-mist rtl:-scale-x-100" aria-hidden="true" />
+          <span className="min-w-0 truncate text-white/80" aria-current="page">{p.title}</span>
+          {p.demo ? <span className="ms-1 shrink-0 border border-rose-light/50 px-2 py-0.5 text-[0.6875rem] tracking-[0.2em] text-rose-light sm:hidden" data-demo-badge>{w.space.demo}</span> : null}
+        </nav>
+        <a
+          href={waLink(w.whatsappProject(p.title))}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={w.whatsappHouse}
+          title={w.whatsappHouse}
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-rose-light/45 text-rose-light transition-colors hover:border-rose-light hover:text-white lg:hidden"
+          data-crumb-whatsapp
+        >
+          <BrandIcon name="whatsapp" className="size-5" />
+        </a>
+      </div>
       <header className="mt-3 flex flex-col gap-5 lg:mt-5 lg:flex-row lg:items-end lg:justify-between">
         <h1 className="title-caps min-w-0 text-[1.375rem] leading-tight tracking-[0.1em] text-balance break-words sm:text-[1.75rem] lg:t-title" data-project-title>{keepDot(p.title)}</h1>
         <WhatsAppLink message={w.whatsappProject(p.title)} className="btn-quiet hidden shrink-0 lg:inline-flex" data-project-whatsapp>

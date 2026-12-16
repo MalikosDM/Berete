@@ -122,7 +122,7 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
   );
 
   return (
-    <div data-space-shell data-space-area={area} className={(PRIVATE_ONLY ? "" : "pt-14") + " " + (footBar ? "pb-36 lg:pb-24" : "pb-24")}>
+    <div data-space-shell data-space-area={area} className={(PRIVATE_ONLY ? "" : "pt-14") + " " + (footBar ? "pb-36 lg:pb-24" : "pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-24")}>
       {slot ? createPortal(actions, slot) : <div className="wrap flex justify-end pt-2">{actions}</div>}
       <nav className="wrap" aria-label={w.space.nav.menu}>
         <div ref={row} className="flex items-center gap-x-7 border-b border-white/10 sm:gap-x-9 lg:justify-center lg:gap-x-12" data-space-nav>
@@ -145,14 +145,25 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
 
       <div className="space-in">{children}</div>
 
-      {/* WhatsApp of the house, always at hand (above the bar of the tabs on a phone). */}
+      {/* WhatsApp of the house, always at hand (16/12/2026: never over a text, a button or the 3D of a phone). A computer: the
+          bubble in the corner, as before. A phone, in a commission: no bubble (WhatsApp stands at the end of the line of the
+          breadcrumb, src/pages/atelier/ClientProject.tsx); elsewhere: the bubble rests in a band of the page's black at the foot
+          of the screen, as high as the bubble (data-wa-dock), and the page keeps that much room at its end: nothing passes under
+          the bubble. */}
+      {footBar ? null : (
+        <div
+          aria-hidden="true"
+          className="fixed inset-x-0 bottom-0 z-30 h-[calc(5rem+env(safe-area-inset-bottom))] bg-[linear-gradient(to_top,var(--color-ink)_85%,transparent)] lg:hidden"
+          data-wa-dock
+        />
+      )}
       <a
         href={waLink(whatsapp ?? w.whatsappMessage)}
         target="_blank"
         rel="noreferrer"
         aria-label={w.whatsappHouse}
         title={w.whatsappHouse}
-        className={"fixed end-4 z-40 flex size-14 items-center justify-center rounded-full border border-rose-light/55 bg-ink/90 text-rose-light shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-rose-light hover:text-white " + (footBar ? "bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-6" : "bottom-[max(1.25rem,env(safe-area-inset-bottom))]")}
+        className={"fixed end-4 z-40 size-14 items-center justify-center rounded-full border border-rose-light/55 bg-ink/90 text-rose-light shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-rose-light hover:text-white " + (footBar ? "hidden lg:flex lg:bottom-6" : "flex bottom-[calc(0.625rem+env(safe-area-inset-bottom))] lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))]")}
         data-whatsapp-float
       >
         <BrandIcon name="whatsapp" className="size-6" />
