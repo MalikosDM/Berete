@@ -13,7 +13,8 @@ import { expect, silence, test, type APIRequestContext, type Page } from "./fixt
 type Row = { id: string; name: string; status: string; pieceSlug: string | null; settings: Record<string, unknown>; layers: { name: string; guess: string }[]; links: { id: string; token: string }[] };
 
 test.describe.configure({ mode: "serial" });
-test.skip(!process.env.ADMIN_PASSWORD, "ADMIN_PASSWORD (the password of the admin) is needed");
+// Online: ADMIN_TOKEN="$(cat .local/scripts/.adminpass)" (a short session minted on the server) instead of the password.
+test.skip(!process.env.ADMIN_PASSWORD && !process.env.ADMIN_TOKEN, "ADMIN_PASSWORD (the password of the admin) or ADMIN_TOKEN is needed");
 
 const OUT = path.join(os.homedir(), "Downloads", "_verif-3d-v3");
 mkdirSync(OUT, { recursive: true });
@@ -23,6 +24,7 @@ const API = process.env.API_URL ?? "http://localhost:3001";
 const shot = (page: Page, device: string, name: string) => page.screenshot({ path: path.join(OUT, name + (device === "desktop" ? "" : "-" + device) + ".png") });
 
 async function session(request: APIRequestContext): Promise<string> {
+  if (process.env.ADMIN_TOKEN) return process.env.ADMIN_TOKEN;
   const res = await request.post("/api/admin/login", { data: { password: process.env.ADMIN_PASSWORD } });
   expect(res.status(), "admin login").toBe(200);
   return ((await res.json()) as { token: string }).token;

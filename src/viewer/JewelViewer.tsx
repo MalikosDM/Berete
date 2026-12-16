@@ -23,6 +23,7 @@ import { freeLabel, groupLabel, optionLabel, stoneColorName, VIEWER_WORDS, viewe
 import { canQuickLook, canSceneViewer, canWebXrAr, openQuickLook, sceneViewerUrl } from "./ar";
 import type { Messages } from "@/i18n";
 import Logo from "@/components/Logo";
+import ScrollRow from "@/components/ScrollRow";
 import { METAL_LOOKS, STONE_COLORS } from "./materials";
 import { BACKGROUND_LOOKS, backgroundCss, swatchCss } from "./backgrounds";
 import Stage, { type Choices, type StageApi } from "./Stage";
@@ -425,10 +426,12 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
   const viewBtn = "inline-flex min-h-12 items-center justify-center rounded-full border px-4 text-base backdrop-blur-sm transition-colors " + (dark ? "border-white/25 bg-ink/60 text-white hover:border-rose-light hover:text-rose-light" : "border-ink/20 bg-white/70 text-ink hover:border-rose-deep hover:text-rose-deep");
   const ring = (on: boolean) => "relative size-12 shrink-0 rounded-full p-[3px] transition-transform hover:scale-105 " + (on ? "bg-rose-gold" : "bg-white/15");
   const hint = phone ? words.hintTouch : words.hint;
-  // A pill on one line; on a narrow frame the name of the group takes its own line and the card keeps soft corners.
-  const chipRow = "flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-3xl border border-white/15 bg-ink/70 p-1 backdrop-blur-sm";
-  const chipTitle = "px-3 text-sm uppercase tracking-[0.18em] text-rose-light " + (narrow ? "basis-full pt-1.5 text-center" : "");
-  const chip = (on: boolean) => "min-h-12 rounded-full px-4 text-base transition-colors " + (on ? "bg-white font-medium text-ink" : "text-bone hover:text-rose-light");
+  // A pill on one line. On a narrow frame (a phone, 16/12/2026) it stays one line and scrolls sideways with a fade where there is
+  // more (../components/ScrollRow): passing to the line, the name of the group and its choices covered half the jewel.
+  const swatchRow = "flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-3xl border border-white/15 bg-ink/70 p-1 backdrop-blur-sm";
+  const chipRow = narrow ? "flex max-w-full flex-nowrap items-center justify-start gap-x-1 rounded-full border border-white/15 bg-ink/70 p-1 backdrop-blur-sm" : swatchRow;
+  const chipTitle = "shrink-0 px-3 text-sm uppercase tracking-[0.18em] text-rose-light";
+  const chip = (on: boolean) => "min-h-12 shrink-0 whitespace-nowrap rounded-full px-4 text-base transition-colors " + (on ? "bg-white font-medium text-ink" : "text-bone hover:text-rose-light");
   const showPoster = status !== "ready" || !posterGone;
   const retry = () => {
     setStatus("loading");
@@ -647,7 +650,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                   const current = cfg.options.find((o) => cfg.layers.every((l) => materialOf(l) === o.material))?.material ?? null;
                   const title = groupLabel(cfg, lang, words);
                   return (
-                    <div key={cfg.id} role="radiogroup" aria-label={title} className={chipRow} data-configurator-group={cfg.id}>
+                    <ScrollRow key={cfg.id} role="radiogroup" aria-label={title} className={chipRow} data-configurator-group={cfg.id} active='[aria-checked="true"]' activeKey={current}>
                       <span className={chipTitle}>{title}</span>
                       {cfg.options.map((o) => (
                         <button
@@ -673,7 +676,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                           {optionLabel(o, lang, words.metals)}
                         </button>
                       ))}
-                    </div>
+                    </ScrollRow>
                   );
                 })}
                 {/* Without the panel (the embed code): the metals of the parts no configurator offers, as small swatches. */}
@@ -681,7 +684,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                   ? swatchLayers.map((name, i) => {
                       const current = metalOf(name);
                       return (
-                        <div key={name} role="radiogroup" aria-label={labelOf(name, i)} className={chipRow + (narrow ? "" : " pe-2")} data-metal-layer={name}>
+                        <div key={name} role="radiogroup" aria-label={labelOf(name, i)} className={swatchRow + (narrow ? "" : " pe-2")} data-metal-layer={name}>
                           {narrow ? null : <span className={chipTitle}>{labelOf(name, i)}</span>}
                           {offered.map((metal) => (
                             <button key={metal} type="button" role="radio" aria-checked={current === metal} aria-label={words.metals[metal]} title={words.metals[metal]} data-metal={metal} onClick={() => chooseMetal(name, metal)} className={ring(current === metal)}>
