@@ -1615,6 +1615,8 @@ Le but : un espace qui se lit et se manipule au premier coup d'œil, comme une a
 est gardé. Captures (client et admin ; ordinateur 1440 et 1280 × 800, iPhone 390) et planches avant / après par écran :
 `~/Downloads/_verif-espace-client-1612/{client,admin,planches}/` (`.local/scripts/shots-1612-espace.mjs`,
 `.local/scripts/planche-1612-espace.py`) ; captures des tests : `~/Downloads/_verif-espace-client-1612/tests/`.
+Vérifié en ligne le 16/12 (Chrome 1440, Safari 1280 × 800, iPhone) : les nouveaux contrôles 11 réussis, l'espace client du 15/12
+21 réussis, le parcours 4 réussis, les contrôles sans compte 9 réussis.
 
 - **PAT-39** — la porte (CLIENT ACCESS) : le monogramme BRT petit et centré au-dessus du titre, jamais derrière un champ (l'animation
   d'arrivée du site ne se joue plus sur /vip) ; SIGN IN or rose plein et net, grisé seulement tant qu'un champ est vide ; « I have an

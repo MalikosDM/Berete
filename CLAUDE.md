@@ -181,6 +181,43 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « The Private Atelier : finitions après les captures du 15/12 » (prompt de Malik du 16/12) — état au 16/12/2026
+- Le but : se lire et se manipuler au premier coup d'œil, comme une appli de maison de luxe ; tout le 15/12 gardé. Registre : PAT-39 à
+      PAT-46 (fin de `docs/demandes-yoni.md`).
+- [x] **Porte** (`SpaceDoor` de `src/components/atelier/space/Shell.tsx`, porte du serveur `server/door.ts` en mode `vip`) : monogramme
+      petit au-dessus du titre (`data-door-mark`, `.mono`), l'animation d'arrivée jamais sur /vip (`index.html`) ; SIGN IN or rose plein,
+      grisé tant qu'un champ est vide (`data-empty`, `src/styles/space-1612.css`) ; « I have an access code » = petit lien
+      (`data-legacy-open`) ; sur iPhone les champs dans le premier tiers.
+- [x] **Une ligne en haut** (`Navbar.tsx` en mode espace, `PrivateApp` de `src/App.tsx` : `data-site-header="space"`, les boutons de
+      l'espace y sont portés dans `[data-space-actions]`) ; plus de pied de page du site dans l'espace (`Layout.tsx`) ; les 4 pièces sur
+      une ligne qui défile avec un fondu (`useScrollRow` de `src/lib/scrollRow.ts`, `ScrollRow.tsx` : `data-scroll-row`, `data-more`) ;
+      fil d'Ariane d'une commande (`data-breadcrumb`), DEMO en pastille (`data-demo-badge`), titres « · » insécables (`keepDot`).
+- [x] **Salon** compact (carte entière en 1440 × 900 et 1280 × 800, dans le premier tiers sur iPhone) ; **3D du client** : prop `client`
+      de `JewelViewer` (métaux, pierres, Front / Side / Top, Save this view, View in your space ; ni fond ni lumière) ; **boutons** :
+      un seul `btn-primary` par écran, le reste en `btn-quiet` (capitales et flèche) ou `btn-line` (contour fin), `src/index.css` ;
+      **filtres** de From the Atelier à la ligne sur ordinateur, en rangées qui défilent sur iPhone, « Clear filters »
+      (`data-filter-clear`) ; **macro** d'une technique entière dans son cadre (`data-setting-macro`, loupe `data-setting-zoom`).
+- [x] **Admin** : onglets et parties d'une commande à la ligne ou qui défilent (`data-admin-tabs`, `data-project-jumps`) ; « Aperçu
+      client » = le vrai espace dans un cadre réduit (`src/pages/admin/atelier/Preview.tsx`, ordinateur ou iPhone) : jeton de 30 min
+      (`previewToken` de `server/atelier/auth.ts`, `POST /api/admin/atelier/projects/:id/preview`), porté par le nom du cadre
+      (`bj-preview:<jeton>`, `src/lib/preview.ts`) et l'en-tête `X-Atelier-Preview` ; lecture seule partout : le site bloque les gestes
+      qui écrivent (`PreviewGuard.tsx`, « Aperçu en lecture seule… »), le serveur refuse tout ce qui n'est pas une lecture (403).
+- Vérifié : en local `tests/espace-client1612.spec.ts` (Chrome 1440 et 1280 × 800, Safari 1280 × 800, iPhone : rien derrière un champ,
+      aucune barre sur deux lignes sur iPhone, aucun débordement de 360 à 2560, un seul bouton plein par écran, contenu utile dans le
+      premier tiers sur iPhone, ni fond ni lumière dans la 3D, aperçu en lecture seule), `espace-client1512` et `private-atelier`
+      (24 réussis) ; en ligne (commits e3d27481 et d038e8ec, session admin de 90 min avec l'accord de Malik, supprimée après) :
+      `espace-client1612` 11 réussis (Chrome 4, Safari 4, iPhone 3), `espace-client1512` 21 réussis (Chrome, Safari, iPhone, un
+      appareil à la fois), `private-atelier-online` 4, `espace-client1512-online` 9 ; démo recréée ensuite (`demo-create.mjs`). Captures et planches avant / après : `~/Downloads/_verif-espace-client-1612/{client,admin,planches,tests}/`
+      (`.local/scripts/shots-1612-espace.mjs`, `.local/scripts/planche-1612-espace.py`).
+- **Pièges** : dans un cadre réduit par `transform: scale` (l'aperçu de l'admin), le clic de Playwright (`locator.click()`) tombe à côté :
+      cliquer avec `page.mouse.click` au milieu de la boîte vue (`clickSeen` du test). Le contrôle « un seul bouton plein » compte toute la
+      page, pas seulement l'écran : le pied de page du site (Begin Your Creation) le faisait échouer. Au démarrage, React Router note sa
+      place dans l'historique (`replaceState`) : sur iPhone en ligne, un `page.goto` lancé à ce moment est « interrupted by another
+      navigation » (ce n'est pas un rechargement) ; le test le reprend (`go`). Une page privée ouverte seule (`PRIVATE_ONLY`) ne demande
+      plus `/api/catalogue` (403 sans le pass, `src/lib/catalogue.tsx`). Le jeton d'aperçu n'ouvre que l'API, jamais une page
+      (`server/access.ts`). Limite des connexions de l'espace : une connexion réussie remet le compteur de l'adresse à zéro (`clear`
+      de `server/security.ts`) : seuls les échecs comptent ; les invitations acceptées et les codes, eux, comptent toujours.
+
 ## Passe « The Private Atelier : l'espace client complet » (prompt de Malik du 15/12) — état au 15/12/2026
 - Référence : « Y copie 23 » de Yoni et PAT-01 à PAT-26. Audit demande par demande et nouveaux libellés : `docs/audit-espace-client-1512.md`.
       Registre : PAT-27 à PAT-38. Univers non touchés.
