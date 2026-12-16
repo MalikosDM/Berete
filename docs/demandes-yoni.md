@@ -1650,7 +1650,12 @@ Vérifié en ligne le 16/12 (Chrome 1440, Safari 1280 × 800, iPhone) : les nouv
 ## Le moteur 3D de Berete = le moteur d'iJewel, refait par nous (prompt de Malik du 16/12)
 
 Le but : la 3D du site rend comme iJewel3D (lumière, diamants, métal), refaite à partir de ce qu'ils publient et de ce qu'on
-mesure, sans rien leur demander ni leur acheter. Détail des valeurs : `docs/3d-reglages-ijewel.md` ; options et mesures :
+mesure, sans rien leur demander ni leur acheter. Vérifié en ligne le 16/12 (commits bf14199f et 7cfc7a1e, pass de test et session
+admin de 90 min avec l'accord de Malik) : `moteur3d1612` 4 réussis (Chrome, Safari, iPhone ; l'interrupteur remis sur « nouveau »),
+`client3d` 12 réussis, les 5 modèles en ligne ouverts sur Chrome, Safari et iPhone (nouveau moteur, aucune erreur, rien d'un autre
+site), l'espace client de démonstration (le Salon et la 3D de la commande) ; captures `~/Downloads/_verif-3d-ijewel/en-ligne/`
+(`.local/scripts/online-3d-1612.mjs`, `.local/scripts/tp-site.mjs`). Le 6e fichier de la planche (octogone « N » v2) n'est que sur
+le Mac. Détail des valeurs : `docs/3d-reglages-ijewel.md` ; options et mesures :
 `docs/3d-parite-ijewel.md` (« Le nouveau moteur ») ; mentions des bibliothèques : `THIRD_PARTY_LICENSES.md`. Planches
 « iJewel | Berete avant | Berete après » : `~/Downloads/_verif-3d-ijewel/planche-*.jpg`, chiffres dans `mesures.txt`.
 
@@ -1675,3 +1680,6 @@ mesure, sans rien leur demander ni leur acheter. Détail des valeurs : `docs/3d-
   (la bague VfB 2,5 → environ 30 images par seconde) ; iPhone : version allégée, jamais d'écran noir — **FAIT** (16/12) ;
   chargée en moins de 4 s en 4G : 4 pièces sur 6 (3,1 à 3,2 s), le bracelet 4,2 s et la bague VfB 4,7 s (avant 5,3 s et plus ;
   fichier parti avec le code et compressé) — **EN COURS**
+- **M3D-09** — sur iPhone, dans la 3D de l'espace client, le choix des pierres passait sur trois lignes (son nom, puis les pierres)
+  et cachait la moitié du bijou (avec l'ancien moteur aussi) : une seule ligne qui défile de côté, avec un fondu là où il y en a
+  plus ; ordinateur inchangé — **FAIT** (16/12)

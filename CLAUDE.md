@@ -200,12 +200,21 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       11,6 → **2,6** ; pierres SSIM 0,20 → **0,66** (objectif 0,9 pas atteint). iPhone simulé en 4G (9 Mbit/s, 150 ms ;
       `THROTTLE=1 PHONE=1 node .local/scripts/tp-site.mjs <modèle>`) : 3,1 à 3,2 s pour 4 pièces, bracelet 4,2 s, bague VfB 4,7 s
       (fichiers téléphone 1,8 et 2,0 Mo compressés ; avant 5,3 s). Ordinateur : 60 images/s, bague VfB 2,5 → ~30 images/s.
+- [x] **iPhone** : le choix des pierres (et de chaque partie) de la 3D tient sur une ligne qui défile (`ScrollRow` dans `JewelViewer.tsx`,
+      cadre de moins de 480 px) : sur trois lignes il cachait la moitié du bijou dans l'espace client.
 - Tests : `tests/moteur3d1612.spec.ts` (Chrome, Safari, iPhone : `canvas[data-berete-engine="new"]`, image non vide, rien d'un autre
-      site, « Avancé », l'interrupteur), `client3d`, `editor3d`, `editor3d-confort`, `rhino-*`, `tryon`, `gems-cuts` (serveur de dév).
+      site, « Avancé », l'interrupteur), `client3d` (en ligne aussi avec `ADMIN_TOKEN`), `editor3d`, `editor3d-confort`, `rhino-*`,
+      `tryon`, `gems-cuts` (serveur de dév). En ligne (commits bf14199f, 7cfc7a1e ; pass de test et session admin de 90 min avec
+      l'accord de Malik) : `moteur3d1612` 4 réussis, `client3d` 12, les 5 modèles en ligne sur Chrome, Safari, iPhone
+      (`ADMIN_TOKEN=… ACCESS_TEST_TOKEN=… BASE=https://beretejewellers.com [ENGINE=webkit] [PHONE=1] node .local/scripts/tp-site.mjs <modèle>`),
+      l'espace client de démonstration (`node .local/scripts/online-3d-1612.mjs`, se connecte avec ses identifiants du fichier, jamais
+      affichés). Captures `~/Downloads/_verif-3d-ijewel/en-ligne/`.
 - **Pièges** : three.js réécrit `data-engine` de sa toile (« three.js r177 ») : notre marque est `data-berete-engine`. Jamais moins de
       4 rebonds (2 ou 3 noircissent beaucoup de brillants). Le nouveau moteur a un angle de vue de 25° (l'ancien 30°) et met le bijou
       au rayon 2 : les distances de l'admin sont converties. Depuis le 16/12 les onglets de l'admin restent en haut : un test qui
       tire sur la 3D la centre d'abord (`scrollIntoView`), sinon il tire sur les onglets.
+- **Piège** : le pass de test dure 10 h : une page « Coming soon » (ou un fichier qui revient en `text/html`) veut dire qu'il a
+      expiré, pas que la mise à jour a échoué (`grep 'En ligne :' /var/log/berete-deploy.log` sur le VPS dit la version en ligne).
 - [ ] Retirer l'ancien moteur après la transition ; pierres plus proches d'iJewel (SSIM) ; fichiers téléphone du bracelet et de la
       bague VfB plus légers pour passer sous 4 s en 4G.
 
