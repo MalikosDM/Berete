@@ -38,6 +38,8 @@ export type ViewerWords = {
   detail: string;
   /** WebXR (Android): what to do, then the size. */
   arScan: string;
+  /** The fold of the panel that keeps the rarer settings (the turn of the light), new engine. */
+  advanced: string;
   arTap: string;
   arPlaced: string;
   arTrueSize: string;
@@ -75,6 +77,7 @@ export const VIEWER_WORDS: Record<ViewerLang, ViewerWords> = {
     back: "Back",
     detail: "Detail",
     arScan: "Move your phone slowly over a table or the floor",
+    advanced: "Advanced",
     arTap: "Tap to place the piece here",
     arPlaced: "Tap elsewhere to move it",
     arTrueSize: "Actual size",
@@ -108,6 +111,7 @@ export const VIEWER_WORDS: Record<ViewerLang, ViewerWords> = {
     back: "Dos",
     detail: "Détail",
     arScan: "Passez lentement le téléphone au-dessus d’une table ou du sol",
+    advanced: "Avancé",
     arTap: "Touchez pour poser la pièce ici",
     arPlaced: "Touchez ailleurs pour la déplacer",
     arTrueSize: "Taille réelle",
@@ -141,6 +145,7 @@ export const VIEWER_WORDS: Record<ViewerLang, ViewerWords> = {
     back: "Reverso",
     detail: "Detalle",
     arScan: "Mueva el teléfono despacio sobre una mesa o el suelo",
+    advanced: "Avanzado",
     arTap: "Toque para colocar la pieza aquí",
     arPlaced: "Toque en otro lugar para moverla",
     arTrueSize: "Tamaño real",
@@ -174,6 +179,7 @@ export const VIEWER_WORDS: Record<ViewerLang, ViewerWords> = {
     back: "Rückseite",
     detail: "Detail",
     arScan: "Bewegen Sie das Telefon langsam über einen Tisch oder den Boden",
+    advanced: "Erweitert",
     arTap: "Tippen Sie, um das Stück hier abzulegen",
     arPlaced: "Tippen Sie woanders hin, um es zu verschieben",
     arTrueSize: "Originalgröße",
@@ -207,6 +213,7 @@ export const VIEWER_WORDS: Record<ViewerLang, ViewerWords> = {
     back: "Achterkant",
     detail: "Detail",
     arScan: "Beweeg uw telefoon langzaam boven een tafel of de vloer",
+    advanced: "Geavanceerd",
     arTap: "Tik om het stuk hier te plaatsen",
     arPlaced: "Tik ergens anders om het te verplaatsen",
     arTrueSize: "Ware grootte",
@@ -240,6 +247,7 @@ export const VIEWER_WORDS: Record<ViewerLang, ViewerWords> = {
     back: "الخلف",
     detail: "التفاصيل",
     arScan: "حرّك هاتفك ببطء فوق طاولة أو فوق الأرض",
+    advanced: "خيارات متقدمة",
     arTap: "المس الشاشة لوضع القطعة هنا",
     arPlaced: "المس مكانًا آخر لتحريكها",
     arTrueSize: "الحجم الحقيقي",

@@ -141,6 +141,35 @@ export function diamondFromWebgi(ext: unknown): Partial<DiamondParams> {
   }
 }
 
+/** The name of the glTF extension written by iJewel3D / WebGi on stone materials. */
+export const WEBGI_DIAMOND = "WEBGI_materials_diamond";
+
+/**
+ * The settings of a stone in the words of WEBGI_materials_diamond (16/12/2026): what our export writes next to BERETE_gem,
+ * so that a .glb made here opens in a tool of the WebGi family with its stones as we set them. Read back by
+ * `diamondFromWebgi` above (same names; colour as 0xrrggbb, rotation in radians, boost as {x, y, z}).
+ */
+export function webgiDiamond(p: Partial<DiamondParams>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (p.color && /^#[0-9a-f]{6}$/i.test(p.color)) out.color = parseInt(p.color.slice(1), 16);
+  if (p.envIntensity !== undefined) out.envMapIntensity = p.envIntensity;
+  if (p.dispersion !== undefined) out.dispersion = p.dispersion;
+  if (p.refractiveIndex !== undefined) out.refractiveIndex = p.refractiveIndex;
+  if (p.rayBounces !== undefined) out.rayBounces = p.rayBounces;
+  if (p.boost) out.boostFactors = { x: p.boost[0], y: p.boost[1], z: p.boost[2] };
+  if (p.absorption !== undefined) out.absorptionFactor = p.absorption;
+  if (p.gamma !== undefined) out.gammaFactor = p.gamma;
+  if (p.transmission !== undefined) out.transmission = p.transmission;
+  if (p.reflectivity !== undefined) out.reflectivity = p.reflectivity;
+  if (p.orientedLighting !== undefined) out.diamondOrientedEnvMap = p.orientedLighting;
+  if (p.envRotationXYZ && p.envRotationXYZ.some((a) => a !== 0)) out.envMapRotation = p.envRotationXYZ.map((a) => (a * Math.PI) / 180);
+  else if (p.envRotation !== undefined) out.envMapRotation = (p.envRotation * Math.PI) / 180;
+  // Their shape factors, at their defaults (scenesettings.vjson): our engine measures the stone itself.
+  out.squashFactor = 0.98;
+  out.geometryFactor = 0.5;
+  return out;
+}
+
 /** The settings found on one glTF material: from its extension, else from its extras (some exports keep them there). */
 export function diamondOfMaterial(material: unknown): Partial<DiamondParams> | null {
   if (!isPlain(material)) return null;

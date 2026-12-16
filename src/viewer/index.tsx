@@ -10,6 +10,7 @@ import type { Messages } from "@/i18n";
 import type { DetailMark } from "./DetailViewer";
 import type { Selection, ViewerHandle } from "./JewelViewer";
 import { CANVAS_SIZE, PANEL, VIEWER_GRID } from "./layout";
+import { warmUp } from "./tp/prefetch";
 
 const JewelViewer = lazyPart(() => import("./JewelViewer"));
 const DetailViewer = lazyPart(() => import("./DetailViewer"));
@@ -91,6 +92,11 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { br
 export function Jewel3D({ eager = false, ...props }: Props) {
   const spot = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(() => eager || typeof IntersectionObserver === "undefined");
+  // Near the screen: the new engine's code and the jewel's file asked for now, with the viewer's code (not one after the other).
+  const model = props.model;
+  useEffect(() => {
+    if (near) warmUp(model);
+  }, [near, model]);
   useEffect(() => {
     if (near || !spot.current) return undefined;
     const io = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: "400px 0px" });

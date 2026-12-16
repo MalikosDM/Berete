@@ -191,10 +191,11 @@ test("the editor's comforts: undo and redo, shortcuts, compare, presets, version
       await page.locator("[data-compare-handle]").focus();
       for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowLeft");
       await expect(view).toHaveAttribute("data-compare-at", "44");
-      // Dragged anywhere on the picture (clear of the fixed foot of the page).
-      await view.evaluate((el) => el.scrollIntoView({ block: "start" }));
+      // Dragged anywhere on the picture: in its middle, clear of the admin's tabs that stay at the top (16/12) and of the
+      // fixed foot of the page.
+      await view.evaluate((el) => el.scrollIntoView({ block: "center" }));
       const box = (await view.boundingBox())!;
-      const y = box.y + Math.min(160, box.height / 3);
+      const y = box.y + box.height * 0.55;
       await page.mouse.move(box.x + box.width * 0.6, y);
       await page.mouse.down();
       await page.mouse.move(box.x + box.width * 0.25, y, { steps: 4 });

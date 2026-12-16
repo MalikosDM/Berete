@@ -1,4 +1,9 @@
 {
+  "studio-ref": {
+    "v": "5ff49470",
+    "bytes": 755751,
+    "bytes1k": 218982
+  },
   "studio-clair": {
     "v": "abe9e5ed",
     "bytes": 1808377,
@@ -53,6 +58,11 @@
     "v": "8fa40697",
     "bytes": 1639332,
     "bytes1k": 655540
+  },
+  "gem-salon": {
+    "v": "e008e8e4",
+    "bytes": 1254525,
+    "bytes1k": 364664
   },
   "gem-bands": {
     "v": "4d560191",

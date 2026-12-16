@@ -6,7 +6,7 @@
  * In the admin (mode "admin"): it does not turn, and a click on the jewel gives the point under it (onPick).
  * Loaded only when shown: see ./index.tsx.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { backgroundOf, sceneOf, type PublicModel } from "@/data/models";
@@ -14,6 +14,10 @@ import type { Messages } from "@/i18n";
 import Logo from "@/components/Logo";
 import { backgroundCss } from "./backgrounds";
 import Stage, { type AnchorFrame, type StageApi } from "./Stage";
+import { engineOf } from "./tp/choose";
+
+// The new engine (threepipe, iJewel's rendering): loaded only when it is the one shown.
+const TpStage = lazy(() => import("./tp/TpStage"));
 
 export type DetailMark = { n: number; title: string; at: [number, number, number] };
 
@@ -116,6 +120,16 @@ export default function DetailViewer({ model, marks, words, mode = "page", onPic
   }, []);
   const onReady = useCallback(() => setStatus("ready"), []);
   const onError = useCallback(() => setStatus("error"), []);
+  const engine = useMemo(() => engineOf(model), [model]);
+  // The new engine's graphics context lost: once more (twice at most).
+  const [attempt, setAttempt] = useState(0);
+  const onLost = useCallback(() => {
+    setAttempt((a) => {
+      if (a >= 2) setStatus("error");
+      else setStatus("loading");
+      return a + 1;
+    });
+  }, []);
 
   // Admin: a click on the jewel (not a turn) gives its point.
   const down = useRef<{ x: number; y: number } | null>(null);
@@ -147,7 +161,34 @@ export default function DetailViewer({ model, marks, words, mode = "page", onPic
         if (!engaged.current && !e.ctrlKey) e.stopPropagation();
       }}
     >
-      {webgl && status !== "error" ? (
+      {webgl && status !== "error" && engine === "new" ? (
+        <Suspense fallback={null}>
+          <TpStage
+            key={attempt}
+            url={phone ? model.files.light : model.files.full}
+            bytes={phone ? model.bytes.light : model.bytes.full}
+            phone={phone}
+            settings={settings}
+            choices={NO_CHOICES}
+            scene={scene}
+            lightAngle={0}
+            background={backgroundOf(settings.background)}
+            autoRotate={!admin && onScreen}
+            rotateSpeed={0.2}
+            anchors={anchors}
+            onAnchors={onAnchors}
+            highlight={null}
+            onApi={onApi}
+            onProgress={setProgress}
+            onReady={onReady}
+            onError={onError}
+            onLost={onLost}
+            label={words.canvasLabel(model.name)}
+            className={admin ? "cursor-crosshair" : ""}
+          />
+        </Suspense>
+      ) : null}
+      {webgl && status !== "error" && engine === "old" ? (
         <Canvas
           frameloop="demand"
           dpr={dpr}

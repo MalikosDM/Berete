@@ -10,12 +10,12 @@ WORKDIR /app
 
 # Every package, for the build.
 FROM base AS deps
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
 
 # The packages the server needs to run (without the tools of the build).
 FROM base AS runtime-deps
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
 FROM deps AS build

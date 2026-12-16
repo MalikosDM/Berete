@@ -5,7 +5,7 @@
  * address, then shared.
  */
 import { EquirectangularReflectionMapping, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, type Texture } from "three";
-import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
+import { RGBELoader as HDRLoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import versions from "@/data/hdri.generated.json" with { type: "json" };
 import { HDRI, type HdriKind } from "./library";
 

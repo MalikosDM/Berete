@@ -181,6 +181,34 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « le moteur 3D de Berete = le moteur d'iJewel, refait par nous » (prompt de Malik du 16/12) — état au 16/12/2026
+- Le but : la 3D rend comme iJewel3D, refaite d'après ce qu'ils publient et ce qu'on mesure ; rien de leur code compilé ni de leurs
+      fichiers d'éclairage sur le site ni dans Git (leurs HDR publics mesurés sur le Mac seulement). Registre : M3D-01 à M3D-08.
+- [x] **Moteur** (`src/viewer/tp/` : `engine.ts`, `scene.ts`, `layers.ts`, `TpStage.tsx`, `quality.ts`, `prefetch.ts`, `choose.ts`) :
+      threepipe 0.8 et @threepipe/webgi-plugins 0.9 tels que publiés (Apache 2.0, `THIRD_PARTY_LICENSES.md`) ; « three » = three-modded
+      (`package.json` : `npm:three-modded@…`, `.npmrc` : `legacy-peer-deps`), `src/viewer/postFix.ts` répare un conflit de postprocessing. Toutes les valeurs de leur
+      scène par défaut (`scene.ts`, une par une dans `docs/3d-reglages-ijewel.md`) ; seul le fond change. Éclairages à nous
+      (`src/viewer/hdri/ijewel.ts`, `npm run hdri` : « studio-ref » métal, « gem-salon » pierres, mesures `ij-metal.json`, `ij-gem.json`).
+- [x] **Diamants** (`src/viewer/gems/`, notre extension) ; GLB exporté avec `WEBGI_materials_diamond` à côté de `BERETE_gem`
+      (`webgiDiamond` de `src/data/ijewel.ts`). **Interrupteur** admin → Modèles 3D « Moteur 3D : nouveau / ancien »
+      (`server/models/engine.ts`, `GET` / `PUT /api/admin/engine3d`) ; `?moteur=ancien|nouveau` pour comparer ; le client a le métal,
+      la couleur des pierres et le fond, le reste sous « Avancé » (`data-viewer-advanced`). Laboratoire `/labtp` (Mac seulement).
+- [x] **Vitesse** : une pièce trop lente s'allège seule (`QualityGovernor` : 4 rebonds, puis moins de pixels ; `data-quality-step`
+      sur la toile) ; le fichier du bijou part avec le code du moteur (`warmUp`, `warmUpCode` de `prefetch.ts`) et voyage compressé
+      (`storage.compressed` de `server/models/storage.ts` : `<fichier>.glb.gz` fait à la première demande, `X-File-Size` pour le pourcentage).
+- Mesuré (planches `~/Downloads/_verif-3d-ijewel/planche-*.jpg`, `mesures.txt` ; `.local/scripts/tp-sheets-final.py`) : métal ΔE 2000
+      11,6 → **2,6** ; pierres SSIM 0,20 → **0,66** (objectif 0,9 pas atteint). iPhone simulé en 4G (9 Mbit/s, 150 ms ;
+      `THROTTLE=1 PHONE=1 node .local/scripts/tp-site.mjs <modèle>`) : 3,1 à 3,2 s pour 4 pièces, bracelet 4,2 s, bague VfB 4,7 s
+      (fichiers téléphone 1,8 et 2,0 Mo compressés ; avant 5,3 s). Ordinateur : 60 images/s, bague VfB 2,5 → ~30 images/s.
+- Tests : `tests/moteur3d1612.spec.ts` (Chrome, Safari, iPhone : `canvas[data-berete-engine="new"]`, image non vide, rien d'un autre
+      site, « Avancé », l'interrupteur), `client3d`, `editor3d`, `editor3d-confort`, `rhino-*`, `tryon`, `gems-cuts` (serveur de dév).
+- **Pièges** : three.js réécrit `data-engine` de sa toile (« three.js r177 ») : notre marque est `data-berete-engine`. Jamais moins de
+      4 rebonds (2 ou 3 noircissent beaucoup de brillants). Le nouveau moteur a un angle de vue de 25° (l'ancien 30°) et met le bijou
+      au rayon 2 : les distances de l'admin sont converties. Depuis le 16/12 les onglets de l'admin restent en haut : un test qui
+      tire sur la 3D la centre d'abord (`scrollIntoView`), sinon il tire sur les onglets.
+- [ ] Retirer l'ancien moteur après la transition ; pierres plus proches d'iJewel (SSIM) ; fichiers téléphone du bracelet et de la
+      bague VfB plus légers pour passer sous 4 s en 4G.
+
 ## Passe « The Private Atelier : finitions après les captures du 15/12 » (prompt de Malik du 16/12) — état au 16/12/2026
 - Le but : se lire et se manipuler au premier coup d'œil, comme une appli de maison de luxe ; tout le 15/12 gardé. Registre : PAT-39 à
       PAT-47 (fin de `docs/demandes-yoni.md`).

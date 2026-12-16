@@ -42,6 +42,8 @@ const SpaceInspiration = lazyPart(() => import("@/pages/atelier/SpaceInspiration
 const Studio = lazyPart(() => import("@/pages/Studio"));
 // The 3D lab (pictures of the editor, comparisons of the diamonds): on the Mac only, never in the built site.
 const Lab3D = import.meta.env.DEV ? lazyPart(() => import("@/pages/Lab3D")) : null;
+// The lab of the new 3D engine (comparisons with the iJewel3D editor's pictures): on the Mac only too.
+const LabTp = import.meta.env.DEV ? lazyPart(() => import("@/pages/LabTp")) : null;
 
 /**
  * A page of one piece, person or collection starts afresh when its address
@@ -197,6 +199,7 @@ export default function App() {
       {/* The back-office, in French for the owner: one address only, its own sober page without the menu of the site. */}
       <Route path="admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
       {Lab3D ? <Route path="lab3d" element={<Suspense fallback={null}><Lab3D /></Suspense>} /> : null}
+      {LabTp ? <Route path="labtp" element={<Suspense fallback={null}><LabTp /></Suspense>} /> : null}
     </Routes>
   );
 }

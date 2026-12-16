@@ -11,6 +11,7 @@ import { CameraControls } from "@react-three/drei";
 import { Bloom, BrightnessContrast, ChromaticAberration, DepthOfField, EffectComposer, HueSaturation, LUT, N8AO, Noise, Outline, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { LOOKS, lookMatrix, lookTexture, type LookId } from "./looks";
 import { BlendFunction, ToneMappingMode, type EffectComposer as Composer } from "postprocessing";
+import "./postFix";
 import {
   Box3,
   CanvasTexture,
@@ -41,7 +42,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
+import { RGBELoader as HDRLoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { diamondOf, type Background, type DiamondLook, type LayerSetting, type MetalId, type ModelSettings, type ModelView } from "@/data/models";
 import { merged, type DiamondParams, type Ease, type PoseKind, type SceneSettings, type ToneMap, type Vec3, type ViewsSettings } from "@/data/scene3d";

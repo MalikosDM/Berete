@@ -6,6 +6,7 @@ import type { PublicModel } from "@/data/models";
 import { LocaleSync, useI18n } from "@/i18n";
 import { lazyPart } from "@/lib/lazy";
 import { openLink, type LinkAnswer } from "@/lib/models";
+import { warmUp, warmUpCode } from "@/viewer/tp/prefetch";
 import { VIEWER_WORDS, viewerLang } from "@/viewer/words/viewer";
 
 const JewelViewer = lazyPart(() => import("@/viewer/JewelViewer"));
@@ -55,6 +56,7 @@ export default function Embed3D() {
 
   useEffect(() => {
     let alive = true;
+    warmUpCode();
     void openLink(token).then((a) => alive && setAnswer(a));
     return () => {
       alive = false;
@@ -79,6 +81,8 @@ export default function Embed3D() {
 
   useEffect(() => {
     if (answer?.kind === "ok") document.title = answer.title + " · Berete Jewellers";
+    // The new engine's code and the jewel's file asked for now, with the viewer's code (@/viewer/tp/prefetch).
+    if (answer?.kind === "ok") warmUp(answer.model);
   }, [answer]);
 
   const submit = async (e: FormEvent) => {

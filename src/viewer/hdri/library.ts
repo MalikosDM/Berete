@@ -18,10 +18,13 @@
  * λ = L − 90): the large soft box of gem-studio is at λ = 270 (−X), as before.
  */
 
+import { gemSalonPixels, studioRefPixels } from "./ijewel";
+
 export type HdriKind = "metal" | "gem";
 export type HdriInfo = { kind: HdriKind; /** French, short (the admin) */ name: string; /** French, one simple sentence */ description: string };
 
 export const HDRI: Record<string, HdriInfo> = {
+  "studio-ref": { kind: "metal", name: "Studio de référence", description: "Le studio du nouveau moteur : deux grandes boîtes à lumière face à face, deux étroites, un haut clair : le métal brille comme sur les photos de joaillier." },
   "studio-clair": { kind: "metal", name: "Studio clair", description: "Un studio gris clair aux grandes boîtes à lumière : le métal garde toujours de grandes zones claires, jamais noir." },
   "studio-warm": { kind: "metal", name: "Studio chaud", description: "Un studio photo sombre aux grandes boîtes à lumière chaudes : la lumière classique d'une photo de bijou." },
   "softbox-wide": { kind: "metal", name: "Grandes boîtes", description: "Deux très grandes boîtes à lumière à gauche et à droite, une au-dessus : des reflets larges et doux." },
@@ -33,6 +36,7 @@ export const HDRI: Record<string, HdriInfo> = {
   "ring-light": { kind: "metal", name: "Anneau lumineux", description: "Un anneau de lumière devant le bijou, autour de l'objectif : un cercle brillant dans le métal poli." },
   "three-point": { kind: "metal", name: "Trois lumières", description: "L'éclairage de studio classique : une lumière principale, un rappel doux et une lumière de contour derrière." },
   window: { kind: "metal", name: "Fenêtre", description: "Une grande fenêtre à croisillons sur le côté : la lumière douce d'une pièce en plein jour." },
+  "gem-salon": { kind: "gem", name: "Salon lumineux", description: "Les pierres du nouveau moteur : un salon clair aux tubes lumineux, un lustre et des fenêtres de nuit : du feu net et des contrastes francs." },
   "gem-bands": { kind: "gem", name: "Bandes", description: "Des bandes de lumière fines au-dessus et autour de la pierre : un dessin net, noir et blanc." },
   "gem-points": { kind: "gem", name: "Points", description: "Quelques dizaines de petites lumières très fortes : des éclats nets qui scintillent." },
   "gem-ring": { kind: "gem", name: "Anneau", description: "Un anneau de lumière au-dessus de la pierre : des éclats réguliers tout autour de la table." },
@@ -378,6 +382,8 @@ function room(cv: Canvas, wall: number, floor: number, ceiling: number, color: R
 /* ---------- The lightings of the stones ---------- */
 
 const GEMS: Record<string, (cv: Canvas) => void> = {
+  // The new engine's lightings (./ijewel.ts): drawn from their shapes, then copied in.
+  "gem-salon": (cv) => cv.px.set(gemSalonPixels(cv.w, cv.h)),
   "gem-bands": (cv) => {
     room(cv, 0.004, 0.003, 0.004, WHITE);
     // Long strips across the top, left to right, in front and behind (the zenith stays dark: the viewer's own reflection).
@@ -550,6 +556,7 @@ const GEMS: Record<string, (cv: Canvas) => void> = {
 /* ---------- The lightings of the metal ---------- */
 
 const METALS: Record<string, (cv: Canvas) => void> = {
+  "studio-ref": (cv) => cv.px.set(studioRefPixels(cv.w, cv.h)),
   // 27/11/2026, the default: a light grey studio, large soft boxes all around and above, a darker band low behind to
   // draw the edges. A polished white gold or platinum finds a light surface to mirror in any direction (in the dark
   // studios a profile view of white gold came out nearly black, rose gold a muddy brown).

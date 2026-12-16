@@ -1,8 +1,38 @@
 # Moteur 3D Berete et iJewel : toutes les options, une par une
 
-État au 27/11/2026. Chaque option a un nom simple en français, son nom iJewel entre parenthèses, une phrase d'aide, son état et
-la capture qui le prouve (dossier `~/Downloads/_verif-3d-v3/` sur le Mac de Malik). Rien n'est repris d'iJewel ni de WebGi :
-code, éclairages, icônes et noms sont à nous ; seule la lecture de leurs fichiers à l'import existe.
+État au 16/12/2026 (options : 27/11/2026). Chaque option a un nom simple en français, son nom iJewel entre parenthèses, une
+phrase d'aide, son état et la capture qui le prouve (dossier `~/Downloads/_verif-3d-v3/` sur le Mac de Malik).
+
+## Le nouveau moteur (16/12/2026)
+
+Depuis le 16/12/2026, le site dessine la 3D avec un nouveau moteur (`src/viewer/tp/`), fait pour rendre comme iJewel3D :
+- **Le moteur** : threepipe 0.8 et @threepipe/webgi-plugins 0.9 (licence Apache 2.0), les bibliothèques publiques sur
+  lesquelles iJewel3D est construit, prises telles qu'elles sont publiées sur npm (mention : `THIRD_PARTY_LICENSES.md`). Ce
+  ne sont pas nos technologies : le site les utilise, il ne les republie pas. Plugins utilisés : sol avancé (ombre cuite),
+  lueur, reflets à l'écran, anticrénelage en mouvement ; plus ceux de threepipe (image affinée, ombre des creux, tons).
+- **Le réglage parfait** : toutes les valeurs de la scène par défaut de leur éditeur (`scenesettings.vjson`), une par une dans
+  `docs/3d-reglages-ijewel.md`. Seul le fond change d'une page à l'autre.
+- **Les éclairages** : les nôtres, dessinés par notre code sur le même plan que les leurs (« studio-ref » pour le métal comme
+  leur lightmap-2, « gem-salon » pour les pierres comme leur env-gem-002). Leurs fichiers ont servi à mesurer, sur le Mac
+  seulement ; ils ne sont ni dans Git ni sur le site.
+- **Les pierres** : notre propre extension (`src/viewer/gems/`), pas la leur : la forme convexe de chaque pierre, une carte de
+  ses faces (et de leur distance au centre) partagée par toutes les pierres de même taille, 256 / 512 / 1 024 selon leur nombre,
+  instanciées ; réfraction (Fresnel, Snell), rebonds avec réflexion totale, feu, absorption, gamma, renfort, facteurs de forme,
+  éclairage orienté, éclairage fixe. Elle lit et écrit `WEBGI_materials_diamond` (export GLB, à côté de notre `BERETE_gem`).
+- **Mesuré** sur 6 pièces, 3 vues chacune, contre des images faites dans leur éditeur (planches
+  `~/Downloads/_verif-3d-ijewel/planche-*.jpg`, chiffres dans `mesures.txt`) : couleur du métal (écart ΔE 2000) 11,6 avant,
+  **2,6 après** (objectif 3 : tenu en moyenne, pas sur toutes les vues : octogone et OKA de trois-quarts 6,9 et 7,4) ;
+  ressemblance des pierres (SSIM dans le bijou) 0,20 avant, **0,66 après** (objectif 0,9 : **pas atteint**).
+- **L'admin reste simple** : métal et pierres reconnus tout seuls ; le client choisit au plus le métal, la couleur des pierres
+  et le fond, le reste est sous « Avancé ». Interrupteur « Moteur 3D : nouveau / ancien » (admin → Modèles 3D) pendant la
+  transition ; `?moteur=ancien` ou `?moteur=nouveau` dans l'adresse pour comparer.
+- **Vitesse** : ordinateur 60 images par seconde pour une pièce légère, image affinée en moins d'une seconde ; une pièce lourde
+  s'allège toute seule (`quality.ts` : jamais moins de 4 rebonds). iPhone (simulé, 4G 9 Mbit/s) : 3,1 à 3,2 s pour 4 pièces sur
+  6, 4,2 s pour le bracelet ZN1242 et 4,7 s pour la bague VfB (objectif 4 s : ces deux-là au-dessus ; leurs fichiers pour
+  téléphone font 1,8 et 2,0 Mo compressés). Le fichier du bijou part avec le code du moteur (`prefetch.ts`) et voyage
+  compressé (un quart plus léger).
+
+Les tableaux ci-dessous décrivent les options de l'éditeur de l'admin (27/11/2026) ; le nouveau moteur les lit toutes.
 
 **Présent** : l'option existe, marche et a été vérifiée. **Partiel** : elle existe en partie (dit pourquoi). **Absent** : elle n'existe pas.
 
@@ -172,5 +202,5 @@ réparés ; les rayons la parcourent maintenant sur sa forme exacte à facettes 
 
 84 options présentes, 4 partielles (teinte LUT par matière et de scène : pas d'import de fichier .cube ; brossé caché car trop
 clair ; lecture des exports iJewel jamais essayée sur un vrai fichier), 2 absentes (biseau à l'écran, scène et matière : retiré
-parce qu'il ne changeait rien ; à refaire à partir de la profondeur). Aucune comparaison avec iJewel lui-même n'a été faite :
-il faut un export iJewel d'une pièce (GLB + .vjson).
+parce qu'il ne changeait rien ; à refaire à partir de la profondeur). Depuis le 16/12/2026, la comparaison avec iJewel existe :
+6 pièces chargées dans leur éditeur en ligne, mêmes vues, même taille d'image (voir « Le nouveau moteur » en haut).

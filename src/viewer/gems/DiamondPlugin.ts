@@ -1,0 +1,130 @@
+/*
+ * The stones' plugin of the new engine (16/12/2026), ours: up to three lightings of the stones (envMap, envMap2, envMap3,
+ * chosen per stone by envMapIndex), and makeDiamond(mesh, options, settings) that turns a mesh into stones — the map of
+ * its cut measured once and shared (cacheKey), copies drawn together (instancing), a large stone alone traced against
+ * its own triangles. Settings by the names of the glTF extension WEBGI_materials_diamond (read and written by
+ * ./gltf.ts).
+ */
+import { EquirectangularReflectionMapping, LinearFilter, LinearMipmapLinearFilter, Matrix3, Matrix4, type BufferGeometry, type InstancedMesh, type Mesh, type Texture } from "three";
+import { AViewerPluginSync, type ThreeViewer } from "threepipe";
+import { stoneShape } from "../gems";
+import { cutKey, cutMap, mapSize, releaseMap } from "./cube";
+import { DIAMOND_DEFAULT, DiamondMaterial, type DiamondSettings, type GemWay } from "./DiamondMaterial";
+
+export type MakeOptions = {
+  /** Size of the cut's map (256, 512, 1024): by the number of stones when not given. */
+  normalMapRes?: number;
+  /** Stones of the same cut share one map. */
+  cacheKey?: string;
+  /** "fast": the map of the cut; "trace": the stone's own triangles; by default fast for copies of a convex cut. */
+  way?: GemWay;
+};
+
+export class DiamondPlugin extends AViewerPluginSync {
+  static readonly PluginType = "BereteDiamond";
+  enabled = true;
+  /** The lightings of the stones (Gem Environment), by envMapIndex. */
+  envMaps: (Texture | null)[] = [null, null, null];
+  /** The turn of the stones' lighting (radians around the vertical, then X, Y, Z). */
+  envRotation = 0;
+  envRotationXYZ: [number, number, number] = [0, 0, 0];
+  /** Bounces at most (phones: fewer; while the camera moves: fewer). */
+  maxBounces = 16;
+  readonly materials = new Set<DiamondMaterial>();
+  /** Lab only: a turn (or mirror) of the stones' lighting given as it is, and whether it follows the view. */
+  debugMatrix: number[] | null = null;
+  debugFixed: boolean | null = null;
+  /** The way every stone is drawn, whatever its shape (null: chosen per stone). */
+  forceWay: GemWay | null = null;
+  private maps = new Map<DiamondMaterial, { key: string; size: number }>();
+  private rotation = new Matrix3();
+
+  constructor() {
+    super();
+  }
+
+  onAdded(viewer: ThreeViewer): void {
+    super.onAdded(viewer);
+    viewer.addEventListener("preRender", this.beforeRender);
+  }
+
+  onRemove(viewer: ThreeViewer): void {
+    viewer.removeEventListener("preRender", this.beforeRender);
+    super.onRemove(viewer);
+  }
+
+  /** A lighting for the stones: an equirectangular image, read sharp and, for the rays still inside, blurred (mipmaps). */
+  setEnvMap(texture: Texture | null, index = 0): void {
+    if (texture) {
+      texture.mapping = EquirectangularReflectionMapping;
+      texture.generateMipmaps = true;
+      texture.minFilter = LinearMipmapLinearFilter;
+      texture.magFilter = LinearFilter;
+      texture.needsUpdate = true;
+    }
+    this.envMaps[index] = texture;
+    this._viewer?.setDirty();
+  }
+
+  /** Turns a mesh's material into a stone (its own material, kept by the mesh's copies). */
+  makeDiamond(mesh: Mesh, options: MakeOptions = {}, settings: Partial<DiamondSettings> = {}): DiamondMaterial {
+    const viewer = this._viewer!;
+    const geometry = mesh.geometry as BufferGeometry;
+    const copies = (mesh as InstancedMesh).isInstancedMesh ? (mesh as InstancedMesh).count : 1;
+    const shape = stoneShape(geometry);
+    const way: GemWay = options.way ?? this.forceWay ?? (shape.convex && copies >= 2 ? "fast" : shape.convex && copies === 1 && geometry.getAttribute("position").count < 600 ? "fast" : "trace");
+    const s = { ...DIAMOND_DEFAULT, ...settings };
+    let cube = null;
+    let key = "";
+    let size = 0;
+    if (way === "fast") {
+      size = options.normalMapRes ?? mapSize(copies);
+      key = cutKey(geometry, options.cacheKey ? options.cacheKey + ":" + geometry.uuid : undefined);
+      cube = cutMap(viewer.renderManager.webglRenderer, geometry, size, key);
+    }
+    const material = new DiamondMaterial(geometry, way, s, cube, this.envMaps[s.envMapIndex] ?? this.envMaps[0] ?? null);
+    material.name = (Array.isArray(mesh.material) ? mesh.material[0]?.name : mesh.material?.name) ?? "";
+    material.apply({}, this.maxBounces);
+    this.materials.add(material);
+    if (way === "fast") this.maps.set(material, { key, size });
+    mesh.material = material;
+    viewer.setDirty();
+    return material;
+  }
+
+  /** Lets a stone's material go (its cut's map freed when no stone uses it). */
+  release(material: DiamondMaterial): void {
+    const map = this.maps.get(material);
+    if (map) releaseMap(map.key, map.size);
+    this.maps.delete(material);
+    this.materials.delete(material);
+    material.dispose();
+  }
+
+  setBounces(max: number): void {
+    this.maxBounces = max;
+    for (const m of this.materials) m.setBounces(max);
+  }
+
+  private beforeRender = () => {
+    const viewer = this._viewer;
+    if (!viewer) return;
+    const fixed = this.debugFixed ?? !!viewer.scene.fixedEnvMapDirection;
+    const k = Math.PI / 180;
+    const [rx, ry, rz] = this.envRotationXYZ;
+    const turn = new Matrix4().makeRotationY(-this.envRotation);
+    turn.multiply(new Matrix4().makeRotationFromEuler({ x: rx * k, y: ry * k, z: rz * k, order: "XYZ", isEuler: true } as never));
+    this.rotation.setFromMatrix4(turn);
+    if (this.debugMatrix) this.rotation.fromArray(this.debugMatrix);
+    for (const m of this.materials) {
+      const own = m.settings;
+      let rot = this.rotation;
+      if (own.envRotation || own.envRotationXYZ) {
+        const [ox, oy, oz] = own.envRotationXYZ ?? [0, 0, 0];
+        const t = new Matrix4().makeRotationY(-(own.envRotation ?? 0) * k).multiply(new Matrix4().makeRotationFromEuler({ x: ox * k, y: oy * k, z: oz * k, order: "XYZ", isEuler: true } as never));
+        rot = new Matrix3().setFromMatrix4(turn.clone().multiply(t));
+      }
+      m.setEnv(this.envMaps[own.envMapIndex] ?? this.envMaps[0] ?? null, rot, fixed);
+    }
+  };
+}

@@ -17,6 +17,7 @@ import { promisify } from "node:util";
 import { z } from "zod";
 import { AMBIANCES, BACKGROUNDS, backgroundOf, DEFAULT_SETTINGS, DIAMOND_LOOKS, LAYER_ROLES, METALS, type ModelSettings, type PublicModel } from "../../src/data/models.js";
 import { prisma } from "../db.js";
+import { engine3d, refreshEngine, setEngine3d } from "../models/engine.js";
 import { enqueue, rememberLayers } from "../models/jobs.js";
 import type { SourceKind } from "../models/pipeline/index.js";
 import { MODEL_FILES, storage, type ModelFile } from "../models/storage.js";
@@ -109,6 +110,7 @@ export function publicModel(row: Row, exp: number): PublicModel {
     poster: row.hasPoster ? fileUrl(row.id, "poster.webp", exp, version) : null,
     size: sizeOf(row),
     settings: settingsOf(row.settings),
+    engine: engine3d(),
   };
 }
 
@@ -141,7 +143,7 @@ models.get("/models/piece/:slug", async (req, res) => {
 
 const CONTENT_TYPES: Record<ModelFile, string> = { "full.glb": "model/gltf-binary", "light.glb": "model/gltf-binary", "poster.webp": "image/webp" };
 
-models.get("/models/:id/files/:file", (req, res) => {
+models.get("/models/:id/files/:file", async (req, res) => {
   const id = String(req.params.id);
   const file = String(req.params.file) as ModelFile;
   const exp = Number(req.query.exp ?? -1);
@@ -157,10 +159,14 @@ models.get("/models/:id/files/:file", (req, res) => {
     res.status(404).json({ error: "Not found" });
     return;
   }
-  // Already compressed (Meshopt, WebP): sent as they are, with their length (the viewer shows a percentage).
-  res.sendFile(found, {
+  // A 3D file travels compressed when the browser can unpack it (a quarter lighter even after Meshopt), with its own size in
+  // X-File-Size for the viewer's percentage (three.js reads it); the poster (WebP) is sent as it is.
+  const packed = file.endsWith(".glb") && req.acceptsEncodings("gzip") === "gzip" ? await storage.compressed(id, file).catch(() => null) : null;
+  res.sendFile(packed ?? found, {
     headers: {
       "Content-Type": CONTENT_TYPES[file],
+      ...(packed ? { "Content-Encoding": "gzip", "X-File-Size": String(storage.size(id, file)) } : {}),
+      Vary: "Accept-Encoding",
       "Cache-Control": (exp === 0 ? "public" : "private") + ", max-age=86400, no-transform",
       "X-Robots-Tag": "noindex",
     },
@@ -306,6 +312,20 @@ models.post("/admin/models/uploads/:uploadId/complete", requireAdmin, async (req
   storage.adopt(uploadId, row.id, ext.slice(1));
   enqueue(row.id);
   res.status(201).json({ id: row.id });
+});
+
+// The engine the site shows (« Moteur 3D : nouveau / ancien »).
+models.get("/admin/engine3d", requireAdmin, async (_req, res) => {
+  res.json({ engine: await refreshEngine() });
+});
+models.put("/admin/engine3d", requireAdmin, async (req, res) => {
+  const engine = (req.body as { engine?: unknown } | undefined)?.engine;
+  if (engine !== "new" && engine !== "old") {
+    res.status(400).json({ error: "Moteur inconnu." });
+    return;
+  }
+  await setEngine3d(engine);
+  res.json({ engine });
 });
 
 models.get("/admin/models", requireAdmin, async (_req, res) => {

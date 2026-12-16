@@ -5,7 +5,9 @@
  * glTF knows standard (PBR) materials only. Our diamonds are shader materials: each becomes a physical look-alike (its
  * tint, transmission 1, its refractive index, roughness 0), so that any glTF reader shows a clear stone, and carries our
  * own extension BERETE_gem (src/data/bereteGem.ts) with the whole of its settings, its role and the scene's lighting of
- * the stones: our import (server/models/pipeline/read.ts) recognises the layer as stones with those settings. The
+ * the stones: our import (server/models/pipeline/read.ts) recognises the layer as stones with those settings. Since
+ * 16/12/2026 the same stone also carries WEBGI_materials_diamond (src/data/ijewel.ts, `webgiDiamond`), the names of the
+ * iJewel3D / WebGi family, so that their tools open our stones as set here. The
  * metals keep their PBR values (colour, metalness, roughness, and what KHR_materials_* say of a physical material).
  * Every material is named after its layer, so that the layers come back as they were.
  * Repeated stones (InstancedMesh) stay instanced: EXT_mesh_gpu_instancing, which GLTFExporter (r182) writes.
@@ -15,6 +17,7 @@ import { GLTFExporter, type GLTFExporterPlugin, type GLTFWriter } from "three/ex
 import { BERETE_GEM, gemExtension, type BereteGem, type GemRole } from "@/data/bereteGem";
 import { diamondOf, sceneOf, type LayerSetting, type ModelSettings } from "@/data/models";
 import { DEFAULT_DIAMOND, merged, type DiamondParams } from "@/data/scene3d";
+import { WEBGI_DIAMOND, webgiDiamond } from "@/data/ijewel";
 import { materialById } from "../library/materials";
 
 export type GlbOptions = {
@@ -86,7 +89,7 @@ function stoneParams(material: Material, setting: LayerSetting | undefined, sett
   return lib && "gem" in lib && lib.gem ? merged(own, lib.gem) : own;
 }
 
-/** Writes BERETE_gem on the materials that are stones (and names it in `extensionsUsed`). */
+/** Writes BERETE_gem and WEBGI_materials_diamond on the materials that are stones (and names them in `extensionsUsed`). */
 class BereteGemWriter implements GLTFExporterPlugin {
   readonly name = BERETE_GEM;
   constructor(
@@ -99,8 +102,10 @@ class BereteGemWriter implements GLTFExporterPlugin {
     if (!ext) return;
     const extensions = (materialDef.extensions ?? {}) as Record<string, unknown>;
     extensions[BERETE_GEM] = ext;
+    extensions[WEBGI_DIAMOND] = webgiDiamond(ext);
     materialDef.extensions = extensions;
     this.writer.extensionsUsed[BERETE_GEM] = true;
+    this.writer.extensionsUsed[WEBGI_DIAMOND] = true;
   }
 }
 

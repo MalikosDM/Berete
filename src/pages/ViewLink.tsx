@@ -7,6 +7,7 @@ import { Link, useI18n } from "@/i18n";
 import { metalsInWords, openLink, type LinkAnswer } from "@/lib/models";
 import { waLink } from "@/lib/site";
 import { Jewel3D, type Selection } from "@/viewer";
+import { warmUpCode } from "@/viewer/tp/prefetch";
 
 /**
  * A private link sent by the jeweller to a client (/view/<token>), instead of
@@ -23,6 +24,7 @@ export default function ViewLink() {
 
   useEffect(() => {
     let alive = true;
+    warmUpCode();
     void openLink(token).then((a) => alive && setAnswer(a));
     return () => {
       alive = false;

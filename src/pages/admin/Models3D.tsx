@@ -281,6 +281,54 @@ function Weights({ m }: { m: ModelRow }) {
 
 /* ---------- The list ---------- */
 
+/**
+ * « Moteur 3D : nouveau / ancien » (16/12/2026): the engine every 3D of the site shows (piece pages, private links, the
+ * client space, the embed code), during the change from the old engine to the new one (iJewel's rendering, made by us).
+ */
+function EngineSwitch({ token, onExpired }: { token: string; onExpired: () => void }) {
+  const [engine, setEngine] = useState<"new" | "old" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    call(token, "GET", "/api/admin/engine3d")
+      .then((res) => setEngine(res.engine === "old" ? "old" : "new"))
+      .catch((x: unknown) => (x instanceof Error && x.message === "expired" ? onExpired() : setErr("Lecture impossible.")));
+  }, [token, onExpired]);
+  const choose = async (next: "new" | "old") => {
+    if (busy || next === engine) return;
+    setBusy(true);
+    setErr("");
+    try {
+      const res = await call(token, "PUT", "/api/admin/engine3d", { engine: next });
+      setEngine(res.engine === "old" ? "old" : "new");
+    } catch (x) {
+      if (x instanceof Error && x.message === "expired") onExpired();
+      else setErr("Enregistrement impossible.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const chip = (on: boolean) => "min-h-12 rounded-full px-5 text-base transition-colors " + (on ? "bg-white font-medium text-ink" : "border border-white/25 text-bone hover:text-rose-light");
+  return (
+    <div className="border border-white/15 p-5 sm:p-6" data-engine-switch={engine ?? "loading"}>
+      <h2 className="title-caps text-2xl tracking-[0.12em]">Moteur 3D</h2>
+      <p className="mt-2 text-base text-mist">
+        Le nouveau moteur donne le rendu d'iJewel (lumière, diamants, métal), refait par nous. L'ancien reste disponible le temps de la transition.
+        Pour comparer sur une même page : ajoutez ?moteur=ancien ou ?moteur=nouveau à l'adresse.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Moteur 3D">
+        <button type="button" role="radio" aria-checked={engine === "new"} disabled={busy || engine === null} onClick={() => void choose("new")} className={chip(engine === "new")} data-engine-choice="new">
+          Nouveau
+        </button>
+        <button type="button" role="radio" aria-checked={engine === "old"} disabled={busy || engine === null} onClick={() => void choose("old")} className={chip(engine === "old")} data-engine-choice="old">
+          Ancien
+        </button>
+      </div>
+      {err ? <p role="alert" className="mt-3 text-base text-rose-light">{err}</p> : null}
+    </div>
+  );
+}
+
 export default function Models3D({ token, onExpired }: { token: string; onExpired: () => void }) {
   const [items, setItems] = useState<ModelRow[] | null>(null);
   const [err, setErr] = useState("");
@@ -375,6 +423,7 @@ export default function Models3D({ token, onExpired }: { token: string; onExpire
 
   return (
     <div className="mt-8 grid gap-8" data-admin-3d>
+      <EngineSwitch token={token} onExpired={onExpired} />
       <div className="border border-white/15 p-5 sm:p-6">
         <h2 className="title-caps text-2xl tracking-[0.12em]">Envoyer un modèle 3D</h2>
         <p className="mt-2 text-base text-mist">.3dm (le mieux), .glb, .gltf, .fbx, .obj ou .stl, jusqu'à 800 Mo. Les calques nommés « Metal », « Metal 01 »… « Head » deviennent du métal, « Gem », « Gem 01 »… « Diamond » des diamants.</p>

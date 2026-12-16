@@ -1,6 +1,7 @@
 /**
  * Our own HDR lighting library (26/11/2026), made by code (src/viewer/hdri/library.ts), written as Radiance .hdr files:
- *   - public/hdri/berete/<id>.hdr, 2048 × 1024 (computers), and <id>-1k.hdr, 1024 × 512 (phones): RGBE, 32 bits per pixel,
+ *   - public/hdri/berete/<id>.hdr, 2048 × 1024 (computers), and <id>-1k.hdr, 1024 × 512 (phones) (the new engine's two:
+ *     1024 × 512 and 512 × 256, see SIZE): RGBE, 32 bits per pixel,
  *     new-style run-length scanlines (a lighting of the stones is almost all black: a few dozen kilobytes);
  *   - src/data/hdri.generated.json: { id: { v, bytes, bytes1k } }, v = 8 characters of the hash of both files, for the
  *     addresses /hdri/berete/<id>.hdr?v=… (src/viewer/hdri/index.ts);
@@ -17,7 +18,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp, { type OverlayOptions } from "sharp";
 import { FloatType } from "three";
-import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
+import { RGBELoader as HDRLoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { HDRI, hdriPixels } from "../src/viewer/hdri/library";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -213,14 +214,21 @@ const tiles: OverlayOptions[] = [];
 let labels = "";
 let total = 0;
 
+/**
+ * The two lightings of the new engine at the size of those they match (1024 × 512 for computers, 512 × 256 for
+ * phones): finer would only weigh more.
+ */
+const SIZE: Record<string, number> = { "studio-ref": 1024, "gem-salon": 1024 };
+
 for (const [n, id] of ids.entries()) {
   const started = Date.now();
-  const big = hdriPixels(id, 2048, 1024);
-  const small = hdriPixels(id, 1024, 512);
-  const file = encodeHdr(big, 2048, 1024, id);
-  const file1k = encodeHdr(small, 1024, 512, id);
-  check(file, big, 2048, 1024, id);
-  check(file1k, small, 1024, 512, id + "-1k");
+  const W = SIZE[id] ?? 2048;
+  const big = hdriPixels(id, W, W / 2);
+  const small = hdriPixels(id, W / 2, W / 4);
+  const file = encodeHdr(big, W, W / 2, id);
+  const file1k = encodeHdr(small, W / 2, W / 4, id);
+  check(file, big, W, W / 2, id);
+  check(file1k, small, W / 2, W / 4, id + "-1k");
   writeFileSync(join(OUT_DIR, id + ".hdr"), file);
   writeFileSync(join(OUT_DIR, id + "-1k.hdr"), file1k);
   const v = createHash("sha256").update(file).update(file1k).digest("hex").slice(0, 8);
@@ -229,8 +237,8 @@ for (const [n, id] of ids.entries()) {
 
   const x = 8 + (n % COLS) * CELL_W;
   const y = 8 + Math.floor(n / COLS) * CELL_H;
-  tiles.push({ input: thumbnail(big, 2048, 1024, TILE_W, TILE_H), raw: { width: TILE_W, height: TILE_H, channels: 3 }, left: x, top: y + 30 });
-  tiles.push({ input: chromeBall(big, 2048, 1024, BALL), raw: { width: BALL, height: BALL, channels: 3 }, left: x + TILE_W + 8, top: y + 30 });
+  tiles.push({ input: thumbnail(big, W, W / 2, TILE_W, TILE_H), raw: { width: TILE_W, height: TILE_H, channels: 3 }, left: x, top: y + 30 });
+  tiles.push({ input: chromeBall(big, W, W / 2, BALL), raw: { width: BALL, height: BALL, channels: 3 }, left: x + TILE_W + 8, top: y + 30 });
   const info = HDRI[id]!;
   labels += '<text x="' + x + '" y="' + (y + 22) + '" fill="#e8b4a0" font-size="17" font-family="Helvetica, Arial, sans-serif">' + escapeXml(id + " · " + info.name + " (" + info.kind + ")") + "</text>";
   console.log(id.padEnd(14), (file.length / 1024).toFixed(0).padStart(6) + " Ko", (file1k.length / 1024).toFixed(0).padStart(5) + " Ko (1k)", v, Date.now() - started + " ms");

@@ -43,7 +43,7 @@ function customTexture(id: string): Promise<Texture> {
   const promise = (async () => {
     const texture: Texture = url.endsWith(".exr")
       ? await new (await import("three/examples/jsm/loaders/EXRLoader.js")).EXRLoader().loadAsync(url)
-      : await new (await import("three/examples/jsm/loaders/HDRLoader.js")).HDRLoader().loadAsync(url);
+      : await new (await import("three/examples/jsm/loaders/RGBELoader.js")).RGBELoader().loadAsync(url);
     texture.mapping = EquirectangularReflectionMapping;
     texture.wrapS = RepeatWrapping;
     texture.magFilter = LinearFilter;

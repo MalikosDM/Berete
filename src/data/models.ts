@@ -137,6 +137,8 @@ export type PublicModel = {
   /** Size of the jewel (mm). */
   size: [number, number, number];
   settings: ModelSettings;
+  /** The 3D engine the site shows (the admin's switch, 16/12/2026): the new one (iJewel's rendering, src/viewer/tp/) or the old one. */
+  engine?: "new" | "old";
 };
 
 /** The layer roles guessed from a file, before the jeweller checks them. */

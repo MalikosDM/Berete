@@ -1646,3 +1646,32 @@ Vérifié en ligne le 16/12 (Chrome 1440, Safari 1280 × 800, iPhone) : les nouv
   Setting, From the Atelier, Inspiration Board, sécurité) : la bulle se pose dans une bande noire en bas de l'écran, et la page garde
   cette place à sa fin. Ordinateur inchangé. Vérifié en ligne (iPhone sous Safari et sous Chrome) : rien sous la bulle, la page lue de
   haut en bas ; captures et planches `~/Downloads/_verif-espace-client-1612b/{client,planches}/` — **FAIT** (16/12)
+
+## Le moteur 3D de Berete = le moteur d'iJewel, refait par nous (prompt de Malik du 16/12)
+
+Le but : la 3D du site rend comme iJewel3D (lumière, diamants, métal), refaite à partir de ce qu'ils publient et de ce qu'on
+mesure, sans rien leur demander ni leur acheter. Détail des valeurs : `docs/3d-reglages-ijewel.md` ; options et mesures :
+`docs/3d-parite-ijewel.md` (« Le nouveau moteur ») ; mentions des bibliothèques : `THIRD_PARTY_LICENSES.md`. Planches
+« iJewel | Berete avant | Berete après » : `~/Downloads/_verif-3d-ijewel/planche-*.jpg`, chiffres dans `mesures.txt`.
+
+- **M3D-01** — moteur : threepipe et @threepipe/webgi-plugins tels qu'ils sont publiés (Apache 2.0, mentionnés), ni leur code
+  compilé ni leurs fichiers d'éclairage sur le site — **FAIT** (16/12)
+- **M3D-02** — le « réglage parfait » = toutes les valeurs de leur scène par défaut (`scenesettings.vjson`) ; seul le fond change
+  d'une page à l'autre — **FAIT** (16/12)
+- **M3D-03** — nos éclairages faits à l'identique : studio du métal comme leur lightmap-2 (« studio-ref »), éclairage des pierres
+  comme leur env-gem-002 (« gem-salon ») ; leurs fichiers mesurés sur le Mac seulement, jamais dans Git — **FAIT** (16/12)
+- **M3D-04** — métaux recalés, écart de couleur ΔE < 3 : 2,6 en moyenne (avant 11,6) ; deux vues au-dessus (octogone et OKA de
+  trois-quarts, 6,9 et 7,4) — **FAIT** en moyenne (16/12)
+- **M3D-05** — diamants : notre propre extension (forme convexe, carte des faces et de la distance partagée par taille, 256 / 512 /
+  1 024, instanciées ; Fresnel, Snell, rebonds et réflexion totale, feu, absorption, gamma, renfort, facteurs de forme, éclairage
+  orienté et fixe) ; défauts 2,42, 5 rebonds (8 aux tailles à degrés), intensité 1,3 ; lit et écrit `WEBGI_materials_diamond`
+  — **FAIT** (16/12)
+- **M3D-06** — ressemblance des pierres SSIM ≥ 0,9 : 0,66 en moyenne (avant 0,20 ; de 0,27 à 0,89 selon la vue) — **EN COURS**
+  (objectif pas atteint ; planches montrées à Malik)
+- **M3D-07** — admin simple : métal et pierres reconnus seuls ; le client choisit au plus le métal, la couleur des pierres et le
+  fond, le reste sous « Avancé » ; interrupteur « Moteur 3D : nouveau / ancien » (admin → Modèles 3D) — **FAIT** (16/12) ;
+  l'ancien moteur sera retiré après la transition — **EN COURS**
+- **M3D-08** — vitesse : ordinateur 60 images par seconde, image affinée en moins d'une seconde ; une pièce lourde s'allège seule
+  (la bague VfB 2,5 → environ 30 images par seconde) ; iPhone : version allégée, jamais d'écran noir — **FAIT** (16/12) ;
+  chargée en moins de 4 s en 4G : 4 pièces sur 6 (3,1 à 3,2 s), le bracelet 4,2 s et la bague VfB 4,7 s (avant 5,3 s et plus ;
+  fichier parti avec le code et compressé) — **EN COURS**

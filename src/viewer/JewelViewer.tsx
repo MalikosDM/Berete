@@ -26,6 +26,7 @@ import Logo from "@/components/Logo";
 import { METAL_LOOKS, STONE_COLORS } from "./materials";
 import { BACKGROUND_LOOKS, backgroundCss, swatchCss } from "./backgrounds";
 import Stage, { type Choices, type StageApi } from "./Stage";
+import { engineOf, isPhone } from "./tp/choose";
 import { CANVAS_SIZE, PANEL, VIEWER_GRID } from "./layout";
 import { exitFullscreen, fullscreenElement } from "@/lib/fullscreen";
 
@@ -43,6 +44,8 @@ export type ViewerHandle = {
 };
 
 const TryOn = lazy(() => import("./tryon/TryOn"));
+// The new engine (threepipe, iJewel's rendering): its own chunk, loaded only when it is the one shown.
+const TpStage = lazy(() => import("./tp/TpStage"));
 
 /** The metal chosen for each metal layer, for the WhatsApp message. */
 export type Selection = { layer: string; label: string; metal: MetalId }[];
@@ -97,13 +100,6 @@ function FadeOut({ src, onDone }: { src: string; onDone: () => void }) {
   return <img src={src} alt="" aria-hidden="true" data-viewer-crossfade className={"pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500 ease-out " + (gone ? "opacity-0" : "opacity-100")} />;
 }
 
-/** A phone or a small tablet: the light version, a lighter stone material, no glow, at most 1.5 pixels per point. */
-function isPhone(): boolean {
-  if (typeof window === "undefined") return false;
-  const coarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
-  return coarse && Math.min(window.screen.width, window.screen.height) < 900;
-}
-
 function hasWebgl(): boolean {
   try {
     return Boolean(document.createElement("canvas").getContext("webgl2"));
@@ -141,6 +137,7 @@ const FADE_MS = 700;
 
 export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, ref }: Props) {
   const settings = edited ?? model.settings;
+  const engine = useMemo(() => engineOf(model), [model]);
   const phone = useMemo(() => isPhone(), []);
   const webgl = useMemo(() => hasWebgl(), []);
   const maxDpr = phone ? 1.5 : 2;
@@ -439,6 +436,14 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
     setPosterGone(false);
     setAttempt((a) => a + 1);
   };
+  // The new engine lost its graphics context (a phone short of memory): the image of the jewel again, and the 3D once more
+  // (twice at most, then the message and the button).
+  const losses = useRef(0);
+  const onLost = () => {
+    losses.current += 1;
+    if (losses.current <= 2) retry();
+    else setStatus("error");
+  };
 
   return (
     <div
@@ -466,7 +471,37 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
         className={"relative w-full overflow-hidden " + (isFull ? "min-h-[60svh] flex-1 lg:h-full lg:min-h-0" : bare ? "h-full" : CANVAS_SIZE)}
         style={{ background: transparent ? "transparent" : backgroundCss(background) }}
       >
-        {webgl && status !== "error" ? (
+        {webgl && status !== "error" && engine === "new" ? (
+          <Suspense fallback={null}>
+            <TpStage
+              key={attempt}
+              url={phone ? model.files.light : model.files.full}
+              bytes={phone ? model.bytes.light : model.bytes.full}
+              phone={phone}
+              settings={settings}
+              scene={scene}
+              views={views}
+              choices={choices}
+              lightAngle={lightAngle}
+              distance={distance}
+              zoom={options.zoom}
+              pan={options.pan !== false}
+              polarLimits={options.polarLimits ?? null}
+              rotateSpeed={options.rotateSpeed ?? 0.35}
+              background={background}
+              transparent={transparent}
+              autoRotate={autoRotate}
+              highlight={highlight}
+              onApi={onApi}
+              onProgress={onProgress}
+              onReady={onReady}
+              onError={onError}
+              onLost={onLost}
+              label={words.canvasLabel(model.name)}
+            />
+          </Suspense>
+        ) : null}
+        {webgl && status !== "error" && engine === "old" ? (
           <Canvas
             key={attempt}
             frameloop="demand"
@@ -793,7 +828,23 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                     </div>
                   </Group>
                 )}
-                <Group title={words.ambiance}>
+{engine === "new" ? (
+                  // The new engine has one light (iJewel's studio, made by us): the client chooses the metal, the stones and the
+                  // background; the turn of the light waits in a fold.
+                  <details className="group border-t border-white/10 px-5 py-5 sm:px-6" data-viewer-advanced>
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-medium uppercase tracking-[0.2em] text-rose-light">
+                      {more.advanced}
+                      <Plus className="size-4 transition-transform group-open:rotate-45" aria-hidden="true" />
+                    </summary>
+                    <label className="mt-3 block">
+                    <span className="flex items-center gap-2 text-base text-bone">
+                      <Sun className="size-4 text-rose-light" aria-hidden="true" /> {words.light}
+                    </span>
+                    <input type="range" min={-180} max={180} step={1} value={Math.round((lightAngle * 180) / Math.PI)} onChange={(e) => setLightAngle((Number(e.target.value) * Math.PI) / 180)} className="mt-1 block h-12 w-full cursor-pointer accent-[#e8b4a0]" />
+                  </label>
+                  </details>
+                ) : (
+                                <Group title={words.ambiance}>
                   <div className="grid grid-cols-3 gap-1 rounded-full border border-white/15 p-1" role="radiogroup" aria-label={words.ambiance}>
                     {AMBIANCES.map((a) => (
                       <button key={a} type="button" role="radio" aria-checked={ambiance === a} data-ambiance={a} onClick={() => setAmbiance(a)} className={"min-h-12 min-w-0 rounded-full px-2 text-base transition-colors " + (ambiance === a ? "bg-white font-medium text-ink" : "text-bone hover:text-rose-light")}>
@@ -808,6 +859,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
                     <input type="range" min={-180} max={180} step={1} value={Math.round((lightAngle * 180) / Math.PI)} onChange={(e) => setLightAngle((Number(e.target.value) * Math.PI) / 180)} className="mt-1 block h-12 w-full cursor-pointer accent-[#e8b4a0]" />
                   </label>
                 </Group>
+                )}
                 {/* How to move the jewel: over it on a computer (until it is touched), here on a phone. */}
                 <ul className="grid gap-1 border-t border-white/10 px-5 py-5 text-base text-mist sm:px-6 lg:hidden">
                   {hint.split(" · ").map((line) => (
