@@ -183,7 +183,15 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 
 ## Passe « The Private Atelier : finitions après les captures du 15/12 » (prompt de Malik du 16/12) — état au 16/12/2026
 - Le but : se lire et se manipuler au premier coup d'œil, comme une appli de maison de luxe ; tout le 15/12 gardé. Registre : PAT-39 à
-      PAT-46 (fin de `docs/demandes-yoni.md`).
+      PAT-47 (fin de `docs/demandes-yoni.md`).
+- [x] **La bulle WhatsApp ne cache plus rien sur iPhone** (16/12 après-midi, PAT-47) : dans une commande, plus de bulle, WhatsApp au bout
+      de la ligne du fil d'Ariane (`data-crumb-whatsapp` dans `data-crumb-row`, `ClientProject.tsx`) ; ailleurs, la bulle se pose dans une
+      bande noire en bas de l'écran (`data-wa-dock` de `SpaceFrame`, `Shell.tsx`, 80 px, pleine dès 15 % de sa hauteur) et la page garde
+      cette place à sa fin ; ordinateur inchangé. Contrôle `underBubble` de `tests/espace-client1612.spec.ts` (chaque écran lu de haut en
+      bas, une halte par demi-écran : aucun texte, bouton, champ, image ni 3D vu sous la bulle) ; projet `iphone-chrome` (iPhone dessiné
+      par Chromium). En ligne (commit f593cb04) : `espace-client1612` 14 réussis (iPhone Safari 3, iPhone Chrome 3, Chrome 4, Safari 4),
+      `espace-client1512` 21, `private-atelier-online` 4, `espace-client1512-online` 9 ; captures et planches
+      `~/Downloads/_verif-espace-client-1612b/` (`.local/scripts/shots-1612b-espace.mjs`, `.local/scripts/planche-1612b-espace.py`).
 - [x] **Porte** (`SpaceDoor` de `src/components/atelier/space/Shell.tsx`, porte du serveur `server/door.ts` en mode `vip`) : monogramme
       petit au-dessus du titre (`data-door-mark`, `.mono`), l'animation d'arrivée jamais sur /vip (`index.html`) ; SIGN IN or rose plein,
       grisé tant qu'un champ est vide (`data-empty`, `src/styles/space-1612.css`) ; « I have an access code » = petit lien

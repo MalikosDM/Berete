@@ -1640,3 +1640,9 @@ Vérifié en ligne le 16/12 (Chrome 1440, Safari 1280 × 800, iPhone) : les nouv
 - **PAT-46** — admin : la barre des onglets et celle des parties d'une commande passent à la ligne (ordinateur) ou défilent avec un
   fondu (téléphone) ; « Aperçu client » = le vrai espace du client, en lecture seule (bandeau « Aperçu : vu par le client », rien
   n'est envoyé ni enregistré, refusé aussi par le serveur), ordinateur ou iPhone au choix — **FAIT** (16/12)
+- **PAT-47** — sur iPhone, la bulle WhatsApp flottante passait par-dessus le contenu de l'espace client (« NEXT STEP FOR YOU »,
+  « COMPARE TWO VERSIONS », les choix de pierres, les messages, l'historique des paiements). Dans une commande : plus de bulle,
+  WhatsApp au bout de la ligne du fil d'Ariane (même icône, même numéro, le message nomme la commande). Ailleurs (Salon, The Art of
+  Setting, From the Atelier, Inspiration Board, sécurité) : la bulle se pose dans une bande noire en bas de l'écran, et la page garde
+  cette place à sa fin. Ordinateur inchangé. Vérifié en ligne (iPhone sous Safari et sous Chrome) : rien sous la bulle, la page lue de
+  haut en bas ; captures et planches `~/Downloads/_verif-espace-client-1612b/{client,planches}/` — **FAIT** (16/12)
