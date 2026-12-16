@@ -21,6 +21,18 @@ const tag = () => test.info().project.name;
 
 type Demo = { email: string; password: string; projectId: string; piece: string };
 
+/** page.goto, once more if the page before it was still writing its address (React Router marks its place in the history as the
+ * page starts: on an iPhone online it can fall at the very moment of the next goto, « interrupted by another navigation »). */
+async function go(page: Page, url: string) {
+  try {
+    await page.goto(url);
+  } catch (e) {
+    if (!String(e).includes("interrupted by another navigation")) throw e;
+    await page.waitForLoadState("load");
+    await page.goto(url);
+  }
+}
+
 /** A click where a person's mouse lands: the middle of what is seen of the element (also inside the admin's scaled preview). */
 async function clickSeen(page: Page, target: import("@playwright/test").Locator) {
   await target.scrollIntoViewIfNeeded();
@@ -156,7 +168,7 @@ test("the door: the monogram small above the title, SIGN IN grey until written, 
   test.setTimeout(90_000);
   const ctx = await clientContext(browser, isPhone());
   const page = await ctx.newPage();
-  await page.goto("/vip");
+  await go(page, "/vip");
   // Online a device without the private access gets the door of the server (#signin); on the Mac the door of the space.
   const form = page.locator("#signin, [data-atelier-signin]").first();
   await expect(form).toBeVisible({ timeout: 20_000 });
@@ -192,7 +204,7 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
   const { demo, ctx } = await demoClient(a, browser);
   try {
     const c = await ctx.newPage();
-    await c.goto("/vip");
+    await go(c, "/vip");
     const card = c.locator("[data-salon-card='" + demo.projectId + "']");
     await expect(card).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-space-header]")).toBeVisible();
@@ -216,7 +228,7 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
 
     // A commission, each tab: a breadcrumb (The Salon › its name), « The Private Atelier » not repeated, its name on two lines at most.
     for (const tab of ["", "/design", "/quotation", "/making", "/messages", "/documents"]) {
-      await c.goto("/vip/project/" + demo.projectId + tab);
+      await go(c, "/vip/project/" + demo.projectId + tab);
       await expect(c.locator("[data-client-project]")).toBeVisible({ timeout: 20_000 });
       const crumb = c.locator("[data-breadcrumb]");
       await expect(crumb.locator("[data-back]")).toBeVisible();
@@ -229,7 +241,7 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
     }
 
     // The 3D of the client: the metals and stones allowed, Front / Side / Top; no background, no lighting, no corner of buttons.
-    await c.goto("/vip/project/" + demo.projectId + "/design");
+    await go(c, "/vip/project/" + demo.projectId + "/design");
     const viewer = c.locator("[data-tab-panel='design'] [data-client-3d]");
     await expect(viewer).toBeVisible({ timeout: 20_000 });
     await expect(viewer.locator("[data-viewer-views] button").first()).toBeVisible({ timeout: 90_000 });
@@ -242,7 +254,7 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
     // Nothing wider than the screen, from 360 to 2560 px (computer only: one engine is enough for the widths).
     if (tag() === "desktop") {
       for (const path of ["/vip", "/vip/project/" + demo.projectId, "/vip/project/" + demo.projectId + "/quotation", "/vip/from-the-atelier", "/vip/art-of-setting"]) {
-        await c.goto(path);
+        await go(c, path);
         await c.waitForTimeout(1200);
         for (const width of [360, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]) {
           await c.setViewportSize({ width, height: width < 768 ? 844 : 900 });
@@ -264,7 +276,7 @@ test("The Art of Setting, From the Atelier, the board, the security: one line of
   const { ctx } = await demoClient(a, browser);
   try {
     const c = await ctx.newPage();
-    await c.goto("/vip/art-of-setting");
+    await go(c, "/vip/art-of-setting");
     await expect(c.locator("[data-space-settings]")).toBeVisible({ timeout: 20_000 });
     await check(c, "art of setting", "#space-settings-title");
     await shot(c, "06-art-of-setting");
@@ -288,7 +300,7 @@ test("The Art of Setting, From the Atelier, the board, the security: one line of
     await check(c, "a technique", "[data-setting-macro]");
     await shot(c, "07-technique");
 
-    await c.goto("/vip/from-the-atelier");
+    await go(c, "/vip/from-the-atelier");
     await expect(c.locator("[data-space-gallery]")).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-gallery-piece]").first()).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-filter-clear]")).toHaveCount(0);
@@ -323,13 +335,13 @@ test("The Art of Setting, From the Atelier, the board, the security: one line of
     await check(c, "a piece of the atelier");
     await shot(c, "09-piece");
 
-    await c.goto("/vip/inspiration");
+    await go(c, "/vip/inspiration");
     await c.waitForTimeout(1500);
     if (await c.locator("[data-space-inspiration]").count()) {
       await check(c, "inspiration board", "#space-inspiration-title");
       await shot(c, "10-inspiration");
     }
-    await c.goto("/vip/security");
+    await go(c, "/vip/security");
     await expect(c.locator("[data-space-security]")).toBeVisible({ timeout: 20_000 });
     await check(c, "security", "[data-space-security] h1");
     await shot(c, "11-securite");
@@ -353,7 +365,7 @@ test("the admin: tabs that wrap, and « Aperçu client » = the real space, read
       },
       [a.token, demo.projectId] as const,
     );
-    await page.goto("/admin");
+    await go(page, "/admin");
     // The main tabs and the parts of the project: never cut (they pass to the line on a computer).
     const tabsRow = page.locator("[data-admin-tabs]");
     await expect(tabsRow).toBeVisible({ timeout: 20_000 });

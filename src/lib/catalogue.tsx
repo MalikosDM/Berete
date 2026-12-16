@@ -5,6 +5,7 @@ import type { Catalogue, Piece } from "@/data/types";
 import { bundleOf, useBundleVersion, useLocale } from "@/i18n";
 import { localizeCatalogue } from "@/i18n/content";
 import { afterLoad } from "@/lib/idle";
+import { PRIVATE_ONLY } from "@/lib/private";
 import { HAS_SERVER } from "@/lib/site";
 
 /*
@@ -33,8 +34,9 @@ export function CatalogueProvider({ children }: { children: ReactNode }) {
 
   // Asked once the page is on screen: the built-in catalogue already shows it.
   useEffect(() => {
-    // Without its server, the built-in catalogue is the catalogue.
-    if (!HAS_SERVER) return undefined;
+    // Without its server, the built-in catalogue is the catalogue. A private page opened alone (a client without the site, a
+    // private 3D link, the admin's preview) never gets the site's API (403): it keeps the built-in catalogue, no request.
+    if (!HAS_SERVER || PRIVATE_ONLY) return undefined;
     let alive = true;
     const cancel = afterLoad(() => {
       fetch("/api/catalogue", { headers: { Accept: "application/json" } })
