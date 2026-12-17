@@ -102,12 +102,14 @@ export function DesignSection({ p, onChanged, onOut }: { p: Project; onChanged: 
               <Compare p={p} first={selected} label={label} />
             ) : shown ? (
               <div data-version-viewer={selected.number}>
-                {/* The jewel full frame, only its choices over it: the metals and stones allowed, Front / Side / Top, View in your
-                    space (16/12/2026). The background and the lighting are those Berete set. */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/10 sm:aspect-[16/10] lg:aspect-auto lg:h-[min(40rem,72svh)]" data-client-3d>
+                {/* The jewel full frame, its choices in a band under it (17/12/2026: never over the piece): the metals and stones
+                    allowed; Front / Side / Top, View in your space. The background and the lighting are those Berete set. On a
+                    phone the frame, its choices, the hint and « Save this view » hold together above the bar of tabs (the
+                    page's header 3.5rem, the bar 4rem and the safe area, the hint and the button 7.5rem). */}
+                <div className="relative h-[min(calc((100vw-2.5rem)*1.25),max(20rem,calc(100svh-15.75rem-env(safe-area-inset-bottom))))] w-full overflow-hidden border border-white/10 sm:aspect-[16/10] sm:h-auto lg:aspect-auto lg:h-[min(40rem,72svh)]" data-client-3d>
                   <Jewel3D key={selected.id} ref={main} model={shown} words={t.viewer} bare client recenter crossfade freeStones={false} eager className="h-full" />
                 </div>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3" data-client-3d-foot>
                   <p className="text-sm text-mist">{s.hint}</p>
                   <SaveView viewer={main} name={p.title} version={selected.number} />
                 </div>

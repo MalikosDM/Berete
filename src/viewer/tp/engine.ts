@@ -90,11 +90,32 @@ export class BereteEngine {
     const ground = viewer.addPluginSync(AdvancedGroundPlugin);
     const diamonds = viewer.addPluginSync(DiamondPlugin);
     const engine = new BereteEngine(viewer, diamonds, ground);
+    engine.keepGroundOutOfSize();
     await engine.applyScene();
     // The viewer reads a background of null as « white »: transparent is asked again here (the page draws behind).
     if (o.transparent) engine.setBackground(null);
     if (o.phone) diamonds.setBounces(4);
     return engine;
+  }
+
+  /**
+   * The scene's size is the jewel's (17/12/2026): the ground (8 units wide) is left out of it. The screen's reflections
+   * reach as far as the scene is large (their « auto radius »): counted with the ground, they reached three times too far
+   * and passed over the stones beside a surface, so a flat plate of rose gold mirrored only the gold round it, deep and
+   * orange (octagon of Okafor, three-quarter view: ΔE 9.6 against iJewel's picture; the jewel alone: 1.2). The ground's
+   * plugin counts it again each time it sets it under the jewel: it is left out again after.
+   */
+  private keepGroundOutOfSize(): void {
+    const g = this.ground as unknown as { _refreshTransform?: () => boolean; _mesh?: Object3D; __bereteSize?: boolean } | null;
+    if (!g?._refreshTransform || g.__bereteSize) return;
+    const own = g._refreshTransform.bind(g);
+    g._refreshTransform = () => {
+      const out = own();
+      if (g._mesh) g._mesh.userData.bboxVisible = false;
+      return out;
+    };
+    if (g._mesh) g._mesh.userData.bboxVisible = false;
+    g.__bereteSize = true;
   }
 
   /** Every value of their default scene. */

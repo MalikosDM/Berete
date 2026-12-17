@@ -110,13 +110,19 @@ export class DiamondMaterial extends ShaderMaterial2 {
     this.apply(settings);
   }
 
+  /**
+   * More light for a mesh that holds several stones (a row of a pavé saved as one block, as the VfB ring's): drawn by one
+   * map of the whole block, its stones send back less light than each by its own map would (measured 17/12/2026).
+   */
+  gain = 1;
+
   /** Puts the settings on the shader (live). Bounces limited to `maxBounces` (phones, or while the camera moves). */
   apply(s: Partial<DiamondSettings>, maxBounces = 16): void {
     this.settings = { ...this.settings, ...s };
     const p = this.settings;
     const u = this.uniforms;
     (u.gemColor!.value as Color).setHex(p.color);
-    u.envMapIntensity!.value = p.envMapIntensity;
+    u.envMapIntensity!.value = p.envMapIntensity * this.gain;
     u.refractiveIndex!.value = Math.max(1.01, p.refractiveIndex);
     u.dispersion!.value = Math.max(0, p.dispersion);
     u.absorptionFactor!.value = Math.max(0, p.absorptionFactor);

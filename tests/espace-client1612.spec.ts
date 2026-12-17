@@ -342,6 +342,23 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
     expect(await viewer.locator("[data-viewer-views] button").count()).toBe(3);
     await expect(c.locator("[data-tab-panel='design'] :is([data-viewer-panel], [data-background], [data-ambiance], [data-try-on], [data-views-tour], [data-share], [data-zoom-in])")).toHaveCount(0);
     await expect(c.locator("[data-save-view]")).toBeVisible();
+    // 17/12/2026: the choices (stones, metal) under the 3D, never on the jewel; on an iPhone, the 3D brought under the header,
+    // its choices, the hint and « Save this view » all above the bar of tabs.
+    const geo = async () =>
+      c.evaluate(() => {
+        const r = (q: string) => document.querySelector(q)?.getBoundingClientRect() ?? null;
+        return { canvas: r("[data-tab-panel='design'] canvas[data-berete-engine]"), choices: r("[data-tab-panel='design'] [data-viewer-choices]"), foot: r("[data-client-3d-foot]"), tabs: r("nav.fixed.bottom-0") };
+      });
+    let g = await geo();
+    if (g.choices) expect(g.choices.top, "the choices under the 3D").toBeGreaterThanOrEqual(g.canvas!.bottom - 1);
+    if (isPhone()) {
+      await viewer.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 64));
+      await c.waitForTimeout(600);
+      g = await geo();
+      expect(g.tabs, "the bar of tabs").not.toBeNull();
+      expect(g.foot!.bottom, "the hint and « Save this view » above the bar of tabs").toBeLessThanOrEqual(g.tabs!.top + 1);
+      await shot(c, "05-design-3d-sous-l-en-tete");
+    }
     await check(c, "design 3D", "[data-tab-panel]");
     await shot(c, "05-design-3d");
 

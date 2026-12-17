@@ -27,6 +27,17 @@ export function mapSize(stones: number): number {
   return 256;
 }
 
+/**
+ * Size of a stone's map by its size in the jewel (its radius over the jewel's): a pavé stone a few pixels wide needs
+ * no 1024 map; a centre stone keeps it.
+ */
+export function mapSizeBySize(rel: number): number {
+  if (rel >= 0.12) return 1024;
+  if (rel >= 0.05) return 512;
+  if (rel >= 0.02) return 256;
+  return 128;
+}
+
 /** The cut's key: given, or one per geometry. */
 export function cutKey(geometry: BufferGeometry, given?: string): string {
   if (given) return given;

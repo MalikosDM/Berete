@@ -11,12 +11,11 @@
  * the screen, fewer bounces in the stones, smaller maps; a lost graphics context gives the image back (onLost), never black.
  */
 import { useEffect, useRef } from "react";
-import { Box3, Euler, LoaderUtils, Matrix4, Quaternion, Raycaster, Sphere, Vector2, Vector3, type BufferGeometry, type InstancedMesh, type Material, type Mesh, type Object3D, type PerspectiveCamera } from "three";
+import { Box3, Euler, LoaderUtils, Matrix4, PerspectiveCamera as PerspectiveCameraThree, Quaternion, Raycaster, Sphere, Vector2, Vector3, type BufferGeometry, type InstancedMesh, type Material, type Mesh, type Object3D, type PerspectiveCamera } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
-import type { CameraControls } from "@react-three/drei";
 import type { Background, ModelSettings, ModelView } from "@/data/models";
 import type { Ease, PoseKind, SceneSettings, Vec3, ViewsSettings } from "@/data/scene3d";
 import { analyseLayer, uprightPose, type LayerAnalysis } from "../auto";
@@ -24,7 +23,7 @@ import { BACKGROUND_LOOKS } from "../backgrounds";
 import { between, EASE, pathDuration, poseAt, type Pose } from "../cameraPath";
 import { hdriUrl } from "../hdri";
 import { splitMirrored } from "../mirror";
-import { fitView, jewelPoints, MIN_DISTANCE } from "../pick";
+import { jewelPoints, MIN_DISTANCE } from "../pick";
 import { stablePose } from "../pose";
 import type { AnchorFrame, Choices, StageApi, StoneMeasure } from "../Stage";
 import type { JewelFrame, RenderApi } from "../types";
@@ -68,6 +67,8 @@ type Props = {
   onAnchors?: (frames: AnchorFrame[]) => void;
   highlight: string | null;
   distance?: [number, number] | null;
+  /** What the page lays over the top and the foot of the frame (CSS px): the jewel is framed in the band between them. */
+  insets?: { top: number; bottom: number };
   zoom?: boolean;
   pan?: boolean;
   polarLimits?: [number, number] | null;
@@ -154,6 +155,8 @@ export default function TpStage(props: Props) {
   const flight = useRef<{ from: Pose; to: Pose; start: number; seconds: number; ease: Ease; interpolation: "spherical" | "linear" } | null>(null);
   const playing = useRef<{ start: number } | null>(null);
   const held = useRef(false);
+  /** The opening's framing, done again when the frame changes size, until the first gesture (then null). */
+  const framed = useRef<{ azimuth: number; polar: number } | null>(null);
   const resumeAt = useRef(0);
   // The last finished image (a 2D copy, taken the moment it is drawn): the handle's capture() is immediate.
   const still = useRef<HTMLCanvasElement | null>(null);
@@ -312,7 +315,10 @@ export default function TpStage(props: Props) {
       if (f) {
         const t = Math.min(1, (now - f.start) / (f.seconds * 1000));
         setScenePose(between(f.from, f.to, EASE[f.ease](t), f.interpolation));
-        if (t >= 1) flight.current = null;
+        if (t >= 1) {
+          flight.current = null;
+          markSoon();
+        }
       } else if (playing.current) {
         const views = live.current.views;
         const pose = views ? poseAt(views, (now - playing.current.start) / 1000) : null;
@@ -388,6 +394,7 @@ export default function TpStage(props: Props) {
       const controls = eng.viewer.scene.mainCamera.controls as unknown as { addEventListener(t: string, f: () => void): void } | undefined;
       controls?.addEventListener("start", () => {
         held.current = true;
+        framed.current = null;
         flight.current = null;
         playing.current = null;
       });
@@ -530,40 +537,136 @@ export default function TpStage(props: Props) {
     if (!from || seconds <= 0 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       flight.current = null;
       setScenePose(to);
+      markSoon();
       return;
     }
     flight.current = { from, to, start: performance.now(), seconds, ease, interpolation };
     engine.current?.viewer.setDirty();
   }
-  /** The old stage's framing (../pick.ts, fitView), its camera moves turned into the scene's. */
-  function frameFrom(azimuth: number, polar: number, smooth: boolean): void {
+  /**
+   * The framing (17/12/2026): the sphere round the jewel's points, seen with the real angle of view of the frame, upright
+   * and across (a narrow frame frames by its width), the sphere kept inside 80 % of it: the whole piece with a margin
+   * of at least 10 % of the frame on every side, whatever the angle it is seen from. The views (front, side, top), the double tap and the
+   * opening all frame this way. Until the first gesture the framing is done again whenever the frame changes size.
+   */
+  function frameSphere(azimuth: number, polar: number, smooth: boolean): void {
     const eng = engine.current;
     const l = loaded.current;
     if (!eng || !l) return;
     const el = eng.viewer.canvas;
-    const camera = { fov: CAMERA.fov, aspect: Math.max(0.2, el.clientWidth / Math.max(1, el.clientHeight)) } as PerspectiveCamera;
-    const adapter = {
-      zoomTo: () => Promise.resolve(),
-      setLookAt: (px: number, py: number, pz: number, tx: number, ty: number, tz: number, glide: boolean) => {
-        const position = new Vector3(px, py, pz).applyMatrix4(l.toScene).toArray() as Vec3;
-        const target = new Vector3(tx, ty, tz).applyMatrix4(l.toScene).toArray() as Vec3;
-        flyScene({ position, target }, glide ? 0.9 : 0);
-        return Promise.resolve();
-      },
-    } as unknown as CameraControls;
-    fitView(adapter, l.box, camera, azimuth, polar, smooth, l.local.map((pt) => pt.clone().applyMatrix4(rootInOld(l))));
+    const w = el.clientWidth;
+    const h = el.clientHeight;
+    if (w < 2 || h < 2) {
+      framed.current = { azimuth, polar };
+      return;
+    }
+    const { center, radius } = jewelSphere(l);
+    // The band left free by what lies over the frame (the views at the top, the buttons and the hint at the foot).
+    const ins = live.current.insets ?? { top: 0, bottom: 0 };
+    const top = Math.min(Math.max(0, ins.top), h * 0.3);
+    const bottom = Math.min(Math.max(0, ins.bottom), h * 0.3);
+    const band = h - top - bottom;
+    const tanV = Math.tan((CAMERA.fov * Math.PI) / 360);
+    const tan = Math.min((tanV * band) / h, (tanV * w) / h) * FRAME_SHARE;
+    const distance = radius / Math.sin(Math.atan(tan));
+    const c = eng.viewer.scene.mainCamera.controls as unknown as { maxDistance: number; minDistance: number } | undefined;
+    if (c && c.maxDistance < distance * 1.05) c.maxDistance = distance * 1.05;
+    if (c && c.minDistance > distance) c.minDistance = distance * 0.5;
+    const toCamera = new Vector3().setFromSphericalCoords(1, polar, azimuth);
+    // The jewel's middle on the middle of the band: the camera and its target moved up or down together.
+    // The screen's up in the scene: the way the camera goes when it rises towards the top (also right above the jewel).
+    const up = new Vector3(-Math.cos(polar) * Math.sin(azimuth), Math.sin(polar), -Math.cos(polar) * Math.cos(azimuth));
+    const shift = (((top - bottom) / 2 / (h / 2)) * tanV * distance);
+    const target = center.clone().addScaledVector(up, shift);
+    const position = target.clone().addScaledVector(toCamera, distance);
+    flyScene({ position: position.toArray() as Vec3, target: target.toArray() as Vec3 }, smooth ? 0.9 : 0);
   }
-  /** The first view: the jeweller's, else a pendant stood up from the front, else three quarters from above (as the old stage). */
+  /**
+   * Where the jewel falls in the frame once framed (its points through the camera), written on the canvas for the tests:
+   * data-jewel-rect="left,top,right,bottom" in CSS pixels of the canvas.
+   */
+  /** The jewel's rectangle marked once the camera has taken its new place (the controls turn it at the next image). */
+  function markSoon(): void {
+    requestAnimationFrame(() => requestAnimationFrame(markRect));
+  }
+
+  function markRect(): void {
+    const eng = engine.current;
+    const l = loaded.current;
+    if (!eng || !l) return;
+    const el = eng.viewer.canvas;
+    const w = el.clientWidth;
+    const h = el.clientHeight;
+    if (w < 2 || h < 2) return;
+    const cam = eng.viewer.scene.mainCamera;
+    const probe = new PerspectiveCameraThree(CAMERA.fov, w / h, 0.01, 1000);
+    // The camera's own turn (right above the jewel a look-at would pick another roll than the controls').
+    cam.updateMatrixWorld(true);
+    cam.matrixWorld.decompose(probe.position, probe.quaternion, new Vector3());
+    probe.updateMatrixWorld(true);
+    probe.updateProjectionMatrix();
+    const m = l.root.matrixWorld;
+    const p = new Vector3();
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const pt of l.local) {
+      p.copy(pt).applyMatrix4(m).project(probe);
+      const x = ((p.x + 1) / 2) * w;
+      const y = ((1 - p.y) / 2) * h;
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
+    }
+    el.dataset.jewelRect = [x0, y0, x1, y1].map((v) => v.toFixed(1)).join(",");
+  }
+  /** The angles of a pose (from its target to its camera). */
+  function anglesOf(pose: Pose): { azimuth: number; polar: number } {
+    const d = new Vector3(...pose.position).sub(new Vector3(...pose.target));
+    return { azimuth: Math.atan2(d.x, d.z), polar: Math.acos(Math.min(1, Math.max(-1, d.y / Math.max(1e-9, d.length())))) };
+  }
+  /** The first view: from the jeweller's angle, else a pendant stood up from the front, else three quarters from above. */
   function first(smooth: boolean): void {
     const l = loaded.current;
     if (!l) return;
-    if (savedView.current) return flyScene(toScenePose(savedView.current), smooth ? 0.9 : 0);
-    const pose = live.current.scene.pose;
-    const upright = Boolean(l.autoPose && pose.kind === "auto" && pose.rotation.every((x) => x === 0));
-    if (upright) return frameFrom(0.18, 1.3, smooth);
-    const wide = l.box.max.x - l.box.min.x >= l.box.max.z - l.box.min.z;
-    frameFrom(wide ? 0.25 : Math.PI / 2 + 0.25, 1.0, smooth);
+    let a: { azimuth: number; polar: number };
+    if (savedView.current) a = anglesOf(toScenePose(savedView.current));
+    else {
+      const pose = live.current.scene.pose;
+      const upright = Boolean(l.autoPose && pose.kind === "auto" && pose.rotation.every((x) => x === 0));
+      const wide = l.box.max.x - l.box.min.x >= l.box.max.z - l.box.min.z;
+      a = upright ? { azimuth: 0.18, polar: 1.3 } : { azimuth: wide ? 0.25 : Math.PI / 2 + 0.25, polar: 1.0 };
+    }
+    framed.current = a;
+    frameSphere(a.azimuth, a.polar, smooth);
   }
+
+  /* The opening's framing done again when what lies over the frame changes (its buttons drawn once the jewel is ready) */
+  const insetsKey = JSON.stringify(props.insets ?? null);
+  useEffect(() => {
+    const a = framed.current;
+    if (a && loaded.current && !held.current && !flight.current) frameSphere(a.azimuth, a.polar, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [insetsKey]);
+
+  /* The opening's framing done again when the frame changes size (a page settling, a phone turned), until the first gesture */
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let last = "";
+    const ro = new ResizeObserver(() => {
+      const size = el.clientWidth + "x" + el.clientHeight;
+      if (size === last) return;
+      last = size;
+      const a = framed.current;
+      if (a && loaded.current && !held.current && !flight.current) frameSphere(a.azimuth, a.polar, false);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /* ---------- The handle the viewer around gets (the same as the old stage's) ---------- */
   useEffect(() => {
@@ -588,7 +691,8 @@ export default function TpStage(props: Props) {
         playing.current = null;
         if (kind === "reset") return first(true);
         const [azimuth, polar] = { front: [0, Math.PI / 2], side: [Math.PI / 2, Math.PI / 2], top: [0, 0.0001] }[kind] as [number, number];
-        frameFrom(azimuth, polar, true);
+        framed.current = { azimuth, polar };
+        frameSphere(azimuth, polar, true);
       },
       getView() {
         const pose = scenePose();
@@ -647,14 +751,13 @@ export default function TpStage(props: Props) {
       fit() {
         const pose = scenePose();
         if (!pose) return;
-        const d = new Vector3(...pose.position).sub(new Vector3(...pose.target));
-        const polar = Math.acos(Math.min(1, Math.max(-1, d.y / Math.max(1e-9, d.length()))));
-        frameFrom(Math.atan2(d.x, d.z), polar, true);
+        const a = anglesOf(pose);
+        frameSphere(a.azimuth, a.polar, true);
       },
       look(azimuth, polar) {
         flight.current = null;
         playing.current = null;
-        frameFrom(azimuth, polar, true);
+        frameSphere(azimuth, polar, true);
       },
       zoomBy(factor) {
         const eng = engine.current;
@@ -695,9 +798,19 @@ export default function TpStage(props: Props) {
   return <canvas ref={canvas} data-berete-engine="new" aria-label={props.label} className={"absolute inset-0 block h-full w-full touch-none " + (props.className ?? "")} />;
 }
 
-/** The root's matrix in the old engine's space (its pose, without the wrapper of the scene). */
-function rootInOld(l: Loaded): Matrix4 {
-  return l.toOld.clone().multiply(l.root.matrixWorld);
+/** Share of the frame the sphere round the jewel may fill: the rest is the margin, 10 % of the frame on every side. */
+const FRAME_SHARE = 0.8;
+
+/** The sphere round the jewel's points where they stand now, in the scene: the middle of their box, the farthest point. */
+function jewelSphere(l: Loaded): { center: Vector3; radius: number } {
+  const m = l.root.matrixWorld;
+  const box = new Box3();
+  const p = new Vector3();
+  for (const pt of l.local) box.expandByPoint(p.copy(pt).applyMatrix4(m));
+  const center = box.getCenter(new Vector3());
+  let r2 = 0;
+  for (const pt of l.local) r2 = Math.max(r2, p.copy(pt).applyMatrix4(m).distanceToSquared(center));
+  return { center, radius: Math.max(Math.sqrt(r2), 1e-3) };
 }
 
 /** The metal of the jewel (the stones left out: they are many and small), with its bounds trees for fast rays. */

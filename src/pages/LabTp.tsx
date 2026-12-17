@@ -31,13 +31,18 @@ export default function LabTp() {
       engine.hideApart();
       const gems = Object.fromEntries((q.get("gems") ?? "").split(",").filter(Boolean).map((p) => p.split(":") as [string, string]));
       const maps = Object.fromEntries((q.get("maps") ?? "").split(",").filter(Boolean).map((p) => { const [k, v] = p.split(":"); return [k!, Number(v)]; }));
+      // Trials on every stone: settings given as JSON (gemSet={"gammaFactor":1.2,"exact":false}).
+      const gemSet = q.get("gemSet") ? (JSON.parse(q.get("gemSet")!) as Record<string, unknown>) : undefined;
       const roles: Record<string, LayerRole> = {};
       for (const [layer, l] of Object.entries(info?.layers ?? {})) {
         if (l.role === "metal") roles[layer] = { role: "metal", metal: (l.metal ?? "rose-gold") as never };
-        else if (l.role === "diamond" || l.role === "gem") roles[layer] = { role: "gem", preset: (gems[layer] ?? "diamond") as GemPreset };
+        else if (l.role === "diamond" || l.role === "gem") roles[layer] = { role: "gem", preset: (gems[layer] ?? "diamond") as GemPreset, settings: gemSet };
       }
+      if (q.get("shareCut") === "1") engine.diamonds.shareCut = true;
       if (q.get("way")) engine.diamonds.forceWay = q.get("way") as "fast" | "trace";
       engine.applyLayers(roles, maps);
+      // After the layers (which show their meshes): the parts lying apart hidden, as iJewel's pictures were made.
+      engine.hideApart();
       // Trials on the metal: without the screen's occlusion (metalAo=0) or reflections (metalSsr=0).
       engine.viewer.scene.traverse((o) => {
         const m = (o as { material?: { isPhysicalMaterial?: boolean; metalness?: number; userData: Record<string, unknown>; setDirty?: () => void } }).material;
@@ -47,6 +52,35 @@ export default function LabTp() {
         m.setDirty?.();
       });
       if (q.get("bg")) engine.setBackground(q.get("bg"));
+      // Trials on the metal's lighting: a turn (degrees, x,y,z) of its image.
+      if (q.get("envEuler")) {
+        const [x, y, z] = q.get("envEuler")!.split(",").map((n) => (Number(n) * Math.PI) / 180);
+        engine.viewer.scene.environmentRotation.set(x!, y!, z!);
+        engine.viewer.scene.setDirty?.({ refreshScene: true });
+        engine.viewer.setDirty();
+      }
+      // Trials on the screen's reflections: their reach, in parts of the scene's size (ssrRadius=0.34).
+      if (q.get("ssrRadius")) {
+        const ssr = engine.viewer.getPlugin("SSReflectionPlugin") as unknown as { pass?: { objectRadius: number; setDirty?: () => void } } | undefined;
+        if (ssr?.pass) ssr.pass.objectRadius = Number(q.get("ssrRadius"));
+        engine.viewer.setDirty();
+      }
+      // Trials on the screen's occlusion: ao={"intensity":0.5,"occlusionWorldRadius":1}.
+      if (q.get("ao")) {
+        const ao = engine.viewer.getPlugin("SSAOPlugin") as unknown as { pass?: Record<string, unknown> & { setDirty?: () => void } } | undefined;
+        if (ao?.pass) Object.assign(ao.pass, JSON.parse(q.get("ao")!));
+        ao?.pass?.setDirty?.();
+        engine.viewer.setDirty();
+      }
+      // Layers' metals changed for a trial (metals=<layer>:<metal>,…).
+      for (const p of (q.get("metals") ?? "").split(",").filter(Boolean)) {
+        const [layer, metal] = p.split(":");
+        if (roles[layer!]) roles[layer!] = { role: "metal", metal: metal as never };
+      }
+      if (q.get("metals")) {
+        engine.applyLayers(roles, maps);
+        engine.hideApart();
+      }
       w.__tp.ready = true;
     })().catch((e: unknown) => {
       console.error(e);

@@ -136,6 +136,26 @@ function metalOfMaterial(id: string | undefined): MetalId | null {
 /** How long the still image takes to give way to the 3D (ms). */
 const FADE_MS = 700;
 
+/** « Drag to turn » shown once per visit (every viewer of the visit after the first goes without it). */
+const PROMPT_KEY = "bj-drag-to-turn";
+let promptShown = false;
+function promptSeen(): boolean {
+  if (promptShown) return true;
+  try {
+    return sessionStorage.getItem(PROMPT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function markPromptSeen(): void {
+  promptShown = true;
+  try {
+    sessionStorage.setItem(PROMPT_KEY, "1");
+  } catch {
+    /* private browsing: the visit's memory is enough */
+  }
+}
+
 export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, ref }: Props) {
   const settings = edited ?? model.settings;
   const engine = useMemo(() => engineOf(model), [model]);
@@ -182,6 +202,15 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
   const panelTitle = useId();
   // The hint over the jewel fades at the first touch of it.
   const [touched, setTouched] = useState(false);
+  // What lies over the top and the foot of the jewel (views, buttons, the hint): the engine frames the jewel between them.
+  const topBar = useRef<HTMLDivElement>(null);
+  const footBar = useRef<HTMLDivElement>(null);
+  const [insets, setInsets] = useState<{ top: number; bottom: number } | undefined>(undefined);
+  // « Drag to turn » (17/12/2026): at the foot of the frame, gone at the first gesture or after 3 s, once per visit.
+  const [prompting] = useState(() => !promptSeen());
+  useEffect(() => {
+    if (prompting && status === "ready") markPromptSeen();
+  }, [prompting, status]);
   // On a computer the panel scrolls by itself when its choices are higher than the jewel: the wheel then scrolls it, not the page.
   const panelScroll = useRef<HTMLDivElement>(null);
   const panelContent = useRef<HTMLDivElement>(null);
@@ -448,6 +477,83 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
     else setStatus("error");
   };
 
+  useEffect(() => {
+    const box = frameBox.current;
+    if (!box || typeof ResizeObserver === "undefined") return undefined;
+    const measure = () => {
+      const t = topBar.current;
+      const f = footBar.current;
+      const top = t && t.offsetHeight > 0 ? t.offsetTop + t.offsetHeight : 0;
+      const bottom = f && f.offsetHeight > 0 ? box.clientHeight - f.offsetTop : 0;
+      setInsets((was) => (was && Math.abs(was.top - top) < 2 && Math.abs(was.bottom - bottom) < 2 ? was : { top: Math.round(top), bottom: Math.round(bottom) }));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    if (topBar.current) observer.observe(topBar.current);
+    if (footBar.current) observer.observe(footBar.current);
+    measure();
+    return () => observer.disconnect();
+  }, [status]);
+
+  // The chips (the configurator; without the panel, the metals too). Over the foot of the jewel, or (the client of a
+  // commission, 17/12/2026) in a band under it: never over the piece.
+  const footChips = status === "ready" ? (
+configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
+              <div className="pointer-events-auto grid justify-items-center gap-2" data-configurator>
+                {configurators.map((cfg) => {
+                  // The chip lit is the material the parts show (their first one too), so the chips always say what the 3D shows.
+                  const current = cfg.options.find((o) => cfg.layers.every((l) => materialOf(l) === o.material))?.material ?? null;
+                  const title = groupLabel(cfg, lang, words);
+                  return (
+                    <ScrollRow key={cfg.id} role="radiogroup" aria-label={title} className={chipRow} data-configurator-group={cfg.id} active='[aria-checked="true"]' activeKey={current}>
+                      <span className={chipTitle}>{title}</span>
+                      {cfg.options.map((o) => (
+                        <button
+                          key={o.material}
+                          type="button"
+                          role="radio"
+                          aria-checked={current === o.material}
+                          data-config-option={o.material}
+                          onClick={() =>
+                            setChoices((c) => {
+                              // A metal of the library also counts for the swatches (one state for both: the parts of a
+                              // configurator have no swatches, but the WhatsApp message names their metal).
+                              const metal = metalOfMaterial(o.material);
+                              return {
+                                ...c,
+                                materials: { ...c.materials, ...Object.fromEntries(cfg.layers.map((l) => [l, o.material])) },
+                                metals: metal ? { ...c.metals, ...Object.fromEntries(cfg.layers.map((l) => [l, metal])) } : c.metals,
+                              };
+                            })
+                          }
+                          className={chip(current === o.material)}
+                        >
+                          {optionLabel(o, lang, words.metals)}
+                        </button>
+                      ))}
+                    </ScrollRow>
+                  );
+                })}
+                {/* Without the panel (the embed code): the metals of the parts no configurator offers, as small swatches. */}
+                {bare
+                  ? swatchLayers.map((name, i) => {
+                      const current = metalOf(name);
+                      return (
+                        <div key={name} role="radiogroup" aria-label={labelOf(name, i)} className={swatchRow + (narrow ? "" : " pe-2")} data-metal-layer={name}>
+                          {narrow ? null : <span className={chipTitle}>{labelOf(name, i)}</span>}
+                          {offered.map((metal) => (
+                            <button key={metal} type="button" role="radio" aria-checked={current === metal} aria-label={words.metals[metal]} title={words.metals[metal]} data-metal={metal} onClick={() => chooseMetal(name, metal)} className={ring(current === metal)}>
+                              <span className="block h-full w-full rounded-full border border-ink/40" style={swatchStyle(METAL_LOOKS[metal].swatch)} />
+                            </button>
+                          ))}
+                        </div>
+                      );
+                    })
+                  : null}
+              </div>
+            ) : null
+  ) : null;
+
   return (
     <div
       ref={wrap}
@@ -457,7 +563,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
       lang={lang}
       dir={lang === "ar" ? "rtl" : "ltr"}
       className={
-        (bare ? "relative h-full w-full " : VIEWER_GRID + " ") +
+        (bare ? "relative h-full w-full " + (client ? "flex flex-col " : "") : VIEWER_GRID + " ") +
         (isFull ? "fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-ink lg:overflow-hidden" : bare ? className : "lg:gap-4 " + className)
       }
     >
@@ -471,7 +577,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
         onDoubleClick={recenter ? () => api.current?.view("reset") : undefined}
         data-recenter={recenter || undefined}
         onWheelCapture={() => setTouched(true)}
-        className={"relative w-full overflow-hidden " + (isFull ? "min-h-[60svh] flex-1 lg:h-full lg:min-h-0" : bare ? "h-full" : CANVAS_SIZE)}
+        className={"relative w-full overflow-hidden " + (isFull ? "min-h-[60svh] flex-1 lg:h-full lg:min-h-0" : bare ? (client ? "min-h-0 flex-1" : "h-full") : CANVAS_SIZE)}
         style={{ background: transparent ? "transparent" : backgroundCss(background) }}
       >
         {webgl && status !== "error" && engine === "new" ? (
@@ -487,6 +593,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
               choices={choices}
               lightAngle={lightAngle}
               distance={distance}
+              insets={insets}
               zoom={options.zoom}
               pan={options.pan !== false}
               polarLimits={options.polarLimits ?? null}
@@ -602,7 +709,7 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
             {alone ? null : (
             <>
             {/* At the top: the views on the left, try it on and see it at home on the right (never over one another) */}
-            <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
+            <div ref={topBar} data-viewer-top className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
             <div className="pointer-events-auto flex min-w-0 flex-wrap gap-2" data-viewer-views>
               {options.views && views.list.length > 0 && !client ? (
                 <>
@@ -642,61 +749,17 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
             ) : null}
             </div>
             {/* At the foot: the chips (the configurator; without the panel, the metals too), then the buttons (never over one another) */}
-            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col gap-2 sm:inset-x-4 sm:bottom-4">
-            {configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
-              <div className="pointer-events-auto grid justify-items-center gap-2" data-configurator>
-                {configurators.map((cfg) => {
-                  // The chip lit is the material the parts show (their first one too), so the chips always say what the 3D shows.
-                  const current = cfg.options.find((o) => cfg.layers.every((l) => materialOf(l) === o.material))?.material ?? null;
-                  const title = groupLabel(cfg, lang, words);
-                  return (
-                    <ScrollRow key={cfg.id} role="radiogroup" aria-label={title} className={chipRow} data-configurator-group={cfg.id} active='[aria-checked="true"]' activeKey={current}>
-                      <span className={chipTitle}>{title}</span>
-                      {cfg.options.map((o) => (
-                        <button
-                          key={o.material}
-                          type="button"
-                          role="radio"
-                          aria-checked={current === o.material}
-                          data-config-option={o.material}
-                          onClick={() =>
-                            setChoices((c) => {
-                              // A metal of the library also counts for the swatches (one state for both: the parts of a
-                              // configurator have no swatches, but the WhatsApp message names their metal).
-                              const metal = metalOfMaterial(o.material);
-                              return {
-                                ...c,
-                                materials: { ...c.materials, ...Object.fromEntries(cfg.layers.map((l) => [l, o.material])) },
-                                metals: metal ? { ...c.metals, ...Object.fromEntries(cfg.layers.map((l) => [l, metal])) } : c.metals,
-                              };
-                            })
-                          }
-                          className={chip(current === o.material)}
-                        >
-                          {optionLabel(o, lang, words.metals)}
-                        </button>
-                      ))}
-                    </ScrollRow>
-                  );
-                })}
-                {/* Without the panel (the embed code): the metals of the parts no configurator offers, as small swatches. */}
-                {bare
-                  ? swatchLayers.map((name, i) => {
-                      const current = metalOf(name);
-                      return (
-                        <div key={name} role="radiogroup" aria-label={labelOf(name, i)} className={swatchRow + (narrow ? "" : " pe-2")} data-metal-layer={name}>
-                          {narrow ? null : <span className={chipTitle}>{labelOf(name, i)}</span>}
-                          {offered.map((metal) => (
-                            <button key={metal} type="button" role="radio" aria-checked={current === metal} aria-label={words.metals[metal]} title={words.metals[metal]} data-metal={metal} onClick={() => chooseMetal(name, metal)} className={ring(current === metal)}>
-                              <span className="block h-full w-full rounded-full border border-ink/40" style={swatchStyle(METAL_LOOKS[metal].swatch)} />
-                            </button>
-                          ))}
-                        </div>
-                      );
-                    })
-                  : null}
+            <div ref={footBar} data-viewer-foot className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col gap-2 sm:inset-x-4 sm:bottom-4">
+            {/* « Drag to turn » (17/12/2026): at the foot of the frame, above its buttons, the jewel framed above it; gone at
+                the first gesture or after 3 s, once per visit. */}
+            {options.prompt && prompting && !touched ? (
+              <div className="viewer-prompt flex justify-center" data-viewer-prompt aria-hidden="true">
+                <span className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/60 px-4 py-1.5 text-base text-white backdrop-blur-sm">
+                  <Hand className="viewer-prompt-hand size-5 text-rose-light" aria-hidden="true" /> {words.dragToTurn}
+                </span>
               </div>
             ) : null}
+            {client ? null : footChips}
             {/* Actions (none for the client of a commission: the jewel, its choices and nothing else) */}
             {client ? null : (
             <div className="flex items-end justify-between gap-3">
@@ -750,18 +813,15 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
             </>
             )}
             {copied ? <p role="status" className="absolute start-1/2 top-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-2 text-base text-ink">{words.copied}</p> : null}
-            {/* "Drag to turn", at the first sight of the jewel */}
-            {options.prompt && !touched ? (
-              <div className="viewer-prompt pointer-events-none absolute inset-0 flex items-center justify-center" data-viewer-prompt aria-hidden="true">
-                <span className="flex items-center gap-3 rounded-full border border-white/20 bg-ink/60 px-5 py-3 text-base text-white backdrop-blur-sm">
-                  <Hand className="viewer-prompt-hand size-5 text-rose-light" aria-hidden="true" /> {words.dragToTurn}
-                </span>
-              </div>
-            ) : null}
           </>
         ) : null}
       </div>
 
+      {client && footChips ? (
+        <div className="shrink-0 border-t border-white/10 bg-ink/40 px-3 py-3 sm:px-4" data-viewer-choices>
+          {footChips}
+        </div>
+      ) : null}
       {trying ? (
         <Suspense fallback={null}>
           <TryOn jewel={trying} settings={tryOn} words={tryWords} onClose={() => setTrying(null)} />
