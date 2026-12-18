@@ -135,3 +135,30 @@ n'est pas atteint.
   lourd ensuite : 4 rebonds, puis moins de pixels (1,5, puis 1 pixel par point sur ordinateur ; 0,75 au plus bas sur
   téléphone). La bague VfB (458 pierres reconstituées) : 2,5 → environ 30 images par seconde (ancien moteur : 14).
 - Le moteur (threepipe et nos pierres) est chargé seulement quand une 3D s'affiche : 509 Ko compressés.
+
+## Finitions du 17/12/2026
+
+**Cadrage** (`frameSphere` de `src/viewer/tp/TpStage.tsx`) : à l'ouverture, et après Face, Profil, Dessus ou un double appui, la
+caméra se place à la distance où la sphère qui entoure tout le bijou (tous ses points) tient dans 80 % du cadre, en hauteur comme
+en largeur (angle de vue réel de 25°, rapport du cadre) : il reste au moins 10 % libre de chaque côté, sous tous les angles. Le
+bijou se cadre dans la bande que laissent les boutons du haut (Front / Side / Top) et du bas (« Drag to turn », boutons) : le
+visualiseur les mesure (`insets` de `TpStage`, `data-viewer-top`, `data-viewer-foot` dans `JewelViewer.tsx`) et la caméra glisse
+vers le haut ou le bas d'autant. Recadré quand le cadre change de taille, jusqu'au premier geste. Le rectangle du bijou à l'écran est
+écrit sur la toile (`data-jewel-rect`) pour les tests. « Drag to turn » : en bas du cadre, au-dessus des boutons, parti au premier
+geste ou après 3 s, une seule fois par visite (`sessionStorage` « bj-drag-to-turn »).
+
+**Pierres** (`src/viewer/gems/DiamondPlugin.ts`) : chaque pierre par la carte de sa taille (`fast`), comme leur éditeur ; taille de
+la carte d'après la taille de la pierre dans le bijou (`mapSizeBySize` de `cube.ts` : 1 024 / 512 / 256 / 128) ; les pierres d'un
+calque enregistrées une par une partagent une carte (512 au plus). Une pièce dont un maillage contient plusieurs pierres soudées
+en bloc (la bague VfB, rangées entières) reçoit 1,55 fois plus de lumière (`BLOCK_GAIN`, `stonesIn`) : dessinées par une carte du
+bloc entier, elles en renvoyaient moitié moins que les leurs (médiane 0,25 contre 0,50). Mémoire des cartes de la VfB : 4,7 Go → 152 Mo.
+
+**Métal** (`keepGroundOutOfSize` de `src/viewer/tp/engine.ts`) : le sol n'entre plus dans la taille de la scène ; les reflets à
+l'écran se règlent sur la taille du bijou seul (octogone de biais : ΔE de l'or rose 10,7 → 0,3).
+
+**Mesures** (6 pièces × 3 vues, nos éclairages, contre leurs images ; `.local/scripts/tp-measure.py`, planches
+`~/Downloads/_verif-3d-ijewel-1712/planche-*.jpg`, chiffres et raisons vue par vue dans `mesures.txt`) : SSIM moyen 0,663 (16/12)
+→ 0,689 ; vues à 0,8 ou plus 4 → 6 sur 18 ; or rose ΔE moyen 2,6 → 1,5, sous 3 sur 14 vues sur 15 (toutes sauf l'OKA de biais, 8,8 : même teinte,
+leurs creux des plaques noirs, les nôtres gris) ; or blanc sous 3 sur 5 vues sur 6, sauf le bracelet de biais (3,5 : l'ombre entre les
+maillons plus claire chez nous). Essayés sans gain, gardés hors du site : éclairage des pierres recalé sur leurs niveaux,
+lumière qui sort de la pierre en une fois, plus de rebonds partout, ombre des creux plus forte (noircit l'octogone).

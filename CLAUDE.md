@@ -181,6 +181,39 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « nouveau moteur 3D : finitions pour être identique à iJewel partout » (prompt de Malik du 17/12) — état au 18/12/2026
+- Registre : M3D-10 à M3D-14 (fin de `docs/demandes-yoni.md`) ; détail dans `docs/3d-reglages-ijewel.md` (« Finitions du 17/12/2026 »).
+- [x] **Cadrage** (`frameSphere` de `src/viewer/tp/TpStage.tsx`) : à l'ouverture, après Face / Profil / Dessus et au double appui, la
+      sphère de tous les points du bijou tient dans 80 % du cadre (angle réel, hauteur et largeur) : au moins 10 % libre partout ; le
+      bijou se cadre entre les boutons du haut et du bas (`insets`, mesurés par `JewelViewer.tsx` : `data-viewer-top`,
+      `data-viewer-foot`) ; recadré si le cadre change de taille avant le premier geste ; rectangle du bijou écrit sur la toile
+      (`data-jewel-rect`). « Drag to turn » en bas du cadre, au-dessus des boutons, parti au premier geste ou après 3 s, une fois par
+      visite (`sessionStorage` « bj-drag-to-turn »).
+- [x] **Onglet Design sur iPhone** (`src/components/atelier/project/Design.tsx`, prop `client` de `JewelViewer`) : les choix dans une
+      bande sous la 3D (`data-viewer-choices`) ; 3D, choix, phrase d'aide et « Save this view » (`data-client-3d-foot`) au-dessus de la
+      barre du bas.
+- [x] **Pierres** (`src/viewer/gems/DiamondPlugin.ts`) : chaque pierre par la carte de sa taille (`fast`), cartes à la taille de la
+      pierre (`mapSizeBySize` de `cube.ts`), une carte par calque pour les pierres enregistrées une par une ; plusieurs pierres soudées
+      dans un maillage (VfB) : 1,55 fois plus de lumière (`BLOCK_GAIN`, `stonesIn`). Mémoire des cartes de la VfB 4,7 Go → 152 Mo.
+      **Métal** : le sol hors de la taille de la scène (`keepGroundOutOfSize` de `engine.ts`).
+- Mesuré (nos éclairages, 6 pièces × 3 vues ; `.local/scripts/tp-measure.py`, planches `~/Downloads/_verif-3d-ijewel-1712/planche-*.jpg`
+      par `.local/scripts/tp-sheets-1712.py`, `mesures.txt` avec la raison de chaque vue sous l'objectif) : SSIM 0,663 → 0,689 (vues à 0,8
+      ou plus 4 → 6 sur 18 ; VfB 0,79 à 0,83) ; or rose ΔE < 3 sur 14 vues sur 15 (octogone de biais 10,7 → 0,3 ; reste l'OKA de biais
+      8,8 : leurs creux noirs) ; or blanc 5 sur 6 (bracelet de biais 3,5).
+- Tests : `tests/cadrage1712.spec.ts` (6 bijoux par des liens 3D faits puis supprimés, 1440 × 900, 820 × 1180, 390 × 700 et l'iPhone,
+      Face / Profil / Dessus ; le rectangle du bijou et les bords de l'image, boutons cachés ; « Drag to turn » sous le bijou, parti
+      après 3 s, une fois) ; `espace-client1612` vérifie aussi l'onglet Design sur iPhone. En local tout réussi (cadrage, moteur3d1612,
+      client3d, editor3d, editor3d-confort, gems-cuts, tryon, rhino-*, film-frame, espace-client1612). En ligne (commit fb8912a5) :
+      `cadrage1712` Chrome, Safari, iPhone ; `moteur3d1612` et `client3d` 16 réussis ; page d'une pièce (`.local/scripts/piece-probe.mjs` :
+      chaque bijou posé tour à tour sur « Oval Eternity » puis retiré) 15 à 36 % libre ; démonstration (`.local/scripts/online-3d-1712.mjs`).
+      L'octogone et l'OKA envoyés dans l'admin en ligne pour le test (`.local/scripts/upload-models.mjs`) puis supprimés.
+- **Pièges** : une capture d'élément Playwright à une position de fraction de point prend une ligne de la page au bord (1 à 3 pixels
+      selon l'écran) : l'ignorer. Pile au-dessus du bijou (vue de dessus), le « haut » de l'écran se calcule par l'angle de la caméra,
+      jamais par le haut du monde (nul à la verticale). La session admin de test ne se révoque pas : elle expire seule ; supprimer
+      `.local/scripts/.adminpass` après usage.
+- [ ] Pierres à 0,8 sur chaque vue (poires du « N » de l'octogone, camouflage de l'OKA, émeraude vue de dessus) ; ombre des creux de
+      l'OKA de biais.
+
 ## Passe « le moteur 3D de Berete = le moteur d'iJewel, refait par nous » (prompt de Malik du 16/12) — état au 16/12/2026
 - Le but : la 3D rend comme iJewel3D, refaite d'après ce qu'ils publient et ce qu'on mesure ; rien de leur code compilé ni de leurs
       fichiers d'éclairage sur le site ni dans Git (leurs HDR publics mesurés sur le Mac seulement). Registre : M3D-01 à M3D-08.

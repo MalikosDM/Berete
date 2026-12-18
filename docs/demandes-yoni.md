@@ -1683,3 +1683,27 @@ le Mac. Détail des valeurs : `docs/3d-reglages-ijewel.md` ; options et mesures 
 - **M3D-09** — sur iPhone, dans la 3D de l'espace client, le choix des pierres passait sur trois lignes (son nom, puis les pierres)
   et cachait la moitié du bijou (avec l'ancien moteur aussi) : une seule ligne qui défile de côté, avec un fondu là où il y en a
   plus ; ordinateur inchangé — **FAIT** (16/12)
+
+### Finitions du nouveau moteur 3D (prompt de Malik du 17/12/2026)
+
+Le but : identique à iJewel partout, toutes les pièces, toutes les vues. Vérifié en ligne le 18/12 (commit fb8912a5 ; pass de test
+et session admin de 90 min avec l'accord de Malik, l'octogone et l'OKA envoyés dans l'admin pour le test puis retirés). Planches
+« iJewel | Berete 16/12 | Berete après » : `~/Downloads/_verif-3d-ijewel-1712/planche-*.jpg`, chiffres et raisons vue par vue
+dans `mesures.txt` ; captures en ligne `~/Downloads/_verif-3d-ijewel-1712/en-ligne/`.
+
+- **M3D-10** — le bijou entier à l'ouverture, 10 % de cadre libre autour, à toutes les tailles de cadre (page de la pièce,
+  configurateur, Salon, onglet Design, comparaison ; ordinateur, tablette, iPhone), et après Face, Profil, Dessus et le double
+  appui ; rien des boutons posé sur la pièce — **FAIT** (17/12). Test `tests/cadrage1712.spec.ts` (6 bijoux, 3 tailles de cadre,
+  4 vues ; Chrome, Safari, iPhone ; en ligne aussi). Page d'une pièce en ligne : 15 à 36 % libre de chaque côté.
+- **M3D-11** — « Drag to turn » en bas du cadre, jamais sur la pièce, parti au premier geste ou après 3 s, une fois par visite
+  — **FAIT** (17/12)
+- **M3D-12** — onglet Design de l'espace client sur iPhone : les choix (pierres, métal) sous la 3D ; la 3D, ses choix, la phrase
+  d'aide et « Save this view » au-dessus de la barre du bas — **FAIT** (17/12), vérifié en ligne sur la démonstration
+- **M3D-13** — pierres plus proches d'iJewel : chaque pierre par la carte de sa taille ; pavé de la VfB sombre et scintillant
+  comme le leur (ressemblance 0,70–0,77 → 0,79–0,83) ; moyenne des 18 vues 0,663 → 0,689, vues à 0,8 ou plus 4 → 6.
+  Objectif SSIM ≥ 0,8 sur chaque vue : **EN COURS** (12 vues en dessous, chacune avec sa raison dans `mesures.txt` : surtout les
+  poires du « N » de l'octogone, le camouflage de l'OKA, l'émeraude vue de dessus)
+- **M3D-14** — or rose ΔE < 3 sur toutes les pièces : 14 vues sur les 15 qui en ont (octogone de biais 10,7 → 0,3) ; reste l'OKA
+  de biais (8,8 : même teinte, leurs creux des plaques noirs) ; or blanc 5 vues sur 6 (le bracelet de biais 3,5 : l'ombre entre
+  les maillons) —
+  **FAIT** sauf ces deux vues
