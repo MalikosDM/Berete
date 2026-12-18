@@ -429,7 +429,9 @@ body:has([data-space-shell]) {
   }
 }
 
-/* The bar at the foot of a phone: frosted, but dense enough that the words of the page never read through it. */
+/* The bar at the foot of a phone: solid, so the words of the page never read through it (a blur behind it let them show in Safari). */
 [data-phone-bar] {
-  background: color-mix(in srgb, var(--sp-raise) 96%, transparent);
+  background: var(--sp-raise);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

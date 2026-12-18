@@ -5,6 +5,9 @@ import { en } from "../src/i18n/atelier/en";
 import { statusOf, stateOf } from "../src/lib/commission";
 import type { Project } from "../src/lib/atelier";
 
+// The tests of this file share the demo client of the admin (each one makes it and deletes it): one after the other, never side by side.
+test.describe.configure({ mode: "default" });
+
 // The client space of The Private Atelier redone (18/12/2026): a commission read in one look. Its sentence (where the piece is,
 // then what comes next) is the one the page computes from the commission; its ten steps; three columns « Done », « Next »,
 // « We need from you » (the action and its button); the conversation in view on a computer, in a panel on a tablet, full screen
@@ -22,6 +25,18 @@ const tag = () => test.info().project.name;
 const stamp = Date.now().toString(36);
 
 type Demo = { email: string; password: string; projectId: string; piece: string };
+
+/** page.goto, once more if the page before it was still writing its address (React Router marks its place in the history as the
+ * page starts: online it can fall at the very moment of the next goto, « interrupted by another navigation »). */
+async function go(page: Page, url: string) {
+  try {
+    await page.goto(url);
+  } catch (e) {
+    if (!String(e).includes("interrupted by another navigation")) throw e;
+    await page.waitForLoadState("load");
+    await page.goto(url);
+  }
+}
 
 async function shot(page: Page, name: string) {
   await page.screenshot({ path: SHOTS + name + "-" + tag() + ".jpg", type: "jpeg", quality: 70 });
@@ -89,7 +104,7 @@ test("a commission in one look: its sentence, its steps, the three columns, the 
       await new Promise((r) => setTimeout(r, 2500));
       await route.continue();
     });
-    await c.goto("/vip/project/" + demo.projectId);
+    await go(c, "/vip/project/" + demo.projectId);
     await expect(c.locator("[data-commission-status]")).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-commission-steps] [data-step]")).toHaveCount(10);
     const before = await c.locator("[data-stage] canvas[data-berete-engine]").count();
@@ -150,7 +165,7 @@ test("a commission in one look: its sentence, its steps, the three columns, the 
     }
     expect([...thin], "frames of one pixel").toEqual([]);
     for (const path of ["/vip", "/vip/from-the-atelier", "/vip/inspiration", "/vip/art-of-setting"]) {
-      await c.goto(path);
+      await go(c, path);
       await c.waitForTimeout(1200);
       expect(await thinFrames(c), path + ": frames of one pixel").toEqual([]);
     }
@@ -166,7 +181,7 @@ test("the conversation: in view on a computer, a panel on a tablet, full screen 
   const { demo, ctx } = await demoClient(a, browser);
   try {
     const c = await ctx.newPage();
-    await c.goto("/vip/project/" + demo.projectId);
+    await go(c, "/vip/project/" + demo.projectId);
     await expect(c.locator("[data-commission-status]")).toBeVisible({ timeout: 20_000 });
     // No WhatsApp bubble over a commission: WhatsApp is in the head of its conversation.
     await expect(c.locator("[data-whatsapp-float]")).toHaveCount(0);
@@ -242,14 +257,14 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
   try {
     const c = await ctx.newPage();
     // No commission yet: his first name, and an invitation to begin by WhatsApp.
-    await c.goto("/vip");
+    await go(c, "/vip");
     await expect(c.locator("[data-salon-welcome]")).toContainText("Ines");
     await expect(c.locator("[data-salon-begin]")).toBeVisible();
     expect(await c.locator("[data-salon-start]").getAttribute("href")).toMatch(/^https:\/\/wa\.me\/971585930211\?text=/);
     await shot(c, "03-salon-vide");
 
     // The Inspiration Board empty: six real pieces of the house to save, each leading to its page.
-    await c.goto("/vip/inspiration");
+    await go(c, "/vip/inspiration");
     await expect(c.locator("[data-board-empty]")).toBeVisible({ timeout: 20_000 });
     const ideas = c.locator("[data-board-suggestion]");
     await expect(ideas).toHaveCount(6);
@@ -264,7 +279,7 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
     const p = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects", { clientId, title: "Salon Ring " + stamp, designFeeCents: 100000, designFeePaidAt: "2026-11-20", designFeeMethod: "Bank transfer" });
     const v = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + p.id + "/versions", { modelId: model, changes: "First design." });
     await call(a, "POST", "/api/admin/atelier/projects/" + p.id + "/versions/" + v.id + "/publish");
-    await c.goto("/vip");
+    await go(c, "/vip");
     const card = c.locator("[data-salon-card='" + p.id + "']");
     await expect(card).toBeVisible({ timeout: 20_000 });
     await expect(card.locator("[data-salon-status]")).not.toBeEmpty();
@@ -277,14 +292,14 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
     await shot(c, "05-salon");
 
     // Documents: nothing yet, said calmly.
-    await c.goto("/vip/project/" + p.id + "/documents");
+    await go(c, "/vip/project/" + p.id + "/documents");
     await expect(c.locator("[data-documents-empty]")).toBeInViewport({ timeout: 10_000 });
 
     // The note of the house on the next step: in « Next » instead of the sentence of the house; its technique linked to its sheet.
-    await c.goto("/vip/project/" + p.id);
+    await go(c, "/vip/project/" + p.id);
     const nextStep = Number(await c.locator("[data-column='next'] [data-next-step]").getAttribute("data-next-step"));
     await call(a, "PUT", "/api/admin/atelier/projects/" + p.id + "/steps/" + nextStep + "/note", { note: "Your stones will be held in a Claw Setting, by hand." });
-    await c.goto("/vip/project/" + p.id);
+    await go(c, "/vip/project/" + p.id);
     await expect(c.locator("[data-column='next'] [data-next-text]")).toContainText("Claw Setting");
     const link = c.locator("[data-commission-setting]").first();
     await expect(link).toBeVisible();
@@ -293,7 +308,7 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
     await expect(c.locator("[data-setting-macro]")).toBeVisible({ timeout: 20_000 });
     // Back to the sentence of the house once the note is removed.
     await call(a, "PUT", "/api/admin/atelier/projects/" + p.id + "/steps/" + nextStep + "/note", { note: "" });
-    await c.goto("/vip/project/" + p.id);
+    await go(c, "/vip/project/" + p.id);
     await expect(c.locator("[data-column='next'] [data-next-text]")).toHaveText(en.commission.stepDefaults[nextStep]!);
   } finally {
     await ctx.close();
