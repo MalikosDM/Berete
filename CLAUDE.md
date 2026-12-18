@@ -205,15 +205,24 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       quand il est vide, `data-board-suggestion`), **The Art of Setting** (`SpaceSettings.tsx`) refaits ; la technique nommée dans une
       commande liée à sa fiche (`techniquesOf`, `data-commission-setting`). Admin → fabrication : une note par étape (`StepNote`,
       `PUT /api/admin/atelier/projects/:id/steps/:step/note`), sinon la phrase de la maison (`commission.stepDefaults`).
-- [x] **Logo et boutons** (Yoni, 16/12) : voir les règles de couleur ci-dessus.
+- [x] **Logo et boutons** (Yoni, 16/12) : voir les règles de couleur ci-dessus. L'espace client aussi : le monogramme seul en haut à
+      gauche, à la taille du site, le nom au centre dès 768 px (`data-space-header` de `Navbar.tsx`) ; barre du bas de l'iPhone pleine
+      (`data-phone-bar`, sans flou : Safari laissait lire la page au travers).
 - Tests : `tests/espace-client1812.spec.ts` (phrase = `statusOf` de la commande, les trois colonnes, un regard à 1440 × 900, aucun cadre
       de 1 px, une seule 3D, la 3D après la phrase en 4G, la conversation sur ordinateur, tablette et iPhone avec le clavier, Salon vide,
       Inspiration vide, note d'une étape et sa technique), `tests/logo1612.spec.ts` ; `espace-client1512`, `espace-client1612`,
-      `private-atelier` mis à jour (une page au lieu des onglets). En local : tous réussis (Chrome, Safari, iPhone, iPhone Chrome).
+      `private-atelier` mis à jour (une page au lieu des onglets). En local : tous réussis (Chrome, Safari, iPhone, iPhone Chrome). En
+      ligne (commits 0b8baaa8, ecc9494b, 2d2a5196 ; pass de test, session admin de 90 min avec l'accord de Malik) : `espace-client1812`
+      3 + 3 + 3, `logo1612` 2 + 2 + 2, `espace-client1612` 4 + 4 + 3, `espace-client1512` 7 + 7 + 7, `espace-client1512-online` et
+      `private-atelier-online` réussis (Chrome, Safari, iPhone) ; démo recréée ensuite. Captures `~/Downloads/_verif-espace-client-1812/en-ligne/`
+      et planche `planche-avant-apres.jpg` (`.local/scripts/planche-1812-espace.py`) ; logo `~/Downloads/_verif-yoni-1612/{avant,apres}/`
+      et sa planche. Échecs anciens, sans lien (déjà là avant) : `site` 143 (« Watch the making-of ») et 355 (frise de /process).
 - **Pièges** : en local, le serveur de test doit connaître sa propre adresse (`SITE_URL=http://localhost:3002`) et le faux Stripe la
       sienne (`SITE=http://localhost:3002`), sinon le retour de paiement et la confirmation partent vers le port 3001. `__berete3d`
       (tests, `?debug3d`) existe aussi avec le nouveau moteur : il prend la 3D sous le point visé. Un bouton plein ne garde jamais une
-      classe de couleur de mots (elle bat la règle du bouton).
+      classe de couleur de mots (elle bat la règle du bouton). Les tests de `espace-client1812` partagent le client de démonstration
+      de l'admin : ils passent l'un après l'autre (`mode: "default"`) ; en ligne, chaque passage le supprime (`demo-create.mjs` après).
+      Sur iPhone en ligne, la 3D comparée ne tourne sous le doigt qu'une fois chargée (`data-viewer-loading='ready'`, pas la toile seule).
 
 ## Passe « nouveau moteur 3D : finitions pour être identique à iJewel partout » (prompt de Malik du 17/12) — état au 18/12/2026
 - Registre : M3D-10 à M3D-14 (fin de `docs/demandes-yoni.md`) ; détail dans `docs/3d-reglages-ijewel.md` (« Finitions du 17/12/2026 »).

@@ -10,6 +10,18 @@ const CHAMPAGNE: [number, number, number] = [217, 184, 156];
 // a person of the Circle, The Art of Setting and one technique.
 const PAGES = ["/", "/creations", "/creations/pendants", "/process", "/pieces/the-safi-link", "/pieces/kevin-schade-dragon-ball-pendant", "/players/marcus-thuram", "/atelier/art-of-setting", "/atelier/art-of-setting/phantom-setting"];
 
+/** page.goto, once more if the page before it was still writing its address (React Router marks its place in the history as the
+ * page starts: online it can fall at the very moment of the next goto, « interrupted by another navigation »). */
+async function go(page: Page, url: string) {
+  try {
+    await page.goto(url);
+  } catch (e) {
+    if (!String(e).includes("interrupted by another navigation")) throw e;
+    await page.waitForLoadState("load");
+    await page.goto(url);
+  }
+}
+
 /** Every filled button seen on the page: the colours of its background (read by the browser itself) and of its words. */
 async function filledButtons(page: Page) {
   return page.evaluate(() => {
@@ -57,7 +69,7 @@ test("the monogram alone, larger, top left; the header no taller; nothing writte
     if (size) await page.setViewportSize(size);
     // The pages of the site, and the client space (its own thin bar: the monogram alone there too).
     for (const path of [...PAGES.slice(0, 4), "/vip"]) {
-      await page.goto(path);
+      await go(page, path);
       const mark = page.locator("header a[data-brand] img").first();
       await expect(mark).toHaveAttribute("src", /\/media\/brand\/mark\.[0-9a-f]{10}\.svg$/);
       await expect(page.locator("header a[data-brand] img"), path + ": the monogram alone in its link").toHaveCount(1);
@@ -93,7 +105,7 @@ test("every filled button in champagne rose gold, its words dark and readable (A
   const phone = info.project.name.startsWith("iphone");
   let seen = 0;
   for (const path of PAGES) {
-    await page.goto(path);
+    await go(page, path);
     await page.waitForTimeout(800);
     // Down the page, so every section has drawn its buttons.
     const h = await page.evaluate(() => document.documentElement.scrollHeight);

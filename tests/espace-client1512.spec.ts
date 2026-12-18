@@ -288,7 +288,8 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     await c.locator("[data-compare]").first().click();
     const panes = c.locator("[data-compare-pane]");
     await expect(panes).toHaveCount(2);
-    for (const p of await panes.all()) await expect(p.locator("[data-viewer-loading='ready']").or(p.locator("canvas")).first()).toBeAttached({ timeout: 90_000 });
+    // Both jewels loaded (online a phone takes longer: its canvas is there well before the jewel turns under a finger).
+    for (const p of await panes.all()) await expect(p.locator("[data-viewer-loading='ready']")).toBeAttached({ timeout: 90_000 });
     const frame = c.locator("[data-compare-frame]");
     await expect(frame).toHaveAttribute("data-view-a", /\d/, { timeout: 90_000 });
     const before = await frame.getAttribute("data-view-a");

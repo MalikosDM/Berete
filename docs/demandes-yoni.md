@@ -1711,7 +1711,8 @@ dans `mesures.txt` ; captures en ligne `~/Downloads/_verif-3d-ijewel-1712/en-lig
 ## Retours de Yoni du 16/12 : le logo et les boutons (prompt de Malik du 16/12, fait avec la refonte du 18/12)
 
 - **LOG-01** — le monogramme BRT seul, environ 1,6 fois plus grand, en haut à gauche sur toutes les pages, sans « BERETE JEWELLERS »
-  dessous ; l'en-tête ne grandit pas (`mark.<v>.svg` de `npm run brand`, `Navbar.tsx`) — **FAIT** (18/12)
+  dessous ; l'en-tête ne grandit pas (`mark.<v>.svg` de `npm run brand`, `Navbar.tsx`), l'espace client compris (le nom au centre de
+  sa barre dès la tablette) — **FAIT** (18/12), vérifié en ligne (commit 2d2a5196)
 - **BTN-05** — tous les boutons pleins en or rose champagne (`--champagne` #D9B89C de `src/index.css`, son dégradé plus clair et plus
   profond autour), mots foncés, contraste AA sur chaque teinte ; l'or rose de l'interface (traits, filtres choisis, WhatsApp en
   contour) suit le même champagne (« toutes les touches comme ça ») — **FAIT** (18/12). Corrigé au passage : 7 boutons pleins
@@ -1748,3 +1749,8 @@ lui, et il peut écrire à Berete. Captures : `~/Downloads/_verif-espace-client-
   — **FAIT** (18/12)
 - **PAT-58** — aucun cadre de 1 px dans l'espace, une seule 3D par page, et en 4G la phrase et les étapes avant la 3D (contrôlé en
   retenant le fichier du bijou 2,5 s) — **FAIT** (18/12). Test `tests/espace-client1812.spec.ts` (Chrome, Safari, iPhone).
+
+Vérifié en ligne (commits 0b8baaa8, ecc9494b, 2d2a5196, pass de test, démo recréée ensuite) : `espace-client1812`, `logo1612`,
+`espace-client1612`, `espace-client1512`, `espace-client1512-online`, `private-atelier-online` réussis sur Chrome, Safari et iPhone. Corrigé
+après les captures en ligne : la barre du bas de l'iPhone laissait lire la page au travers dans Safari (pleine maintenant) ; l'en-tête
+de l'espace gardait le petit monogramme avec le nom collé à côté (le monogramme seul, comme sur le site).
