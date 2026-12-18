@@ -111,7 +111,7 @@ test("the follow-up of a commission: the admin sets the step, the date and the n
     await expect(journey.locator("[data-vip-progress]")).toHaveText("Step 3 of 6");
     const currentColor = await current.locator("p").first().evaluate((el) => getComputedStyle(el).color);
     const nextColor = await journey.locator("[data-step=next] p").first().evaluate((el) => getComputedStyle(el).color);
-    expect(currentColor).toBe("rgb(232, 180, 160)");
+    expect(currentColor).toBe("rgb(217, 184, 156)");
     expect(nextColor).not.toBe(currentColor);
 
     // The estimated date, and that it changed.

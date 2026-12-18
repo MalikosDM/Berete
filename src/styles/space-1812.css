@@ -1,0 +1,435 @@
+/*
+ * The client space of The Private Atelier, its new skin (18/12/2026, prompt of Malik « refonte de l'expérience »): the house, not a
+ * back-office. A dark chocolate ground, depth instead of lines (surfaces a little lighter than the ground, soft shadows, a light
+ * blur on what floats), generous corners, air; Cormorant for the titles, 16 px at least for every sentence; the champagne rose
+ * gold (--champagne) only for the step in progress and the action to do. Plain CSS (not in a layer): a rule here wins over a
+ * utility class of the element.
+ */
+
+:root {
+  --sp-ground: #0e0a08;
+  --sp-raise: #17110d;
+  --sp-raise-2: #1f1813;
+  --sp-raise-3: #2a211b;
+  --sp-shadow: 0 1px 0 rgb(255 240 228 / 0.04) inset, 0 22px 50px -26px rgb(0 0 0 / 0.85), 0 2px 8px -2px rgb(0 0 0 / 0.45);
+  --sp-shadow-float: 0 1px 0 rgb(255 240 228 / 0.06) inset, 0 30px 80px -20px rgb(0 0 0 / 0.9);
+  --sp-r-sm: 16px;
+  --sp-r: 22px;
+  --sp-r-lg: 28px;
+}
+
+/* The ground of the space: chocolate, a warm light from above. */
+body:has([data-space-shell]) {
+  background: var(--sp-ground);
+}
+[data-space-shell] {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgb(120 78 52 / 0.18), transparent 60%),
+    radial-gradient(90% 50% at 85% 30%, rgb(217 184 156 / 0.05), transparent 70%),
+    var(--sp-ground);
+  min-height: 100svh;
+}
+
+/*
+ * Depth instead of lines: no visible line of 1 px in the space (borders and dividers, the inputs too). The shapes are carried
+ * by the surfaces and the shadows; the focus by its ring.
+ */
+[data-space-shell] [class*="border"],
+[data-space-shell] [class*="divide-"] > *,
+[data-space-portal] [class*="border"],
+[data-space-portal] [class*="divide-"] > * {
+  border-color: transparent !important;
+}
+[data-space-shell] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select):not([data-bare]),
+[data-space-portal] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select):not([data-bare]) {
+  border-color: transparent !important;
+  background-color: var(--sp-raise-2) !important;
+  border-radius: var(--sp-r-sm);
+  box-shadow: 0 1px 0 rgb(255 240 228 / 0.05) inset;
+  transition: box-shadow 200ms ease, background-color 200ms ease;
+}
+[data-space-shell] :is(input, textarea, select):not([data-bare]):focus,
+[data-space-portal] :is(input, textarea, select):not([data-bare]):focus {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--champagne) 70%, transparent);
+  background-color: var(--sp-raise-3) !important;
+}
+/* A quiet button of the space: a soft surface, never a line. */
+[data-space-shell] .btn-line,
+[data-space-portal] .btn-line {
+  box-shadow: none;
+  background: var(--sp-raise-2);
+  border-radius: 999px;
+}
+[data-space-shell] .btn-line:hover,
+[data-space-portal] .btn-line:hover {
+  background: var(--sp-raise-3);
+}
+[data-space-shell] :is(.btn-primary, .btn-secondary),
+[data-space-portal] :is(.btn-primary, .btn-secondary) {
+  border-radius: 999px;
+}
+[data-space-shell] :focus-visible,
+[data-space-portal] :focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+/* The rooms of the space under the header: no rule under them, the room open says itself in white with a short champagne mark. */
+[data-space-nav] {
+  border: 0;
+}
+
+/* ---------- Surfaces ---------- */
+
+.sp-card {
+  background: var(--sp-raise);
+  border-radius: var(--sp-r);
+  box-shadow: var(--sp-shadow);
+}
+.sp-card-lg {
+  background: var(--sp-raise);
+  border-radius: var(--sp-r-lg);
+  box-shadow: var(--sp-shadow);
+}
+.sp-soft {
+  background: rgb(255 240 228 / 0.035);
+  border-radius: var(--sp-r-sm);
+}
+.sp-float {
+  background: color-mix(in srgb, var(--sp-raise) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: var(--sp-shadow-float);
+}
+.sp-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.sp-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.12;
+  color: var(--color-white);
+  text-wrap: balance;
+}
+.sp-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+  line-height: 1.15;
+  color: var(--color-white);
+}
+.sp-text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-bone);
+}
+
+/* ---------- The commission page ---------- */
+
+/* Computer (1200 px and more): the piece and where it stands on the left (about 60 %), the conversation on the right (40 %). */
+.commission-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (min-width: 1200px) {
+  .commission-top {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+/* The jewel with no frame: it floats on the page, in its light (the background of the 3D is that of the house, its edges fade). */
+.commission-stage {
+  position: relative;
+  border-radius: var(--sp-r-lg);
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 45%, rgb(255 240 228 / 0.06), transparent 70%);
+}
+.commission-stage [data-client-3d] {
+  height: clamp(14rem, calc(100svh - 36.5rem), 36rem);
+}
+/* Its choices over the foot of the frame (a tablet, a computer): smaller, one line when they fit. */
+@media (min-width: 768px) {
+  /* The views, the stones and the metal in one row at the foot of the jewel: the name of each group is said to a screen reader
+     by its radiogroup (aria-label); the pills speak for themselves. */
+  .commission-stage [data-configurator] [role="radiogroup"] > span:first-child {
+    display: none;
+  }
+  .commission-stage [data-configurator] [role="radiogroup"] button[data-config-option] {
+    padding-inline: 0.875rem;
+  }
+  .commission-stage [data-configurator] [role="radiogroup"] {
+    background: rgb(20 15 12 / 0.62);
+    border-color: transparent;
+  }
+}
+/* Its edges melt into the page: no rectangle around the jewel. */
+.commission-stage [data-viewer-frame] {
+  background: transparent !important;
+}
+.commission-stage [data-viewer] canvas,
+.commission-stage [data-viewer] [data-viewer-loading] {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .commission-stage [data-client-3d] {
+    height: min(calc((100vw - 2.5rem) * 0.82), 40svh);
+  }
+}
+/* A tablet: the jewel large, the steps and the three columns still in the first screen. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .commission-stage [data-client-3d] {
+    height: clamp(14rem, calc(100svh - 36rem), 34rem);
+  }
+}
+.commission-stage [data-viewer-choices] {
+  background: transparent;
+  padding: 0.25rem 0 0;
+}
+/* The stones and the metal on one line when they fit (under the jewel, never over it). */
+.commission-stage [data-configurator] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* The status: one sentence, in the serif of the house. */
+[data-commission-status] {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1rem + 0.75vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--color-white);
+  text-wrap: balance;
+}
+
+/* The ten steps: a line of points; the done ones filled, the current one in champagne, the next ones faded. */
+.commission-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(4.75rem, 1fr));
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.25rem;
+}
+.commission-rail::-webkit-scrollbar {
+  display: none;
+}
+.commission-rail > li {
+  position: relative;
+  scroll-snap-align: center;
+}
+.commission-rail .rail-dot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--sp-raise-3);
+  transition: transform 200ms ease;
+}
+.commission-rail > li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.375rem + 0.5rem);
+  inset-inline-start: 0.5rem;
+  inset-inline-end: -0.25rem;
+  height: 2px;
+  background: var(--sp-raise-3);
+  border-radius: 2px;
+}
+.commission-rail > li:last-child::before {
+  display: none;
+}
+.commission-rail > li[data-state="done"]::before {
+  background: color-mix(in srgb, var(--color-bone) 55%, transparent);
+}
+.commission-rail > li[data-state="done"] .rail-dot {
+  background: var(--color-bone);
+}
+.commission-rail > li[data-state="current"] .rail-dot {
+  background: var(--champagne);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--champagne) 22%, transparent);
+}
+.commission-rail > li[data-state="pending"] .rail-label {
+  opacity: 0.55;
+}
+.commission-rail .rail-name {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  hyphens: manual;
+}
+/* A phone and a tablet: each step wide enough for its longest word (never « Set-ting »), the line running to the edges of the
+   screen and fading there, so a step half out of view reads as « more this way », never as a cut. */
+@media (max-width: 1199px) {
+  .commission-rail {
+    grid-template-columns: repeat(10, minmax(6.75rem, 1fr));
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+  }
+}
+.commission-rail .rail-when {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.commission-rail button[aria-expanded="true"] .rail-dot {
+  transform: scale(1.25);
+}
+/* Computer: each step at least as wide as its longest word (never cut inside a word), the rest shared; a language with longer
+   words scrolls sideways rather than overlap. */
+@media (min-width: 1200px) {
+  .commission-rail {
+    grid-template-columns: repeat(10, minmax(min-content, 1fr));
+  }
+}
+
+/* The three columns: Done, Next, We need from you. */
+.commission-columns {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .commission-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+[data-column="needed"][data-has="true"] {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--champagne) 14%, transparent), transparent 70%),
+    var(--sp-raise);
+}
+
+/* ---------- The conversation ---------- */
+
+[data-conversation] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+[data-conversation] [data-thread-scroll] {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sp-raise-3) transparent;
+}
+/* Computer: always in view beside the piece, as high as the screen under the header; its thread scrolls, never the page. */
+@media (min-width: 1200px) {
+  .commission-chat-dock {
+    position: sticky;
+    top: 4.5rem;
+    height: calc(100svh - 7.25rem);
+    max-height: 60rem;
+  }
+}
+.bubble {
+  max-width: min(32rem, 86%);
+  padding: 0.75rem 1rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.bubble-house {
+  background: var(--sp-raise-2);
+  color: var(--color-white);
+  border-end-start-radius: 6px;
+}
+.bubble-client {
+  background: color-mix(in srgb, var(--champagne) 20%, var(--sp-raise-2));
+  color: var(--color-white);
+  border-end-end-radius: 6px;
+}
+
+/* Tablet (768 to 1199 px): the conversation slides in from the side. */
+.chat-panel {
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 320ms ease;
+}
+.chat-panel[data-open="false"] {
+  transform: translateX(104%);
+  opacity: 0;
+  pointer-events: none;
+}
+[dir="rtl"] .chat-panel[data-open="false"] {
+  transform: translateX(-104%);
+}
+.chat-panel[data-open="true"] {
+  transform: none;
+  opacity: 1;
+}
+
+/* Soft changes between views, never on « reduce motion ». */
+.sp-fade {
+  animation: sp-fade 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-fade,
+  .chat-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A bar of progress (what is paid). */
+.sp-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sp-raise-3);
+  overflow: hidden;
+}
+.sp-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--champagne-deep), var(--champagne), var(--champagne-light));
+}
+
+/* A text inside a surface of its own (the composer of the conversation): no second surface, its box carries the focus. */
+[data-bare] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-bare]:focus-visible {
+  outline: none !important;
+}
+
+/* On a phone, what is expected of him comes first of the three columns (right under the steps). */
+@media (max-width: 639px) {
+  [data-column="needed"][data-has="true"] {
+    order: -1;
+  }
+}
+
+/* The bar at the foot of a phone: frosted, but dense enough that the words of the page never read through it. */
+[data-phone-bar] {
+  background: color-mix(in srgb, var(--sp-raise) 96%, transparent);
+}

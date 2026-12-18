@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { settingBySlug, settingHref, settingMatches, speaksOfSettings } from "@/data/artOfSetting";
+import { settingBySlug, settingHref, settingMatches, speaksOfSettings, type Setting } from "@/data/artOfSetting";
 import { Link } from "@/i18n";
 
 /*
@@ -8,7 +8,7 @@ import { Link } from "@/i18n";
  * Craftsmanship and in The Art of Detail). « Phantom Setting », « Phantom-set » anywhere; a name alone (« Pavé, channel, bezel and
  * reverse settings ») only on a line that speaks of settings, or in the row of its techniques (`label`).
  */
-export default function SettingText({ text, label = "" }: { text: string; label?: string }): ReactNode {
+export default function SettingText({ text, label = "", href = settingHref }: { text: string; label?: string; href?: (s: Setting) => string }): ReactNode {
   const lines = text.split("\n");
   if (!lines.some((line) => settingMatches(line, speaksOfSettings(label, line)).length > 0)) return text;
   return lines.map((line, i) => {
@@ -20,7 +20,7 @@ export default function SettingText({ text, label = "" }: { text: string; label?
       if (!setting) continue;
       parts.push(line.slice(at, m.start));
       parts.push(
-        <Link key={m.start} to={settingHref(setting)} data-setting-link={setting.slug} className="underline decoration-rose-light/55 decoration-1 underline-offset-[0.22em] transition-colors hover:text-rose-light hover:decoration-rose-light">
+        <Link key={m.start} to={href(setting)} data-setting-link={setting.slug} className="underline decoration-rose-light/55 decoration-1 underline-offset-[0.22em] transition-colors hover:text-rose-light hover:decoration-rose-light">
           {line.slice(m.start, m.end)}
         </Link>,
       );

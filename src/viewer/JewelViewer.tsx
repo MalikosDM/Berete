@@ -84,6 +84,11 @@ type Props = {
    * no buttons in a corner: the background and the lighting are those Berete set. Saving the view stays under the 3D (the page).
    */
   client?: boolean;
+  /**
+   * With client (18/12/2026, the page of a commission): the choices over the foot of the frame, the jewel framed above them (their
+   * height counted like the buttons'), so the jewel keeps the whole height of a short frame.
+   */
+  chipsOver?: boolean;
   ref?: Ref<ViewerHandle>;
 };
 
@@ -156,7 +161,7 @@ function markPromptSeen(): void {
   }
 }
 
-export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, ref }: Props) {
+export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, chipsOver = false, ref }: Props) {
   const settings = edited ?? model.settings;
   const engine = useMemo(() => engineOf(model), [model]);
   const phone = useMemo(() => isPhone(), []);
@@ -554,6 +559,33 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
             ) : null
   ) : null;
 
+  /* The views (Front / Side / Top, or the saved views): at the top of the frame; for the client with his choices over the
+     foot (chipsOver, 18/12/2026), in the same row as those choices, so the jewel keeps the whole height of a short frame. */
+  const viewsRow = (
+    <div className="pointer-events-auto flex min-w-0 flex-wrap gap-2" data-viewer-views>
+      {options.views && views.list.length > 0 && !client ? (
+        <>
+          {views.list.map((v) => (
+            <button key={v.id} type="button" className={viewBtn} data-saved-view={v.id} onClick={() => (setTouring(false), api.current?.goTo(v, views.duration, views.ease, views.interpolation))}>
+              {viewName(v.name, lang, words)}
+            </button>
+          ))}
+          {views.list.length > 1 ? (
+            <button type="button" className={viewBtn} aria-pressed={touring} data-views-tour onClick={() => setTouring((t) => (api.current?.playViews(!t), !t))}>
+              {touring ? <Pause className="me-2 size-4" aria-hidden="true" /> : <Play className="me-2 size-4" aria-hidden="true" />} {touring ? words.stopViews : words.playViews}
+            </button>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <button type="button" className={viewBtn} onClick={() => api.current?.view("front")}>{words.views.front}</button>
+          <button type="button" className={viewBtn} onClick={() => api.current?.view("side")}>{words.views.side}</button>
+          <button type="button" className={viewBtn} onClick={() => api.current?.view("top")}>{words.views.top}</button>
+        </>
+      )}
+    </div>
+  );
+
   return (
     <div
       ref={wrap}
@@ -571,6 +603,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
           scrolling of the site leaves it alone). */}
       <div
         ref={frameBox}
+        data-viewer-frame
         data-lenis-prevent
         onPointerDownCapture={() => setTouched(true)}
         onPointerUpCapture={onTap}
@@ -710,28 +743,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
             <>
             {/* At the top: the views on the left, try it on and see it at home on the right (never over one another) */}
             <div ref={topBar} data-viewer-top className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
-            <div className="pointer-events-auto flex min-w-0 flex-wrap gap-2" data-viewer-views>
-              {options.views && views.list.length > 0 && !client ? (
-                <>
-                  {views.list.map((v) => (
-                    <button key={v.id} type="button" className={viewBtn} data-saved-view={v.id} onClick={() => (setTouring(false), api.current?.goTo(v, views.duration, views.ease, views.interpolation))}>
-                      {viewName(v.name, lang, words)}
-                    </button>
-                  ))}
-                  {views.list.length > 1 ? (
-                    <button type="button" className={viewBtn} aria-pressed={touring} data-views-tour onClick={() => setTouring((t) => (api.current?.playViews(!t), !t))}>
-                      {touring ? <Pause className="me-2 size-4" aria-hidden="true" /> : <Play className="me-2 size-4" aria-hidden="true" />} {touring ? words.stopViews : words.playViews}
-                    </button>
-                  ) : null}
-                </>
-              ) : (
-                <>
-                  <button type="button" className={viewBtn} onClick={() => api.current?.view("front")}>{words.views.front}</button>
-                  <button type="button" className={viewBtn} onClick={() => api.current?.view("side")}>{words.views.side}</button>
-                  <button type="button" className={viewBtn} onClick={() => api.current?.view("top")}>{words.views.top}</button>
-                </>
-              )}
-            </div>
+            {client && chipsOver ? null : viewsRow}
             {(options.tryOn && tryOn.enabled && !client) || showAr ? (
               <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-2">
                 {options.tryOn && tryOn.enabled && !client ? (
@@ -759,7 +771,12 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
                 </span>
               </div>
             ) : null}
-            {client ? null : footChips}
+            {client && chipsOver ? (
+              <div className="flex flex-wrap items-center justify-center gap-2" data-viewer-foot-row>
+                {viewsRow}
+                {footChips}
+              </div>
+            ) : client ? null : footChips}
             {/* Actions (none for the client of a commission: the jewel, its choices and nothing else) */}
             {client ? null : (
             <div className="flex items-end justify-between gap-3">
@@ -817,7 +834,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
         ) : null}
       </div>
 
-      {client && footChips ? (
+      {client && !chipsOver && footChips ? (
         <div className="shrink-0 border-t border-white/10 bg-ink/40 px-3 py-3 sm:px-4" data-viewer-choices>
           {footChips}
         </div>
@@ -903,7 +920,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
                     <span className="flex items-center gap-2 text-base text-bone">
                       <Sun className="size-4 text-rose-light" aria-hidden="true" /> {words.light}
                     </span>
-                    <input type="range" min={-180} max={180} step={1} value={Math.round((lightAngle * 180) / Math.PI)} onChange={(e) => setLightAngle((Number(e.target.value) * Math.PI) / 180)} className="mt-1 block h-12 w-full cursor-pointer accent-[#e8b4a0]" />
+                    <input type="range" min={-180} max={180} step={1} value={Math.round((lightAngle * 180) / Math.PI)} onChange={(e) => setLightAngle((Number(e.target.value) * Math.PI) / 180)} className="mt-1 block h-12 w-full cursor-pointer accent-[var(--champagne)]" />
                   </label>
                   </details>
                 ) : (
@@ -919,7 +936,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
                     <span className="flex items-center gap-2 text-base text-bone">
                       <Sun className="size-4 text-rose-light" aria-hidden="true" /> {words.light}
                     </span>
-                    <input type="range" min={-180} max={180} step={1} value={Math.round((lightAngle * 180) / Math.PI)} onChange={(e) => setLightAngle((Number(e.target.value) * Math.PI) / 180)} className="mt-1 block h-12 w-full cursor-pointer accent-[#e8b4a0]" />
+                    <input type="range" min={-180} max={180} step={1} value={Math.round((lightAngle * 180) / Math.PI)} onChange={(e) => setLightAngle((Number(e.target.value) * Math.PI) / 180)} className="mt-1 block h-12 w-full cursor-pointer accent-[var(--champagne)]" />
                   </label>
                 </Group>
                 )}

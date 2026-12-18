@@ -61,6 +61,39 @@ async function features() {
 
 /* ---------- Le Salon ---------- */
 
+type View = NonNullable<Awaited<ReturnType<typeof projectView>>>;
+
+/** The state of a commission as src/lib/commission.ts reads it (stateOf there, for the page of the commission). */
+function stateOfView(v: View) {
+  const quote = v.quotes.find((q) => q.id === v.currentQuoteId) ?? null;
+  const open = (v.payment.block === null || v.payment.block === "demo") && v.money;
+  const option = open ? (v.payment.options.find((o) => o.kind === "deposit") ?? v.payment.options.find((o) => o.kind === "balance") ?? null) : null;
+  return {
+    versions: v.versions.map((x) => ({ id: x.id, number: x.number, approved: x.approved, publishedAt: x.publishedAt })),
+    latestVersionId: v.latestVersionId,
+    approval: v.approval,
+    requests: v.requests.map((r) => ({ versionId: r.versionId, answered: Boolean("reply" in r && r.reply) })),
+    quote: quote ? { number: quote.number, status: quote.status, acceptedAt: quote.acceptedAt, sentAt: quote.sentAt } : null,
+    depositPaid: Boolean(v.money?.depositPaid),
+    paid: v.payments.filter((x) => x.status === "paid").map((x) => ({ kind: x.kind, amountCents: x.amountCents, currency: x.currency, at: x.paidAt })),
+    productionAt: v.order.productionAt,
+    step: v.step,
+    steps: v.steps.map((s) => ({ state: s.state, updatedAt: s.updatedAt, note: s.note })),
+    delivery: v.delivery,
+    next: v.next,
+    unread: v.unread,
+    due: option && v.money ? { kind: option.kind, amount: option.amount, currency: v.money.currency } : null,
+  };
+}
+
+/** The last message of a commission: who, when, its first words (never a whole message on the Salon). */
+function lastMessageOf(v: View) {
+  const m = [...v.thread].reverse().find((x) => x.type === "message");
+  if (!m || m.type !== "message") return null;
+  const body = m.body.trim();
+  return { author: m.author, at: m.at, body: body.length > 160 ? body.slice(0, 157).trimEnd() + "…" : body, files: m.files.length, read: m.author === "client" || Boolean(m.readAt) };
+}
+
 atelierSpace.get("/vip/atelier/salon", requireClient, async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   const c = req.atelierClient!;
@@ -91,6 +124,11 @@ atelierSpace.get("/vip/atelier/salon", requireClient, async (req, res) => {
       unread: v.unread,
       production: Boolean(v.order.productionAt),
       moment: moment ? { id: moment.id, date: moment.date, note: moment.note, file: moment.files[0] ?? null } : null,
+      // Where it stands, in the shape the page reads (src/lib/commission.ts CommissionState): its sentence and its action.
+      state: stateOfView(v),
+      // The last message of the conversation (a few words) and the latest photos and films of the atelier (18/12/2026).
+      lastMessage: lastMessageOf(v),
+      media: v.journal.flatMap((j) => j.files.map((f) => ({ ...f, date: j.date, step: j.step ?? null }))).slice(0, 6),
     });
   }
   const [unreadBell, settings] = await Promise.all([prisma.clientNotification.count({ where: { clientId: c.clientId, readAt: null } }), features()]);

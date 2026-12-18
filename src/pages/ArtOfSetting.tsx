@@ -79,7 +79,7 @@ export default function ArtOfSettingPage() {
   return (
     <article data-setting-page={setting.slug} className="pt-24 lg:pt-28">
       <div className="wrap">
-        <Link to="/atelier/art-of-setting" data-cta data-all-settings className="btn-secondary inline-flex min-h-11 text-mist hover:text-white">
+        <Link to="/atelier/art-of-setting" data-cta data-all-settings className="btn-secondary inline-flex min-h-11">
           <ArrowLeft className="size-3.5 rtl:-scale-x-100" aria-hidden="true" /> {tc(ART_OF_SETTING_TITLE)}
         </Link>
       </div>
@@ -111,7 +111,7 @@ export default function ArtOfSettingPage() {
                   <span className="title-caps mt-4 block text-[1.0625rem] leading-snug tracking-[0.08em] break-words text-white transition-colors group-hover:text-rose-light">
                     <KeepCase title={p.title}>{keepDot}</KeepCase>
                   </span>
-                  <span className="btn-secondary mt-2 text-rose-light group-hover:text-white">
+                  <span className="btn-secondary mt-2">
                     {tc(EXPLORE_CREATION)} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
                   </span>
                 </Link>

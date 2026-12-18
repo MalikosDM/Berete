@@ -183,7 +183,7 @@ test("2. The Creations on a phone: the five filters whole on two or three centre
     console.log(`créations ${at} : ${new Set(f.items.map((i) => i.t)).size} lignes, mots ${f.items[0]!.font} px, boutons ${Math.round(f.items[0]!.h)} px`);
     const on = f.items.find((i) => i.on)!;
     expect(on.key, at + ": All creations chosen").toBe("all");
-    expect(on.border, at + ": the chosen one in rose gold").toMatch(/rgba?\(232, 180, 160/);
+    expect(on.border, at + ": the chosen one in rose gold").toMatch(/rgba?\(217, 184, 156|color\(srgb 0\.85\d* 0\.72\d* 0\.61\d*/);
     expect(f.items.map((i) => i.text), at).toEqual([expect.stringMatching(/^ALL CREATIONS ?\d+$/i), expect.stringMatching(/^PENDANTS ?\d+$/i), expect.stringMatching(/^CHAINS ?\d+$/i), expect.stringMatching(/^RINGS ?\d+$/i), expect.stringMatching(/^WATCHES ?\d+$/i)]);
     await shot(page, "creations-" + browserName + "-" + name + "-" + w + "x" + h);
     // Another filter chosen: the same lines, the chosen one in rose gold.

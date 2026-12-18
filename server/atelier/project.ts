@@ -162,7 +162,8 @@ function stepsOf(p: Full) {
   return STEPS.map((label, i) => {
     const row = p.steps.find((s) => s.step === i);
     const state = i < p.step || (i === p.step && i === STEPS.length - 1) ? "done" : i === p.step ? "current" : "pending";
-    return { index: i, label, state, updatedAt: row && i <= p.step ? iso(row.updatedAt) : null, note: i <= p.step ? (row?.note ?? "") : "" };
+    // Every step its own sentence for the client (18/12/2026): Berete may write the next ones ahead (« Next » of his page).
+    return { index: i, label, state, updatedAt: row && i <= p.step ? iso(row.updatedAt) : null, note: row?.note ?? "" };
   });
 }
 
@@ -351,6 +352,13 @@ export async function reachStep(projectId: string, step: number, actor: string, 
   const p = await prisma.project.findUnique({ where: { id: projectId }, select: { step: true } });
   if (p && step > p.step) await prisma.project.update({ where: { id: projectId }, data: { step } });
   await event(projectId, "step", actor, { step, label: STEPS[step] });
+}
+
+/** The sentence of a step for the client, written alone (18/12/2026): the step is not reached, its date does not move. */
+export async function noteStep(projectId: string, step: number, note: string): Promise<void> {
+  const row = await prisma.projectStep.findUnique({ where: { projectId_step: { projectId, step } } });
+  if (row) await prisma.projectStep.update({ where: { projectId_step: { projectId, step } }, data: { note, updatedAt: row.updatedAt } });
+  else await prisma.projectStep.create({ data: { projectId, step, note } });
 }
 
 /** The making starts only when Berete accepted the order AND the funds are confirmed (the deposit received). */

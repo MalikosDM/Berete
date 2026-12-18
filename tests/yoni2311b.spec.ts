@@ -58,7 +58,7 @@ test("profiles: one model, the known data everywhere, nothing generic, nothing e
 test("the header: the logo as it was and the name of the house, always in view", async ({ page }, info) => {
   await open(page, "/fr/creations");
   const logo = page.locator("header a[data-brand] img");
-  await expect(logo).toHaveAttribute("src", new RegExp("/media/brand/logo-sharp" + V + "svg$"));
+  await expect(logo).toHaveAttribute("src", new RegExp("/media/brand/mark" + V + "svg$"));
   const name = page.locator("header [data-wordmark] img");
   // (Once the page is settled: it may draw its header again when its language has loaded.)
   await expect(name).toBeVisible();

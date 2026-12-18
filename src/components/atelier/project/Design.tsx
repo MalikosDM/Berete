@@ -9,14 +9,14 @@
  * the markers stay on the jewel with the answer of the house. « APPROVE FINAL DESIGN » on the latest version only, after a
  * confirmation that names it, recorded with its date.
  */
-import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject, useSyncExternalStore } from "react";
 import { Check, Crosshair, Download, GitCompareArrows, X } from "lucide-react";
 import brand from "@/data/brand.generated.json" with { type: "json" };
 import { METALS, type MetalId, type PublicModel } from "@/data/models";
 import { useI18n } from "@/i18n";
 import { approveDesign, day, requestChange, type Point, type Project, type Version } from "@/lib/atelier";
 import { Detail3D, Jewel3D, type ViewerHandle } from "@/viewer";
-import { ConfirmDialog, Msg, SectionHead, Spinner, labelClass } from "../ui";
+import { ConfirmDialog, Msg, Spinner, labelClass } from "../ui";
 
 /** The stones Berete may allow (admin: the checkboxes of the project), each as a material of the 3D library. */
 const STONE_MATERIAL: Record<string, string> = {
@@ -32,129 +32,184 @@ const STONE_MATERIAL: Record<string, string> = {
 
 type Request = Project["requests"][number];
 
-export function DesignSection({ p, onChanged, onOut }: { p: Project; onChanged: () => Promise<void>; onOut: () => void }) {
+/** The version chosen to be seen: the one picked, else the latest published, else the first. */
+export function versionOf(p: Project, chosen: string | null): Version | null {
+  return p.versions.find((v) => v.id === chosen) ?? p.versions.find((v) => v.id === p.latestVersionId) ?? p.versions[0] ?? null;
+}
+
+const versionWords = (w: { versionLabel: (n: number, date: string) => string }, intl: string) => (v: Pick<Version, "number" | "publishedAt">) => w.versionLabel(v.number, day(v.publishedAt, intl, "short"));
+
+/** A tablet or a computer (768 px and more): the choices of the 3D over the foot of its frame; a phone keeps them in a band under it. */
+function subscribeWide(cb: () => void) {
+  const m = window.matchMedia("(min-width: 768px)");
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
+function useWide(): boolean {
+  return useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 768px)").matches, () => true);
+}
+
+/**
+ * The piece at the top of the commission (18/12/2026): the 3D of the version chosen, with no frame, the jewel floating in its
+ * light; its metals and stones (those Berete allows) discreetly under it, never over it. « Compare two versions » only when there
+ * are two or more; « Save this view ». The only 3D the page loads with it (the markers of the requests and the comparison come
+ * when he asks for them).
+ */
+export function Stage({ p, version }: { p: Project; version: Version | null }) {
+  const { t, intl } = useI18n();
+  const w = t.privateAtelier.design;
+  const c = t.privateAtelier.commission;
+  const [comparing, setComparing] = useState(false);
+  const main = useRef<ViewerHandle>(null);
+  const model = version?.model ?? null;
+  const shown = useMemo(() => (model ? limitModel(model, p.allowedMetals, p.allowedStones) : null), [model, p.allowedMetals, p.allowedStones]);
+  const label = versionWords(w, intl);
+  const wide = useWide();
+
+  if (!version) {
+    return (
+      <div className="commission-stage flex min-h-64 items-center justify-center px-6 py-16 text-center" data-stage-empty>
+        <p className="sp-text max-w-md">{w.none}</p>
+      </div>
+    );
+  }
+  return (
+    <div data-stage={version.number}>
+      {comparing ? (
+        <div className="sp-card-lg sp-fade p-4 sm:p-6">
+          <Compare p={p} first={version} label={label} />
+        </div>
+      ) : (
+        <div className="commission-stage" data-version-viewer={version.number}>
+          {shown ? (
+            <div className="relative w-full" data-client-3d>
+              <Jewel3D key={version.id} ref={main} model={shown} words={t.viewer} bare client chipsOver={wide} recenter crossfade freeStones={false} eager className="h-full" />
+            </div>
+          ) : (
+            <div className="flex min-h-64 items-center justify-center px-6 py-16 text-center" data-client-3d-preparing>
+              <p className="sp-text">{w.preparing}</p>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="mt-2 flex items-center justify-between gap-x-4 gap-y-1 sm:flex-wrap" data-client-3d-foot>
+        <p className="min-w-0 text-sm text-mist">
+          {label(version)}
+          {version.approved ? (
+            <span className="ms-2 inline-flex items-center gap-1 text-bone">
+              <Check className="size-3.5" aria-hidden="true" /> {w.approvedTag}
+            </span>
+          ) : null}
+        </p>
+        <div className="flex shrink-0 items-center gap-1 sm:flex-wrap">
+          {p.versions.length > 1 ? (
+            <button type="button" onClick={() => setComparing((x) => !x)} aria-pressed={comparing} data-compare className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm text-bone transition-colors hover:bg-white/[0.05] hover:text-white">
+              {comparing ? <X className="size-4" aria-hidden="true" /> : <GitCompareArrows className="size-4" aria-hidden="true" />} <span className="max-sm:sr-only">{comparing ? c.closeCompare : c.compare}</span>
+            </button>
+          ) : null}
+          {!comparing && shown ? <SaveView viewer={main} name={p.title} version={version.number} /> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** « Approve the final design »: the confirmation that names the version, then its approval (recorded with its date). */
+export function ApproveDialog({ p, onDone, onOut, onClose }: { p: Project; onDone: () => Promise<void>; onOut: () => void; onClose: () => void }) {
+  const { t, intl } = useI18n();
+  const w = t.privateAtelier.design;
+  const latest = p.versions.find((v) => v.id === p.latestVersionId) ?? null;
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  if (!latest) return null;
+  const approve = async () => {
+    setBusy(true);
+    setError("");
+    const a = await approveDesign(p.id, latest.id);
+    setBusy(false);
+    if (a.state === "out") return onOut();
+    if (a.state !== "ok") {
+      setError(t.privateAtelier.error);
+      return;
+    }
+    onClose();
+    await onDone();
+  };
+  return (
+    <ConfirmDialog kind="approve-design" title={w.confirmTitle} yes={w.confirmYes} busy={busy} onYes={() => void approve()} onNo={onClose}>
+      <p>{w.confirmBody(versionWords(w, intl)(latest))}</p>
+      {error ? <Msg tone="error" className="mt-4">{error}</Msg> : null}
+    </ConfirmDialog>
+  );
+}
+
+/**
+ * The design, further down the page: the versions in a band of cards (each its image, the approved one marked); the version
+ * chosen there is the one shown at the top. What changed in it, its approval (on the latest only), a change asked with a marker
+ * placed on the 3D, and his requests with the answers of the house.
+ */
+export function DesignSection({ p, chosen, onChoose, onChanged, onOut }: { p: Project; chosen: string | null; onChoose: (id: string) => void; onChanged: () => Promise<void>; onOut: () => void }) {
   const { t, intl } = useI18n();
   const w = t.privateAtelier.design;
   const s = t.privateAtelier.space.design;
-  const versions = p.versions;
-  const [chosen, setChosen] = useState<string | null>(null);
-  const selected = versions.find((v) => v.id === chosen) ?? versions.find((v) => v.id === p.latestVersionId) ?? versions[0] ?? null;
-  const [comparing, setComparing] = useState(false);
+  const c = t.privateAtelier.commission;
+  const selected = versionOf(p, chosen);
   const [confirm, setConfirm] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const main = useRef<ViewerHandle>(null);
-
-  const label = (v: Pick<Version, "number" | "publishedAt">) => w.versionLabel(v.number, day(v.publishedAt, intl, "short"));
-  const approvedVersion = p.approval ? versions.find((v) => v.id === p.approval!.versionId) : null;
+  const label = versionWords(w, intl);
+  const approvedVersion = p.approval ? p.versions.find((v) => v.id === p.approval!.versionId) : null;
   const isLatest = Boolean(selected && selected.id === p.latestVersionId);
   const canApprove = Boolean(selected && isLatest && !selected.approved && !p.approval);
-  const model = selected?.model ?? null;
-  const shown = useMemo(() => (model ? limitModel(model, p.allowedMetals, p.allowedStones) : null), [model, p.allowedMetals, p.allowedStones]);
-
-  const approve = async () => {
-    if (!selected) return;
-    setBusy(true);
-    setError("");
-    const a = await approveDesign(p.id, selected.id);
-    setBusy(false);
-    if (a.state === "out") return onOut();
-    setConfirm(false);
-    if (a.state !== "ok") setError(t.privateAtelier.error);
-    await onChanged();
-  };
 
   return (
-    <section id="design" data-project-section="design" className="scroll-mt-28 pb-16 lg:pb-20" aria-labelledby="design-title">
-      <SectionHead id="design-title" eyebrow="" title={w.title} />
+    <section id="design" data-project-section="design" className="scroll-mt-24" aria-labelledby="design-title">
+      <h2 id="design-title" className="sp-h2">
+        {c.sections.design}
+      </h2>
 
-      {versions.length === 0 || !selected ? (
-        <p className="piece-text mt-8 max-w-2xl">{w.none}</p>
+      {p.versions.length === 0 || !selected ? (
+        <p className="sp-text mt-4 max-w-2xl">{w.none}</p>
       ) : (
         <>
           {p.approval ? (
-            <p className="mt-8 flex items-start gap-3 border border-rose-light/40 px-5 py-4 text-base text-white" data-design-approved data-version-approved={p.approval.number ?? undefined}>
-              <Check className="mt-0.5 size-5 shrink-0 text-rose-light" aria-hidden="true" />
+            <p className="sp-soft mt-5 flex items-start gap-3 px-5 py-4 text-base text-white" data-design-approved data-version-approved={p.approval.number ?? undefined}>
+              <Check className="mt-0.5 size-5 shrink-0 text-[var(--champagne)]" aria-hidden="true" />
               {w.approved(approvedVersion ? label(approvedVersion) : w.versionLabel(p.approval.number ?? 0, ""), day(p.approval.at, intl))}
             </p>
           ) : null}
 
-          <Timeline
-            p={p}
-            selected={selected}
-            label={label}
-            onChoose={(id) => {
-              setChosen(id);
-              setComparing(false);
-            }}
-          />
+          <Versions p={p} selected={selected} label={label} onChoose={onChoose} />
 
-          {/* The 3D of the version, or two versions compared */}
-          <div className="mt-8">
-            {versions.length > 1 ? (
-              <div className="mb-5 flex justify-end">
-                <button type="button" onClick={() => setComparing((c) => !c)} aria-pressed={comparing} data-compare className="btn-quiet">
-                  {comparing ? <X className="size-4" aria-hidden="true" /> : <GitCompareArrows className="size-4" aria-hidden="true" />} {comparing ? w.closeCompare : w.compare}
-                </button>
-              </div>
-            ) : null}
-            {comparing ? (
-              <Compare p={p} first={selected} label={label} />
-            ) : shown ? (
-              <div data-version-viewer={selected.number}>
-                {/* The jewel full frame, its choices in a band under it (17/12/2026: never over the piece): the metals and stones
-                    allowed; Front / Side / Top, View in your space. The background and the lighting are those Berete set. On a
-                    phone the frame, its choices, the hint and « Save this view » hold together above the bar of tabs (the
-                    page's header 3.5rem, the bar 4rem and the safe area, the hint and the button 7.5rem). */}
-                <div className="relative h-[min(calc((100vw-2.5rem)*1.25),max(20rem,calc(100svh-15.75rem-env(safe-area-inset-bottom))))] w-full overflow-hidden border border-white/10 sm:aspect-[16/10] sm:h-auto lg:aspect-auto lg:h-[min(40rem,72svh)]" data-client-3d>
-                  <Jewel3D key={selected.id} ref={main} model={shown} words={t.viewer} bare client recenter crossfade freeStones={false} eager className="h-full" />
-                </div>
-                <div className="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3" data-client-3d-foot>
-                  <p className="text-sm text-mist">{s.hint}</p>
-                  <SaveView viewer={main} name={p.title} version={selected.number} />
-                </div>
-              </div>
-            ) : (
-              <Placeholder text={w.preparing} />
-            )}
-          </div>
-
-          <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-20">
-            {/* What changed, and the approval */}
-            <div>
-              <h3 className="eyebrow">{label(selected)}</h3>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="sp-card p-5 sm:p-6">
+              <h3 className="font-display text-2xl text-white">{label(selected)}</h3>
               {selected.changes.trim() ? (
                 <>
-                  <p className="mt-5 text-xs font-medium uppercase tracking-[0.22em] text-mist">{w.changes}</p>
-                  <p className="piece-text mt-3 whitespace-pre-line" dir="auto" data-version-changes>
+                  <p className="sp-label mt-4">{w.changes}</p>
+                  <p className="sp-text mt-2 whitespace-pre-line" dir="auto" data-version-changes>
                     {selected.changes}
                   </p>
                 </>
               ) : null}
               {canApprove ? (
-                <button type="button" onClick={() => setConfirm(true)} data-approve-design className="btn-primary mt-10 w-full sm:w-auto">
-                  {w.approve}
+                <button type="button" onClick={() => setConfirm(true)} data-approve-design className="btn-line mt-6 w-full sm:w-auto">
+                  <Check className="size-4" aria-hidden="true" /> {w.approve}
                 </button>
               ) : !p.approval && !isLatest ? (
-                <p className="mt-8 text-sm text-mist" data-approve-latest-only>
+                <p className="mt-6 text-sm text-mist" data-approve-latest-only>
                   {s.onlyLatest}
                 </p>
               ) : null}
-              {error ? <Msg tone="error" className="mt-4">{error}</Msg> : null}
             </div>
-
-            <ChangeRequest p={p} version={selected} versionLabel={label(selected)} onChanged={onChanged} onOut={onOut} quiet={canApprove} />
+            <div className="sp-card p-5 sm:p-6">
+              <ChangeRequest p={p} version={selected} versionLabel={label(selected)} onChanged={onChanged} onOut={onOut} />
+            </div>
           </div>
 
           <Requests p={p} selected={selected} />
         </>
       )}
 
-      {confirm && selected ? (
-        <ConfirmDialog kind="approve-design" title={w.confirmTitle} yes={w.confirmYes} busy={busy} onYes={() => void approve()} onNo={() => setConfirm(false)}>
-          <p>{w.confirmBody(label(selected))}</p>
-        </ConfirmDialog>
-      ) : null}
+      {confirm ? <ApproveDialog p={p} onDone={onChanged} onOut={onOut} onClose={() => setConfirm(false)} /> : null}
     </section>
   );
 }
@@ -187,38 +242,33 @@ export function limitModel(model: PublicModel, allowedMetals: string[], allowedS
 
 function Placeholder({ text }: { text: string }) {
   return (
-    <div className="flex aspect-[4/5] w-full items-center justify-center border border-white/10 bg-ink-soft px-6 text-center sm:aspect-[16/9]">
+    <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[1.375rem] bg-white/[0.03] px-6 text-center sm:aspect-[16/9]">
       <p className="text-base text-bone">{text}</p>
     </div>
   );
 }
 
-/** The versions as a line in time, oldest to newest (the newest in view): each its date, its tags and what changed. */
-function Timeline({ p, selected, label, onChoose }: { p: Project; selected: Version; label: (v: Version) => string; onChoose: (id: string) => void }) {
+/** The versions as a band of cards, oldest to newest (the newest in view): its image, its date, what changed, its tags. */
+function Versions({ p, selected, label, onChoose }: { p: Project; selected: Version; label: (v: Version) => string; onChoose: (id: string) => void }) {
   const { t, intl } = useI18n();
   const w = t.privateAtelier.design;
   const s = t.privateAtelier.space.design;
   const ordered = useMemo(() => [...p.versions].sort((a, b) => a.number - b.number), [p.versions]);
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    // The newest version in view (the line scrolls sideways when there are many).
+    // The newest version in view (the band scrolls sideways when there are many).
     const el = list.current;
     if (el) el.scrollLeft = document.documentElement.dir === "rtl" ? -el.scrollWidth : el.scrollWidth;
   }, [ordered.length]);
   return (
-    <div className="mt-10" data-version-timeline>
-      <h3 className="text-xs font-medium uppercase tracking-[0.22em] text-mist">{s.timeline}</h3>
-      <ol ref={list} className="relative mt-5 flex snap-x gap-3 overflow-x-auto pb-3 [scrollbar-width:thin]" role="list">
-        {ordered.map((v, i) => {
+    <div className="mt-6" data-version-timeline>
+      <h3 className="sp-label">{s.timeline}</h3>
+      <ol ref={list} className="mt-4 flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:none]" role="list">
+        {ordered.map((v) => {
           const on = v.id === selected.id;
           const latest = v.id === p.latestVersionId;
           return (
-            <li key={v.id} className="relative flex snap-start flex-col">
-              {/* The line between two versions */}
-              <span aria-hidden="true" className="flex h-5 items-center">
-                <span className={"size-2.5 shrink-0 rounded-full " + (on ? "bg-rose-light" : latest ? "bg-rose-light/60" : "bg-white/30")} />
-                {i < ordered.length - 1 ? <span className="h-px flex-1 bg-white/15" /> : <span className="flex-1" />}
-              </span>
+            <li key={v.id} className="snap-start">
               <button
                 type="button"
                 onClick={() => onChoose(v.id)}
@@ -226,20 +276,24 @@ function Timeline({ p, selected, label, onChoose }: { p: Project; selected: Vers
                 data-version={v.number}
                 data-approved={v.approved ? "true" : undefined}
                 data-latest={latest ? "true" : undefined}
-                className={"mt-2 flex min-h-24 w-64 flex-col items-start gap-1.5 border px-5 py-4 text-start transition-colors duration-300 " + (on ? "border-rose-light bg-ink-soft text-white" : "border-white/15 text-bone hover:border-rose-light/60")}
+                className={"group flex w-60 flex-col overflow-hidden rounded-[1.375rem] text-start transition-[background-color,box-shadow] duration-300 sm:w-64 " + (on ? "bg-[var(--sp-raise-2)] shadow-[0_0_0_2px_color-mix(in_srgb,var(--champagne)_70%,transparent)]" : "bg-[var(--sp-raise)] hover:bg-[var(--sp-raise-2)]")}
               >
-                <span className="text-base font-medium">{w.versionLabel(v.number, "")}</span>
-                <span className="text-sm text-mist">{day(v.publishedAt, intl)}</span>
-                {v.changes.trim() ? (
-                  <span className="line-clamp-2 text-sm text-bone" dir="auto">
-                    {v.changes}
-                  </span>
-                ) : null}
-                <span className="mt-auto flex gap-3 text-xs font-medium uppercase tracking-[0.18em]">
-                  {latest ? <span className="text-rose-light">{w.latest}</span> : null}
+                <span className="relative block aspect-[4/3] w-full bg-[radial-gradient(70%_70%_at_50%_45%,rgb(255_240_228/0.07),transparent_70%)]">
+                  {v.model?.poster ? <img src={v.model.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-3 mix-blend-lighten" data-version-thumb /> : null}
                   {v.approved ? (
-                    <span className="inline-flex items-center gap-1 text-white">
+                    <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm" data-version-approved-tag>
                       <Check className="size-3" aria-hidden="true" /> {w.approvedTag}
+                    </span>
+                  ) : latest ? (
+                    <span className="absolute start-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold tracking-[0.14em] text-[var(--champagne)] uppercase backdrop-blur-sm">{w.latest}</span>
+                  ) : null}
+                </span>
+                <span className="flex flex-1 flex-col gap-1 px-4 pt-3 pb-4">
+                  <span className="text-base font-semibold text-white">{w.versionLabel(v.number, "")}</span>
+                  <span className="text-sm text-mist">{day(v.publishedAt, intl)}</span>
+                  {v.changes.trim() ? (
+                    <span className="mt-1 line-clamp-2 text-sm text-bone" dir="auto">
+                      {v.changes}
                     </span>
                   ) : null}
                 </span>
@@ -256,7 +310,7 @@ function Timeline({ p, selected, label, onChoose }: { p: Project; selected: Vers
 }
 
 /** « Save this view »: the jewel as it is seen now, on the black of the house, the BRT monogram in a corner; a PNG. */
-function SaveView({ viewer, name, version }: { viewer: RefObject<ViewerHandle | null>; name: string; version: number }) {
+export function SaveView({ viewer, name, version }: { viewer: RefObject<ViewerHandle | null>; name: string; version: number }) {
   const { t } = useI18n();
   const s = t.privateAtelier.space.design;
   const [busy, setBusy] = useState(false);
@@ -280,8 +334,8 @@ function SaveView({ viewer, name, version }: { viewer: RefObject<ViewerHandle | 
     }
   };
   return (
-    <button type="button" onClick={() => void save()} disabled={busy} className="btn-quiet self-start disabled:opacity-60" data-save-view>
-      {busy ? <Spinner /> : <Download className="size-4" aria-hidden="true" />} {busy ? s.saving : s.saveView}
+    <button type="button" onClick={() => void save()} disabled={busy} aria-label={s.saveView} className="btn-quiet self-start disabled:opacity-60 max-sm:min-w-11 max-sm:justify-center" data-save-view>
+      {busy ? <Spinner /> : <Download className="size-4" aria-hidden="true" />} <span className="max-sm:sr-only">{busy ? s.saving : s.saveView}</span>
     </button>
   );
 }
@@ -368,7 +422,7 @@ function useSync(a: RefObject<ViewerHandle | null>, b: RefObject<ViewerHandle | 
 }
 
 /** Two published versions compared: side by side (one under the other on a phone) or one over the other with a slider. */
-function Compare({ p, first, label }: { p: Project; first: Version; label: (v: Version) => string }) {
+export function Compare({ p, first, label }: { p: Project; first: Version; label: (v: Version) => string }) {
   const { t } = useI18n();
   const w = t.privateAtelier.design;
   const s = t.privateAtelier.space.design;
@@ -393,7 +447,7 @@ function Compare({ p, first, label }: { p: Project; first: Version; label: (v: V
       <select
         value={value}
         onChange={(e) => set(e.target.value)}
-        className="mt-2 block min-h-12 w-full border border-white/20 bg-ink px-3 text-base text-white focus:border-rose-light focus:outline-none"
+        className="mt-2 block min-h-12 w-full px-3 text-base text-white"
         data-compare-select={key}
       >
         {p.versions.map((x) => (
@@ -408,7 +462,7 @@ function Compare({ p, first, label }: { p: Project; first: Version; label: (v: V
   return (
     <div data-compare-view data-compare-mode={mode}>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="inline-grid grid-cols-2 gap-1 self-start rounded-full border border-white/15 p-1" role="radiogroup" aria-label={w.compare}>
+        <div className="inline-grid grid-cols-2 gap-1 self-start rounded-full bg-white/[0.05] p-1" role="radiogroup" aria-label={w.compare}>
           {(["side", "slider"] as const).map((m) => (
             <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} data-compare-mode-choice={m} className={"min-h-11 rounded-full px-5 text-sm transition-colors " + (mode === m ? "bg-white font-medium text-ink" : "text-bone hover:text-rose-light")}>
               {m === "side" ? s.sideBySide : s.beforeAfter}
@@ -430,8 +484,8 @@ function Compare({ p, first, label }: { p: Project; first: Version; label: (v: V
               { v: va, m: ma, ref: ra, i: 0 as const, key: "a" },
               { v: vb, m: mb, ref: rb, i: 1 as const, key: "b" },
             ].map((pane) => (
-              <div key={pane.key} className="border border-white/10 bg-ink-soft" data-compare-pane={pane.v.number} onPointerDownCapture={() => lead(pane.i)} onWheelCapture={() => lead(pane.i)}>
-                <p className="px-4 pt-4 text-xs font-medium uppercase tracking-[0.22em] text-rose-light">{label(pane.v)}</p>
+              <div key={pane.key} className="overflow-hidden rounded-[1.375rem] bg-white/[0.03]" data-compare-pane={pane.v.number} onPointerDownCapture={() => lead(pane.i)} onWheelCapture={() => lead(pane.i)}>
+                <p className="sp-label px-4 pt-4">{label(pane.v)}</p>
                 <div className="relative mt-3 aspect-square w-full lg:aspect-[4/3]">{pane.m ? <Jewel3D key={pane.v.id} ref={pane.ref} model={pane.m} words={t.viewer} bare alone recenter eager /> : <Placeholder text={w.preparing} />}</div>
                 {pane.v.changes.trim() ? <p className="px-4 py-4 text-base whitespace-pre-line text-bone" dir="auto">{pane.v.changes}</p> : <div className="h-4" />}
               </div>
@@ -462,7 +516,7 @@ function BeforeAfter({ before, after, label, lead }: { before: Side; after: Side
   const viewer = (side: Side) => (side.m ? <Jewel3D key={side.v.id} ref={side.ref} model={side.m} words={t.viewer} bare alone recenter eager /> : <Placeholder text={w.preparing} />);
   return (
     <div>
-      <div ref={box} dir="ltr" className="relative aspect-square w-full overflow-hidden border border-white/10 bg-ink sm:aspect-[16/10]" data-before-after>
+      <div ref={box} dir="ltr" className="relative aspect-square w-full overflow-hidden rounded-[1.375rem] bg-white/[0.02] sm:aspect-[16/10]" data-before-after>
         <div className="absolute inset-0" data-compare-pane={after.v.number} onPointerDownCapture={() => lead(1)} onWheelCapture={() => lead(1)}>
           {viewer(after)}
         </div>
@@ -486,14 +540,14 @@ function BeforeAfter({ before, after, label, lead }: { before: Side; after: Side
           aria-hidden="true"
         >
           <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-rose-light/80" />
-          <span className="relative flex size-9 items-center justify-center rounded-full border border-rose-light bg-ink/80">
+          <span className="relative flex size-9 items-center justify-center rounded-full bg-ink/80 shadow-[0_0_0_2px_var(--champagne)]">
             <GitCompareArrows className="size-4 text-rose-light" />
           </span>
         </div>
       </div>
       <label className="mt-4 block">
         <span className="sr-only">{s.slider}</span>
-        <input type="range" min={0} max={100} step={1} value={Math.round(pos)} onChange={(e) => setPos(Number(e.target.value))} className="block h-11 w-full cursor-pointer accent-[#e8b4a0]" data-compare-slider aria-label={s.slider} />
+        <input type="range" min={0} max={100} step={1} value={Math.round(pos)} onChange={(e) => setPos(Number(e.target.value))} className="block h-11 w-full cursor-pointer accent-[var(--champagne)]" data-compare-slider aria-label={s.slider} />
       </label>
     </div>
   );
@@ -522,25 +576,35 @@ function Requests({ p, selected }: { p: Project; selected: Version }) {
     [p.requests, selected.id, numbered],
   );
   const [active, setActive] = useState<number | null>(null);
+  // The markers on the 3D only when he asks for them: the page loads one 3D, the piece at its top.
+  const [show, setShow] = useState(false);
   if (p.requests.length === 0) return null;
   const list = [...p.requests].sort((x, y) => (y.at ?? "").localeCompare(x.at ?? ""));
+  const withMarks = marks.length > 0 && selected.model;
   return (
-    <div className="mt-16 border-t border-white/10 pt-12" data-change-requests>
-      <h3 className="eyebrow">{s.requestsTitle}</h3>
-      <div className={"mt-8 grid gap-10 " + (marks.length > 0 && selected.model ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "")}>
-        {marks.length > 0 && selected.model ? (
-          <div data-request-marks={marks.length}>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-mist">{w.versionLabel(selected.number, "")}</p>
-            <Detail3D key={selected.id} model={selected.model} marks={marks} words={t.viewer} active={active} className="aspect-square w-full border border-white/10" />
+    <div className="mt-10" data-change-requests>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-display text-2xl text-white">{s.requestsTitle}</h3>
+        {withMarks ? (
+          <button type="button" onClick={() => setShow((x) => !x)} aria-pressed={show} className="btn-line" data-request-marks-open>
+            <Crosshair className="size-4" aria-hidden="true" /> {show ? t.privateAtelier.commission.closeMarks : t.privateAtelier.commission.marks}
+          </button>
+        ) : null}
+      </div>
+      <div className={"mt-5 grid gap-6 " + (withMarks && show ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "")}>
+        {withMarks && show ? (
+          <div className="sp-fade" data-request-marks={marks.length}>
+            <p className="sp-label mb-3">{w.versionLabel(selected.number, "")}</p>
+            <Detail3D key={selected.id} model={selected.model!} marks={marks} words={t.viewer} active={active} className="aspect-square w-full overflow-hidden rounded-[1.375rem] bg-white/[0.02]" />
           </div>
         ) : null}
-        <ul className="grid content-start gap-6">
+        <ul className="grid content-start gap-4">
           {list.map((r) => {
             const n = numbered.get(r.id);
             return (
               <li
                 key={r.id}
-                className="border-s border-rose-light/40 ps-5"
+                className="sp-card px-5 py-4"
                 data-request={r.id}
                 data-request-version={r.number ?? undefined}
                 onMouseEnter={() => (n && r.versionId === selected.id ? setActive(n) : undefined)}
@@ -551,7 +615,7 @@ function Requests({ p, selected }: { p: Project; selected: Version }) {
                     {w.versionLabel(r.number ?? 0, "")} · {day(r.at, intl)}
                   </span>
                   {n ? (
-                    <span className="inline-flex items-center gap-1 text-rose-light" data-request-marker={n}>
+                    <span className="inline-flex items-center gap-1 text-[var(--champagne)]" data-request-marker={n}>
                       <Crosshair className="size-3.5" aria-hidden="true" /> {s.marker(n)}
                     </span>
                   ) : null}
@@ -560,8 +624,8 @@ function Requests({ p, selected }: { p: Project; selected: Version }) {
                   {r.comment}
                 </p>
                 {r.reply ? (
-                  <div className="mt-3 bg-ink-soft px-4 py-3" data-request-reply>
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-rose-light">{s.answeredOn(day(r.repliedAt ?? null, intl))}</p>
+                  <div className="sp-soft mt-3 px-4 py-3" data-request-reply>
+                    <p className="sp-label">{s.answeredOn(day(r.repliedAt ?? null, intl))}</p>
                     <p className="mt-1 text-base whitespace-pre-line text-white" dir="auto">
                       {r.reply}
                     </p>
@@ -581,7 +645,7 @@ function Requests({ p, selected }: { p: Project; selected: Version }) {
 }
 
 /** A change asked on the version shown: a comment, and a spot of the jewel when he wants (a tap on the 3D). */
-function ChangeRequest({ p, version, versionLabel, onChanged, onOut, quiet = false }: { p: Project; version: Version; versionLabel: string; onChanged: () => Promise<void>; onOut: () => void; quiet?: boolean }) {
+function ChangeRequest({ p, version, versionLabel, onChanged, onOut }: { p: Project; version: Version; versionLabel: string; onChanged: () => Promise<void>; onOut: () => void }) {
   const { t } = useI18n();
   const w = t.privateAtelier.design;
   const [comment, setComment] = useState("");
@@ -610,8 +674,8 @@ function ChangeRequest({ p, version, versionLabel, onChanged, onOut, quiet = fal
   return (
     <form onSubmit={submit} className="grid gap-5" data-change-request data-version-id={version.id}>
       <div>
-        <h3 className="eyebrow">{w.changeTitle}</h3>
-        <p className="mt-4 text-base text-bone">{w.changeOn(versionLabel)}</p>
+        <h3 className="font-display text-2xl text-white">{w.changeTitle}</h3>
+        <p className="sp-text mt-1">{w.changeOn(versionLabel)}</p>
       </div>
       <label className={labelClass}>
         {w.comment}
@@ -622,7 +686,7 @@ function ChangeRequest({ p, version, versionLabel, onChanged, onOut, quiet = fal
           rows={4}
           maxLength={4000}
           dir="auto"
-          className="mt-2 block w-full border border-white/30 bg-ink px-4 py-3 text-base text-white placeholder:text-mist/50 focus:border-rose-light focus:outline-none"
+          className="mt-2 block w-full px-4 py-3 text-base text-white placeholder:text-mist/50"
         />
       </label>
       {version.model ? (
@@ -630,7 +694,7 @@ function ChangeRequest({ p, version, versionLabel, onChanged, onOut, quiet = fal
           {picking ? (
             <div className="grid gap-3" data-pick-point>
               <p className="text-sm text-mist">{point ? w.pointPlaced : w.pickHint}</p>
-              <Detail3D model={version.model} marks={marks} words={t.viewer} mode="admin" onPick={(at) => setPoint({ x: at[0], y: at[1], z: at[2] })} active={point ? 1 : null} className="aspect-square w-full border border-white/10 sm:aspect-[4/3]" />
+              <Detail3D model={version.model} marks={marks} words={t.viewer} mode="admin" onPick={(at) => setPoint({ x: at[0], y: at[1], z: at[2] })} active={point ? 1 : null} className="aspect-square w-full overflow-hidden rounded-[1.375rem] bg-white/[0.02] sm:aspect-[4/3]" />
               <div className="flex flex-wrap gap-x-6">
                 {point ? (
                   <button type="button" onClick={() => setPoint(null)} className="btn-quiet" data-remove-point>
@@ -646,8 +710,8 @@ function ChangeRequest({ p, version, versionLabel, onChanged, onOut, quiet = fal
           )}
         </div>
       ) : null}
-      {/* One full button on the screen: APPROVE when it stands beside, else sending the change. */}
-      <button type="submit" disabled={busy} className={(quiet ? "btn-line" : "btn-primary") + " w-full sm:w-auto sm:justify-self-start disabled:opacity-60"} data-change-send>
+      {/* Quiet: the one full button of the page is the action expected of him (« We need from you »). */}
+      <button type="submit" disabled={busy} className="btn-line w-full sm:w-auto sm:justify-self-start disabled:opacity-60" data-change-send>
         {busy ? <Spinner /> : null} {w.send}
       </button>
       {note ? <Msg tone={note.tone}>{note.text}</Msg> : null}

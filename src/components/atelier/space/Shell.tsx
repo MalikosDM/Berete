@@ -21,6 +21,7 @@ import { claimLegacy, notifications, NOTICES_CHANGED, noticesChanged, readNotice
 import { vipLeave, vipMe } from "@/lib/models";
 import "@/styles/space-1512.css";
 import "@/styles/space-1612.css";
+import "@/styles/space-1812.css";
 import { useScrollRow } from "@/lib/scrollRow";
 
 export type Area = "salon" | "project" | "settings" | "atelier" | "inspiration" | "security";
@@ -107,7 +108,7 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
   const actions = (
     <>
       {me.demo ? (
-        <span className="me-2 hidden border border-rose-light/50 px-2 py-0.5 text-xs font-medium tracking-[0.2em] text-rose-light sm:inline-block" data-demo-badge>
+        <span className="me-2 hidden rounded-full bg-white/[0.06] px-3 py-1 text-xs font-semibold tracking-[0.2em] text-[var(--champagne)] sm:inline-block" data-demo-badge>
           {w.space.demo}
         </span>
       ) : null}
@@ -157,17 +158,20 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
           data-wa-dock
         />
       )}
+      {/* A commission (footBar, 18/12/2026): no bubble at all, WhatsApp stands in the head of its conversation. */}
+      {footBar ? null : (
       <a
         href={waLink(whatsapp ?? w.whatsappMessage)}
         target="_blank"
         rel="noreferrer"
         aria-label={w.whatsappHouse}
         title={w.whatsappHouse}
-        className={"fixed end-4 z-40 size-14 items-center justify-center rounded-full border border-rose-light/55 bg-ink/90 text-rose-light shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-rose-light hover:text-white " + (footBar ? "hidden lg:flex lg:bottom-6" : "flex bottom-[calc(0.625rem+env(safe-area-inset-bottom))] lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))]")}
+        className="sp-float fixed end-4 bottom-[calc(0.625rem+env(safe-area-inset-bottom))] z-40 flex size-14 items-center justify-center rounded-full text-[var(--champagne)] transition-colors hover:text-white lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))]"
         data-whatsapp-float
       >
         <BrandIcon name="whatsapp" className="size-6" />
       </a>
+      )}
     </div>
   );
 }
@@ -273,7 +277,8 @@ function BellButton() {
           role="dialog"
           aria-label={w.title}
           data-bell-panel
-          className="fixed inset-x-3 top-16 z-[80] max-h-[70svh] overflow-y-auto border border-white/12 bg-ink-soft shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[24rem]"
+          data-space-portal
+          className="sp-float fixed inset-x-3 top-16 z-[80] max-h-[70svh] overflow-y-auto rounded-[22px] sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[24rem]"
         >
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
             <p className="text-xs font-medium tracking-[0.22em] text-rose-light uppercase">{w.title}</p>

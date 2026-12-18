@@ -309,45 +309,50 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
       }
     } else await shot(c, "03-salon");
 
-    // A commission, each tab: a breadcrumb (The Salon › its name), « The Private Atelier » not repeated, its name on two lines at most.
+    // A commission on one page (18/12/2026), and each older address of a tab: a breadcrumb (The Salon › its name), « The Private
+    // Atelier » not repeated, its name on two lines at most; no WhatsApp bubble on this page (WhatsApp is in the head of its
+    // conversation, in view on a computer).
     for (const tab of ["", "/design", "/quotation", "/making", "/messages", "/documents"]) {
       await go(c, "/vip/project/" + demo.projectId + tab);
       await expect(c.locator("[data-client-project]")).toBeVisible({ timeout: 20_000 });
-      await expect(c.locator("[data-tab-panel]")).toBeVisible({ timeout: 20_000 });
+      await expect(c.locator("[data-commission-status]")).toBeVisible({ timeout: 20_000 });
+      // A phone: /messages opens the conversation full screen; closed again for the checks of the page.
+      if (isPhone() && tab === "/messages") {
+        await expect(c.locator("[data-chat-screen] [data-conversation-whatsapp]")).toBeVisible();
+        expect(await c.locator("[data-chat-screen] [data-conversation-whatsapp]").getAttribute("href")).toMatch(/^https:\/\/wa\.me\/971585930211\?text=/);
+        await c.locator("[data-conversation-close]").first().click();
+      }
       const crumb = c.locator("[data-breadcrumb]");
       await expect(crumb.locator("[data-back]")).toBeVisible();
-      // WhatsApp (16/12/2026): on a phone at the end of the line of the breadcrumb, no bubble over the page; a computer as before.
-      const crumbWa = c.locator("[data-crumb-whatsapp]");
-      if (isPhone()) {
-        await expect(crumbWa).toBeVisible();
-        expect(await crumbWa.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/971585930211\?text=/);
-        await expect(c.locator("[data-whatsapp-float]")).toBeHidden();
-      } else {
-        await expect(crumbWa).toBeHidden();
-        await expect(c.locator("[data-whatsapp-float]")).toBeVisible();
+      await expect(c.locator("[data-whatsapp-float]")).toHaveCount(0);
+      if (!isPhone()) {
+        const wa = c.locator("[data-chat-dock] [data-conversation-whatsapp]");
+        await expect(wa).toBeVisible();
+        expect(await wa.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/971585930211\?text=/);
       }
       await expect(c.locator("[data-client-project] .eyebrow").filter({ hasText: /private atelier/i })).toHaveCount(0);
       const h1 = (await c.locator("[data-project-title]").boundingBox())!;
       const lineHeight = await c.locator("[data-project-title]").evaluate((e) => parseFloat(getComputedStyle(e).lineHeight));
       expect(Math.round(h1.height / lineHeight), "the name on " + (isPhone() ? "two lines" : "one or two lines")).toBeLessThanOrEqual(2);
-      await check(c, "commission " + (tab || "/overview"), "[data-tab-panel]");
+      await check(c, "commission " + (tab || "/overview"), "[data-stage]");
       await shot(c, "04-commande" + (tab.replace("/", "-") || "-overview"));
     }
 
     // The 3D of the client: the metals and stones allowed, Front / Side / Top; no background, no lighting, no corner of buttons.
-    await go(c, "/vip/project/" + demo.projectId + "/design");
-    const viewer = c.locator("[data-tab-panel='design'] [data-client-3d]");
+    await go(c, "/vip/project/" + demo.projectId);
+    const viewer = c.locator("[data-stage] [data-client-3d]");
     await expect(viewer).toBeVisible({ timeout: 20_000 });
     await expect(viewer.locator("[data-viewer-views] button").first()).toBeVisible({ timeout: 90_000 });
     expect(await viewer.locator("[data-viewer-views] button").count()).toBe(3);
-    await expect(c.locator("[data-tab-panel='design'] :is([data-viewer-panel], [data-background], [data-ambiance], [data-try-on], [data-views-tour], [data-share], [data-zoom-in])")).toHaveCount(0);
+    await expect(c.locator("[data-stage] :is([data-viewer-panel], [data-background], [data-ambiance], [data-try-on], [data-views-tour], [data-share], [data-zoom-in])")).toHaveCount(0);
     await expect(c.locator("[data-save-view]")).toBeVisible();
-    // 17/12/2026: the choices (stones, metal) under the 3D, never on the jewel; on an iPhone, the 3D brought under the header,
-    // its choices, the hint and « Save this view » all above the bar of tabs.
+    // The choices (stones, metal): on a phone in a band under the 3D, never on the jewel; a computer has them over the foot of the
+    // frame, the jewel framed above them. On an iPhone, the 3D brought under the header, its choices, the hint and « Save this
+    // view » all above the bar at its foot.
     const geo = async () =>
       c.evaluate(() => {
         const r = (q: string) => document.querySelector(q)?.getBoundingClientRect() ?? null;
-        return { canvas: r("[data-tab-panel='design'] canvas[data-berete-engine]"), choices: r("[data-tab-panel='design'] [data-viewer-choices]"), foot: r("[data-client-3d-foot]"), tabs: r("nav.fixed.bottom-0") };
+        return { canvas: r("[data-stage] canvas[data-berete-engine]"), choices: r("[data-stage] [data-viewer-choices]"), foot: r("[data-client-3d-foot]"), tabs: r("nav.fixed.bottom-0") };
       });
     let g = await geo();
     if (g.choices) expect(g.choices.top, "the choices under the 3D").toBeGreaterThanOrEqual(g.canvas!.bottom - 1);
@@ -355,11 +360,11 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
       await viewer.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 64));
       await c.waitForTimeout(600);
       g = await geo();
-      expect(g.tabs, "the bar of tabs").not.toBeNull();
-      expect(g.foot!.bottom, "the hint and « Save this view » above the bar of tabs").toBeLessThanOrEqual(g.tabs!.top + 1);
+      expect(g.tabs, "the bar at the foot").not.toBeNull();
+      expect(g.foot!.bottom, "the hint and « Save this view » above the bar").toBeLessThanOrEqual(g.tabs!.top + 1);
       await shot(c, "05-design-3d-sous-l-en-tete");
     }
-    await check(c, "design 3D", "[data-tab-panel]");
+    await check(c, "design 3D", "[data-stage]");
     await shot(c, "05-design-3d");
 
     // Nothing wider than the screen, from 360 to 2560 px (computer only: one engine is enough for the widths).
@@ -416,9 +421,10 @@ test("The Art of Setting, From the Atelier, the board, the security: one line of
     await expect(c.locator("[data-gallery-piece]").first()).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-filter-clear]")).toHaveCount(0);
     const rows = c.locator("[data-filter-row]");
-    if (!isPhone()) {
-      // A computer: the chips pass to the line, nothing hidden sideways.
-      for (const row of await rows.all()) expect(await row.evaluate((r) => r.scrollWidth - r.clientWidth)).toBeLessThanOrEqual(1);
+    // Every size (18/12/2026): each row of filters on one line that scrolls sideways, never wider than the page.
+    for (const row of await rows.all()) {
+      const tops = await row.evaluate((r) => Array.from(r.children).map((ch) => Math.round(ch.getBoundingClientRect().top)));
+      expect(Math.max(...tops) - Math.min(...tops), "one line").toBeLessThanOrEqual(2);
     }
     // A filter chosen (the last of the techniques: the far end of its row): kept in view, « Clear filters » offered.
     const setting = c.locator("[data-filter='setting'] [data-filter-option]").last();
@@ -431,8 +437,8 @@ test("The Art of Setting, From the Atelier, the board, the security: one line of
       return r.left >= row.left - 1 && r.right <= row.right + 1;
     });
     expect(seen, "the chosen filter in view").toBe(true);
-    if (isPhone()) {
-      // A phone: one row each, scrolling, with a fade on the side where there is more.
+    {
+      // One row each, scrolling, with a fade on the side where there is more.
       const more = await rows.evaluateAll((all) => all.map((r) => (r.scrollWidth > r.clientWidth + 1 ? r.getAttribute("data-more") : "fits")));
       for (const m of more) expect(m === "fits" || m === "right" || m === "left" || m === "both", "fade " + m).toBe(true);
     }
@@ -491,18 +497,17 @@ test("the admin: tabs that wrap, and « Aperçu client » = the real space, read
     await expect(view).toBeVisible({ timeout: 20_000 });
     await expect(page.locator("[data-preview-banner]")).toContainText("Aperçu : vu par le client");
     const frame = page.frameLocator("[data-preview-frame] iframe");
-    // The real space: the same commission, its tabs, its 3D.
+    // The real space: the same commission on its one page, its sentence, its conversation, its 3D.
     await expect(frame.locator("[data-client-project='" + demo.projectId + "']")).toBeVisible({ timeout: 30_000 });
-    await expect(frame.locator("[data-tabs='side']")).toBeVisible();
+    await expect(frame.locator("[data-commission-status]")).toBeVisible();
     await view.scrollIntoViewIfNeeded();
     await shot(page, "21-apercu-ordinateur");
     // The preview is the real space drawn smaller (a scaled frame): a click lands where a person's mouse lands, at the middle
     // of what is seen (Playwright's own click inside a scaled frame misses).
-    await clickSeen(page, frame.locator("[data-tabs='side'] [data-tab-link='design']"));
     await expect(frame.locator("[data-client-3d]")).toBeVisible({ timeout: 30_000 });
-    // Read only: approving does nothing and says so; the server refuses a write of the preview too.
+    // Read only: approving (or leaving for WhatsApp) does nothing and says so; the server refuses a write of the preview too.
     const approve = frame.locator("[data-approve-design]");
-    const gesture = (await approve.count()) ? approve : frame.locator("[data-project-whatsapp]");
+    const gesture = (await approve.count()) ? approve : frame.locator("[data-conversation-whatsapp]").first();
     await clickSeen(page, gesture);
     await expect(frame.locator("[data-preview-said]")).toBeVisible();
     await expect(frame.locator("[data-confirm-yes]")).toHaveCount(0);
@@ -515,7 +520,7 @@ test("the admin: tabs that wrap, and « Aperçu client » = the real space, read
     const forged = await page.request.get("/api/vip/atelier/projects/" + demo.projectId, { headers: { "X-Atelier-Preview": token.slice(0, -3) + "abc" } });
     expect(forged.status(), "a forged token is nobody").toBe(401);
     await shot(page, "22-apercu-design");
-    // As on an iPhone: the bar of the tabs at the foot.
+    // As on an iPhone: the bar at the foot (Piece, Progress, Messages, More).
     await page.locator("[data-preview-device-choice='phone']").click();
     await expect(page.locator("[data-preview-frame='phone']")).toBeVisible();
     await expect(frame.locator("[data-tabs='bar']")).toBeVisible({ timeout: 30_000 });

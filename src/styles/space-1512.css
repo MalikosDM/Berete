@@ -12,9 +12,9 @@
   50% { opacity: 0.85; }
 }
 @keyframes space-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(232, 180, 160, 0.38); }
-  70% { box-shadow: 0 0 0 10px rgba(232, 180, 160, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(232, 180, 160, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--champagne) 38%, transparent); }
+  70% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--champagne) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--champagne) 0%, transparent); }
 }
 @keyframes space-trace {
   from { transform: scaleX(0); }
@@ -35,7 +35,7 @@
 
 /* The link of the space where one is: a thin rose gold line under it. */
 .space-link { position: relative; }
-.space-link[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 6px; height: 1px; background: linear-gradient(90deg, #9c5b4f, #e8b4a0, #b76e79); }
+.space-link[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 6px; height: 1px; background: linear-gradient(90deg, var(--champagne-deeper), var(--champagne), var(--champagne-deep)); }
 
 @media (prefers-reduced-motion: reduce) {
   .space-in > *, .space-tab, .space-skel, .space-pulse, .space-trace, .space-trace-y { animation: none !important; }

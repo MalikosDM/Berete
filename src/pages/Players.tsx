@@ -113,7 +113,7 @@ export function PlayerPage() {
           their Instagram when known, then all their pieces, then their photos and their moments. A part not known yet is
           simply not there (no empty frame, no generic sentence). */}
       <section data-player-hero className="wrap pt-24 pb-10  lg:pt-32 lg:pb-12">
-        <Link to="/players" data-cta className="btn-secondary text-bone">
+        <Link to="/players" data-cta className="btn-secondary">
           <ArrowLeft className="size-3.5 rtl:-scale-x-100" aria-hidden="true" /> {t.nav.players}
         </Link>
         {/* (28/11/2026: the name alone at the bottom left the right half empty) The portrait and, beside it in the middle of its

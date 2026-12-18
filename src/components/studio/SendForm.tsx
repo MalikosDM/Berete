@@ -76,7 +76,7 @@ export function KeepStudio({ token, email: savedEmail, onNew, onEmail }: { token
         ) : null}
         {problem ? <ProblemText problem={problem} /> : null}
       </form>
-      <button type="button" onClick={onNew} className="btn-secondary justify-self-start text-mist" data-studio-new>
+      <button type="button" onClick={onNew} className="btn-secondary justify-self-start" data-studio-new>
         {s.newStudio}
       </button>
     </section>

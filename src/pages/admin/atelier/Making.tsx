@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Check, CircleCheck, CircleDot, Circle, LoaderCircle, PackageCheck } from "lucide-react";
+import { en } from "@/i18n/atelier/en";
 import { adminCall, btn, btnMain, inputCls } from "../ui";
 import type { Section } from "./ProjectPage";
 import { areaCls, Block, ErrorLine, labelCls, Saved, STEPS_FR, Tag, useFail, useFlash, when } from "./shared";
@@ -82,7 +83,7 @@ export default function Making({ token, project: p, reload, onExpired }: Section
             <textarea name="stepNote" value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={600} className={inputCls + " " + areaCls} placeholder="The stones are being set." />
           </label>
           <label className="flex min-h-12 cursor-pointer items-center gap-3 text-base text-white">
-            <input type="checkbox" name="notify" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="size-5 accent-[#e8b4a0]" />
+            <input type="checkbox" name="notify" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="size-5 accent-[var(--champagne)]" />
             Prévenir le client par e-mail
           </label>
         </div>
@@ -102,7 +103,7 @@ export default function Making({ token, project: p, reload, onExpired }: Section
                       {s.index + 1}. {STEPS_FR[s.index]} <span className="text-mist">· « {s.label} » chez le client</span>
                     </span>
                     {s.updatedAt ? <span className="mt-1 block text-mist">Le {when(s.updatedAt)}</span> : null}
-                    {s.note ? <span className="mt-1 block whitespace-pre-line text-bone">{s.note}</span> : null}
+                    <StepNote token={token} projectId={p.id} step={s.index} note={s.note} reload={reload} fail={fail} />
                   </span>
                 </span>
                 <span className="flex shrink-0 items-center gap-3">
@@ -118,6 +119,64 @@ export default function Making({ token, project: p, reload, onExpired }: Section
         </ol>
       </Block>
     </>
+  );
+}
+
+/**
+ * The note of one step for the client (18/12/2026), for a step done, in progress or to come: he reads it in « Next » and under
+ * the step of his timeline. Empty: the client reads the sentence of the house for that step (shown here in grey).
+ */
+function StepNote({ token, projectId, step, note, reload, fail }: { token: string; projectId: string; step: number; note: string; reload: () => Promise<void>; fail: (x: unknown) => void }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState(note);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const save = async () => {
+    setBusy(true);
+    try {
+      await adminCall(token, "PUT", "/api/admin/atelier/projects/" + projectId + "/steps/" + step + "/note", { note: text.trim() });
+      await reload();
+      setDone(true);
+      setOpen(false);
+    } catch (x) {
+      fail(x);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!open) {
+    return (
+      <span className="mt-1 block">
+        {note ? <span className="block whitespace-pre-line text-bone">{note}</span> : <span className="block text-mist italic">{en.commission.stepDefaults[step]}</span>}
+        <button
+          type="button"
+          onClick={() => {
+            setText(note);
+            setDone(false);
+            setOpen(true);
+          }}
+          className="mt-1 text-sm text-rose-light underline underline-offset-4 hover:text-white"
+          data-step-note-edit={step}
+        >
+          {note ? "Modifier le mot pour le client" : "Écrire un mot pour le client"}
+        </button>
+        {done ? <span className="ms-3 text-sm text-mist" role="status">Mot enregistré</span> : null}
+      </span>
+    );
+  }
+  return (
+    <span className="mt-2 grid gap-2">
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={600} className={inputCls + " " + areaCls} placeholder={en.commission.stepDefaults[step]} aria-label="Mot pour le client" data-step-note={step} />
+      <span className="flex flex-wrap gap-3">
+        <button type="button" className={btn} onClick={() => void save()} disabled={busy} data-step-note-save={step}>
+          {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Check className="size-4" aria-hidden="true" />} Enregistrer le mot
+        </button>
+        <button type="button" className="text-sm text-mist hover:text-white" onClick={() => setOpen(false)}>
+          Annuler
+        </button>
+      </span>
+      <span className="text-sm text-mist">Vide : le client lit la phrase de la maison (en gris).</span>
+    </span>
   );
 }
 

@@ -71,7 +71,7 @@ function LinkCard({ name, item, piece, here }: { name: string; item: MediaItem |
         {name}
       </span>
       {here ? null : (
-        <span data-cta className="btn-secondary mt-1 text-rose-light group-hover:text-white">
+        <span data-cta className="btn-secondary mt-1">
           {t.common.enterWorld} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
         </span>
       )}

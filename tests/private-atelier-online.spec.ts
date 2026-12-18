@@ -66,7 +66,7 @@ test("a client signs in, sees his design and his quotation; no payment without t
     await page.locator("#code input[name=code], [data-atelier-code] input[name=code]").first().fill(code);
     await page.locator("#code button[type=submit], [data-atelier-code] button[type=submit]").first().click();
     await expect(page.locator("[data-project-link='" + project.id + "']")).toBeVisible({ timeout: 20_000 });
-    // A commission in tabs (15/12): the design, then the quotation and the payment, each at its address.
+    // A commission on one page (18/12): the older addresses of its design and of its quotation lead to their place.
     // The door reloads the page once the code is right; WebKit may still be finishing that reload: try again until it settles.
     await expect(async () => {
       await page.goto("/vip/project/" + project.id + "/design");

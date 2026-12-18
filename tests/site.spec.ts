@@ -375,9 +375,10 @@ test("logo in the navigation: the logo as it was, and the name of the house agai
   const phone = info.project.name === "iphone";
   await page.goto("/creations");
   const logo = page.locator('header a[aria-label="Berete Jewellers, home"] img:visible');
-  await expect(logo).toHaveAttribute("src", /\/media\/brand\/logo-sharp\.[0-9a-f]+\.svg$/);
-  // 40 px on a phone, 44 px at the 15 px scale of a computer.
-  expect(Math.round((await logo.boundingBox())!.height)).toBe(phone ? 40 : 41);
+  // Since 16/12/2026 (Yoni): the monogram alone, about 1.6 times larger, without the words under it.
+  await expect(logo).toHaveAttribute("src", /\/media\/brand\/mark\.[0-9a-f]+\.svg$/);
+  // 42 px on a phone, 46 to 47 px at the 15 px scale of a computer.
+  expect(Math.round((await logo.boundingBox())!.height)).toBe(phone ? 42 : 47);
   const name = page.locator("header [data-wordmark] img");
   await expect(name).toBeVisible();
   const box = (await name.boundingBox())!;

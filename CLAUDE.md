@@ -40,6 +40,11 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   or rose profond, mots blancs ; « Enter the World » des cartes : `.card-enter`). **Depuis le 11/12/2026 (Yoni), plus aucun vert** :
   WhatsApp en contour or rose (mot et icône or rose, fond transparent, même hauteur que le bouton plein à côté) partout (boutons,
   icône ronde du haut `data-wa-header`, barre du téléphone `data-wa-button` ; règle `a[href^="https://wa.me/"]` de `src/index.css`).
+  **Depuis le 16/12/2026 (Yoni), l'or rose de l'interface est champagne** : `--champagne` #D9B89C de `src/index.css` (une seule ligne à
+  changer ; ses teintes claire et profonde en découlent) pour les boutons pleins (mots foncés, contraste AA), les traits, les filtres
+  choisis, WhatsApp en contour ; jamais de mots clairs (`text-white`, `text-bone`, `text-rose-light`…) sur un bouton plein (contrôle
+  `tests/logo1612.spec.ts`). **Logo** : le monogramme BRT seul en haut à gauche (`mark.<v>.svg`, `npm run brand`), le nom de la maison
+  au centre de la barre.
 - Lisibilité mobile : texte ≥ 16 px, contrastes AA, boutons ≥ 48 px.
 - **Jamais de tiret long — ni – dans un texte visible ; écrire comme une vraie maison de joaillerie, sans tics d'IA.** (Yoni, 10/12/2026.)
   Le nom d'une pièce s'écrit « Personne · Pièce » sur une ligne (cartes, menus, onglet, partage) ; dans un grand titre, la personne
@@ -180,6 +185,35 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [ ] Yoni : fichiers 3D des pièces (.3dm de préférence), d'abord la bague Inter (ses 9 détails attendent leurs points) ;
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
+
+## Passe « The Private Atelier : refonte de l'expérience » (prompt de Malik du 18/12) et « logo et boutons » (Yoni, 16/12) — état au 18/12/2026
+- Registre : LOG-01, BTN-05, PAT-48 à PAT-58 (fin de `docs/demandes-yoni.md`). Captures `~/Downloads/_verif-espace-client-1812/`
+      (`.local/scripts/shots-1812-espace.mjs`, local ou en ligne) et `~/Downloads/_verif-yoni-1612/{avant,apres}/`
+      (`.local/scripts/shots-1612-logo.mjs`).
+- [x] **Une commande = une page** (`src/pages/atelier/ClientProject.tsx`, `src/components/atelier/commission/Where.tsx`,
+      `src/lib/commission.ts` : `stateOf`, `statusOf`, `columnsOf`, tout calculé depuis la commande ; `src/styles/space-1812.css`) : la 3D
+      sans cadre (`data-stage`, bords fondus), la phrase (`data-commission-status`), les 10 étapes (`data-commission-steps`), trois
+      colonnes `data-column` = done / next / needed (l'action `data-needed-action`, un seul bouton plein). Ordinateur dès 1 200 px :
+      la conversation à droite (`data-chat-dock`) ; tablette : panneau (`data-chat-panel`, bouton `data-conversation-open`) ; iPhone :
+      barre `data-tabs="bar"` (`data-bar` piece / progress / messages / more), conversation plein écran (`data-chat-screen`, à la hauteur
+      de `visualViewport` : le champ au-dessus du clavier). Dessous : Design (`DesignSection`), devis et paiement (`Money.tsx`), journal
+      (`Moments.tsx`), documents (`Documents.tsx`). Les anciennes adresses `/vip/project/<id>/<onglet>` mènent à leur partie (`PLACE`).
+      Plus de bulle WhatsApp sur une commande (`footBar` de `Shell.tsx`) : WhatsApp dans l'en-tête de la conversation.
+- [x] **3D du client** : sur tablette et ordinateur, Face / Profil / Dessus, pierres et métal sur une seule rangée en bas du cadre
+      (`chipsOver` de `JewelViewer`, `data-viewer-foot-row`) ; une seule 3D par page ; en 4G la phrase et les étapes avant elle.
+- [x] **Salon** (`Salon.tsx`), **From the Atelier** (`SpaceAtelier.tsx`), **Inspiration** (`SpaceInspiration.tsx` : six vraies pièces
+      quand il est vide, `data-board-suggestion`), **The Art of Setting** (`SpaceSettings.tsx`) refaits ; la technique nommée dans une
+      commande liée à sa fiche (`techniquesOf`, `data-commission-setting`). Admin → fabrication : une note par étape (`StepNote`,
+      `PUT /api/admin/atelier/projects/:id/steps/:step/note`), sinon la phrase de la maison (`commission.stepDefaults`).
+- [x] **Logo et boutons** (Yoni, 16/12) : voir les règles de couleur ci-dessus.
+- Tests : `tests/espace-client1812.spec.ts` (phrase = `statusOf` de la commande, les trois colonnes, un regard à 1440 × 900, aucun cadre
+      de 1 px, une seule 3D, la 3D après la phrase en 4G, la conversation sur ordinateur, tablette et iPhone avec le clavier, Salon vide,
+      Inspiration vide, note d'une étape et sa technique), `tests/logo1612.spec.ts` ; `espace-client1512`, `espace-client1612`,
+      `private-atelier` mis à jour (une page au lieu des onglets). En local : tous réussis (Chrome, Safari, iPhone, iPhone Chrome).
+- **Pièges** : en local, le serveur de test doit connaître sa propre adresse (`SITE_URL=http://localhost:3002`) et le faux Stripe la
+      sienne (`SITE=http://localhost:3002`), sinon le retour de paiement et la confirmation partent vers le port 3001. `__berete3d`
+      (tests, `?debug3d`) existe aussi avec le nouveau moteur : il prend la 3D sous le point visé. Un bouton plein ne garde jamais une
+      classe de couleur de mots (elle bat la règle du bouton).
 
 ## Passe « nouveau moteur 3D : finitions pour être identique à iJewel partout » (prompt de Malik du 17/12) — état au 18/12/2026
 - Registre : M3D-10 à M3D-14 (fin de `docs/demandes-yoni.md`) ; détail dans `docs/3d-reglages-ijewel.md` (« Finitions du 17/12/2026 »).

@@ -2,8 +2,8 @@ import "dotenv/config";
 import { expect, test, type Page } from "./fixtures";
 import { admin, call, clientContext, lastMail, linkIn, signedClient, TINY_JPEG, type Admin } from "./support/atelier";
 
-// The client space of The Private Atelier (15/12/2026): one door, the Salon, a commission in tabs (an address each, the
-// back button, a reload, the bar of the iPhone, the rose-gold dot of an action waiting), the bell, the 3D limited to the
+// The client space of The Private Atelier (15/12/2026; since 18/12 a commission on one page: its sentence, its ten steps, three
+// columns and the conversation in one look, the older addresses of the tabs leading to their place), the bell, the 3D limited to the
 // metals and stones Berete allows, a marker on the 3D seen and answered by the admin, two versions turning together and
 // a slider between them, The Art of Setting (« I'd love this for my piece » in the thread), From the Atelier and its
 // filters, the Inspiration Board (a note, sent to a commission, seen by the admin), an older space moved into a commission
@@ -62,8 +62,14 @@ async function noOverflow(page: Page, where: string) {
   expect(out.wide, where + ": " + out.culprits.join(" | ")).toBe(false);
 }
 
-/** The tabs as the device shows them: the thin column on a computer, the bar at the foot on a phone. */
-const tabs = (page: Page) => page.locator(isPhone() ? "[data-tabs='bar']" : "[data-tabs='side']");
+/** In the first screen (and, on a phone, above the bar at its foot): wholly inside the window, without a scroll. */
+async function inFirstScreen(page: Page, sel: string, what: string) {
+  const box = await page.locator(sel).first().boundingBox();
+  const vh = page.viewportSize()!.height - (isPhone() ? 80 : 0);
+  expect(box, what + " drawn").not.toBeNull();
+  expect(box!.y, what + " under the top of the window").toBeGreaterThanOrEqual(0);
+  expect(box!.y + box!.height, what + " inside the first screen").toBeLessThanOrEqual(vh + 1);
+}
 
 type AdminProject = {
   project: {
@@ -72,7 +78,7 @@ type AdminProject = {
   };
 };
 
-test("a commission in tabs: addresses, back, reload, the bar of the iPhone, the dots, the bell, the draft kept", async ({ browser, request }) => {
+test("a commission on one page: its sentence, its steps, the three columns and the conversation in one look; the older addresses, the bell, the draft kept", async ({ browser, request }) => {
   test.setTimeout(4 * 60_000);
   const a = await admin(request);
   const email = "tabs-" + stamp + "-" + tag() + "@example.com";
@@ -83,17 +89,18 @@ test("a commission in tabs: addresses, back, reload, the bar of the iPhone, the 
     await publish(a, projectId, model, "First design.");
     const c = await ctx.newPage();
 
-    // The Salon: his first name, the card of his commission, the one action waiting for him.
+    // The Salon: his first name, the card of his commission, its sentence, the one action waiting for him.
     await c.goto("/vip");
     await expect(c.locator("[data-salon-welcome]")).toContainText("Camille");
     const card = c.locator("[data-salon-card='" + projectId + "']");
     await expect(card).toBeVisible();
+    await expect(card.locator("[data-salon-status]")).not.toBeEmpty();
     await expect(card.locator("[data-salon-next='approve']")).toBeVisible();
     await expect(card.locator("[data-gauge-step]")).toHaveCount(10);
     await noOverflow(c, "salon");
     await shot(c, "01-salon");
 
-    // The bell: the new version; its notice leads to the design tab and is read.
+    // The bell: the new version; its notice leads to the commission (its design) and is read.
     const bell = c.locator("[data-bell]").first();
     await expect(bell).toHaveAttribute("data-bell-count", /[1-9]/);
     await bell.click();
@@ -104,61 +111,80 @@ test("a commission in tabs: addresses, back, reload, the bar of the iPhone, the 
     await expect(c.locator("[data-client-project][data-tab='design']")).toBeVisible();
     await expect(c.locator("[data-bell]").first()).toHaveAttribute("data-bell-count", "0");
 
-    // The tabs of the device, the other hidden; on a phone, the bar sits at the foot of the screen.
-    await expect(tabs(c)).toBeVisible();
-    await expect(c.locator(isPhone() ? "[data-tabs='side']" : "[data-tabs='bar']")).toBeHidden();
-    if (isPhone()) {
-      const box = (await tabs(c).boundingBox())!;
-      const vh = c.viewportSize()!.height;
-      expect(Math.abs(box.y + box.height - vh)).toBeLessThan(40);
-      for (const link of await tabs(c).locator("[data-tab-link]").all()) expect((await link.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    // One page: in the first screen, where the piece is (its sentence, the step in progress), what is done, what comes next,
+    // what is expected of him with its button, and the field to write to Berete (a computer; elsewhere its button).
+    await c.goto("/vip/project/" + projectId);
+    await expect(c.locator("[data-commission-status]")).not.toBeEmpty();
+    await expect(c.locator("[data-commission-steps] [data-step]")).toHaveCount(10);
+    // Nothing done yet: the design comes first.
+    await expect(c.locator("[data-commission-steps] [data-state='done']")).toHaveCount(0);
+    await expect(c.locator("[data-commission-columns] [data-column]")).toHaveCount(3);
+    await expect(c.locator("[data-column='needed'] [data-needed-action='approve']")).toBeVisible();
+    await c.waitForTimeout(600);
+    await inFirstScreen(c, "[data-commission-status]", "the sentence");
+    await inFirstScreen(c, "[data-commission-steps]", "the ten steps");
+    if (!isPhone()) {
+      for (const col of ["done", "next", "needed"]) await inFirstScreen(c, "[data-column='" + col + "']", "the column " + col);
+      await inFirstScreen(c, "[data-needed-action]", "the action expected");
+      await inFirstScreen(c, "[data-chat-dock] [data-composer-body]", "the field of the message");
+      // WhatsApp in the head of the conversation; no floating bubble on this page.
+      await expect(c.locator("[data-chat-dock] [data-conversation-whatsapp]")).toBeVisible();
+      await expect(c.locator("[data-whatsapp-float]")).toHaveCount(0);
+    } else {
+      // A phone: the bar at its foot, Piece, Progress, Messages, More, each large enough for a finger.
+      const bar = c.locator("[data-tabs='bar']");
+      await expect(bar).toBeVisible();
+      const box = (await bar.boundingBox())!;
+      expect(Math.abs(box.y + box.height - c.viewportSize()!.height)).toBeLessThan(40);
+      for (const b of await bar.locator("[data-bar]").all()) expect((await b.boundingBox())!.width).toBeGreaterThanOrEqual(44);
     }
-    // The dot: the design waits for his approval.
-    await expect(tabs(c).locator("[data-tab-link='design']")).toHaveAttribute("data-tab-dot", "true");
-    await expect(tabs(c).locator("[data-tab-link='making']")).not.toHaveAttribute("data-tab-dot", "true");
-    await noOverflow(c, "design");
-    await shot(c, "02-onglets-design");
+    // The approval asked for, from its column: the confirmation naming the version (cancelled here).
+    await c.locator("[data-needed-action='approve']").click();
+    await expect(c.locator("[data-confirm='approve-design']")).toBeVisible();
+    await c.keyboard.press("Escape");
+    await expect(c.locator("[data-confirm]")).toHaveCount(0);
+    // The only 3D the page loads with it: the jewel (the markers and the comparison come when he asks).
+    await expect(c.locator("[data-stage] canvas").first()).toBeAttached({ timeout: 90_000 });
+    expect(await c.locator("[data-client-project] canvas").count(), "one 3D").toBe(1);
+    await noOverflow(c, "commission");
+    await shot(c, "02-commande");
 
-    // An address per tab; back and reload keep it.
-    await tabs(c).locator("[data-tab-link='making']").click();
-    await c.waitForURL(/\/making$/);
-    await expect(c.locator("[data-tab-panel='making'] [data-steps] [data-step]")).toHaveCount(10);
-    await noOverflow(c, "making");
-    await c.goBack();
-    await c.waitForURL(/\/design$/);
-    await expect(c.locator("[data-tab-panel='design']")).toBeVisible();
+    // The older addresses of the tabs lead to their place; a reload keeps it.
+    await c.goto("/vip/project/" + projectId + "/making");
+    await expect(c.locator("#journal")).toBeInViewport({ timeout: 10_000 });
     await c.reload();
-    await expect(c.locator("[data-tab-panel='design']")).toBeVisible();
-    await tabs(c).locator("[data-tab-link='overview']").click();
-    await c.waitForURL(new RegExp("/vip/project/" + projectId + "$"));
-    await expect(c.locator("[data-tab-panel='overview'] [data-overview-next='approve']")).toBeVisible();
-    await noOverflow(c, "overview");
+    await expect(c.locator("#journal")).toBeInViewport({ timeout: 10_000 });
+    await c.goto("/vip/project/" + projectId + "/documents");
+    await expect(c.locator("[data-documents-empty]")).toBeInViewport({ timeout: 10_000 });
 
-    // A message of the house: a dot on Messages; the tab opened, the message read, the dot gone.
+    // A message of the house: its count (in the head of the conversation, on the bar of a phone, on the tablet's button);
+    // seen, it is read and the count goes.
     await call(a, "POST", "/api/admin/atelier/projects/" + projectId + "/messages", { body: "Welcome to your atelier.", files: [] });
-    await c.reload();
-    await expect(tabs(c).locator("[data-tab-link='messages']")).toHaveAttribute("data-tab-dot", "true");
-    await tabs(c).locator("[data-tab-link='messages']").click();
-    await c.waitForURL(/\/messages$/);
+    await c.goto("/vip/project/" + projectId);
+    const openChat = async () => {
+      if (isPhone()) await c.locator("[data-bar='messages']").click();
+      else if (await c.locator("[data-conversation-open]:visible").count()) await c.locator("[data-conversation-open]:visible").first().click();
+    };
+    if (isPhone()) await expect(c.locator("[data-bar-badge='1']")).toBeAttached();
+    else await expect(c.locator("[data-unread-count='1']")).toBeVisible();
+    await openChat();
     await expect(c.locator("[data-message][data-author='house']")).toHaveCount(1);
-    await expect(tabs(c).locator("[data-tab-link='messages']")).not.toHaveAttribute("data-tab-dot", "true");
+    await expect.poll(async () => (await call<{ project: { thread: { type: string; author?: string; readAt?: string | null }[] } }>(a, "GET", "/api/admin/atelier/projects/" + projectId)).project.thread.some((m) => m.type === "message" && m.author === "house" && m.readAt), { timeout: 15_000 }).toBe(true);
+    await shot(c, "03-messages");
 
-    // A draft kept when he leaves the tab, then sent; the house reads it: « seen ».
-    await c.locator("[data-composer-body]").fill("A first idea for the bail.");
-    await tabs(c).locator("[data-tab-link='documents']").click();
-    await c.waitForURL(/\/documents$/);
-    await expect(c.locator("[data-documents-empty]")).toBeVisible();
-    await tabs(c).locator("[data-tab-link='messages']").click();
-    await expect(c.locator("[data-composer-body]")).toHaveValue("A first idea for the bail.");
-    await expect(c.locator("[data-draft-kept]")).toBeVisible();
-    await c.locator("[data-composer] [data-send]").click();
+    // A draft kept when he leaves the page, then sent; the house reads it: « seen ».
+    await c.locator("[data-composer-body]:visible").fill("A first idea for the bail.");
+    await c.goto("/vip");
+    await c.goto("/vip/project/" + projectId + "/messages");
+    await expect(c.locator("[data-composer-body]:visible")).toHaveValue("A first idea for the bail.");
+    await expect(c.locator("[data-draft-kept]:visible")).toBeVisible();
+    await c.locator("[data-composer] [data-send]:visible").click();
     await expect(c.locator("[data-message][data-author='client']")).toHaveCount(1);
-    await expect(c.locator("[data-composer-body]")).toHaveValue("");
+    await expect(c.locator("[data-composer-body]:visible")).toHaveValue("");
     await call(a, "POST", "/api/admin/atelier/projects/" + projectId + "/read");
-    await c.reload();
+    await c.goto("/vip/project/" + projectId + "/messages");
     await expect(c.locator("[data-message][data-author='client'] [data-message-seen]")).toBeVisible();
     await noOverflow(c, "messages");
-    await shot(c, "03-messages");
 
     // A document published by the house (a draft never shows), by its signed address; its notice leads to Documents.
     const draft = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + projectId + "/documents", { kind: "other", title: "Draft note", name: "draft.pdf", mime: "application/pdf", data: PDF.toString("base64") });
@@ -195,7 +221,7 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     await publish(a, projectId, model, "A thinner shank.");
     const c = await ctx.newPage();
     await c.goto("/vip/project/" + projectId + "/design?debug3d");
-    const main = c.locator("[data-tab-panel='design'] [data-viewer]").first();
+    const main = c.locator("[data-stage] [data-viewer]").first();
 
     // The metals Berete allows, nothing else (at the foot of the jewel since 16/12/2026); the stones in the colours allowed.
     const metals = main.locator("[data-metal-layer] [data-metal]");
@@ -211,7 +237,8 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     await expect(main.locator("[data-metal-layer] [data-metal='white-gold']").first()).toHaveAttribute("aria-checked", "true");
     // The timeline, newest last; « What changed » of each version.
     await expect(c.locator("[data-version-timeline] [data-version]")).toHaveCount(2);
-    await expect(c.locator("[data-version-timeline] [data-version='2']")).toContainText("A thinner shank.");
+    await c.locator("[data-version-timeline] [data-version='2']").click();
+    await expect(c.locator("[data-version-changes]")).toContainText("A thinner shank.");
     await noOverflow(c, "design 3D");
     await shot(c, "05-design");
 
@@ -251,6 +278,9 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     await c.goto("/vip/project/" + projectId + "/design");
     await expect(c.locator("[data-request]")).toHaveCount(1);
     await expect(c.locator("[data-request] [data-request-marker='1']")).toBeVisible();
+    // Its marker on the 3D, when he asks to see it.
+    await c.locator("[data-request-marks-open]").click();
+    await expect(c.locator("[data-request-marks] [data-detail-3d]")).toBeAttached({ timeout: 90_000 });
     await expect(c.locator("[data-request] [data-request-reply]")).toContainText("we thin it");
     await shot(c, "06-marqueur-repondu");
 
@@ -409,11 +439,9 @@ test("an older space moves into a commission once, and its old link leads to the
     const card = c.locator("[data-salon-card='" + list.items[0]!.id + "']");
     await expect(card).toHaveAttribute("data-step", "7");
     await card.locator("[data-salon-open]").first().click();
-    await expect(c.locator("[data-tab-panel='overview'] [data-step='7'][data-state='current']")).toBeVisible();
-    await expect(c.locator("[data-tab-panel='overview'] [data-delivery]")).toBeVisible();
-    await tabs(c).locator("[data-tab-link='making']").click();
+    await expect(c.locator("[data-commission-steps] [data-step='7'][data-state='current']")).toBeAttached();
+    await expect(c.locator("[data-column='next'] [data-delivery]")).toBeVisible();
     await expect(c.locator("[data-journal-entry]")).toHaveCount(1);
-    await tabs(c).locator("[data-tab-link='design']").click();
     await expect(c.locator("[data-version-timeline] [data-version]")).toHaveCount(1);
     // Signed out, the old link again: the sign-in page with a line (he has his access now).
     await c.locator("[data-signout]").first().click();

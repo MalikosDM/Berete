@@ -44,5 +44,5 @@
   inset-inline: 0;
   bottom: 0.4rem;
   height: 1px;
-  background: linear-gradient(90deg, #9c5b4f, #e8b4a0, #b76e79);
+  background: linear-gradient(90deg, var(--champagne-deeper), var(--champagne), var(--champagne-deep));
 }

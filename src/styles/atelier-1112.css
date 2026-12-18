@@ -15,7 +15,7 @@
   clip-path: inset(0);
 }
 .trunk-reveal .trunk-jewel-glow {
-  background: radial-gradient(circle, rgb(255 214 170 / 0.3) 0%, rgb(232 180 160 / 0.1) 30%, transparent 52%);
+  background: radial-gradient(circle, rgb(255 214 170 / 0.3) 0%, color-mix(in srgb, var(--champagne) 10%, transparent) 30%, transparent 52%);
 }
 
 /* The entry of The Atelier: five doors (10/12/2026, Yoni: « a child must be able to walk around it »). The dark atelier dimmed

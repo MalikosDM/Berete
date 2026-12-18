@@ -7,7 +7,7 @@
  */
 import { useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
-import { ArrowLeft, ArrowRight, ExternalLink, ZoomIn } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Play, ZoomIn } from "lucide-react";
 import Lightbox from "@/components/Lightbox";
 import MakingSteps from "@/components/MakingSteps";
 import { MediaView } from "@/components/Media";
@@ -24,6 +24,7 @@ import { useScrollRow } from "@/lib/scrollRow";
 import { goldsOf, useSpaceCatalogue, type GoldTone } from "@/lib/space";
 import { BoardProvider, SaveButton, useBoard } from "@/components/atelier/space/Board";
 import { SpaceGate, SpaceSkeleton } from "@/components/atelier/space/Shell";
+import "@/styles/space-1812.css";
 import { spaceSettingHref } from "./SpaceSettings";
 
 export default function SpaceAtelierPage() {
@@ -38,18 +39,20 @@ export default function SpaceAtelierPage() {
 const GOLDS: GoldTone[] = ["yellow", "white", "rose"];
 
 /**
- * A row of filters (16/12/2026): on a computer its chips pass to the line; on a phone the row scrolls sideways with a fade on the side
- * where there is more, the chip chosen kept in view.
+ * A row of filters: one line that scrolls sideways at every size (18/12/2026), a fade on the side where there is more, the chip
+ * chosen kept in view; soft pills, the chosen one in champagne.
  */
 function Chips<T extends string>({ label, value, options, onChange, name }: { label: string; value: T | ""; options: { id: T; label: string }[]; onChange: (v: T | "") => void; name: string }) {
   const { t } = useI18n();
   const all = t.privateAtelier.space.gallery.all;
   const row = useScrollRow<HTMLDivElement>('[aria-checked="true"]', value);
-  const chip = (on: boolean) => "min-h-11 shrink-0 rounded-full border px-4 text-sm whitespace-nowrap transition-colors " + (on ? "border-rose-light bg-rose-light/10 text-white" : "border-white/15 text-bone hover:border-rose-light/60");
+  const chip = (on: boolean) =>
+    "min-h-11 shrink-0 rounded-full px-4 text-[0.9375rem] whitespace-nowrap transition-colors " +
+    (on ? "bg-[var(--champagne)] font-medium text-ink" : "bg-white/[0.05] text-bone hover:bg-white/[0.09] hover:text-white");
   return (
-    <div role="radiogroup" aria-label={label} className="flex min-w-0 flex-col gap-2 lg:flex-row lg:items-start lg:gap-4" data-filter={name}>
-      <span className="w-20 shrink-0 text-xs font-medium tracking-[0.22em] text-mist uppercase lg:pt-4">{label}</span>
-      <div ref={row} className="-mx-1 flex min-w-0 gap-2 px-1 py-0.5 lg:flex-wrap" data-filter-row>
+    <div role="radiogroup" aria-label={label} className="grid min-w-0 gap-2 sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-center sm:gap-4" data-filter={name}>
+      <span className="sp-label shrink-0">{label}</span>
+      <div ref={row} className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 py-0.5" data-filter-row>
         <button type="button" role="radio" aria-checked={value === ""} onClick={() => onChange("")} className={chip(value === "")} data-filter-option="">
           {all}
         </button>
@@ -81,10 +84,14 @@ function Gallery() {
   const facts = useMemo(() => {
     if (!cat) return null;
     // The facts of each piece from its words as written (English): the techniques and the golds; shown in the page's language.
-    return cat.localized.pieces.map((p) => {
-      const raw = cat.raw.pieces.find((x) => x.slug === p.slug) ?? p;
-      return { p, settings: settingsOf(raw).map((s) => s.slug), golds: goldsOf(raw) };
-    });
+    // A piece with no photo is not shown (never an empty card).
+    return cat.localized.pieces
+      .filter((p) => Boolean(p.cover?.src) || p.gallery.length > 0)
+      .map((p) => {
+        const raw = cat.raw.pieces.find((x) => x.slug === p.slug) ?? p;
+        const a = resolveAtelier(p.slug, p.atelier);
+        return { p, settings: settingsOf(raw).map((s) => s.slug), golds: goldsOf(raw), film: Boolean(a?.making || a?.reveal) };
+      });
   }, [cat]);
   if (!cat || !facts) return <SpaceSkeleton />;
   const types = PIECE_TYPES.filter((ty) => facts.some((f) => f.p.type === ty));
@@ -93,13 +100,14 @@ function Gallery() {
   const shown = facts.filter((f) => (!type || f.p.type === type) && (!setting || f.settings.includes(setting)) && (!metal || f.golds.includes(metal)));
 
   return (
-    <section className="wrap pt-6 lg:pt-12" data-space-gallery aria-labelledby="space-gallery-title">
-      <h1 id="space-gallery-title" className="title-caps t-title tracking-[0.1em] text-white lg:t-hero">
+    <section className="wrap pt-6 lg:pt-10" data-space-gallery aria-labelledby="space-gallery-title">
+      <p className="sp-label">{t.privateAtelier.eyebrow}</p>
+      <h1 id="space-gallery-title" className="sp-title mt-2">
         {t.privateAtelier.space.nav.atelier}
       </h1>
-      <p className="piece-text mt-3 max-w-2xl lg:mt-5">{w.intro}</p>
+      <p className="sp-text mt-3 max-w-2xl">{w.intro}</p>
 
-      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 border-y border-white/10 py-5 lg:mt-10 lg:py-6">
+      <div className="sp-card mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 px-5 py-5 lg:mt-10 lg:px-7" data-gallery-filters>
         <Chips label={w.type} name="type" value={type} options={types.map((ty) => ({ id: ty, label: w.types[ty] ?? ty }))} onChange={(v) => set("type", v)} />
         <Chips label={w.setting} name="setting" value={setting} options={settings.map((s) => ({ id: s.slug, label: s.name }))} onChange={(v) => set("setting", v)} />
         {golds.length > 0 ? <Chips label={w.metal} name="metal" value={metal} options={golds.map((g) => ({ id: g, label: w.metals[g] ?? g }))} onChange={(v) => set("metal", v)} /> : null}
@@ -116,25 +124,57 @@ function Gallery() {
       </div>
 
       {shown.length === 0 ? (
-        <p className="piece-text mt-10" data-gallery-none>
+        <p className="sp-text mt-10" data-gallery-none>
           {w.none}
         </p>
       ) : (
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-16" data-gallery-pieces>
-          {shown.map(({ p }) => (
-            <li key={p.slug} data-gallery-piece={p.slug}>
-              <Link to={"/vip/from-the-atelier/" + p.slug} className="group block">
-                <span className="relative block aspect-[4/5] overflow-hidden bg-ink">
-                  <PieceThumb piece={p} sizes={"(max-width: 1023px) 46vw, " + frameSizes(0.25, 90)} />
-                  {b.find("piece", p.slug) ? <span className="absolute end-3 top-3 size-2.5 rounded-full bg-rose-light" aria-hidden="true" data-piece-saved /> : null}
+        // An editorial feed of large images: the first piece across the page, then two by two (one by one on a phone).
+        <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8" data-gallery-pieces>
+          {shown.map(({ p, film }, i) => {
+            const lead = i === 0 && shown.length > 2;
+            const image = (
+              <span className="relative block aspect-[4/5] overflow-hidden">
+                <span className="absolute inset-0 transition-transform duration-[1200ms] group-hover:scale-[1.03]">
+                  <PieceThumb piece={p} sizes={"(max-width: 767px) 92vw, " + frameSizes(0.5, 32)} />
                 </span>
-                <span className="title-caps mt-4 block text-[1.0625rem] leading-snug tracking-[0.08em] break-words text-white transition-colors group-hover:text-rose-light">
-                  <KeepCase title={p.title}>{keepDot}</KeepCase>
-                </span>
-                <span className="mt-1 block text-sm text-mist">{w.types[p.type] ?? ""}</span>
-              </Link>
-            </li>
-          ))}
+                {lead ? null : <span className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,rgb(10_7_5/0.9),transparent)]" aria-hidden="true" />}
+                {film ? (
+                  <span className="sp-float absolute start-4 top-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-white" data-gallery-film>
+                    <Play className="size-3.5 text-[var(--champagne)]" aria-hidden="true" /> {w.film}
+                  </span>
+                ) : null}
+                {b.find("piece", p.slug) ? <span className="absolute end-4 top-4 size-3 rounded-full bg-[var(--champagne)]" aria-hidden="true" data-piece-saved /> : null}
+              </span>
+            );
+            const name = (
+              <span className={"mt-1 block font-display leading-tight text-white transition-colors group-hover:text-[var(--champagne)] " + (lead ? "text-[2rem] sm:text-[2.75rem]" : "text-[1.75rem]")}>
+                <KeepCase title={p.title}>{keepDot}</KeepCase>
+              </span>
+            );
+            return (
+              <li key={p.slug} className={lead ? "md:col-span-2" : ""} data-gallery-piece={p.slug} data-gallery-lead={lead ? "true" : undefined}>
+                <Link to={"/vip/from-the-atelier/" + p.slug} className={"group block overflow-hidden rounded-[28px] bg-[var(--sp-raise)] shadow-[var(--sp-shadow)] " + (lead ? "md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-center" : "relative")}>
+                  {image}
+                  {lead ? (
+                    // The first creation told like the opening of a magazine: its image, then its name and its line beside it.
+                    <span className="block p-6 sm:p-10">
+                      <span className="block text-sm text-bone">{w.types[p.type] ?? ""}</span>
+                      {name}
+                      {p.line ? <span className="mt-4 block max-w-md font-display text-xl leading-snug text-bone">{p.line}</span> : null}
+                      <span className="btn-quiet mt-8">
+                        {w.story} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                      <span className="block text-sm text-bone">{w.types[p.type] ?? ""}</span>
+                      {name}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>

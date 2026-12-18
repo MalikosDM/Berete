@@ -56,7 +56,7 @@ function CollectionPage({ collection }: { collection: AnyCollection }) {
       <section aria-labelledby="collection-title" className="relative isolate overflow-hidden bg-ink">
         <div className="wrap grid items-end gap-6 pt-24 pb-10 desk:pt-32 md:grid-cols-12  lg:pb-12">
           <div className={"md:col-span-7 " + shadow}>
-            <Link to="/creations" data-cta className="btn-secondary text-bone">
+            <Link to="/creations" data-cta className="btn-secondary">
               <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" /> {t.common.allCreations}
             </Link>
             <div className="mt-6">

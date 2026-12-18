@@ -190,7 +190,7 @@
   }
 }
 .stage-piece-frame:focus-visible {
-  outline: 2px solid #e8b4a0;
+  outline: 2px solid var(--champagne);
   outline-offset: 4px;
 }
 .stage-piece-jewel {

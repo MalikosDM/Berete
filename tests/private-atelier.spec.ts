@@ -122,7 +122,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     const model = await readyModel(a);
     const v1 = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + project.id + "/versions", { modelId: model, changes: "First design." });
     await call(a, "POST", "/api/admin/atelier/projects/" + project.id + "/versions/" + v1.id + "/publish");
-    // A commission in tabs (15/12): the design has its own address.
+    // A commission on one page (18/12): the older address of its design still leads to it.
     await c.goto("/vip/project/" + project.id + "/design");
     await expect(c.locator("[data-version='1']")).toBeVisible();
     const change = c.locator("[data-change-request]");
@@ -167,7 +167,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     await c.waitForURL(/localhost:12111\/pay\//);
     await expect(c.locator("[data-amount]")).toHaveText("5000.00 EUR");
     await c.locator("[data-fake-pay]").click();
-    await c.waitForURL(/payment=done/);
+    await c.waitForURL(new RegExp("/vip/project/" + project.id));
     await expect(c.locator("[data-paid]")).toHaveCount(1, { timeout: 30_000 });
     // Its receipt: a PDF of his, by its signed address.
     const receipt = await c.locator("[data-receipt]").first().getAttribute("href");
@@ -197,7 +197,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     await c.goto("/vip/project/" + project.id + "/making");
     await expect(c.locator("[data-journal-entry]")).toHaveCount(1);
     expect((await lastMail(a, email, "notice")).text).not.toMatch(/€|price|stone/i);
-    await c.locator("[data-project-section='making']").scrollIntoViewIfNeeded();
+    await c.locator("[data-project-section='journal']").scrollIntoViewIfNeeded();
     await shot(c, "08-fabrication");
 
     // 7. Messages both ways, with an attachment.
@@ -219,7 +219,7 @@ test("the whole journey of a commission, from the invitation to the balance", as
     await c.locator("[data-pay-option='balance']").click();
     await c.waitForURL(/localhost:12111\/pay\//);
     await c.locator("[data-fake-pay]").click();
-    await c.waitForURL(/payment=done/);
+    await c.waitForURL(new RegExp("/vip/project/" + project.id));
     await expect(c.locator("[data-paid]")).toHaveCount(2, { timeout: 30_000 });
     expect((await call<{ project: { money: { remaining: number } } }>(a, "GET", "/api/admin/atelier/projects/" + project.id)).project.money.remaining).toBe(0);
 

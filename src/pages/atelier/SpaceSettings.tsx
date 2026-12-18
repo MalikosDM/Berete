@@ -21,6 +21,7 @@ import { exploreSetting, useSpaceCatalogue } from "@/lib/space";
 import { BoardProvider, useBoard } from "@/components/atelier/space/Board";
 import { SpaceGate, SpaceSkeleton, useSpace } from "@/components/atelier/space/Shell";
 import { Msg, Spinner } from "@/components/atelier/ui";
+import "@/styles/space-1812.css";
 
 export const spaceSettingHref = (s: Pick<Setting, "slug">) => "/vip/art-of-setting/" + s.slug;
 
@@ -49,28 +50,29 @@ function SettingsGrid() {
   if (!macro) return <SpaceSkeleton />;
   return (
     <section className="wrap pt-6 lg:pt-12" data-space-settings aria-labelledby="space-settings-title">
-      <h1 id="space-settings-title" className="title-caps t-title tracking-[0.1em] text-white lg:t-hero">
+      <p className="sp-label">{t.privateAtelier.eyebrow}</p>
+      <h1 id="space-settings-title" className="sp-title mt-2">
         {tc(ART_OF_SETTING_TITLE)}
       </h1>
-      <p className="piece-text mt-5 max-w-2xl">{w.settings.intro}</p>
-      <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-16" data-settings-gallery>
+      <p className="sp-text mt-3 max-w-2xl">{w.settings.intro}</p>
+      <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14" data-settings-gallery>
         {SETTINGS.map((s, i) => {
           const m = macro(s);
           const saved = Boolean(b.find("setting", s.slug));
           return (
             <li key={s.slug} data-setting-card={s.slug}>
               <Link to={spaceSettingHref(s)} className="group block" data-setting-open={s.slug}>
-                <span className="relative block aspect-[4/5] overflow-hidden border border-white/10 bg-ink transition-colors duration-500 group-hover:border-rose-light/60">
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[var(--sp-raise)] shadow-[var(--sp-shadow)] transition-transform duration-500 group-hover:-translate-y-0.5">
                   {m ? <MediaView item={m} alt={s.name} fit="cover" sizes="(max-width: 1023px) 46vw, (max-width: 1919px) 24vw, 420px" frame={4 / 5} /> : null}
                   {saved ? (
-                    <span className="absolute end-3 top-3 flex size-9 items-center justify-center rounded-full bg-ink/75 text-rose-light" data-setting-saved>
+                    <span className="sp-float absolute end-3 top-3 flex size-9 items-center justify-center rounded-full text-[var(--champagne)]" data-setting-saved>
                       <Heart className="size-4 fill-current" aria-hidden="true" />
                       <span className="sr-only">{w.inspiration.saved}</span>
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-4 block text-sm font-medium tracking-[0.22em] text-rose-light">{String(i + 1).padStart(2, "0")}</span>
-                <span className="title-caps mt-1 block text-lg leading-snug tracking-[0.1em] text-white transition-colors group-hover:text-rose-light">{s.name}</span>
+                <span className="mt-4 block text-sm font-medium tracking-[0.22em] text-mist">{String(i + 1).padStart(2, "0")}</span>
+                <span className="title-caps mt-1 block text-lg leading-snug tracking-[0.1em] text-white transition-colors group-hover:text-[var(--champagne)]">{s.name}</span>
                 {s.conventional ? <span className="mt-1 block font-display text-lg leading-snug italic text-bone">{tc(s.conventional)}</span> : null}
                 <span className="mt-2 block text-base leading-relaxed text-bone">{tc(s.text)}</span>
               </Link>
@@ -117,7 +119,7 @@ function SettingRoom({ slug }: { slug: string }) {
             <button
               type="button"
               onClick={() => setZoom(true)}
-              className="group relative mx-auto block w-full cursor-zoom-in overflow-hidden border border-white/10 bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-light"
+              className="group relative mx-auto block w-full cursor-zoom-in overflow-hidden rounded-[28px] bg-[var(--sp-raise)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--champagne)]"
               style={{ aspectRatio: String(ratio), maxWidth: "min(100%, calc((100svh - 15rem) * " + ratio.toFixed(4) + "))" }}
               aria-label={w.settings.zoom}
               data-setting-macro

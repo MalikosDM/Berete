@@ -27,7 +27,8 @@ const COMPUTERS: [number, number][] = [[1280, 800], [1440, 900], [1512, 982], [1
 const MACBOOKS: [number, number][] = [[1280, 800], [1440, 900], [1512, 982], [1728, 1117]];
 const IPADS: [number, number][] = [[810, 1080], [1080, 810]];
 const GREEN = "rgb(37, 211, 102)";
-const ROSE = "rgb(232, 180, 160)";
+// Champagne rose gold since 16/12/2026 (--champagne of src/index.css, #D9B89C).
+const ROSE = "rgb(217, 184, 156)";
 
 function windows(name: string, withIpad = true): ([number, number] | null)[] {
   if (phone(name)) return [null];
@@ -132,7 +133,7 @@ test("2. WhatsApp: no green, outlined in rose gold, as high as the filled button
       expect(a.bg, at + ": never filled").toBe("rgba(0, 0, 0, 0)");
       expect(a.color, at + ": its word in rose gold").toBe(ROSE);
       expect(a.icon, at + ": its icon in rose gold").toBe(ROSE);
-      expect((/^23[0-4], 1(7[8-9]|8[0-2]), 1(5[8-9]|6[0-2])/.test(a.border) && !a.border.endsWith(" 0px")) || /232, 180, 160/.test(a.shadow), at + ": outlined in rose gold").toBe(true);
+      expect((/^21[5-9], 18[2-6], 15[4-8]/.test(a.border) && !a.border.endsWith(" 0px")) || /217, 184, 156/.test(a.shadow), at + ": outlined in rose gold").toBe(true);
     }
   }
   // Next to « Begin Your Creation » (the opening of a piece): the same height; Begin Your Creation filled.

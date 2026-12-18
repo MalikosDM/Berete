@@ -5,6 +5,7 @@
  * steps that have moments; ?step=<n> in the address). « View as stories »: the moments one after the other, full screen, a touch
  * on the right for the next, on the left for the one before, a swipe down to close.
  */
+import SettingText from "@/components/SettingText";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
@@ -12,7 +13,6 @@ import Lightbox from "@/components/Lightbox";
 import type { MediaItem } from "@/data/types";
 import { useI18n } from "@/i18n";
 import { day, type JournalEntry, type JournalFile, type Project } from "@/lib/atelier";
-import { SectionHead } from "../ui";
 
 type Slide = { entry: JournalEntry; file: JournalFile };
 
@@ -36,21 +36,38 @@ export function Moments({ p }: { p: Project }) {
     else next.set("step", String(n));
     setParams(next, { replace: true });
   };
-  const chip = (on: boolean) => "inline-flex min-h-11 shrink-0 items-center border px-4 text-sm tracking-[0.08em] whitespace-nowrap transition-colors " + (on ? "border-rose-light text-white" : "border-white/15 text-bone hover:border-rose-light/60");
+  const chip = (on: boolean) => "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm whitespace-nowrap transition-colors " + (on ? "bg-white text-ink font-semibold" : "bg-white/[0.05] text-bone hover:bg-white/10 hover:text-white");
+  // Grouped by step, the newest step first; inside a step, the newest moment first (18/12/2026).
+  const groups = useMemo(() => {
+    const out: { step: number | null; entries: JournalEntry[] }[] = [];
+    for (const entry of shown) {
+      const key = typeof entry.step === "number" ? entry.step : null;
+      const g = out.find((x) => x.step === key);
+      if (g) g.entries.push(entry);
+      else out.push({ step: key, entries: [entry] });
+    }
+    return out;
+  }, [shown]);
 
   return (
-    <section data-project-section="journal" className="border-t border-white/10 py-16 lg:py-20" aria-labelledby="moments-title">
-      <SectionHead id="moments-title" eyebrow="" title={s.moments}>
+    <section id="journal" data-project-section="journal" className="scroll-mt-24" aria-labelledby="moments-title">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="moments-title" className="sp-h2">
+            {w.commission.sections.journal}
+          </h2>
+          {p.journal.length > 0 ? <p className="mt-1 text-sm text-mist">{w.commission.journal.newest}</p> : null}
+        </div>
         {slides.length > 0 ? (
-          <button type="button" onClick={() => setStory(0)} className="btn-quiet" data-stories-open>
+          <button type="button" onClick={() => setStory(0)} className="btn-line" data-stories-open>
             <Play className="size-4" aria-hidden="true" /> {s.stories}
           </button>
         ) : null}
-      </SectionHead>
+      </div>
 
       <div data-journal data-moments>
         {steps.length > 0 ? (
-          <div className="-mx-1 mt-8 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label={s.filter} data-moment-filters>
+          <div className="-mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label={s.filter} data-moment-filters>
             <button type="button" onClick={() => filter(null)} aria-pressed={step === null} className={chip(step === null)} data-moment-filter="all">
               {s.all}
             </button>
@@ -63,15 +80,24 @@ export function Moments({ p }: { p: Project }) {
         ) : null}
 
         {p.journal.length === 0 ? (
-          <p className="piece-text mt-8 max-w-2xl">{w.journal.empty}</p>
+          <div className="sp-card mt-5 px-6 py-7" data-journal-empty>
+            <p className="sp-text max-w-xl">{w.commission.journal.empty}</p>
+          </div>
         ) : shown.length === 0 ? (
-          <p className="piece-text mt-8 max-w-2xl">{s.none}</p>
+          <p className="sp-text mt-6 max-w-2xl">{s.none}</p>
         ) : (
-          <ol className="mt-10 grid gap-16">
-            {shown.map((entry) => (
-              <Moment key={entry.id} entry={entry} onOpen={(items, index) => setOpen({ items, index })} />
+          <div className="mt-6 grid gap-10">
+            {groups.map((g) => (
+              <div key={g.step ?? "none"} data-journal-step={g.step ?? undefined}>
+                {g.step !== null ? <h3 className="font-display text-2xl text-white">{w.making.steps[g.step]}</h3> : null}
+                <ol className="mt-4 grid gap-8">
+                  {g.entries.map((entry) => (
+                    <Moment key={entry.id} entry={entry} onOpen={(items, index) => setOpen({ items, index })} />
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+          </div>
         )}
       </div>
 
@@ -91,18 +117,19 @@ function Moment({ entry, onOpen }: { entry: JournalEntry; onOpen: (items: MediaI
   const single = photos.length === 1;
   return (
     <li data-journal-entry={entry.id} data-moment-step={entry.step ?? undefined}>
-      <p className="flex flex-wrap items-baseline gap-x-3 text-xs font-medium tracking-[0.22em] uppercase">
-        <time dateTime={entry.date ?? undefined} className="text-rose-light">
-          {date}
-        </time>
-        {typeof entry.step === "number" ? <span className="text-mist">{w.making.steps[entry.step]}</span> : null}
+      <p className="text-sm text-mist">
+        <time dateTime={entry.date ?? undefined}>{date}</time>
       </p>
-      {entry.note ? <p className="piece-text mt-3 max-w-3xl whitespace-pre-line" dir="auto">{entry.note}</p> : null}
+      {entry.note ? (
+        <p className="sp-text mt-1 max-w-3xl whitespace-pre-line" dir="auto">
+          <SettingText text={entry.note} href={(s) => "/vip/art-of-setting/" + s.slug} />
+        </p>
+      ) : null}
       {photos.length > 0 ? (
-        <ul className={"mt-6 grid gap-3 " + (single ? "" : "sm:grid-cols-2")}>
+        <ul className={"mt-4 grid gap-3 " + (single ? "" : "grid-cols-2 lg:grid-cols-3")}>
           {photos.map((f, i) => (
             <li key={f.id}>
-              <button type="button" onClick={() => onOpen(items, i)} aria-label={w.journal.openPhoto} className="group block w-full cursor-zoom-in overflow-hidden bg-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-light" data-journal-photo>
+              <button type="button" onClick={() => onOpen(items, i)} aria-label={w.journal.openPhoto} className="group block w-full cursor-zoom-in overflow-hidden rounded-[1.375rem] bg-[var(--sp-raise)]" data-journal-photo>
                 <img
                   src={f.url}
                   alt={w.journal.photoAlt(date)}
@@ -110,7 +137,7 @@ function Moment({ entry, onOpen }: { entry: JournalEntry; onOpen: (items: MediaI
                   height={f.height ?? undefined}
                   loading="lazy"
                   decoding="async"
-                  className={"block w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] " + (single ? "h-auto max-h-[80svh]" : "aspect-[4/5] h-full")}
+                  className={"block w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] " + (single ? "h-auto max-h-[70svh]" : "aspect-[4/5] h-full")}
                 />
               </button>
             </li>
@@ -127,7 +154,7 @@ function Moment({ entry, onOpen }: { entry: JournalEntry; onOpen: (items: MediaI
           playsInline
           preload={f.poster ? "none" : "metadata"}
           aria-label={w.journal.videoAlt(date)}
-          className="mt-6 block max-h-[80svh] w-full bg-ink-soft"
+          className="mt-4 block max-h-[70svh] w-full rounded-[1.375rem] bg-black"
           style={f.width && f.height ? { aspectRatio: f.width + " / " + f.height } : undefined}
           data-journal-video
           data-poster={f.poster ? "true" : undefined}
@@ -195,7 +222,7 @@ function Stories({ slides, start, onClose, intl }: { slides: Slide[]; start: num
     >
       <div className="flex gap-1 px-3 pt-[max(0.75rem,env(safe-area-inset-top))]" aria-hidden="true">
         {slides.map((_, n) => (
-          <span key={n} className={"h-0.5 flex-1 rounded-full " + (n <= i ? "bg-rose-light" : "bg-white/20")} />
+          <span key={n} className={"h-0.5 flex-1 rounded-full " + (n <= i ? "bg-[var(--champagne)]" : "bg-white/20")} />
         ))}
       </div>
       <div className="flex items-center justify-between gap-3 px-4 py-2">

@@ -124,7 +124,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="atelier-confirm-title"
         data-confirm={kind}
-        className="w-full max-w-lg border border-rose-light/40 bg-ink-soft px-6 py-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:px-9 sm:py-9"
+        className="w-full max-w-lg rounded-[1.75rem] bg-[var(--sp-raise,#141313)] px-6 py-7 shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:px-9 sm:py-9"
       >
         <p className="eyebrow">{t.privateAtelier.eyebrow}</p>
         <h2 id="atelier-confirm-title" className="title-caps t-sub mt-3 tracking-[0.12em] text-white">

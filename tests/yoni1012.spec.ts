@@ -22,7 +22,8 @@ const phone = (name: string) => name.startsWith("iphone");
 const safari = (name: string) => name === "safari";
 /** WhatsApp, no fill and its words in rose gold (Yoni, 11/12/2026: « le vert ici, ça fait tache »). */
 const WA_FILL = "rgba(0, 0, 0, 0)";
-const WA_INK = "rgb(232, 180, 160)";
+// Champagne rose gold since 16/12/2026 (--champagne of src/index.css, #D9B89C).
+const WA_INK = "rgb(217, 184, 156)";
 const KEITA = "losene-keita-black-panther";
 const DRAGON = "kevin-schade-dragon-ball-pendant";
 const TULIPS = "tulips-on-tour-medallion";

@@ -1707,3 +1707,44 @@ dans `mesures.txt` ; captures en ligne `~/Downloads/_verif-3d-ijewel-1712/en-lig
   de biais (8,8 : même teinte, leurs creux des plaques noirs) ; or blanc 5 vues sur 6 (le bracelet de biais 3,5 : l'ombre entre
   les maillons) —
   **FAIT** sauf ces deux vues
+
+## Retours de Yoni du 16/12 : le logo et les boutons (prompt de Malik du 16/12, fait avec la refonte du 18/12)
+
+- **LOG-01** — le monogramme BRT seul, environ 1,6 fois plus grand, en haut à gauche sur toutes les pages, sans « BERETE JEWELLERS »
+  dessous ; l'en-tête ne grandit pas (`mark.<v>.svg` de `npm run brand`, `Navbar.tsx`) — **FAIT** (18/12)
+- **BTN-05** — tous les boutons pleins en or rose champagne (`--champagne` #D9B89C de `src/index.css`, son dégradé plus clair et plus
+  profond autour), mots foncés, contraste AA sur chaque teinte ; l'or rose de l'interface (traits, filtres choisis, WhatsApp en
+  contour) suit le même champagne (« toutes les touches comme ça ») — **FAIT** (18/12). Corrigé au passage : 7 boutons pleins
+  gardaient des mots clairs, illisibles sur le champagne (« Enter the World » de The Safi Link et des cartes de serti, « Discover
+  Their World », retours au Cercle et aux Créations, AI Studio). Contrôle `tests/logo1612.spec.ts` (Chrome, Safari, iPhone).
+  Captures avant / après : `~/Downloads/_verif-yoni-1612/{avant,apres}/`.
+
+## The Private Atelier : refonte de l'expérience (prompt de Malik du 18/12)
+
+Le but : en un regard, sans clic ni défilement, le client voit où en est sa pièce, ce qui est fait, ce qui vient, ce qu'on attend de
+lui, et il peut écrire à Berete. Captures : `~/Downloads/_verif-espace-client-1812/` (planche `planche-avant-apres.jpg`).
+
+- **PAT-48** — une commande en une seule page : la 3D sans cadre, sa phrase (où en est la pièce, puis ce qui vient), les 10 étapes
+  (faites avec leur date, l'étape en cours en champagne), trois colonnes « Done », « Next », « We need from you » (l'action et son
+  bouton) ; tout dans le premier écran d'un ordinateur 1440 × 900 — **FAIT** (18/12). Les anciennes adresses des onglets mènent à
+  leur partie de la page.
+- **PAT-49** — la conversation toujours en vue sur ordinateur (bulles, événements, pièce jointe, réponses rapides, non lus,
+  WhatsApp dans son en-tête) ; plus de bulle WhatsApp flottante sur une commande — **FAIT** (18/12)
+- **PAT-50** — tablette (768 à 1 199 px) : la conversation dans un panneau qui glisse de la droite, son bouton et le nombre de non-lus
+  toujours en vue — **FAIT** (18/12)
+- **PAT-51** — iPhone : la 3D, la phrase, les étapes, puis « We need from you » ; barre du bas Piece / Progress / Messages (pastille) /
+  More ; la conversation en plein écran, son champ toujours au-dessus du clavier — **FAIT** (18/12)
+- **PAT-52** — sous la commande : Design (versions, comparer, demander une modification), le devis et le paiement en un seul bloc
+  (« 1 000 € de design déjà réglés, déduits »), le journal par étape (le plus récent d'abord), les documents en grille avec une icône
+  par sorte — **FAIT** (18/12)
+- **PAT-53** — Salon : « Welcome back, <prénom> », une grande carte par commande (3D ou photo, phrase, petite frise, action), les
+  nouvelles (derniers messages, dernières photos), les portes en images ; une seule commande = toute la largeur ; aucune = une
+  invitation par WhatsApp — **FAIT** (18/12)
+- **PAT-54** — From the Atelier : un fil de grandes images, les filtres sur une ligne qui défile, plus aucune carte vide — **FAIT**
+- **PAT-55** — Inspiration Board : les pièces gardées en mosaïque, et quand il est vide six vraies pièces de la maison à garder
+  — **FAIT** (18/12)
+- **PAT-56** — The Art of Setting : les textes de Yoni tels quels ; la technique nommée dans une commande mène à sa fiche — **FAIT**
+- **PAT-57** — admin : une note facultative par étape (sinon la phrase de la maison) ; « Aperçu client » montre la nouvelle page
+  — **FAIT** (18/12)
+- **PAT-58** — aucun cadre de 1 px dans l'espace, une seule 3D par page, et en 4G la phrase et les étapes avant la 3D (contrôlé en
+  retenant le fichier du bijou 2,5 s) — **FAIT** (18/12). Test `tests/espace-client1812.spec.ts` (Chrome, Safari, iPhone).

@@ -5,6 +5,7 @@
  * npm run import-media from the owner's file), so the letters are exactly those of the logo:
  *   public/media/brand/wordmark.<v>.svg   BERETE JEWELLERS, on one line (beside the mark in the menu)
  *   public/media/brand/berete.<v>.svg     BERETE alone (the watermark of before, no longer shown since 24/11/2026)
+ *   public/media/brand/mark.<v>.svg       the BRT and the diamond alone, sharp, filled (the top left of the header, since 16/12/2026)
  *   public/media/brand/monogram.<v>.svg   the BRT and the diamond alone, in fine lines (the monogram in the background of the
  *                                         pages, src/components/Monogram.tsx)
  * and src/data/brand.generated.json (their addresses). <v>: a fingerprint of the file, so no cache keeps an old one.
@@ -28,7 +29,7 @@ const FRAMES = {
   berete: "271 405 126 29",
 };
 const out = {};
-for (const old of await readdir(DIR)) if (/^(wordmark|berete|logo-sharp|monogram)\.[0-9a-f]{10}\.svg$/.test(old)) await rm(join(DIR, old));
+for (const old of await readdir(DIR)) if (/^(wordmark|berete|logo-sharp|monogram|mark)\.[0-9a-f]{10}\.svg$/.test(old)) await rm(join(DIR, old));
 {
   // The logo drawn sharp at small sizes (Yoni, 24/11/2026: blurred on black in the menu): an <img> of the vector file (never a
   // mask, which Safari draws at a low resolution), its fine lines a little thicker (an outline in the same rose gold), so the
@@ -39,6 +40,19 @@ for (const old of await readdir(DIR)) if (/^(wordmark|berete|logo-sharp|monogram
   await writeFile(join(DIR, "logo-sharp." + v + ".svg"), svg);
   out.sharp = { src: "/media/brand/logo-sharp." + v + ".svg", ratio: Math.round((335.5 / 242.5) * 1000) / 1000 };
   console.log("  + public/media/brand/logo-sharp." + v + ".svg");
+}
+{
+  // The mark alone, sharp (Yoni, 15/12/2026: « juste le logo », the BRT and its diamond at the top left of the header without the
+  // small BERETE JEWELLERS under them, larger): the frame of the monogram, filled and outlined in the rose gold of the logo, an
+  // <img> of the vector file like the logo (never a mask, which Safari draws at a low resolution).
+  const svg = logo
+    .replace(".st0{fill:url(#bj-rose-gold);}", ".st0{fill:url(#bj-rose-gold);stroke:url(#bj-rose-gold);stroke-width:1.2;stroke-linejoin:round}")
+    .replace(/viewBox="[^"]*"/, 'viewBox="358.5 193 216 159.5"');
+  if (svg === logo) throw new Error("logo.svg: its style .st0 was not found");
+  const v = createHash("sha256").update(svg).digest("hex").slice(0, 10);
+  await writeFile(join(DIR, "mark." + v + ".svg"), svg);
+  out.mark = { src: "/media/brand/mark." + v + ".svg", ratio: Math.round((216 / 159.5) * 1000) / 1000 };
+  console.log("  + public/media/brand/mark." + v + ".svg");
 }
 {
   // The monogram (24/11/2026: BRT and its diamond in place of the name BERETE in the background): the letters BRT and the

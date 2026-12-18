@@ -115,7 +115,8 @@ export default function Navbar() {
           mobile menu (position: fixed), which would then open with no height. */}
       {/* Opaque black from the top of every page (Yoni, 24/11/2026): the header never lies over a photo. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink" />
-      {/* The logo as it was, the BRT diamond with BERETE JEWELLERS under it, and the name of the house again, much larger, in
+      {/* The mark of the house alone at the start, 1.6 times larger (Yoni, 15/12/2026: « enlève le Berete Jewellers ici et agrandis
+          le logo »: the small BERETE JEWELLERS under it could not be read), and the name of the house, much larger, in
           the middle of the bar, always in view while the page scrolls (Yoni, 23/11/2026: computer and iPhone); then the
           language, WhatsApp and, on a phone or a tablet, the menu button. */}
       {/* The name of the house sits exactly in the middle of the width of the page (Yoni, 24/11/2026: it was off centre, set
@@ -134,7 +135,7 @@ export default function Navbar() {
       ) : (
       <div className="relative mx-auto flex h-16 max-w-frame items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8 desk:h-15 lg:px-12">
         <Link to="/" data-brand className="group relative z-10 flex min-h-12 items-center" aria-label={t.site.homeLabel}>
-          <Logo className="h-10 w-[3.5rem] shrink-0 desk:h-11 desk:w-[3.875rem]" />
+          <Logo variant="mark" className="h-[2.65rem] w-[3.6rem] shrink-0 desk:h-[3.1rem] desk:w-[4.2rem]" />
         </Link>
         <Link to="/" data-wordmark tabIndex={-1} aria-hidden="true" className="absolute top-1/2 left-1/2 flex min-h-10 w-[min(9.5rem,42vw)] -translate-x-1/2 -translate-y-1/2 items-center justify-center desk:w-[12.5rem]">
           <Logo variant="wordmark" position="center" className="aspect-[10.152] w-full" />
@@ -161,7 +162,7 @@ export default function Navbar() {
           <Link
             to="/contact"
             data-cta
-            className="hidden min-h-10 items-center gap-2 whitespace-nowrap bg-[linear-gradient(135deg,#f0c7b5_0%,#e8b4a0_38%,#b76e79_100%)] px-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink transition-[filter] hover:brightness-110 roomy:inline-flex"
+            className="hidden min-h-10 items-center gap-2 whitespace-nowrap bg-[linear-gradient(135deg,var(--champagne-light)_0%,var(--champagne)_45%,var(--champagne-deep)_100%)] px-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink transition-[filter] hover:brightness-110 roomy:inline-flex"
           >
             {t.common.startPiece}
           </Link>

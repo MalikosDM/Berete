@@ -41,6 +41,10 @@ function loader(): GLTFLoader {
 }
 
 /** Their lightings, made by us (src/viewer/hdri/ijewel.ts): the metal's studio and the stones' room. */
+/** Tests (?debug3d in the address): every stage of the page, so a point can be picked on the one under it (the jewel of the
+ * commission and the picker of a marker live on the same page). */
+const debugStages = new Set<{ canvas: () => HTMLCanvasElement | null; pick: (x: number, y: number) => unknown }>();
+
 const METAL_LIGHT = "studio-ref";
 const GEM_LIGHT = "gem-salon";
 
@@ -790,7 +794,24 @@ export default function TpStage(props: Props) {
       },
     };
     props.onApi(api);
-    return () => props.onApi(null);
+    const debug = new URLSearchParams(window.location.search).has("debug3d");
+    const entry = { canvas: () => engine.current?.viewer.canvas ?? null, pick: (x: number, y: number) => api.pick(x, y) };
+    if (debug) {
+      debugStages.add(entry);
+      (window as unknown as Record<string, unknown>).__berete3d = {
+        pick: (x: number, y: number) => {
+          for (const s of [...debugStages].reverse()) {
+            const r = s.canvas()?.getBoundingClientRect();
+            if (r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return s.pick(x, y);
+          }
+          return null;
+        },
+      };
+    }
+    return () => {
+      props.onApi(null);
+      debugStages.delete(entry);
+    };
     // The handle reads everything through refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.onApi]);

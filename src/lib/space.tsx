@@ -11,6 +11,7 @@ import type { PublicModel } from "@/data/models";
 import { bundleOf, useBundleVersion, useLocale } from "@/i18n";
 import { localizeCatalogue } from "@/i18n/content";
 import { call, type NextAction } from "@/lib/atelier";
+import type { CommissionState } from "@/lib/commission";
 import { HAS_SERVER } from "@/lib/site";
 
 /* ---------- Le Salon ---------- */
@@ -30,6 +31,10 @@ export type SalonCard = {
   unread: number;
   production: boolean;
   moment: { id: string; date: string | null; note: string; file: { id: string; kind: "image" | "video"; url: string; width: number | null; height: number | null; poster?: string | null } | null } | null;
+  /* 18/12/2026: where it stands (src/lib/commission.ts), its last message, the latest photos and films of the atelier. */
+  state?: CommissionState;
+  lastMessage?: { author: "client" | "house"; at: string; body: string; files: number; read: boolean } | null;
+  media?: { id: string; kind: "image" | "video"; url: string; width: number | null; height: number | null; poster?: string | null; date: string | null; step: number | null }[];
 };
 export type Features = { inspiration: boolean; payment: boolean; aiStudio: boolean };
 export type Salon = { state: "ok"; name: string; demo: boolean; cards: SalonCard[]; bell: number; features: Features };

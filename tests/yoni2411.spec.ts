@@ -33,7 +33,7 @@ test("the header: the name exactly centred and smaller, the logo a sharp vector,
     expect(Math.abs(name.x + name.width / 2 - width / 2)).toBeLessThanOrEqual(1.5);
     expect(name.width).toBeLessThanOrEqual(desktop(info.project.name) ? 200 : 160);
     // The logo: the vector file, as an image (never a mask, drawn blurred by Safari).
-    await expect(page.locator("[data-brand] img")).toHaveAttribute("src", /\/media\/brand\/logo-sharp\.[0-9a-f]{10}\.svg$/);
+    await expect(page.locator("[data-brand] img")).toHaveAttribute("src", /\/media\/brand\/mark\.[0-9a-f]{10}\.svg$/);
     if (desktop(info.project.name)) {
       await expect(page.locator("[data-desktop-nav]")).toBeVisible();
       const header = (await page.locator("header").first().boundingBox())!;

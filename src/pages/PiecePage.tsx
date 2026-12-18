@@ -816,7 +816,7 @@ function WornWith({ slug, name, avoid = [], shown }: { slug: string; name?: stri
       <span className="min-w-0">
         <span className="eyebrow block">{pair.is === "chain" ? t.piece.wornOn : t.piece.itsPendant}</span>
         <span className="title-caps mt-2 block text-xl leading-snug tracking-[0.06em] break-words text-white transition-colors group-hover:text-rose-light">{name ? tc(name) : other.title}</span>
-        <span data-cta className="btn-secondary mt-1 text-rose-light group-hover:text-white">
+        <span data-cta className="btn-secondary mt-1">
           {t.common.enterWorld} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
         </span>
       </span>
@@ -860,7 +860,7 @@ function PeopleRow({ people }: { people: Person[] }) {
                 {person.name}
               </Link>
               <p>
-                <Link to={"/players/" + person.slug} data-cta className="btn-secondary text-mist">
+                <Link to={"/players/" + person.slug} data-cta className="btn-secondary">
                   {person.kind === "player" ? t.piece.discoverHisWorld : t.piece.theProfile} <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
                 </Link>
               </p>

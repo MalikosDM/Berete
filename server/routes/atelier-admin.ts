@@ -29,7 +29,7 @@ import { MAILS, sendMail, siteOrigin } from "../atelier/mail.js";
 import { atelierFiles, quotePdf } from "../atelier/pdf.js";
 import { atelierSettings, saveAtelierSettings, WHATSAPP_NEEDS } from "../atelier/settings.js";
 import { stripeKeys, stripeTestMode } from "../atelier/stripe.js";
-import { approvalOf, audit, authorizeProduction, currentQuote, event, moneyOfProject, notifyClient, projectView, reachStep, STEPS, versionLabel } from "../atelier/project.js";
+import { approvalOf, audit, authorizeProduction, currentQuote, event, moneyOfProject, noteStep, notifyClient, projectView, reachStep, STEPS, versionLabel } from "../atelier/project.js";
 import { MESSAGE_BODY, saveMessage } from "./atelier-client.js";
 import { logLogin, previewToken } from "../atelier/auth.js";
 
@@ -466,9 +466,22 @@ atelierAdmin.put("/admin/atelier/projects/:id/step", async (req, res) => {
   if (!body.success) return void res.status(400).json({ error: "Étape invalide." });
   // From « Production Started »: only once the order is accepted and the funds confirmed.
   if (body.data.step >= 2 && !p.productionAt) return void res.status(400).json({ error: "La fabrication n'est pas encore autorisée : il faut la commande acceptée et l'acompte reçu." });
-  await reachStep(p.id, body.data.step, ADMIN, body.data.note ?? "");
+  // An empty word keeps the sentence written ahead for this step (noteStep below).
+  await reachStep(p.id, body.data.step, ADMIN, body.data.note?.trim() ? body.data.note : undefined);
   await audit(req, ADMIN, "step", p.id, { step: body.data.step });
   if (body.data.notify !== false) await notifyClient(p.id, "Your piece has reached a new step: " + STEPS[body.data.step], { kind: "step", tab: "making", data: { step: body.data.step } });
+  res.json({ ok: true });
+});
+
+/** The sentence of one step for the client (« Next » and the line of the steps on his page), written ahead or changed. */
+atelierAdmin.put("/admin/atelier/projects/:id/steps/:step/note", async (req, res) => {
+  const p = await projectOr404(req, res);
+  if (!p) return;
+  const step = Number(req.params.step);
+  const body = z.object({ note: z.string().max(600) }).safeParse(req.body);
+  if (!Number.isInteger(step) || step < 0 || step > 9 || !body.success) return void res.status(400).json({ error: "Phrase invalide." });
+  await noteStep(p.id, step, body.data.note.trim());
+  await audit(req, ADMIN, "step-note", p.id, { step });
   res.json({ ok: true });
 });
 

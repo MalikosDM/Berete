@@ -42,6 +42,8 @@ type Props = {
   freeStones?: boolean;
   /** With bare, the 3D of a commission for its client: the metals and stones allowed, Front / Side / Top, View in your space. */
   client?: boolean;
+  /** With client: its choices at the foot of the jewel, over the frame (the jewel framed above them), not in a band under it. */
+  chipsOver?: boolean;
   ref?: Ref<ViewerHandle>;
 };
 
