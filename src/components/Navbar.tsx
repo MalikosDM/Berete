@@ -86,7 +86,7 @@ export default function Navbar() {
   }, [open]);
 
   const creationsActive = stripLocale(location.pathname).startsWith("/creations");
-  // The client space (/vip…, 16/12/2026): one thin line only, the logo and the name of the house, then the bell, the security
+  // The client space (/vip…, 16/12/2026): one thin line only, the monogram and the name of the house, then the bell, the security
   // of his access and signing out (put there by the space: data-space-actions) and the menu, which holds the whole site.
   const space = /^\/vip(\/|$)/.test(stripLocale(location.pathname));
   const menuButton = (
@@ -123,11 +123,15 @@ export default function Navbar() {
           between the logo and the buttons, which are not as wide), smaller; the logo at the start, the buttons at the end. */}
       {space ? (
         <div className="relative mx-auto flex h-14 max-w-frame items-center justify-between gap-2 px-4 sm:px-8 lg:px-12" data-space-header>
-          <Link to="/" data-brand className="flex min-h-11 min-w-0 items-center gap-2.5" aria-label={t.site.homeLabel}>
-            <Logo variant="mark" className="h-7 w-9 shrink-0" />
-            <Logo variant="wordmark" className="aspect-[10.152] w-[min(9.5rem,calc(100vw-16.5rem))]" />
+          {/* The monogram alone at the start, as on the whole site (Yoni, 16/12/2026), the bar no higher; the name of the house in
+              the middle where the bar has room for it (from a tablet), never against the buttons of the space. */}
+          <Link to="/" data-brand className="relative z-10 flex min-h-11 shrink-0 items-center" aria-label={t.site.homeLabel}>
+            <Logo variant="mark" className="h-[2.65rem] w-[3.6rem] shrink-0 desk:h-[3.1rem] desk:w-[4.2rem]" />
           </Link>
-          <div className="flex shrink-0 items-center">
+          <Link to="/" data-wordmark tabIndex={-1} aria-hidden="true" className="absolute top-1/2 left-1/2 hidden min-h-10 w-[9.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center md:flex desk:w-[12.5rem]">
+            <Logo variant="wordmark" position="center" className="aspect-[10.152] w-full" />
+          </Link>
+          <div className="relative z-10 flex shrink-0 items-center">
             <div className="flex items-center" data-space-actions />
             {menuButton}
           </div>

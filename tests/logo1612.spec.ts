@@ -55,10 +55,12 @@ test("the monogram alone, larger, top left; the header no taller; nothing writte
   const phone = info.project.name.startsWith("iphone");
   for (const size of phone ? [null] : [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     if (size) await page.setViewportSize(size);
-    for (const path of PAGES.slice(0, 4)) {
+    // The pages of the site, and the client space (its own thin bar: the monogram alone there too).
+    for (const path of [...PAGES.slice(0, 4), "/vip"]) {
       await page.goto(path);
       const mark = page.locator("header a[data-brand] img").first();
       await expect(mark).toHaveAttribute("src", /\/media\/brand\/mark\.[0-9a-f]{10}\.svg$/);
+      await expect(page.locator("header a[data-brand] img"), path + ": the monogram alone in its link").toHaveCount(1);
       const box = (await mark.boundingBox())!;
       // Top left.
       expect(box.x, path + ": at the left").toBeLessThan(phone ? 40 : 80);
