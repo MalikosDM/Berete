@@ -204,7 +204,7 @@ test("a commission on one page: its sentence, its steps, the three columns and t
     const care = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + projectId + "/documents", { kind: "care", title: "Care guide", name: "care.pdf", mime: "application/pdf", data: PDF.toString("base64") });
     await call(a, "POST", "/api/admin/atelier/projects/" + projectId + "/documents/" + care.id + "/publish");
     void draft;
-    await c.goto("/vip");
+    await go(c, "/vip");
     await c.locator("[data-bell]").first().click();
     await c.locator("[data-bell-panel] [data-notice='document']").first().click();
     await c.waitForURL(/\/documents$/);

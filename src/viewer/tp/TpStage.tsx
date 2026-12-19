@@ -31,7 +31,7 @@ import { takeEarly } from "./prefetch";
 import { QualityGovernor } from "./quality";
 import { BereteEngine } from "./engine";
 import { drawnRoles } from "./layers";
-import { CAMERA, GROUND } from "./scene";
+import { CAMERA, GROUND, JEWEL_RADIUS } from "./scene";
 
 /* The site's loader: Draco from /draco/, Meshopt inside the code (threepipe's own would fetch them from public servers). */
 let gltfLoader: GLTFLoader | null = null;
@@ -120,6 +120,17 @@ function softwareRendering(): boolean {
   }
 }
 
+/**
+ * Pixels per point of a still jewel: the screen's own (an iPhone's 3 included), within a budget of pixels for the
+ * largest frames (a full-screen 3D on a large Retina screen), never under one.
+ */
+const REST_PIXELS = 3.2e6;
+function restScale(el: HTMLCanvasElement): number {
+  const dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
+  const area = Math.max(1, el.clientWidth * el.clientHeight);
+  return Math.max(1, Math.min(dpr, 3, Math.sqrt(REST_PIXELS / area)));
+}
+
 /** The pose (rotation about the middle of the jewel's box) the old stage gives the root. */
 function placeRoot(l: Loaded, q: Quaternion): void {
   const center = l.base.getCenter(new Vector3());
@@ -161,6 +172,7 @@ export default function TpStage(props: Props) {
   const flight = useRef<{ from: Pose; to: Pose; start: number; seconds: number; ease: Ease; interpolation: "spherical" | "linear" } | null>(null);
   const playing = useRef<{ start: number } | null>(null);
   const held = useRef(false);
+  const governorRef = useRef<QualityGovernor | null>(null);
   /** The opening's framing, done again when the frame changes size, until the first gesture (then null). */
   const framed = useRef<{ azimuth: number; polar: number } | null>(null);
   const resumeAt = useRef(0);
@@ -189,6 +201,9 @@ export default function TpStage(props: Props) {
     let lastLook = 0;
     let seen: boolean[] = [];
     let governor: QualityGovernor | null = null;
+    // The camera's place at the last image (position and turn): it moved, or it is still.
+    const lastPose = new Float64Array(7).fill(NaN);
+    let lastPre = 0;
 
     (async () => {
       const scale = Math.min(dpr, light ? 1.5 : 2);
@@ -196,6 +211,8 @@ export default function TpStage(props: Props) {
       if (!alive) return eng.dispose();
       engine.current = eng;
       governor = new QualityGovernor(eng, scale, light ? 4 : 16, light ? 0.75 : 1);
+      governorRef.current = governor;
+      governor.setRest(restScale(el));
       // The lab's handle on the Mac (development only).
       if (import.meta.env.DEV) (window as unknown as { __tpStage?: BereteEngine }).__tpStage = eng;
       const v = eng.viewer;
@@ -317,6 +334,39 @@ export default function TpStage(props: Props) {
       if (!eng || !l) return;
       const cam = eng.viewer.scene.mainCamera;
       const now = performance.now();
+      // The glide after a turn stopped where the eye no longer sees it move (19/12/2026): the controls slow it down image by
+      // image and stop only when it is a thousandth of a radian, seconds on a slow device, and every one of those
+      // invisible moves started the still again from nothing (its edges stayed in steps). Under a fifth of a pixel drawn
+      // per image, it stops.
+      const lastPreAt = lastPre;
+      lastPre = now;
+      if (!held.current && lastPreAt > 0) {
+        const c = cam.controls as unknown as { enableDamping?: boolean; dampingFactor?: number; _sphericalDelta?: { theta: number; phi: number; radius: number }; _panOffset?: Vector3 } | undefined;
+        const d = c?._sphericalDelta;
+        if (c?.enableDamping && d) {
+          const k = c.dampingFactor ?? 0.08;
+          // Slowed down by the time gone, not by the images drawn: the glide lasts as long on a slow device as at sixty
+          // images a second (the controls take one step of slowing per image).
+          const dt = now - lastPreAt;
+          if (dt > 20 && dt < 500) {
+            const more = Math.pow(1 - k, dt / (1000 / 60) - 1);
+            d.theta *= more;
+            d.phi *= more;
+            d.radius *= more;
+            c._panOffset?.multiplyScalar(more);
+          }
+          // The jewel's half height in drawn pixels, about (its sphere fills about four fifths of the frame).
+          const px = Math.max(1, eng.viewer.canvas.height) * 0.4;
+          const pan = c._panOffset?.length() ?? 0;
+          const step = (Math.abs(d.theta) + Math.abs(d.phi) + Math.abs(d.radius) + pan / JEWEL_RADIUS) * k * px;
+          if (step > 0 && step < 0.2) {
+            d.theta = 0;
+            d.phi = 0;
+            d.radius = 0;
+            c._panOffset?.set(0, 0, 0);
+          }
+        }
+      }
       const f = flight.current;
       if (f) {
         const t = Math.min(1, (now - f.start) / (f.seconds * 1000));
@@ -345,8 +395,16 @@ export default function TpStage(props: Props) {
       const l = loaded.current;
       if (!eng || !l) return;
       const v = eng.viewer;
-      // Lighter drawing when the images come too slowly (./quality.ts); the step reached is written for the tests.
+      // Lighter drawing when the images come too slowly while the jewel moves, the screen's own pixels when it is still
+      // (./quality.ts); the step reached is written for the tests, and whether the jewel moves.
       if (governor) {
+        const cam = v.scene.mainCamera;
+        const pose = [cam.position.x, cam.position.y, cam.position.z, cam.quaternion.x, cam.quaternion.y, cam.quaternion.z, cam.quaternion.w];
+        const moved = held.current || pose.some((x, i) => !(Math.abs(x - lastPose[i]!) < 1e-7));
+        lastPose.set(pose);
+        governor.motion(moved);
+        const motion = moved ? "moving" : "still";
+        if (v.canvas.dataset.motion !== motion) v.canvas.dataset.motion = motion;
         governor.frame();
         const step = String(governor.step);
         if (v.canvas.dataset.qualityStep !== step) v.canvas.dataset.qualityStep = step;
@@ -670,6 +728,8 @@ export default function TpStage(props: Props) {
       const size = el.clientWidth + "x" + el.clientHeight;
       if (size === last) return;
       last = size;
+      // A still jewel drawn at the screen's own resolution, for its new size (its still gathered again from nothing).
+      governorRef.current?.setRest(restScale(el));
       const a = framed.current;
       if (a && loaded.current && !held.current && !flight.current) frameSphere(a.azimuth, a.polar, false);
     });

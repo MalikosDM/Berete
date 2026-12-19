@@ -18,7 +18,7 @@ test.describe.configure({ mode: "default" });
 //   ATELIER_E2E=1 BASE_URL=http://localhost:3002 npx playwright test tests/espace-client1912.spec.ts --workers=1
 test.skip(!process.env.ATELIER_E2E, "needs the server (ATELIER_E2E=1)");
 
-const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-espace-client-1912/tests/";
+const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-espace-client-1912b/tests/";
 const isPhone = () => test.info().project.name.startsWith("iphone");
 const tag = () => test.info().project.name;
 
@@ -102,6 +102,24 @@ test("a commission: the piece large, « Customise », one amount that remains, H
     await expect(c.locator("[data-stage] [data-viewer-foot-row]")).toHaveCount(0);
     await expect.poll(() => jewelShare(c, "[data-stage]"), { timeout: 20_000, message: "the jewel at least 60 % of its zone" }).toBeGreaterThanOrEqual(0.6);
     expect(await c.locator("[data-client-project] canvas").count(), "one 3D on the page").toBe(1);
+    // At rest the jewel is drawn at the pixels of the screen (an iPhone's three per point included), never fewer: its edges
+    // smooth, never in steps; the same two seconds after a turn (the glide stops, the image builds again from zero).
+    const sharp = () => c.evaluate(() => {
+      const el = document.querySelector("[data-stage] canvas[data-jewel-rect]") as HTMLCanvasElement | null;
+      if (!el || el.dataset.motion !== "still") return 0;
+      const want = Math.max(1, Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, el.clientWidth * el.clientHeight))));
+      return el.width / el.clientWidth / want;
+    });
+    await expect.poll(sharp, { timeout: 20_000, message: "at rest, the 3D at the pixels of the screen" }).toBeGreaterThanOrEqual(0.97);
+    if (!isPhone()) {
+      const cb = (await c.locator("[data-stage] canvas[data-jewel-rect]").boundingBox())!;
+      await c.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2);
+      await c.mouse.down();
+      await c.mouse.move(cb.x + cb.width / 2 + 160, cb.y + cb.height / 2 + 20, { steps: 12 });
+      await c.mouse.up();
+      await c.waitForTimeout(2_000);
+      expect(await sharp(), "two seconds after a turn, still and at the pixels of the screen").toBeGreaterThanOrEqual(0.97);
+    }
     await shot(c, "01-commande");
     // Open: the views, the stones, the metals, « Save this view »; closed again: the jewel alone.
     await open.click();
@@ -109,6 +127,21 @@ test("a commission: the piece large, « Customise », one amount that remains, H
     await expect(c.locator("[data-stage] [data-viewer-foot-row]")).toBeVisible({ timeout: 30_000 });
     await expect(c.locator("[data-stage] [data-viewer-views] button")).toHaveCount(3);
     await expect(c.locator("[data-save-view]")).toBeVisible();
+    const lines = await c.locator("[data-stage] [data-configurator-group]").evaluateAll((els) => els.map((el) => {
+      const r = el.getBoundingClientRect();
+      const t = (el.firstElementChild as HTMLElement).getBoundingClientRect();
+      return { start: Math.round((el as HTMLElement).scrollLeft), left: r.left, right: r.right, titleLeft: t.width ? t.left : r.left, titleRight: t.width ? t.right : r.left, scrolls: el.scrollWidth > el.clientWidth + 1, more: (el as HTMLElement).dataset.more ?? "" };
+    }));
+    const vw = c.viewportSize()!.width;
+    expect(lines.length, "the lines of choices").toBeGreaterThan(0);
+    for (const r of lines) {
+      expect(r.start, "the line of choices at its start").toBe(0);
+      expect(r.left, "the line within the screen").toBeGreaterThanOrEqual(-1);
+      expect(r.right, "the line within the screen").toBeLessThanOrEqual(vw + 1);
+      expect(r.titleLeft, "its title whole at its start").toBeGreaterThanOrEqual(r.left - 1);
+      expect(r.titleRight, "its title whole at its start").toBeLessThanOrEqual(r.right + 1);
+      if (r.scrolls) expect(r.more, "a fade on the right shows it scrolls").toBe("right");
+    }
     await shot(c, "02-personnaliser");
     await open.click();
     await expect(c.locator("[data-stage] [data-viewer-foot-row]")).toHaveCount(0);
@@ -187,18 +220,55 @@ test("the conversation: short, it rests near its field; long, it scrolls inside;
       await inFirstScreen(c, "[data-chat-screen] [data-composer-body]", "the field", false);
       await shot(c, "04-messagerie");
     } else {
-      // A computer: the dock beside the piece; a short thread rests at its foot (no empty space above the first message).
+      // A computer: the dock beside the piece, as high as the column at its left down to « We need from you » (never higher than
+      // the screen); a short thread rests at its foot, near its field.
       const dock = c.locator("[data-chat-dock]");
       await expect(dock).toBeVisible();
-      const gap = await dock.evaluate((d) => {
+      await c.evaluate(() => window.scrollTo(0, 0));
+      const m = await dock.evaluate((d) => {
+        const main = document.querySelector("[data-commission-main]")!.getBoundingClientRect();
+        const need = (document.querySelector("[data-commission-need]") ?? document.querySelector("[data-piece-panel]"))!.getBoundingClientRect();
+        const r = d.getBoundingClientRect();
         const s = d.querySelector("[data-thread-scroll]")!.getBoundingClientRect();
-        return Math.round(d.querySelector("[data-thread] > li")!.getBoundingClientRect().top - s.top);
+        const items = d.querySelectorAll("[data-thread] > li");
+        return { top: r.top - main.top, height: r.height, column: need.bottom - main.top, max: window.innerHeight - 100, foot: Math.round(s.bottom - items[items.length - 1]!.getBoundingClientRect().bottom) };
       });
-      expect(gap, "no empty space above a short conversation").toBeLessThanOrEqual(40);
+      expect(Math.abs(m.top), "the dock at the top of the column").toBeLessThanOrEqual(3);
+      expect(Math.abs(m.height - Math.min(m.column, m.max)), "the dock as high as the column down to « We need from you »").toBeLessThanOrEqual(3);
+      expect(m.foot, "a short thread at the foot, near its field").toBeLessThanOrEqual(24);
+      // In view down the page, beside the parts under the piece.
+      await c.locator("#history").scrollIntoViewIfNeeded();
+      await c.waitForTimeout(300);
+      const seen = await dock.evaluate((d) => { const r = d.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, vh: window.innerHeight }; });
+      expect(seen.top, "the dock in view down the page").toBeGreaterThanOrEqual(0);
+      expect(seen.bottom, "the dock in view down the page").toBeLessThanOrEqual(seen.vh + 1);
+      await c.evaluate(() => window.scrollTo(0, 0));
       // The send button quiet: the one champagne of the screen is the action of the page.
       await expect(dock.locator("[data-send='quiet']")).toBeVisible();
       await inFirstScreen(c, "[data-chat-dock] [data-composer-body]", "the field of the message");
       await shot(c, "04-conversation-courte");
+
+      // A tablet (1024 × 768): the panel at the foot of the screen, its head right above a short thread (no empty space).
+      const wide = c.viewportSize()!;
+      await c.setViewportSize({ width: 1024, height: 768 });
+      await go(c, "/vip/project/" + demo.projectId);
+      await expect(c.locator("[data-commission-status]")).toBeVisible({ timeout: 20_000 });
+      await c.locator("[data-conversation-open]:visible").first().click();
+      const panel = c.locator("[data-chat-panel]");
+      await expect(panel).toBeVisible();
+      await c.waitForTimeout(600);
+      const t = await panel.evaluate((p) => {
+        const r = p.getBoundingClientRect();
+        const s = p.querySelector("[data-thread-scroll]")!.getBoundingClientRect();
+        const first = p.querySelector("[data-thread] > li")!.getBoundingClientRect();
+        return { bottom: r.bottom, vh: window.innerHeight, gap: Math.round(first.top - s.top) };
+      });
+      expect(Math.abs(t.bottom - t.vh), "the panel at the foot of the screen").toBeLessThanOrEqual(1);
+      expect(t.gap, "no empty space above a short conversation").toBeLessThanOrEqual(40);
+      await shot(c, "04-conversation-tablette");
+      await c.setViewportSize(wide);
+      await go(c, "/vip/project/" + demo.projectId);
+      await expect(dock).toBeVisible({ timeout: 20_000 });
 
       // A long thread: it scrolls inside the panel, the head and the field still in view, the panel within the screen.
       for (let i = 1; i <= 16; i++) await call(a, "POST", "/api/admin/atelier/projects/" + demo.projectId + "/messages", { body: "DEMO · Message " + i + " of a long conversation." });

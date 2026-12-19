@@ -48,6 +48,8 @@ type Props = {
   choicesOpen?: boolean;
   /** Share of the frame the sphere round the jewel fills. */
   fill?: number;
+  /** Points kept free at the top of the frame for buttons laid over it by the page (the jewel framed under them). */
+  reserveTop?: number;
   ref?: Ref<ViewerHandle>;
 };
 

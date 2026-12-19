@@ -1,10 +1,14 @@
 /*
- * The jewel always turns smoothly (16/12/2026): the time between two images is measured while the engine draws without
- * a pause (the jewel turning, or its still being refined), once the jewel is ready, and when it is too long, the drawing
- * gets lighter, one step at a time, never heavier again for that jewel: four bounces of the light inside the stones
- * first, then fewer pixels (the refined image stays smooth: each still is gathered over many slightly moved images). A
- * light jewel on a computer stays at the first steps; a pavé of hundreds of traced stones (the VfB ring 0542, stones
- * rebuilt from a welded file) or a phone go down until the images come in time.
+ * The jewel always turns smoothly (16/12/2026): the time between two images is measured while the jewel moves (turned by
+ * a finger, flown to a view, turning by itself), once it is ready, and when it is too long, the drawing in motion gets
+ * lighter, one step at a time, never heavier again for that jewel: four bounces of the light inside the stones first,
+ * then fewer pixels. A light jewel on a computer stays at the first steps; a pavé of hundreds of traced stones (the VfB
+ * ring 0542, stones rebuilt from a welded file) or a phone go down until the images come in time.
+ *
+ * Still, the jewel is drawn at the screen's own resolution (19/12/2026: its edges were drawn with half the pixels of an
+ * iPhone, or three quarters of a slow computer's, and showed as steps): fewer pixels only while it moves; the moment it
+ * stops, its still is gathered again from nothing, at full resolution (each still is many slightly moved images: smooth
+ * edges).
  */
 import type { BereteEngine } from "./engine";
 
@@ -23,6 +27,8 @@ type Step = { scale: number; bounces: number };
 export class QualityGovernor {
   private steps: Step[];
   private level = 0;
+  private moving = false;
+  private rest: number;
   private last = 0;
   private times: number[] = [];
   /** No measure before this time: nothing until the jewel is ready (`start`). */
@@ -34,7 +40,9 @@ export class QualityGovernor {
     scale: number,
     bounces: number,
     floor = 0.75,
+    rest = scale,
   ) {
+    this.rest = rest;
     const at = (k: number) => Math.max(floor, Math.min(scale, Math.round(scale * k * 100) / 100));
     // Never fewer than four bounces: with two or three, the light of many brilliants leaves through their pavilion,
     // towards the dark below, and the stones turn black (measured on the VfB ring, on the Mac's graphics card and in
@@ -59,11 +67,31 @@ export class QualityGovernor {
     this.quietUntil = now + SETTLE;
   }
 
-  /**
-   * At each image drawn: while the jewel turns and while its still is refined (the images of a refined still are as
-   * heavy, and a finger that starts turning waits for the one being drawn).
-   */
+  /** The pixels per point of a still jewel (the screen's own, within a budget of pixels): again when the frame changes size. */
+  setRest(scale: number): void {
+    if (Math.abs(scale - this.rest) < 0.01) return;
+    this.rest = scale;
+    if (!this.moving) this.applyScale();
+  }
+
+  /** The jewel starts or stops moving: fewer pixels while it moves, the screen's own when it is still. */
+  motion(moving: boolean, now = performance.now()): void {
+    if (moving === this.moving) return;
+    this.moving = moving;
+    this.applyScale();
+    // The first images after a change of size are slower: measured a little later.
+    this.last = 0;
+    this.times = [];
+    if (moving) this.quietUntil = Math.max(this.quietUntil, now + 250);
+  }
+
+  /** At each image drawn while the jewel moves (a still's images are heavier by design: never measured). */
   frame(now = performance.now()): void {
+    if (!this.moving) {
+      this.last = 0;
+      this.times = [];
+      return;
+    }
     const gap = now - this.last;
     this.last = now;
     if (now < this.quietUntil) {
@@ -83,10 +111,20 @@ export class QualityGovernor {
     this.apply();
   }
 
+  /** The pixels per point now: the step's while the jewel moves, the screen's own when it is still (never fewer). */
+  private applyScale(): void {
+    const step = this.steps[this.level]!;
+    const scale = this.moving ? step.scale : Math.max(step.scale, this.rest);
+    const rm = this.engine.viewer.renderManager as unknown as { renderScale: number };
+    if (rm.renderScale !== scale) {
+      rm.renderScale = scale;
+      this.engine.viewer.setDirty();
+    }
+  }
+
   private apply(): void {
     const step = this.steps[this.level]!;
-    const rm = this.engine.viewer.renderManager as unknown as { renderScale: number };
-    if (rm.renderScale !== step.scale) rm.renderScale = step.scale;
+    this.applyScale();
     this.engine.diamonds.setBounces(step.bounces);
     this.engine.viewer.setDirty();
     // The next stretch is measured afresh, a little later (the first images after a change of size are slower).

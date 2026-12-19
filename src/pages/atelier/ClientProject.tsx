@@ -154,6 +154,22 @@ function ProjectRoom() {
     if (place) window.setTimeout(() => scrollToPlace(place), 60);
   }, [tab, loaded]);
 
+  // A computer: the conversation as high as the column beside it, down to « We need from you » (the mock-up B), never
+  // higher than the screen; it stays in view beside the parts under the piece.
+  useEffect(() => {
+    const el = dock.current;
+    const main = document.querySelector<HTMLElement>("[data-commission-main]");
+    const need = document.querySelector<HTMLElement>("[data-commission-need]") ?? document.querySelector<HTMLElement>("[data-piece-panel]");
+    if (!el || !main || !need || layout !== "desk" || typeof ResizeObserver === "undefined") return undefined;
+    const fit = () => el.style.setProperty("--dock-h", Math.round(need.getBoundingClientRect().bottom - main.getBoundingClientRect().top) + "px");
+    const ro = new ResizeObserver(fit);
+    ro.observe(need);
+    const panel = document.querySelector<HTMLElement>("[data-piece-panel]");
+    if (panel) ro.observe(panel);
+    fit();
+    return () => ro.disconnect();
+  }, [layout, loaded]);
+
   // The dock of a computer, seen: its messages count as read after a moment.
   useEffect(() => {
     const el = dock.current;
@@ -307,6 +323,25 @@ function ProjectRoom() {
     else setChatOpen(true);
   };
 
+  const sections = (
+    <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-16 pb-28 sm:pb-12 lg:mt-20 lg:gap-20" data-commission-sections>
+      <DesignSection
+        p={p}
+        chosen={version}
+        onChoose={(v) => {
+          setVersion(v);
+          window.setTimeout(() => document.querySelector("[data-piece-panel]")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 30);
+        }}
+        onChanged={reload}
+        onOut={out}
+      />
+      <MoneySection p={p} returned={returned} onChanged={reload} onOut={out} />
+      <Moments p={p} />
+      <DocumentsSection p={p} />
+      <HistorySection p={p} />
+    </div>
+  );
+
   const conversation = (mode: Layout, head?: ReactNode, reminder?: ReactNode) => (
     <Conversation p={p} onChanged={reload} onOut={out} onSeen={() => void seen()} active={mode === "desk" ? dockSeen : chatOpen} head={head} reminder={reminder} roundWhatsApp={mode === "phone"} quietSend={hasAction && mode === "desk"} className="h-full" />
   );
@@ -388,30 +423,19 @@ function ProjectRoom() {
               ))}
             </nav>
           )}
+          {/* A computer: the parts under the piece in its column, the conversation in view beside them all the way down. */}
+          {layout === "desk" ? sections : null}
         </div>
         {layout === "desk" ? (
-          <aside ref={dock} className="commission-chat-dock" aria-label={c.chat.title} data-chat-dock>
-            {conversation("desk")}
-          </aside>
+          <div className="commission-chat-column">
+            <aside ref={dock} className="commission-chat-dock" aria-label={c.chat.title} data-chat-dock>
+              {conversation("desk")}
+            </aside>
+          </div>
         ) : null}
       </div>
 
-      <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-16 pb-28 sm:pb-12 lg:mt-20 lg:gap-20">
-        <DesignSection
-          p={p}
-          chosen={version}
-          onChoose={(v) => {
-            setVersion(v);
-            window.setTimeout(() => document.querySelector("[data-piece-panel]")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 30);
-          }}
-          onChanged={reload}
-          onOut={out}
-        />
-        <MoneySection p={p} returned={returned} onChanged={reload} onOut={out} />
-        <Moments p={p} />
-        <DocumentsSection p={p} />
-        <HistorySection p={p} />
-      </div>
+      {layout === "desk" ? null : sections}
 
       {asking === "approve" ? <ApproveDialog p={p} onDone={reload} onOut={out} onClose={() => setAsking(null)} /> : null}
       {asking === "accept" ? <AcceptDialog p={p} onDone={reload} onOut={out} onClose={() => setAsking(null)} /> : null}

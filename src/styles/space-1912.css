@@ -708,3 +708,35 @@
     height: auto;
   }
 }
+
+/* ---------- Last finishes (19/12/2026, second pass) ---------- */
+
+/* A computer: the conversation as high as the column beside it down to « We need from you » (--dock-h, measured by
+   ClientProject.tsx), in view all the way down the page beside the parts under the piece; a short thread rests at its foot. */
+@media (min-width: 1200px) {
+  .commission-chat-column {
+    min-width: 0;
+    align-self: stretch;
+  }
+  .commission-chat-column > .commission-chat-dock {
+    position: sticky;
+    top: 4.75rem;
+    height: var(--dock-h, auto);
+    max-height: calc(100svh - 6.25rem);
+  }
+}
+
+/* A tablet: the panel as high as its conversation, at the foot of the screen beside the field (no empty space above a
+   short one); a long one as high as the screen, its thread scrolling. */
+.chat-panel[data-chat-panel] {
+  top: auto;
+  bottom: 0;
+  height: auto;
+  max-height: 100dvh;
+  border-end-start-radius: 0;
+}
+.chat-panel[data-chat-panel] > [data-conversation] {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}

@@ -51,6 +51,18 @@ export function Stage({ p, version }: { p: Project; version: Version | null }) {
   const c = t.privateAtelier.commission;
   const [comparing, setComparing] = useState(false);
   const [custom, setCustom] = useState(false);
+  // The foot of the buttons laid over the top of the 3D (« Customise »…): once the choices are open, the jewel is framed under them.
+  const tools = useRef<HTMLDivElement>(null);
+  const [toolsFoot, setToolsFoot] = useState(0);
+  useEffect(() => {
+    const el = tools.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const measure = () => setToolsFoot(el.offsetTop + el.offsetHeight + 6);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    measure();
+    return () => ro.disconnect();
+  }, []);
   const main = useRef<ViewerHandle>(null);
   const model = version?.model ?? null;
   const shown = useMemo(() => (model ? limitModel(model, p.allowedMetals, p.allowedStones) : null), [model, p.allowedMetals, p.allowedStones]);
@@ -73,7 +85,7 @@ export function Stage({ p, version }: { p: Project; version: Version | null }) {
         <div className="commission-stage" data-version-viewer={version.number}>
           {shown ? (
             <div className="relative" data-client-3d>
-              <Jewel3D key={version.id} ref={main} model={shown} words={t.viewer} bare client chipsOver choicesOpen={custom} fill={STAGE_SHARE} recenter crossfade freeStones={false} eager className="h-full" />
+              <Jewel3D key={version.id} ref={main} model={shown} words={t.viewer} bare client chipsOver choicesOpen={custom} fill={STAGE_SHARE} reserveTop={custom ? toolsFoot : 0} recenter crossfade freeStones={false} eager className="h-full" />
             </div>
           ) : (
             <div className="flex min-h-64 items-center justify-center px-6 py-16 text-center" data-client-3d-preparing>
@@ -83,7 +95,7 @@ export function Stage({ p, version }: { p: Project; version: Version | null }) {
         </div>
       )}
       {/* At the top of the zone: « Customise » (and, once open, the version shown, the comparison and the saved view). */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4" data-stage-tools>
+      <div ref={tools} className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4" data-stage-tools>
         {custom || comparing ? (
           <p className="sp-fade pointer-events-auto min-w-0 truncate rounded-full bg-[rgb(20_15_12/0.6)] px-4 py-2.5 text-base text-bone backdrop-blur-md max-lg:hidden" data-client-3d-foot>
             {label(version)}

@@ -96,6 +96,8 @@ type Props = {
   choicesOpen?: boolean;
   /** Share of the frame the sphere round the jewel fills (else 80 %, src/viewer/tp/TpStage.tsx). */
   fill?: number;
+  /** Points kept free at the top of the frame for buttons the page lays over it (« Customise » open, 19/12/2026). */
+  reserveTop?: number;
   ref?: Ref<ViewerHandle>;
 };
 
@@ -168,7 +170,7 @@ function markPromptSeen(): void {
   }
 }
 
-export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, chipsOver = false, choicesOpen = true, fill, ref }: Props) {
+export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, chipsOver = false, choicesOpen = true, fill, reserveTop = 0, ref }: Props) {
   const settings = edited ?? model.settings;
   const engine = useMemo(() => engineOf(model), [model]);
   const phone = useMemo(() => isPhone(), []);
@@ -511,7 +513,9 @@ export default function JewelViewer({ model, words, highlight = null, settings: 
   // commission, 17/12/2026) in a band under it: never over the piece.
   const footChips = status === "ready" ? (
 configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
-              <div className="pointer-events-auto grid justify-items-center gap-2" data-configurator>
+              // Never wider than its place (19/12/2026: a row of stones wider than a phone overflowed on both sides, « STONES » cut
+              // to « NES »): its rows scroll inside, from their start.
+              <div className="pointer-events-auto grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] justify-items-center gap-2" data-configurator>
                 {configurators.map((cfg) => {
                   // The chip lit is the material the parts show (their first one too), so the chips always say what the 3D shows.
                   const current = cfg.options.find((o) => cfg.layers.every((l) => materialOf(l) === o.material))?.material ?? null;
@@ -633,7 +637,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
               choices={choices}
               lightAngle={lightAngle}
               distance={distance}
-              insets={insets}
+              insets={reserveTop > 0 ? { top: Math.max(insets?.top ?? 0, Math.round(reserveTop)), bottom: insets?.bottom ?? 0 } : insets}
               share={fill}
               zoom={options.zoom}
               pan={options.pan !== false}
