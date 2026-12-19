@@ -186,6 +186,37 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « The Private Atelier : direction B, dernières finitions » (prompt de Malik du 19/12 au soir) — état au 19/12/2026
+- Registre : PAT-65 à PAT-68. Captures `~/Downloads/_verif-espace-client-1912b/en-ligne/` (vues par un vrai client), planche des bords
+      `~/Downloads/_verif-espace-client-1912b/bords-bague-200.jpg` (200 %, au repos et 2 s après un geste, 1024 et iPhone, avant / après).
+- [x] **Bords de la bague** : deux causes. 1) Moins de pixels que l'écran au repos (1024 sans carte graphique 0,75 ; iPhone 1,5 pour 3) :
+      `QualityGovernor` (`src/viewer/tp/quality.ts`) n'allège plus qu'en mouvement (`motion()`), au repos les pixels de l'écran
+      (`restScale` de `TpStage.tsx` : jusqu'à 3 par point, 3,2 millions de pixels au plus) ; la toile dit `data-motion="moving|still"` ;
+      l'élan invisible de la souris (des secondes sous 0,2 pixel) coupé net, l'image se refait dès l'arrêt. 2) **Sur une toile
+      transparente, le bord était coupé en tout ou rien** : en RGBM, l'alpha porte le multiplicateur de la couleur, le bord venait de la
+      profondeur de la dernière image seule (`ScreenPass.glsl` de threepipe) ; les images accumulées ne lissaient jamais le contour.
+      `engine.ts` : `rgbm: !o.transparent` (demi-flottants, l'alpha accumulé avec la couleur), `maxHDRIntensity: 16` (le plafond du RGBM :
+      couleurs inchangées, écart moyen 0,3 à 1,3 sur 255). Mesuré en ligne sur le contour de l'anneau à 1024 : 11 % → 59 % des colonnes
+      adoucies sans carte graphique, 62 % avec.
+- [x] **Tablette** : le panneau des messages (`[data-chat-panel]`) posé en bas de l'écran, à la hauteur de sa conversation (`space-1912.css`).
+- [x] **iPhone, « Customise »** : la ligne des pierres tient dans l'écran (`[data-configurator]` en `grid-cols-[minmax(0,1fr)]`,
+      `JewelViewer.tsx`), au début (« STONES » entier), fondu à droite (`data-more`) ; `useScrollRow` la cale au début quand le choix y
+      est visible ; la bague sous la pastille « Customise » (`reserveTop` de `JewelViewer`, mesuré par `Design.tsx`).
+- [x] **Ordinateur** : la conversation de la hauteur de la colonne de gauche jusqu'au bas de « We need from you » (`--dock-h`, mesuré par
+      `ClientProject.tsx`), collante (`.commission-chat-column`, `align-self: stretch`) à côté du design, du devis, du journal, des
+      documents et de l'historique, maintenant dans la colonne de gauche dès 1 200 px.
+- Tests : `espace-client1912` vérifie les quatre points (au repos la toile aux pixels de l'écran, aussi 2 s après un geste ; la ligne des
+      pierres ; la conversation à la hauteur de la colonne et visible en bas de page ; le panneau de la tablette) ; `espace-client1512`
+      reprend une navigation interrompue dans Safari. En local : `espace-client1912`, `1812`, `1612`, `1512`, `private-atelier`,
+      `moteur3d1612`, `cadrage1712`, `client3d`, `logo1612` réussis (Chrome, Safari, iPhone). En ligne (commits 0ef2039d, 1c8a4570 ; pass de
+      test, sans session admin) : `espace-client1512-online` et `logo1612` réussis sur Chrome, Safari et iPhone, et sondes en ligne comme un
+      vrai client (bords, conversation collante à 1440 et 1280, panneau de la tablette, ligne des pierres).
+- **Pièges** : une capture pleine page montre un élément collant à sa place du haut seulement (ce n'est pas un défaut). Un élément de
+      grille qui doit rester collé tout du long a besoin de `align-self: stretch` quand la grille est en `align-items: start`. Playwright n'a
+      ici que le Chromium sans écran (sans carte graphique) : pour la carte graphique du Mac, `channel: "chrome"` et `headless: false`.
+- [ ] Les tests en ligne qui ont besoin d'une session admin (`espace-client1912`, `1812`, `1612`, `1512`, `private-atelier-online`) :
+      à repasser en ligne avec l'accord de Malik (`bash .local/scripts/adminpass.sh 90`).
+
 ## Passe « The Private Atelier : direction B » (choix de Malik parmi les 3 maquettes GetLayers du 19/12) — état au 19/12/2026
 - Maquettes : `~/Downloads/_maquettes-espace-client-1912/direction-B/` (1 commande ordinateur, 2 commande iPhone, 3 messagerie iPhone,
       4 Salon ordinateur, 5 Salon iPhone). Registre : PAT-59 à PAT-64. Styles : `src/styles/space-1912.css` (verre « Altitude » de

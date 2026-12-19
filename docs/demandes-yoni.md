@@ -1780,3 +1780,21 @@ Vérifié en ligne (commits 7ee28b50, 3a01b751, 69236252, pass de test, session 
 `espace-client1912` (nouveau), `espace-client1812`, `espace-client1612`, `logo1612`, `espace-client1512`, `espace-client1512-online`,
 `private-atelier-online` réussis sur Chrome, Safari et iPhone. Captures `~/Downloads/_verif-espace-client-1912/en-ligne/` (1440, 1024,
 iPhone, vues par un vrai client) et planche `planche-maquette-vs-site.jpg` (maquette B à côté du site, écran par écran).
+
+### Espace client direction B : dernières finitions (19/12/2026 au soir)
+
+Source : prompt de Malik « Espace client direction B : dernières finitions » (captures `1-commande-1024.jpg`, `1-commande-iphone.jpg`,
+`4-salon-iphone.jpg` du 19/12).
+
+- **PAT-65** — les bords de la bague nets et lisses au repos, à la vraie finesse de l'écran (iPhone compris), sans traînée pendant et
+  après une rotation ; l'image se refait au moindre mouvement et quand la zone change de taille — **FAIT** (19/12). Mesuré en ligne sur
+  le contour de l'anneau à 1024 : 11 % puis 59 à 62 % des colonnes adoucies ; planche `~/Downloads/_verif-espace-client-1912b/bords-bague-200.jpg`.
+- **PAT-66** — tablette : le panneau des messages sans grand vide en haut, une conversation courte posée en bas près du champ — **FAIT** (19/12)
+- **PAT-67** — iPhone, « Customise » ouvert : la ligne des pierres calée au début (« STONES » lisible), un fondu à droite montre
+  qu'elle défile — **FAIT** (19/12)
+- **PAT-68** — ordinateur : la conversation de la hauteur de la colonne de gauche jusqu'à « We need from you », visible en descendant
+  la page — **FAIT** (19/12)
+
+Vérifié en ligne (commits 0ef2039d, 1c8a4570, pass de test) : sondes comme un vrai client (1440, 1280, 1024, iPhone) et
+`espace-client1512-online`, `logo1612` réussis sur Chrome, Safari et iPhone. Les autres tests de l'espace réussis en local ; leur passage
+en ligne demande une session admin (accord de Malik).
