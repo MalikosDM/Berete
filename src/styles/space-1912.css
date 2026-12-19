@@ -683,7 +683,7 @@
    above them. */
 @media (max-width: 767px) {
   .piece-panel [data-customise="open"] .commission-stage [data-client-3d] {
-    height: calc(var(--stage-h) + 10rem);
+    height: calc(var(--stage-h) + 12.5rem);
   }
 }
 

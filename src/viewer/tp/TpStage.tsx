@@ -569,8 +569,11 @@ export default function TpStage(props: Props) {
     const { center, radius } = jewelSphere(l);
     // The band left free by what lies over the frame (the views at the top, the buttons and the hint at the foot).
     const ins = live.current.insets ?? { top: 0, bottom: 0 };
-    const top = Math.min(Math.max(0, ins.top), h * 0.3);
-    const bottom = Math.min(Math.max(0, ins.bottom), h * 0.3);
+    // At most 30 % of the frame each; a frame given its own share (the stage of a commission, 19/12/2026: its choices on three
+    // short lines over the foot of a phone's frame) leaves its buttons up to 55 %, the jewel always above them.
+    const most = live.current.share === undefined ? 0.3 : 0.55;
+    const top = Math.min(Math.max(0, ins.top), h * most);
+    const bottom = Math.min(Math.max(0, ins.bottom), h * most);
     const band = h - top - bottom;
     const tanV = Math.tan((CAMERA.fov * Math.PI) / 360);
     const share = Math.min(1, Math.max(0.5, live.current.share ?? FRAME_SHARE));
