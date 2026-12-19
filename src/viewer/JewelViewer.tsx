@@ -89,6 +89,13 @@ type Props = {
    * height counted like the buttons'), so the jewel keeps the whole height of a short frame.
    */
   chipsOver?: boolean;
+  /**
+   * With client and chipsOver (19/12/2026, direction B of the client space): false keeps the views, the stones and the metals out
+   * of sight, the jewel alone in its frame, until the page opens them (its button « Customise »).
+   */
+  choicesOpen?: boolean;
+  /** Share of the frame the sphere round the jewel fills (else 80 %, src/viewer/tp/TpStage.tsx). */
+  fill?: number;
   ref?: Ref<ViewerHandle>;
 };
 
@@ -161,7 +168,7 @@ function markPromptSeen(): void {
   }
 }
 
-export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, chipsOver = false, ref }: Props) {
+export default function JewelViewer({ model, words, highlight = null, settings: edited, onSelection, actions, className = "", bare = false, alone = false, transparent = false, logo = false, autoRotate: rotateAtFirst, recenter = false, crossfade = false, freeStones = true, client = false, chipsOver = false, choicesOpen = true, fill, ref }: Props) {
   const settings = edited ?? model.settings;
   const engine = useMemo(() => engineOf(model), [model]);
   const phone = useMemo(() => isPhone(), []);
@@ -627,6 +634,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
               lightAngle={lightAngle}
               distance={distance}
               insets={insets}
+              share={fill}
               zoom={options.zoom}
               pan={options.pan !== false}
               polarLimits={options.polarLimits ?? null}
@@ -744,14 +752,14 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
             {/* At the top: the views on the left, try it on and see it at home on the right (never over one another) */}
             <div ref={topBar} data-viewer-top className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
             {client && chipsOver ? null : viewsRow}
-            {(options.tryOn && tryOn.enabled && !client) || showAr ? (
+            {(options.tryOn && tryOn.enabled && !client) || (showAr && !(client && chipsOver)) ? (
               <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-2">
                 {options.tryOn && tryOn.enabled && !client ? (
                   <button type="button" className={viewBtn} onClick={() => setTrying(api.current?.handles.jewel() ?? null)} data-try-on>
                     <Hand className="me-2 size-4" aria-hidden="true" /> {tryWords.tryOn}
                   </button>
                 ) : null}
-                {showAr ? (
+                {showAr && !(client && chipsOver) ? (
                   <button type="button" className={viewBtn} onClick={() => void viewInSpace()} aria-busy={arState === "busy"} data-view-ar={quickLook ? "quick-look" : webXr ? "webxr" : "scene-viewer"}>
                     <Box className="me-2 size-4" aria-hidden="true" /> {arState === "busy" ? tryWords.arPreparing : tryWords.viewInSpace}
                   </button>
@@ -771,10 +779,15 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
                 </span>
               </div>
             ) : null}
-            {client && chipsOver ? (
-              <div className="flex flex-wrap items-center justify-center gap-2" data-viewer-foot-row>
+            {client && chipsOver && choicesOpen ? (
+              <div className="sp-fade flex flex-wrap items-center justify-center gap-2" data-viewer-foot-row>
                 {viewsRow}
                 {footChips}
+                {showAr ? (
+                  <button type="button" className={"pointer-events-auto " + viewBtn} onClick={() => void viewInSpace()} aria-busy={arState === "busy"} data-view-ar={quickLook ? "quick-look" : webXr ? "webxr" : "scene-viewer"}>
+                    <Box className="me-2 size-4" aria-hidden="true" /> {arState === "busy" ? tryWords.arPreparing : tryWords.viewInSpace}
+                  </button>
+                ) : null}
               </div>
             ) : client ? null : footChips}
             {/* Actions (none for the client of a commission: the jewel, its choices and nothing else) */}
@@ -834,7 +847,7 @@ configurators.length > 0 || (bare && swatchLayers.length > 0) ? (
         ) : null}
       </div>
 
-      {client && !chipsOver && footChips ? (
+      {client && !chipsOver && footChips && choicesOpen ? (
         <div className="shrink-0 border-t border-white/10 bg-ink/40 px-3 py-3 sm:px-4" data-viewer-choices>
           {footChips}
         </div>

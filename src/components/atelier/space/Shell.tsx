@@ -125,10 +125,13 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
   return (
     <div data-space-shell data-space-area={area} className={(PRIVATE_ONLY ? "" : "pt-14") + " " + (footBar ? "pb-36 lg:pb-24" : "pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-24")}>
       {slot ? createPortal(actions, slot) : <div className="wrap flex justify-end pt-2">{actions}</div>}
-      <nav className="wrap" aria-label={w.space.nav.menu}>
+      {/* The rooms of the space (19/12/2026, direction B): not over a commission (its way back to the Salon is at its top), nor over
+          the Salon of a phone (its doors lead to the rooms). */}
+      {area === "project" ? null : (
+      <nav className={"wrap " + (area === "salon" ? "max-md:hidden" : "")} aria-label={w.space.nav.menu}>
         <div ref={row} className="flex items-center gap-x-7 border-b border-white/10 sm:gap-x-9 lg:justify-center lg:gap-x-12" data-space-nav>
           {links.map((l) => {
-            const on = l.area === area || (area === "project" && l.area === "salon");
+            const on = l.area === area;
             return (
               <Link
                 key={l.area}
@@ -143,6 +146,7 @@ function SpaceFrame({ area, me, onOut, footBar, whatsapp, children }: { area: Ar
           })}
         </div>
       </nav>
+      )}
 
       <div className="space-in">{children}</div>
 

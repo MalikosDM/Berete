@@ -44,6 +44,10 @@ type Props = {
   client?: boolean;
   /** With client: its choices at the foot of the jewel, over the frame (the jewel framed above them), not in a band under it. */
   chipsOver?: boolean;
+  /** With client and chipsOver: the views and choices shown (the page's « Customise »). */
+  choicesOpen?: boolean;
+  /** Share of the frame the sphere round the jewel fills. */
+  fill?: number;
   ref?: Ref<ViewerHandle>;
 };
 

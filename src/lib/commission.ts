@@ -32,6 +32,8 @@ export type CommissionState = {
   unread: number;
   /** What is due now, when the payment is open (the deposit, else the balance). */
   due: { kind: "deposit" | "balance" | "full"; amount: number; currency: string } | null;
+  /** What remains to pay on the commission (the one amount the client space shows as « Remaining to pay », 19/12/2026). */
+  remaining?: { amount: number; currency: string } | null;
 };
 
 /** The state of a commission as the client's page reads it. */
@@ -54,6 +56,7 @@ export function stateOf(p: Project): CommissionState {
     next: p.next ?? null,
     unread: p.unread ?? 0,
     due: option && p.money ? { kind: option.kind, amount: option.amount, currency: p.money.currency } : null,
+    remaining: p.money ? { amount: p.money.remaining, currency: p.money.currency } : null,
   };
 }
 
@@ -114,29 +117,31 @@ export type CommissionWords = {
 
 /** The sentence under the piece: where it is, then what comes next. */
 export function statusOf(s: CommissionState, w: CommissionWords): string {
+  return statusParts(s, w).filter(Boolean).join(" ");
+}
+
+/** The same sentence in its two parts: where the piece is, and what comes next (empty when the phase says both at once). */
+export function statusParts(s: CommissionState, w: CommissionWords): [string, string] {
   const ph = phaseOf(s);
   switch (ph.kind) {
     case "design":
-      return w.status.design;
+      return [w.status.design, ""];
     case "review":
-      return w.status.review(String(ph.version));
+      return [w.status.review(String(ph.version)), ""];
     case "changing":
-      return w.status.changing;
+      return [w.status.changing, ""];
     case "quoting":
-      return w.status.quoting;
+      return [w.status.quoting, ""];
     case "quote":
-      return w.status.quote;
+      return [w.status.quote, ""];
     case "deposit":
-      return w.status.deposit;
+      return [w.status.deposit, ""];
     case "confirming":
-      return w.status.confirming;
+      return [w.status.confirming, ""];
     case "starting":
-      return w.status.starting;
-    case "making": {
-      const now = w.status.steps[ph.step] ?? "";
-      const then = w.status.then[ph.step] ?? "";
-      return [now, then].filter(Boolean).join(" ");
-    }
+      return [w.status.starting, ""];
+    case "making":
+      return [w.status.steps[ph.step] ?? "", w.status.then[ph.step] ?? ""];
   }
 }
 

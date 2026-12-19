@@ -83,6 +83,7 @@ function stateOfView(v: View) {
     next: v.next,
     unread: v.unread,
     due: option && v.money ? { kind: option.kind, amount: option.amount, currency: v.money.currency } : null,
+    remaining: v.money ? { amount: v.money.remaining, currency: v.money.currency } : null,
   };
 }
 

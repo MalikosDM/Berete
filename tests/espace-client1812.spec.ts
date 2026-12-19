@@ -2,7 +2,7 @@ import "dotenv/config";
 import { expect, test, type BrowserContext, type Page } from "./fixtures";
 import { admin, call, clientContext, readyModel, signedClient, type Admin } from "./support/atelier";
 import { en } from "../src/i18n/atelier/en";
-import { statusOf, stateOf } from "../src/lib/commission";
+import { columnsOf, statusOf, stateOf } from "../src/lib/commission";
 import type { Project } from "../src/lib/atelier";
 
 // The tests of this file share the demo client of the admin (each one makes it and deletes it): one after the other, never side by side.
@@ -32,7 +32,7 @@ async function go(page: Page, url: string) {
   try {
     await page.goto(url);
   } catch (e) {
-    if (!String(e).includes("interrupted by another navigation")) throw e;
+    if (!/interrupted by another navigation|Frame load interrupted/.test(String(e))) throw e;
     await page.waitForLoadState("load");
     await page.goto(url);
   }
@@ -54,7 +54,9 @@ async function demoClient(a: Admin, browser: import("@playwright/test").Browser)
 /** Wholly inside the first screen (on a phone, above the bar at its foot), without a scroll. */
 async function inFirstScreen(page: Page, sel: string, what: string) {
   const box = await page.locator(sel).first().boundingBox();
-  const vh = page.viewportSize()!.height - (isPhone() ? 84 : 0);
+  // On a phone, above the bar at its foot (its real top when it is drawn).
+  const bar = isPhone() ? await page.locator("[data-tabs='bar']").first().boundingBox() : null;
+  const vh = bar ? bar.y : page.viewportSize()!.height - (isPhone() ? 84 : 0);
   expect.soft(box, what + " drawn").not.toBeNull();
   if (!box) return;
   expect.soft(box.y, what + " under the top of the window").toBeGreaterThanOrEqual(0);
@@ -91,7 +93,7 @@ async function thinFrames(page: Page): Promise<string[]> {
   });
 }
 
-test("a commission in one look: its sentence, its steps, the three columns, the conversation; one 3D; no frame of one pixel", async ({ browser, request }) => {
+test("a commission in one look: its sentence, its steps, what is expected, the conversation; one 3D; no frame of one pixel", async ({ browser, request }) => {
   test.setTimeout(4 * 60_000);
   const a = await admin(request);
   const { demo, ctx } = await demoClient(a, browser);
@@ -117,33 +119,30 @@ test("a commission in one look: its sentence, its steps, the three columns, the 
     await expect(c.locator("[data-commission-status]")).toHaveText(statusOf(state, en.commission));
     // The step in progress, marked for a reader too.
     await expect(c.locator("[data-commission-steps] [aria-current='step']")).toHaveAttribute("data-step", String(project.step));
-    // The three columns, their titles in the words of the house; « Done » lists what is done, newest first (three at most).
-    const cols = c.locator("[data-commission-columns] [data-column]");
-    await expect(cols).toHaveCount(3);
-    await expect(c.locator("[data-column='done'] h3")).toHaveText(new RegExp(en.commission.columns.done, "i"));
-    await expect(c.locator("[data-column='next'] h3")).toHaveText(new RegExp(en.commission.columns.next, "i"));
-    await expect(c.locator("[data-column='needed'] h3")).toHaveText(new RegExp(en.commission.columns.needed, "i"));
-    const done = await c.locator("[data-column='done'] [data-done]").count();
-    expect(done).toBeGreaterThan(0);
-    expect(done).toBeLessThanOrEqual(3);
-    await expect(c.locator("[data-column='next'] [data-next-step]")).toHaveAttribute("data-next-step", String(project.step + 1));
-    // The demo waits for its balance: the action and its one button.
-    await expect(c.locator("[data-column='needed'] [data-needed-action='pay']")).toBeVisible();
+    // Direction B (19/12/2026): the name of the step and « 6 / 10 », what remains to pay (once), « We need from you » and its one
+    // button; what is done goes to History (no event line in the conversation).
+    await expect(c.locator("[data-step-name]")).toHaveText(en.making.steps[project.step]!);
+    await expect(c.locator("[data-step-count]")).toContainText(String(project.step + 1));
+    const need = c.locator("[data-commission-need]");
+    await expect(need).toHaveAttribute("data-has", "true");
+    await expect(need.locator("[data-needed-action='pay']")).toBeVisible();
+    await expect(c.locator("[data-remaining]")).toHaveCount(1);
+    expect(await c.locator("[data-history-event]").count()).toBeGreaterThan(0);
 
     // In one look, without a click or a scroll.
     await c.waitForTimeout(800);
     await inFirstScreen(c, "[data-commission-status]", "the sentence");
     await inFirstScreen(c, "[data-commission-steps] [aria-current='step']", "the step in progress");
     if (isPhone()) {
-      // A phone: the 3D, the sentence, the steps; « We need from you » right after them, before « Done ».
+      // A phone: the 3D, the sentence, the steps, the action, then the field to write to Berete, all above the bar.
       await inFirstScreen(c, "[data-stage] [data-client-3d]", "the 3D");
-      const order = await c.evaluate(() => ["needed", "done", "next"].map((k) => document.querySelector("[data-column='" + k + "']")!.getBoundingClientRect().top));
-      expect(order[0], "« We need from you » first").toBeLessThan(order[1]!);
+      await inFirstScreen(c, "[data-needed-action]", "the button of the action");
+      await inFirstScreen(c, "[data-chat-inline-field]", "the field to write to Berete");
       await expect(c.locator("[data-tabs='bar'] [data-bar]")).toHaveCount(4);
     } else if (c.viewportSize()!.height >= 880) {
-      for (const k of ["done", "next", "needed"]) await inFirstScreen(c, "[data-column='" + k + "'] h3", "the column " + k);
+      await inFirstScreen(c, "[data-step-name]", "the name of the step");
       await inFirstScreen(c, "[data-needed-action]", "the button of the action");
-      await inFirstScreen(c, "[data-chat-dock] [data-composer-body]", "the field of the message");
+      await inFirstScreen(c, "[data-commission-links]", "the ways to the rest of the page");
     }
     if (!isPhone()) await inFirstScreen(c, "[data-chat-dock] [data-composer-body]", "the field of the message");
     await shot(c, "01-commande");
@@ -191,6 +190,7 @@ test("the conversation: in view on a computer, a panel on a tablet, full screen 
       const screen = c.locator("[data-chat-screen]");
       await expect(screen).toBeVisible();
       await expect(screen.locator("[data-conversation-whatsapp]")).toBeVisible();
+      await expect(screen.locator("[data-chat-reminder]")).toBeVisible();
       await expect(screen.locator("[data-quick-reply]").first()).toBeVisible();
       const field = screen.locator("[data-composer-body]");
       await field.click();
@@ -282,12 +282,12 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
     await go(c, "/vip");
     const card = c.locator("[data-salon-card='" + p.id + "']");
     await expect(card).toBeVisible({ timeout: 20_000 });
-    await expect(card.locator("[data-salon-status]")).not.toBeEmpty();
-    await expect(card.locator("[data-gauge-step]")).toHaveCount(10);
+    await expect(card.locator(isPhone() ? "[data-salon-step]" : "[data-commission-status]")).not.toBeEmpty();
+    await expect(card.locator("[data-commission-steps] [data-step]")).toHaveCount(10);
     await expect(card.locator("[data-salon-next='approve'] [data-salon-action]")).toBeVisible();
-    // One commission: the whole width of the page.
+    // One commission: beside the welcome and its message on a computer (direction B), the whole width on a phone.
     const wide = await card.evaluate((e) => e.getBoundingClientRect().width / document.documentElement.clientWidth);
-    expect(wide).toBeGreaterThan(isPhone() ? 0.85 : 0.6);
+    expect(wide).toBeGreaterThan(isPhone() ? 0.85 : 0.45);
     await expect(c.locator("[data-salon-doors] [data-salon-door]").first()).toBeVisible();
     await shot(c, "05-salon");
 
@@ -295,12 +295,14 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
     await go(c, "/vip/project/" + p.id + "/documents");
     await expect(c.locator("[data-documents-empty]")).toBeInViewport({ timeout: 10_000 });
 
-    // The note of the house on the next step: in « Next » instead of the sentence of the house; its technique linked to its sheet.
+    // The note of the house on the next step: under the sentence of the step; its technique linked to its sheet.
     await go(c, "/vip/project/" + p.id);
-    const nextStep = Number(await c.locator("[data-column='next'] [data-next-step]").getAttribute("data-next-step"));
+    await expect(c.locator("[data-next-step]")).toHaveCount(0);
+    const fresh = ((await (await ctx.request.get("/api/vip/atelier/projects/" + p.id)).json()) as { project: Project }).project;
+    const nextStep = columnsOf(stateOf(fresh), en.commission, en.making.steps, { money: () => "", day: () => "" }).next!.step;
     await call(a, "PUT", "/api/admin/atelier/projects/" + p.id + "/steps/" + nextStep + "/note", { note: "Your stones will be held in a Claw Setting, by hand." });
     await go(c, "/vip/project/" + p.id);
-    await expect(c.locator("[data-column='next'] [data-next-text]")).toContainText("Claw Setting");
+    await expect(c.locator("[data-next-step='" + nextStep + "'] [data-next-text]")).toContainText("Claw Setting");
     const link = c.locator("[data-commission-setting]").first();
     await expect(link).toBeVisible();
     expect(await link.getAttribute("href")).toMatch(/^\/vip\/art-of-setting\/[a-z0-9-]+$/);
@@ -309,7 +311,8 @@ test("the Salon, the empty rooms, the technique of a commission and the note of 
     // Back to the sentence of the house once the note is removed.
     await call(a, "PUT", "/api/admin/atelier/projects/" + p.id + "/steps/" + nextStep + "/note", { note: "" });
     await go(c, "/vip/project/" + p.id);
-    await expect(c.locator("[data-column='next'] [data-next-text]")).toHaveText(en.commission.stepDefaults[nextStep]!);
+    await expect(c.locator("[data-commission-status]")).toBeVisible();
+    await expect(c.locator("[data-next-step]")).toHaveCount(0);
   } finally {
     await ctx.close();
     await call(a, "DELETE", "/api/admin/clients/" + clientId).catch(() => undefined);

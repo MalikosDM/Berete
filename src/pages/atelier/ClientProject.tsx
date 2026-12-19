@@ -1,15 +1,17 @@
 /*
- * A commission in The Private Atelier (/vip/project/<id>, data-client-project), on ONE page since 18/12/2026 (prompt of Malik
- * « refonte de l'expérience »): opening it, he sees in one look, without a click nor a scroll, where his piece is, what is done,
- * what comes next, what is expected of him, and he can write to Berete at once.
+ * A commission in The Private Atelier (/vip/project/<id>, data-client-project), on ONE page: direction B of the client space
+ * (19/12/2026, chosen by Malik from the mock-ups made with GetLayers, « la conversation au centre »).
  *
- *   Computer (1200 px and more): on the left (about 60 %) the piece in 3D, large, with no frame; under it its sentence, the ten
- *   steps and three short columns (Done, Next, We need from you); on the right (40 %) the conversation, always in view, its
- *   thread scrolling by itself. Further down: the design (its versions), the quotation and the payment, the journal of the
- *   atelier, the documents.
- *   Tablet (768 to 1199 px): the conversation slides in from the side, its button and the count of what is unread always in view.
- *   Phone: the 3D, the sentence, the steps (scrolled to the one in progress), what is expected of him; a bar at the foot (Piece,
- *   Progress, Messages with its count, More); Messages opens full screen like a real chat, the keyboard never over the composer.
+ *   Computer (1200 px and more): on the left, in one panel, the piece in 3D, large, its settings behind « Customise »; under it
+ *   the ten segments, « 6 / 10 Step », the name of the step with its sentence, and the one amount that remains to pay; then ONE
+ *   thing expected of him with its button (« We need from you »), and the ways to the rest of the page (Design, Quotation &
+ *   payment, The atelier journal, Documents, History). On the right the conversation with Berete, always in view, a real chat.
+ *   Tablet (768 to 1199 px): the same panel, the conversation slides in from the side (its button and its count in view).
+ *   Phone: the piece, its step and what remains to pay; the action; the field « Write to Berete… » right on the page; a bar at
+ *   the foot (Piece, Progress, Messages with its count, More); Messages opens full screen like a real chat, the step recalled at
+ *   its top, the keyboard never over the field.
+ *   Further down: the design (its versions, the comparison, a change asked, the approval), the quotation and the payment, the
+ *   journal of the atelier, the documents, the history (every decision of the commission, out of the conversation).
  *
  * The older addresses of the tabs still lead to their place (/vip/project/<id>/<tab>: a link of an e-mail, of the bell):
  * design, quotation, making, documents scroll to their section; messages opens the conversation. Back from the page of Stripe
@@ -18,21 +20,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useParams, useSearchParams } from "react-router";
-import { ArrowLeft, ChevronRight, Gem, LayoutGrid, MessageCircle, Route as RouteIcon, X } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Clock, FileText, Gem, LayoutGrid, MessageCircle, PenLine, Route as RouteIcon, WalletCards, X, type LucideIcon } from "lucide-react";
 import { SpaceGate, Skel, useSpace } from "@/components/atelier/space/Shell";
 import { Msg } from "@/components/atelier/ui";
 import { ApproveDialog, DesignSection, Stage, versionOf } from "@/components/atelier/project/Design";
 import { DocumentsSection } from "@/components/atelier/project/Documents";
-import { Conversation } from "@/components/atelier/project/Messages";
+import { Conversation, HouseMark } from "@/components/atelier/project/Messages";
+import { HistorySection } from "@/components/atelier/project/History";
 import { Moments } from "@/components/atelier/project/Moments";
 import { AcceptDialog, MoneySection, type Return } from "@/components/atelier/project/Money";
-import { Columns, Status, StepRail, type NeedKind } from "@/components/atelier/commission/Where";
+import { NeedCapsule, Segments, StepMoments, Techniques, WhereLine, type NeedKind } from "@/components/atelier/commission/Where";
 import { Link, useI18n } from "@/i18n";
 import { markRead, project as fetchProject, type Project } from "@/lib/atelier";
-import { bareTitle } from "@/lib/commission";
+import { bareTitle, columnsOf, stateOf, type CommissionState } from "@/lib/commission";
 import { noticesChanged, readNotices, tabOf } from "@/lib/space";
 import { keepDot } from "@/lib/pieceName";
 import "@/styles/space-1812.css";
+import "@/styles/space-1912.css";
 
 type State = { s: "loading" } | { s: "ok"; p: Project } | { s: "out" } | { s: "missing" } | { s: "error" };
 type Layout = "desk" | "tablet" | "phone";
@@ -42,7 +46,7 @@ const POLL_FOR_MS = 60_000;
 /** A payment received this recently counts as the one he just made (the notification of Stripe may come before the page). */
 const RECENT_MS = 30 * 60_000;
 /** The section of each older tab. */
-const PLACE: Record<string, string> = { design: "design", quotation: "payment", making: "journal", documents: "documents" };
+const PLACE: Record<string, string> = { design: "design", quotation: "payment", making: "journal", documents: "documents", history: "history" };
 
 function subscribeLayout(cb: () => void) {
   const a = window.matchMedia("(min-width: 1200px)");
@@ -89,6 +93,7 @@ function ProjectRoom() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [version, setVersion] = useState<string | null>(null);
   const [asking, setAsking] = useState<"approve" | "accept" | null>(null);
+  const [stepOpen, setStepOpen] = useState<number | null>(null);
   const dock = useRef<HTMLDivElement>(null);
   const [dockSeen, setDockSeen] = useState(false);
   const inlineOpen = useRef<HTMLSpanElement>(null);
@@ -238,19 +243,25 @@ function ProjectRoom() {
     };
   }, [chatOpen, moreOpen, layout]);
 
+  // The conversation of a phone opened: its field ready (the keyboard comes at the first touch on iOS).
+  useEffect(() => {
+    if (!chatOpen || layout !== "phone") return;
+    const frame = window.requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>("[data-chat-screen] [data-composer-body]")?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [chatOpen, layout]);
+
   const unread = useMemo(() => (state.s === "ok" ? state.p.thread.filter((m) => m.type === "message" && m.author === "house" && !m.readAt).length : 0), [state]);
 
   if (state.s === "loading") {
     return (
-      <div className="wrap pt-5" data-client-project-loading>
-        <Skel className="h-9 w-2/3 max-w-lg" />
-        <div className="commission-top mt-6">
-          <div className="grid gap-5">
-            <Skel className="aspect-[4/5] w-full rounded-[28px] sm:aspect-[16/9]" />
-            <Skel className="h-8 w-4/5" />
-            <Skel className="h-16 w-full" />
+      <div className="wrap pt-3 lg:pt-5" data-client-project-loading>
+        <Skel className="h-7 w-2/3 max-w-lg" />
+        <div className="commission-top mt-4">
+          <div className="grid gap-4">
+            <Skel className="aspect-[4/5] w-full rounded-[28px] sm:aspect-[16/10]" />
+            <Skel className="h-16 w-full rounded-full" />
           </div>
-          <Skel className="hidden h-[70svh] rounded-[28px] xl:block" />
+          <Skel className="hidden h-[80svh] rounded-[28px] min-[1200px]:block" />
         </div>
       </div>
     );
@@ -282,6 +293,11 @@ function ProjectRoom() {
   const p = state.p;
   const out = () => setState({ s: "out" });
   const shownVersion = versionOf(p, version);
+  const where: CommissionState = stateOf(p);
+  const needs = columnsOf(where, c, t.privateAtelier.making.steps, { money: () => "", day: () => "" }).needed;
+  // The one champagne action of the page (« Go to payment »…): the send of the conversation then stays quiet.
+  const hasAction = needs.some((n) => n.kind !== "read");
+  const hasHistory = p.thread.some((m) => m.type === "event");
 
   const act = (kind: NeedKind) => {
     if (kind === "approve") setAsking("approve");
@@ -291,29 +307,37 @@ function ProjectRoom() {
     else setChatOpen(true);
   };
 
-  const conversation = (mode: Layout, head?: ReactNode) => (
-    <Conversation p={p} onChanged={reload} onOut={out} onSeen={() => void seen()} active={mode === "desk" ? dockSeen : chatOpen} head={head} className="h-full" />
+  const conversation = (mode: Layout, head?: ReactNode, reminder?: ReactNode) => (
+    <Conversation p={p} onChanged={reload} onOut={out} onSeen={() => void seen()} active={mode === "desk" ? dockSeen : chatOpen} head={head} reminder={reminder} roundWhatsApp={mode === "phone"} quietSend={hasAction && mode === "desk"} className="h-full" />
   );
 
+  const links: { place: string; label: string; Icon: LucideIcon }[] = [
+    { place: "design", label: c.sections.design, Icon: PenLine },
+    { place: "payment", label: c.sections.money, Icon: WalletCards },
+    { place: "journal", label: c.sections.journal, Icon: BookOpen },
+    { place: "documents", label: c.sections.documents, Icon: FileText },
+    ...(hasHistory ? [{ place: "history", label: c.sections.history, Icon: Clock }] : []),
+  ];
+
   return (
-    <div className="wrap pt-3 lg:pt-5" data-client-project={p.id} data-tab={tab} data-layout={layout} data-demo={p.demo ? "true" : undefined}>
+    <div className="wrap pt-0 sm:pt-3 lg:pt-5" data-client-project={p.id} data-tab={tab} data-layout={layout} data-demo={p.demo ? "true" : undefined}>
       <div className="commission-top">
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4" data-commission-main>
-          {/* Where he is: « The Salon › the commission », the title of the piece in the serif of the house. */}
-          <div className="flex min-w-0 items-center gap-x-3">
-            <div className="flex min-w-0 flex-1 items-center gap-x-2 gap-y-1 sm:flex-wrap sm:gap-x-3">
-              <nav aria-label={w.space.breadcrumb} className="flex min-w-0 items-center gap-2 text-sm" data-breadcrumb>
-                <Link to="/vip" aria-label={w.space.nav.salon} className="-ms-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-mist transition-colors hover:text-white sm:ms-0 sm:min-w-0 sm:justify-start" data-back>
-                  <ArrowLeft className="size-5 sm:hidden rtl:-scale-x-100" aria-hidden="true" />
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 sm:gap-4" data-commission-main>
+          {/* Where he is: « The Salon › the commission » (a phone: the way back, then the title). */}
+          <div className="flex min-h-11 min-w-0 items-center gap-x-3">
+            <div className="flex min-w-0 flex-1 items-center gap-x-2 sm:gap-x-3">
+              <nav aria-label={w.space.breadcrumb} className="flex shrink-0 items-center gap-2" data-breadcrumb>
+                <Link to="/vip" aria-label={w.space.nav.salon} className="-ms-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-[1.0625rem] text-bone transition-colors hover:text-white sm:ms-0 sm:min-w-0 sm:justify-start" data-back>
+                  <ChevronLeft className="size-6 sm:hidden rtl:-scale-x-100" aria-hidden="true" />
                   <span className="hidden sm:inline">{w.space.nav.salon}</span>
                 </Link>
-                <ChevronRight className="hidden size-3.5 shrink-0 text-mist sm:block rtl:-scale-x-100" aria-hidden="true" />
+                <ChevronRight className="hidden size-4 shrink-0 text-mist sm:block rtl:-scale-x-100" aria-hidden="true" />
               </nav>
-              <h1 className="min-w-0 font-display text-[1.375rem] leading-tight text-white sm:text-[2rem]" data-project-title>
+              <h1 className="min-w-0 truncate text-[1.0625rem] leading-tight text-white sm:text-lg" data-project-title>
                 {keepDot(bareTitle(p.title))}
               </h1>
               {p.demo ? (
-                <span className="shrink-0 rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-[0.2em] text-[var(--champagne)] sm:px-3 sm:py-1 sm:text-xs" data-demo-badge>
+                <span className="demo-pill shrink-0 rounded-full bg-white/[0.07] px-3 py-1 text-xs font-semibold tracking-[0.2em] text-bone" data-demo-badge>
                   {w.space.demo}
                 </span>
               ) : null}
@@ -325,15 +349,48 @@ function ProjectRoom() {
               </span>
             ) : null}
           </div>
-          <Stage p={p} version={shownVersion} />
-          <div id="progress" className="grid min-w-0 scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-4" data-commission-where>
-            <Status p={p} />
-            <StepRail p={p} />
-            <Columns p={p} onAction={act} chatInView={layout === "desk"} />
-          </div>
+
+          {/* The piece, where it stands, what remains to pay: one panel. */}
+          <article className="piece-panel" aria-label={keepDot(bareTitle(p.title))} data-piece-panel>
+            <Stage p={p} version={shownVersion} />
+            <div id="progress" className="piece-where scroll-mt-24" data-commission-where>
+              <Segments state={where} media={(i) => p.journal.some((j) => j.step === i && j.files.length > 0)} open={stepOpen} onOpen={setStepOpen} />
+              {stepOpen !== null ? <StepMoments p={p} step={stepOpen} onClose={() => setStepOpen(null)} /> : null}
+              <WhereLine state={where} extra={<Techniques p={p} />} />
+            </div>
+          </article>
+
+          <NeedCapsule
+            state={where}
+            production={Boolean(p.order.productionAt)}
+            chatInView={layout === "desk"}
+            action={(need) => (
+              <button type="button" onClick={() => act(need.kind)} className="btn-primary need-button" data-needed-action={need.kind}>
+                {c.buttons[need.kind]}
+              </button>
+            )}
+          />
+
+          {/* A phone: the field of the conversation right on the page (it opens the conversation, full screen). */}
+          {layout === "phone" ? (
+            <div className="flex items-center gap-3" data-chat-inline>
+              <HouseMark className="size-12" />
+              <button type="button" onClick={() => setChatOpen(true)} className="flex min-h-14 min-w-0 flex-1 items-center rounded-full bg-[var(--sp-raise-2)] px-5 text-start text-base text-mist transition-colors hover:bg-[var(--sp-raise-3)]" data-chat-inline-field>
+                <span className="truncate">{c.chat.placeholder}</span>
+              </button>
+            </div>
+          ) : (
+            <nav aria-label={c.nav.label} className="commission-links" data-commission-links>
+              {links.map(({ place, label, Icon }) => (
+                <button key={place} type="button" onClick={() => scrollToPlace(place)} className="commission-link" data-commission-link={place}>
+                  <Icon className="size-[1.125rem]" aria-hidden="true" /> {label}
+                </button>
+              ))}
+            </nav>
+          )}
         </div>
         {layout === "desk" ? (
-          <aside ref={dock} className="commission-chat-dock sp-card-lg overflow-hidden" aria-label={c.chat.title} data-chat-dock>
+          <aside ref={dock} className="commission-chat-dock" aria-label={c.chat.title} data-chat-dock>
             {conversation("desk")}
           </aside>
         ) : null}
@@ -345,7 +402,7 @@ function ProjectRoom() {
           chosen={version}
           onChoose={(v) => {
             setVersion(v);
-            window.setTimeout(() => document.querySelector("[data-commission-main]")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 30);
+            window.setTimeout(() => document.querySelector("[data-piece-panel]")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 30);
           }}
           onChanged={reload}
           onOut={out}
@@ -353,6 +410,7 @@ function ProjectRoom() {
         <MoneySection p={p} returned={returned} onChanged={reload} onOut={out} />
         <Moments p={p} />
         <DocumentsSection p={p} />
+        <HistorySection p={p} />
       </div>
 
       {asking === "approve" ? <ApproveDialog p={p} onDone={reload} onOut={out} onClose={() => setAsking(null)} /> : null}
@@ -405,6 +463,7 @@ function ProjectRoom() {
               />
               {moreOpen ? (
                 <More
+                  history={hasHistory}
                   onClose={() => setMoreOpen(false)}
                   onGo={(place) => {
                     setMoreOpen(false);
@@ -416,9 +475,10 @@ function ProjectRoom() {
                 <PhoneChat>
                   {conversation(
                     "phone",
-                    <button type="button" onClick={() => setChatOpen(false)} aria-label={c.chat.close} className="-ms-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-bone hover:bg-white/5" data-conversation-close>
-                      <ArrowLeft className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+                    <button type="button" onClick={() => setChatOpen(false)} aria-label={c.chat.close} className="-ms-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/5" data-conversation-close>
+                      <ArrowLeft className="size-6 rtl:-scale-x-100" aria-hidden="true" />
                     </button>,
+                    <ChatReminder state={where} />,
                   )}
                 </PhoneChat>
               ) : null}
@@ -457,8 +517,8 @@ function ChatButton({ unread, open, onOpen, float = false }: { unread: number; o
 function PhoneBar({ unread, onPiece, onProgress, onMessages, onMore, chatOpen, moreOpen }: { unread: number; onPiece: () => void; onProgress: () => void; onMessages: () => void; onMore: () => void; chatOpen: boolean; moreOpen: boolean }) {
   const { t } = useI18n();
   const n = t.privateAtelier.commission.nav;
-  const items: { key: string; label: string; Icon: typeof Gem; on: () => void; pressed?: boolean; badge?: number }[] = [
-    { key: "piece", label: n.piece, Icon: Gem, on: onPiece },
+  const items: { key: string; label: string; Icon: typeof Gem; on: () => void; pressed?: boolean; badge?: number; here?: boolean }[] = [
+    { key: "piece", label: n.piece, Icon: Gem, on: onPiece, here: !chatOpen && !moreOpen },
     { key: "progress", label: n.progress, Icon: RouteIcon, on: onProgress },
     { key: "messages", label: n.messages, Icon: MessageCircle, on: onMessages, pressed: chatOpen, badge: unread },
     { key: "more", label: n.more, Icon: LayoutGrid, on: onMore, pressed: moreOpen },
@@ -466,18 +526,18 @@ function PhoneBar({ unread, onPiece, onProgress, onMessages, onMore, chatOpen, m
   return (
     <nav className="sp-float fixed inset-x-0 bottom-0 z-50 rounded-t-[22px] pb-[env(safe-area-inset-bottom)]" aria-label={n.label} data-phone-bar>
       <ul className="flex" data-tabs="bar">
-        {items.map(({ key, label, Icon, on, pressed, badge }) => (
+        {items.map(({ key, label, Icon, on, pressed, badge, here }) => (
           <li key={key} className="min-w-0 flex-1">
             <button
               type="button"
               onClick={on}
               aria-pressed={pressed}
               aria-label={label + (badge ? ", " + t.privateAtelier.commission.chat.unread(badge) : "")}
-              className={"relative flex h-16 w-full flex-col items-center justify-center gap-1 px-1 text-xs transition-colors " + (pressed ? "text-white" : "text-mist hover:text-white")}
+              className={"relative flex h-[4.25rem] w-full flex-col items-center justify-center gap-1 px-1 text-base transition-colors " + (pressed || here ? "text-white" : "text-mist hover:text-white")}
               data-bar={key}
             >
               <span className="relative">
-                <Icon className={"size-5 " + (pressed ? "text-[var(--champagne)]" : "")} aria-hidden="true" />
+                <Icon className="size-6" strokeWidth={1.6} aria-hidden="true" />
                 {badge ? (
                   <span className="absolute -end-2.5 -top-2 flex min-w-[1.125rem] items-center justify-center rounded-full bg-[var(--champagne)] px-1 text-[0.6875rem] leading-[1.125rem] font-semibold text-ink tabular-nums" aria-hidden="true" data-bar-badge={badge}>
                     {badge > 9 ? "9+" : badge}
@@ -494,7 +554,7 @@ function PhoneBar({ unread, onPiece, onProgress, onMessages, onMore, chatOpen, m
 }
 
 /** « More »: the design, the quotation and the payment, the journal, the documents. */
-function More({ onClose, onGo }: { onClose: () => void; onGo: (place: string) => void }) {
+function More({ history, onClose, onGo }: { history: boolean; onClose: () => void; onGo: (place: string) => void }) {
   const { t } = useI18n();
   const s = t.privateAtelier.commission.sections;
   const links = [
@@ -502,6 +562,7 @@ function More({ onClose, onGo }: { onClose: () => void; onGo: (place: string) =>
     { place: "payment", label: s.money },
     { place: "journal", label: s.journal },
     { place: "documents", label: s.documents },
+    ...(history ? [{ place: "history", label: s.history }] : []),
   ];
   return (
     <>
@@ -518,6 +579,24 @@ function More({ onClose, onGo }: { onClose: () => void; onGo: (place: string) =>
         </ul>
       </div>
     </>
+  );
+}
+
+/** At the top of the conversation of a phone: the step of the piece, recalled (its name, « Step 6 of 10 », the ten segments). */
+function ChatReminder({ state }: { state: CommissionState }) {
+  const { t } = useI18n();
+  const w = t.privateAtelier;
+  if (state.step < 0) return null;
+  return (
+    <div className="mx-3 mb-1 rounded-[22px] bg-[var(--sp-raise)] px-5 pt-4 pb-4 shadow-[var(--sp-shadow)] sm:mx-4" data-chat-reminder>
+      <p className="flex items-baseline justify-between gap-3 text-base">
+        <span className="min-w-0 truncate text-white">{w.making.steps[state.step]}</span>
+        <span className="shrink-0 text-mist">{w.space.salon.stepOf(state.step + 1, 10)}</span>
+      </p>
+      <div className="mt-3">
+        <Segments state={state} />
+      </div>
+    </div>
   );
 }
 

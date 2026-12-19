@@ -1,92 +1,154 @@
 /*
- * « Le Salon », the first room of the client space (18/12/2026): « Welcome back, <first name> », then each commission as a large
- * card you see before you read (its 3D turning slowly, else its image), its sentence (where the piece stands, src/lib/commission.ts),
- * a small line of the ten steps and what is expected of him, its button in champagne. One commission: the card takes the whole
- * width; none: an invitation to begin a creation (WhatsApp). Then the news: the last message of each commission (a few words,
- * Reply) and the latest photos and films of the atelier. Then the doors, in images: The Art of Setting, From the Atelier, the
+ * « Le Salon », the first room of the client space (19/12/2026, direction B, « la conversation au centre »): « Welcome back,
+ * <first name> », and beside it each commission as a large panel you see before you read: its title, its 3D turning slowly (else
+ * its image), the ten segments, « 6 / 10 Step », the name of the step and its sentence, the one amount that remains to pay, then
+ * ONE thing expected of him and its button. Under the welcome, the latest message of the conversation, the quick replies and the
+ * field: a message written here goes to the conversation of that commission. None yet: an invitation to begin a creation
+ * (WhatsApp). Further down, the latest photos and films of the atelier, then the doors: The Art of Setting, From the Atelier, the
  * Inspiration Board.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useLocation } from "react-router";
-import { ArrowRight, MessageCircle, Play, ShieldCheck } from "lucide-react";
+import { ArrowRight, Play, ShieldCheck } from "lucide-react";
 import BrandIcon from "@/components/BrandIcon";
 import Logo from "@/components/Logo";
 import { MediaView } from "@/components/Media";
+import { NeedCapsule, Segments, WhereLine } from "@/components/atelier/commission/Where";
+import { Composer, HOUSE } from "@/components/atelier/project/Messages";
 import { Skel, useSpace } from "@/components/atelier/space/Shell";
 import { Msg } from "@/components/atelier/ui";
 import { ART_OF_SETTING_TITLE, SETTINGS, macroOf } from "@/data/artOfSetting";
 import type { MediaItem } from "@/data/types";
 import { Link, useContentText, useI18n } from "@/i18n";
-import { day, money } from "@/lib/atelier";
-import { bareTitle, columnsOf, statusOf } from "@/lib/commission";
+import { day } from "@/lib/atelier";
+import { bareTitle, columnsOf, type CommissionState } from "@/lib/commission";
 import { firstName, salon as fetchSalon, useSpaceCatalogue, type Salon as SalonData, type SalonCard } from "@/lib/space";
 import { waLink } from "@/lib/site";
 import { Jewel3D } from "@/viewer";
 import { keepDot } from "@/lib/pieceName";
 import "@/styles/space-1812.css";
+import "@/styles/space-1912.css";
 
 const STEPS = 10;
 const TAB_OF: Record<string, string> = { approve: "design", accept: "quotation", pay: "quotation", read: "messages" };
 
+/** A phone (under 768 px): the card says its step on one line and keeps its button; the field rests at the foot of the screen. */
+function subscribePhone(cb: () => void) {
+  const m = window.matchMedia("(max-width: 767px)");
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
+function usePhone(): boolean {
+  return useSyncExternalStore(subscribePhone, () => window.matchMedia("(max-width: 767px)").matches, () => false);
+}
+
 export default function Salon() {
   const { t } = useI18n();
   const w = t.privateAtelier;
-  const { me } = useSpace();
+  const { me, setFootBar } = useSpace();
   const [data, setData] = useState<SalonData | null>(null);
   const [failed, setFailed] = useState(false);
   const notice = (useLocation().state as { notice?: string } | null)?.notice;
+  const phone = usePhone();
 
-  useEffect(() => {
-    let alive = true;
-    void fetchSalon().then((a) => {
-      if (!alive) return;
-      if (a.state === "ok") setData(a);
-      else setFailed(true);
-    });
-    return () => {
-      alive = false;
-    };
+  const load = useCallback(async () => {
+    const a = await fetchSalon();
+    if (a.state === "ok") setData(a);
+    else setFailed(true);
   }, []);
+  useEffect(() => {
+    // A load from the server: its state is set when the answer comes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load();
+  }, [load]);
 
-  const cards = data?.cards ?? [];
+  const cards = useMemo(() => data?.cards ?? [], [data]);
+  // The latest message of his commissions (the newest first), its field under it.
+  const talk = useMemo(() => [...cards].filter((c) => c.lastMessage).sort((a, b) => (b.lastMessage!.at ?? "").localeCompare(a.lastMessage!.at ?? ""))[0] ?? cards[0] ?? null, [cards]);
+
+  // A field to write to Berete on the Salon: no bubble of WhatsApp over it (WhatsApp stands in the head of each conversation).
+  const writing = cards.length > 0;
+  useEffect(() => {
+    setFootBar(writing);
+    return () => setFootBar(false);
+  }, [writing, setFootBar]);
 
   return (
-    <section className="wrap pt-6 lg:pt-8" data-salon data-atelier-space>
-      <header className="max-w-3xl" data-salon-header>
-        <p className="sp-label">{w.eyebrow}</p>
-        <h1 className="sp-title mt-2" data-salon-welcome>
-          {w.space.salon.welcome(firstName(me.name))}
-        </h1>
-        {me.demo ? (
-          <p className="mt-2 text-base text-[var(--champagne)]" data-demo-note>
-            {w.space.demoNote}
-          </p>
-        ) : null}
-      </header>
+    <section className="wrap pt-5 lg:pt-8" data-salon data-atelier-space>
+      <div className={"salon-top " + (cards.length > 0 ? "salon-top-cards" : "")} data-salon-first>
+        <div className="salon-side">
+          <header data-salon-header>
+            <h1 className="salon-welcome" data-salon-welcome>
+              {w.space.salon.welcome(firstName(me.name))}
+            </h1>
+            {me.demo ? (
+              <p className="mt-3 text-base text-bone" data-demo-note>
+                {w.space.demoNote}
+              </p>
+            ) : null}
+          </header>
 
-      {notice === "2fa-email" || notice === "2fa-app" ? (
-        <p role="status" className="sp-soft mt-6 flex max-w-2xl items-start gap-3 px-5 py-4 text-base text-bone">
-          <ShieldCheck className="mt-0.5 size-5 shrink-0 text-[var(--champagne)]" aria-hidden="true" />
-          {notice === "2fa-email" ? w.dashboard.notice2faEmail : w.dashboard.notice2faApp}
-        </p>
-      ) : null}
+          {notice === "2fa-email" || notice === "2fa-app" ? (
+            <p role="status" className="sp-soft mt-6 flex max-w-2xl items-start gap-3 px-5 py-4 text-base text-bone">
+              <ShieldCheck className="mt-0.5 size-5 shrink-0 text-[var(--champagne)]" aria-hidden="true" />
+              {notice === "2fa-email" ? w.dashboard.notice2faEmail : w.dashboard.notice2faApp}
+            </p>
+          ) : null}
 
-      <div className={"mt-6 grid gap-6 lg:mt-8 " + (cards.length > 1 ? "lg:grid-cols-2" : "")} data-atelier-projects>
-        {failed ? (
-          <Msg tone="error">{w.error}</Msg>
-        ) : data === null ? (
-          <Skel className="aspect-[4/5] w-full rounded-[28px] sm:aspect-[16/9]" />
-        ) : cards.length === 0 ? (
-          <Begin />
-        ) : (
-          cards.map((c, i) => <CommissionCard key={c.id} card={c} first={i === 0} wide={cards.length === 1} />)
-        )}
+          {/* A computer: the latest message and the field under the welcome. */}
+          {talk && !phone ? <SalonTalk card={talk} several={cards.length > 1} onSent={load} /> : null}
+        </div>
+
+        <div className="grid content-start gap-5" data-atelier-projects>
+          {failed ? (
+            <Msg tone="error">{w.error}</Msg>
+          ) : data === null ? (
+            <Skel className="aspect-[4/5] w-full rounded-[28px] sm:aspect-[16/11]" />
+          ) : cards.length === 0 ? (
+            <Begin />
+          ) : (
+            cards.map((c, i) => <CommissionCard key={c.id} card={c} first={i === 0} phone={phone} />)
+          )}
+        </div>
+
+        {/* A phone: the latest message under the card, the field at the foot of the screen. */}
+        {talk && phone ? <SalonTalk card={talk} several={cards.length > 1} onSent={load} /> : null}
       </div>
 
       {cards.length > 0 ? <News cards={cards} /> : null}
 
       <Doors inspiration={Boolean(me.features?.inspiration)} />
     </section>
+  );
+}
+
+/* ---------- The latest message and the field ---------- */
+
+function SalonTalk({ card, several, onSent }: { card: SalonCard; several: boolean; onSent: () => Promise<void> }) {
+  const { t, intl } = useI18n();
+  const w = t.privateAtelier;
+  const m = card.lastMessage ?? null;
+  const hasAction = Boolean(card.state && columnsOf(card.state, w.commission, w.making.steps, { money: () => "", day: () => "" }).needed.some((n) => n.kind !== "read"));
+  return (
+    <div className="salon-talk" data-salon-message={card.id}>
+      {m ? (
+        <>
+          <p className="text-base text-mist">
+            {(m.author === "house" ? HOUSE : w.messages.you) + " · " + day(m.at, intl, "short").replace(/\s*\d{4}$/, "")}
+            {several ? " · " + keepDot(bareTitle(card.title)) : ""}
+          </p>
+          <div className={"bubble mt-3 " + (m.author === "house" ? "bubble-house" : "bubble-client ms-auto")} dir="auto" data-salon-last={m.author}>
+            <p className={"line-clamp-4 " + (m.read ? "" : "text-white")}>{m.body || "…"}</p>
+          </div>
+        </>
+      ) : null}
+      <div className="salon-field mt-3">
+        <Composer projectId={card.id} onChanged={onSent} onOut={() => window.location.reload()} quiet={hasAction} id={"salon-field-" + card.id} />
+      </div>
+      <Link to={"/vip/project/" + card.id + "/messages"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-base text-white transition-colors hover:text-[var(--champagne)] max-md:hidden" data-salon-reply>
+        {w.space.salon.open} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+      </Link>
+    </div>
   );
 }
 
@@ -111,106 +173,80 @@ function Begin() {
 
 /* ---------- A commission ---------- */
 
-function CommissionCard({ card, first, wide }: { card: SalonCard; first: boolean; wide: boolean }) {
+function CommissionCard({ card, first, phone }: { card: SalonCard; first: boolean; phone: boolean }) {
   const { t, intl } = useI18n();
   const w = t.privateAtelier;
   const s = w.space.salon;
   const c = w.commission;
   const base = "/vip/project/" + card.id;
-  const sentence = card.state ? statusOf(card.state, c) : card.step >= 0 ? (w.making.steps[card.step] ?? "") : s.preparing;
-  const need = useMemo(
-    () => (card.state ? (columnsOf(card.state, c, w.making.steps, { money: (x, cur) => money(x, cur, intl), day: (d) => day(d, intl, "short") }).needed[0] ?? null) : null),
-    [card.state, c, w.making.steps, intl],
-  );
   const poster = card.model?.poster ?? null;
   // One 3D on the Salon: the first commission's; the others show their image.
   const visual = first && card.model ? "3d" : poster ? "poster" : card.photo ? "photo" : "none";
+  const state: CommissionState | null = card.state ?? null;
   const stepLine = card.step >= 0 ? s.stepOf(card.step + 1, STEPS) + " · " + (w.making.steps[card.step] ?? "") : s.preparing;
-
-  return (
-    <article className={"sp-card-lg grid overflow-hidden " + (wide ? "lg:grid-cols-12" : "")} data-salon-card={card.id} data-project-link={card.id} data-step={card.step}>
-      <Link
-        to={base}
-        tabIndex={-1}
-        aria-hidden="true"
-        className={"relative block aspect-[4/5] overflow-hidden bg-[radial-gradient(70%_70%_at_50%_45%,rgb(255_240_228/0.07),transparent_70%)] sm:aspect-[4/3] " + (wide ? "lg:col-span-7 lg:aspect-auto lg:min-h-[26rem]" : "")}
-        data-salon-visual={visual}
-      >
-        {visual === "3d" && card.model ? (
-          <span className="absolute inset-0">
-            <Jewel3D model={card.model} words={t.viewer} bare alone autoRotate className="h-full" />
-          </span>
-        ) : visual === "poster" && poster ? (
-          <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-6" />
-        ) : visual === "photo" && card.photo ? (
-          <img src={card.photo.url} alt={s.photoAlt(card.title)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        ) : (
-          <span className="absolute inset-0 flex items-center justify-center">
-            <Logo variant="mark" position="center" className="h-16 w-24 opacity-30" />
-          </span>
-        )}
-        {card.demo ? (
-          <span className="absolute start-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold tracking-[0.2em] text-[var(--champagne)] backdrop-blur-sm" data-demo-badge>
-            {w.space.demo}
-          </span>
-        ) : null}
-      </Link>
-
-      <div className={"flex flex-col gap-5 p-6 sm:p-8 " + (wide ? "lg:col-span-5" : "")}>
-        <div>
-          <h2 className="font-display text-[1.75rem] leading-tight text-white sm:text-[2rem]">{keepDot(bareTitle(card.title))}</h2>
-          <p className="mt-3 font-display text-xl leading-snug text-bone" data-salon-status>
-            {sentence}
-          </p>
-          <MiniRail reached={card.step} label={stepLine} />
-          <p className="mt-2 text-sm text-mist">
-            {stepLine}
-            {card.stepAt ? " · " + s.since(day(card.stepAt, intl, "short")) : ""}
-          </p>
-        </div>
-
-        <div className={"rounded-2xl px-5 py-4 " + (need ? "bg-[color-mix(in_srgb,var(--champagne)_12%,transparent)]" : "bg-white/[0.03]")} data-salon-next={need?.kind ?? (card.production ? "artisans" : "waiting")}>
-          <p className={"sp-label " + (need ? "!text-[var(--champagne)]" : "")}>{c.columns.needed}</p>
-          {need ? (
-            <>
-              <p className="mt-1.5 text-base text-white">{need.text}</p>
-              <Link to={base + "/" + TAB_OF[need.kind]} className={(first ? "btn-primary" : "btn-line") + " mt-3 w-full sm:w-auto"} data-salon-action={need.kind}>
-                {c.buttons[need.kind]}
-              </Link>
-            </>
-          ) : (
-            <p className="sp-text mt-1.5">{card.production ? s.artisans : c.nothing}</p>
-          )}
-        </div>
-
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-          {card.unread > 0 ? (
-            <Link to={base + "/messages"} className="inline-flex min-h-11 items-center gap-2 text-base text-white hover:text-[var(--champagne)]" data-unread={card.unread}>
-              <MessageCircle className="size-4 text-[var(--champagne)]" aria-hidden="true" /> {w.dashboard.unread(card.unread)}
-            </Link>
-          ) : (
-            <span />
-          )}
-          <Link to={base} className="btn-quiet" data-salon-open>
-            {s.open} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </article>
+  const need = useMemo(() => (state ? (columnsOf(state, c, w.making.steps, { money: () => "", day: (d) => day(d, intl, "short") }).needed[0] ?? null) : null), [state, c, w.making.steps, intl]);
+  const action = (kind: string, label: string) => (
+    <Link to={base + "/" + TAB_OF[kind]} className={(first ? "btn-primary" : "btn-line") + " need-button"} data-salon-action={kind}>
+      {label}
+    </Link>
   );
-}
 
-/** The ten steps in small: done filled, the current in champagne. */
-function MiniRail({ reached, label }: { reached: number; label: string }) {
   return (
-    <div className="mt-5 flex items-center gap-1.5" role="img" aria-label={label} data-gauge data-reached={reached}>
-      {Array.from({ length: STEPS }, (_, i) => (
-        <span
-          key={i}
-          className={"h-1.5 flex-1 rounded-full " + (i < reached ? "bg-bone/70" : i === reached ? "bg-[var(--champagne)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--champagne)_22%,transparent)]" : "bg-white/10")}
-          data-gauge-step={i}
-        />
-      ))}
+    <div className="grid gap-4" data-salon-card={card.id} data-project-link={card.id} data-step={card.step}>
+      <article className="piece-panel salon-card">
+        <h2 className="salon-card-title">
+          <Link to={base} className="transition-colors hover:text-[var(--champagne)]" data-salon-open>
+            {keepDot(bareTitle(card.title))}
+          </Link>
+          {card.demo ? (
+            <span className="demo-pill ms-3 inline-block translate-y-[-0.2em] rounded-full bg-white/[0.07] px-3 py-1 align-middle font-sans text-xs font-semibold tracking-[0.2em] text-bone" data-demo-badge>
+              {w.space.demo}
+            </span>
+          ) : null}
+        </h2>
+        <Link to={base} tabIndex={-1} aria-hidden="true" className="salon-visual" data-salon-visual={visual}>
+          {visual === "3d" && card.model ? (
+            <span className="absolute inset-0">
+              <Jewel3D model={card.model} words={t.viewer} bare alone autoRotate fill={0.96} className="h-full" />
+            </span>
+          ) : visual === "poster" && poster ? (
+            <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-6" />
+          ) : visual === "photo" && card.photo ? (
+            <img src={card.photo.url} alt={s.photoAlt(card.title)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <Logo variant="mark" position="center" className="h-16 w-24 opacity-30" />
+            </span>
+          )}
+        </Link>
+        {state ? (
+          phone ? (
+            <div className="px-[1.125rem] pb-[1.125rem]">
+              <p className="text-base text-mist" data-salon-step>
+                {stepLine}
+              </p>
+              <div className="mt-3">
+                <Segments state={state} />
+              </div>
+              {need && need.kind !== "read" ? <div className="mt-4 grid" data-salon-next={need.kind}>{action(need.kind, c.buttons[need.kind])}</div> : null}
+            </div>
+          ) : (
+            <div className="piece-where">
+              <Segments state={state} />
+              <WhereLine state={state} />
+            </div>
+          )
+        ) : (
+          <p className="px-6 pb-6 text-base text-bone sm:px-8" data-salon-step>
+            {stepLine}
+          </p>
+        )}
+      </article>
+      {state && !phone ? (
+        <div data-salon-next={need?.kind ?? (card.production ? "artisans" : "waiting")}>
+          <NeedCapsule state={state} production={card.production} action={(n) => action(n.kind, c.buttons[n.kind])} />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -221,58 +257,30 @@ function News({ cards }: { cards: SalonCard[] }) {
   const { t, intl } = useI18n();
   const w = t.privateAtelier;
   const s = w.commission.salon;
-  const messages = cards.filter((c) => c.lastMessage).map((c) => ({ card: c, m: c.lastMessage! }));
   const media = cards.flatMap((c) => (c.media ?? []).map((f) => ({ card: c, f }))).slice(0, 6);
-  if (messages.length === 0 && media.length === 0) return null;
+  if (media.length === 0) return null;
   return (
-    <section className="mt-12 lg:mt-16" aria-labelledby="salon-news" data-salon-news>
+    <section className="mt-14 lg:mt-20" aria-labelledby="salon-news" data-salon-news>
       <h2 id="salon-news" className="sp-h2">
-        {s.news}
+        {s.photos}
       </h2>
-      <div className={"mt-5 grid gap-6 " + (messages.length > 0 && media.length > 0 ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "")}>
-        {messages.length > 0 ? (
-          <div className="grid content-start gap-3">
-            <p className="sp-label">{s.lastMessage}</p>
-            {messages.map(({ card, m }) => (
-              <div key={card.id} className="sp-card p-5" data-salon-message={card.id}>
-                <p className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-mist">
-                  <span className="font-semibold tracking-[0.14em] text-bone">{m.author === "house" ? w.messages.house : w.messages.you}</span>
-                  <time dateTime={m.at}>{day(m.at, intl, "short")}</time>
-                </p>
-                {cards.length > 1 ? <p className="mt-1 text-sm text-mist">{keepDot(bareTitle(card.title))}</p> : null}
-                <p className={"mt-2 line-clamp-3 text-base leading-relaxed " + (m.read ? "text-bone" : "text-white")} dir="auto">
-                  {m.body || "…"}
-                </p>
-                <Link to={"/vip/project/" + card.id + "/messages"} className="btn-line mt-4" data-salon-reply>
-                  <MessageCircle className="size-4" aria-hidden="true" /> {s.reply}
-                </Link>
-              </div>
-            ))}
-          </div>
-        ) : null}
-        {media.length > 0 ? (
-          <div className="min-w-0">
-            <p className="sp-label">{s.photos}</p>
-            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3" data-salon-photos>
-              {media.map(({ card, f }) => (
-                <li key={f.id}>
-                  <Link to={"/vip/project/" + card.id + "/making"} className="group relative block aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[var(--sp-raise)]" data-salon-moment>
-                    {f.kind === "image" ? (
-                      <img src={f.url} alt={w.journal.photoAlt(day(f.date, intl))} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                    ) : f.poster ? (
-                      <img src={f.poster} alt={w.journal.videoAlt(day(f.date, intl))} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                    ) : (
-                      <video src={f.url + "#t=0.1"} muted playsInline preload="metadata" className="h-full w-full object-cover" aria-label={w.journal.videoAlt(day(f.date, intl))} />
-                    )}
-                    {f.kind === "video" ? <Play className="absolute start-3 top-3 size-4 text-white/85" aria-hidden="true" /> : null}
-                    {typeof f.step === "number" && f.step >= 0 ? <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pt-8 pb-2.5 text-sm text-white">{w.making.steps[f.step]}</span> : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </div>
+      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-salon-photos>
+        {media.map(({ card, f }) => (
+          <li key={f.id}>
+            <Link to={"/vip/project/" + card.id + "/making"} className="group relative block aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[var(--sp-raise)]" data-salon-moment>
+              {f.kind === "image" ? (
+                <img src={f.url} alt={w.journal.photoAlt(day(f.date, intl))} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              ) : f.poster ? (
+                <img src={f.poster} alt={w.journal.videoAlt(day(f.date, intl))} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              ) : (
+                <video src={f.url + "#t=0.1"} muted playsInline preload="metadata" className="h-full w-full object-cover" aria-label={w.journal.videoAlt(day(f.date, intl))} />
+              )}
+              {f.kind === "video" ? <Play className="absolute start-3 top-3 size-4 text-white/85" aria-hidden="true" /> : null}
+              {typeof f.step === "number" && f.step >= 0 ? <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pt-8 pb-2.5 text-base text-white">{w.making.steps[f.step]}</span> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

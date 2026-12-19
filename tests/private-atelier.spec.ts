@@ -132,6 +132,8 @@ test("the whole journey of a commission, from the invitation to the balance", as
     const v2 = await call<{ id: string }>(a, "POST", "/api/admin/atelier/projects/" + project.id + "/versions", { modelId: model, changes: "A thinner bail." });
     await call(a, "POST", "/api/admin/atelier/projects/" + project.id + "/versions/" + v2.id + "/publish");
     await c.reload();
+    // « Compare two versions » behind « Customise » (direction B, 19/12/2026).
+    await c.locator("[data-customise-open]").click();
     await c.locator("[data-compare]").first().click();
     await expect(c.locator("[data-compare-pane]")).toHaveCount(2);
     await shot(c, "04-comparaison");

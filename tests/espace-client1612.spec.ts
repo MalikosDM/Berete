@@ -294,8 +294,9 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
     // The site header is one thin line (56 px), the four rooms one line under it.
     const header = (await c.locator("[data-site-header]").first().boundingBox())!;
     expect(header.height).toBeLessThanOrEqual(60);
-    const nav = (await c.locator("[data-space-nav]").boundingBox())!;
-    expect(nav.height).toBeLessThanOrEqual(56);
+    // The four rooms on one line (direction B, 19/12/2026: none over the Salon of a phone, its doors lead to them).
+    if (isPhone()) await expect(c.locator("[data-space-nav]")).toBeHidden();
+    else expect((await c.locator("[data-space-nav]").boundingBox())!.height).toBeLessThanOrEqual(56);
     await check(c, "salon", "[data-atelier-projects] > *");
     if (!isPhone()) {
       // The card of the commission whole in the first screen: its 3D, its step, its gauge, its next step.
@@ -342,26 +343,32 @@ test("the Salon and a commission: one thin line at the top, one line of rooms, a
     await go(c, "/vip/project/" + demo.projectId);
     const viewer = c.locator("[data-stage] [data-client-3d]");
     await expect(viewer).toBeVisible({ timeout: 20_000 });
+    // Its choices behind « Customise » (direction B, 19/12/2026).
+    await c.locator("[data-customise-open]").click();
     await expect(viewer.locator("[data-viewer-views] button").first()).toBeVisible({ timeout: 90_000 });
     expect(await viewer.locator("[data-viewer-views] button").count()).toBe(3);
     await expect(c.locator("[data-stage] :is([data-viewer-panel], [data-background], [data-ambiance], [data-try-on], [data-views-tour], [data-share], [data-zoom-in])")).toHaveCount(0);
     await expect(c.locator("[data-save-view]")).toBeVisible();
-    // The choices (stones, metal): on a phone in a band under the 3D, never on the jewel; a computer has them over the foot of the
-    // frame, the jewel framed above them. On an iPhone, the 3D brought under the header, its choices, the hint and « Save this
-    // view » all above the bar at its foot.
+    // The choices (views, stones, metal) over the foot of the zone, the jewel framed above them (direction B: the zone grows by
+    // their height when « Customise » is open). On an iPhone, the 3D brought under the header, its choices and « Save this view »
+    // all above the bar at its foot.
     const geo = async () =>
       c.evaluate(() => {
         const r = (q: string) => document.querySelector(q)?.getBoundingClientRect() ?? null;
-        return { canvas: r("[data-stage] canvas[data-berete-engine]"), choices: r("[data-stage] [data-viewer-choices]"), foot: r("[data-client-3d-foot]"), tabs: r("nav.fixed.bottom-0") };
+        const rect = document.querySelector("[data-stage] canvas[data-jewel-rect]")?.getAttribute("data-jewel-rect")?.split(",").map(Number) ?? null;
+        return { canvas: r("[data-stage] canvas[data-berete-engine]"), row: r("[data-stage] [data-viewer-foot-row]"), zone: r("[data-stage] [data-client-3d]"), save: r("[data-save-view]"), tabs: r("nav.fixed.bottom-0"), rect };
       });
     let g = await geo();
-    if (g.choices) expect(g.choices.top, "the choices under the 3D").toBeGreaterThanOrEqual(g.canvas!.bottom - 1);
+    expect(g.row, "the choices drawn").not.toBeNull();
+    // The jewel above its choices, once framed again for the open zone.
+    await expect.poll(async () => { const x = await geo(); return x.rect && x.canvas && x.row ? Math.round(x.canvas.top + x.rect[3]! - x.row.top) : 99; }, { timeout: 15_000 }).toBeLessThanOrEqual(4);
     if (isPhone()) {
       await viewer.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 64));
       await c.waitForTimeout(600);
       g = await geo();
       expect(g.tabs, "the bar at the foot").not.toBeNull();
-      expect(g.foot!.bottom, "the hint and « Save this view » above the bar").toBeLessThanOrEqual(g.tabs!.top + 1);
+      expect(g.zone!.bottom, "the 3D and its choices above the bar").toBeLessThanOrEqual(g.tabs!.top + 1);
+      expect(g.save!.bottom, "« Save this view » above the bar").toBeLessThanOrEqual(g.tabs!.top + 1);
       await shot(c, "05-design-3d-sous-l-en-tete");
     }
     await check(c, "design 3D", "[data-stage]");

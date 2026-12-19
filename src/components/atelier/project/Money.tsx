@@ -239,7 +239,8 @@ export function MoneySection({ p, returned, onChanged, onOut }: { p: Project; re
                 {current.feesCents ? <Row label={current.feesLabel.trim() || q.fees} value={fmt(current.feesCents)} /> : null}
                 <Row label={q.total} value={fmt(current.totalCents)} strong data="total" />
                 {p.designFee.cents ? <Row label={q.designFee} value={"− " + fmt(p.designFee.cents)} /> : null}
-                {p.designFee.cents ? <Row label={q.remaining} value={fmt(Math.max(0, current.totalCents - p.designFee.cents))} strong /> : null}
+                {/* After the design fee: never a second « remaining » (the one amount that remains is in the summary, 19/12/2026). */}
+                {p.designFee.cents ? <Row label={q.afterFee} value={fmt(Math.max(0, current.totalCents - p.designFee.cents))} strong data="after-fee" /> : null}
               </dl>
 
               {current.status === "sent" ? (
@@ -343,11 +344,11 @@ function StatusTag({ quote }: { quote: Quote }) {
   return <span className={"text-xs font-semibold tracking-[0.18em] uppercase " + (quote.status === "superseded" ? "text-mist" : "text-[var(--champagne)]")}>{t.privateAtelier.quote.status[quote.status]}</span>;
 }
 
-function Row({ label, value, strong = false, data }: { label: string; value: string; strong?: boolean; data?: "total" }) {
+function Row({ label, value, strong = false, data }: { label: string; value: string; strong?: boolean; data?: "total" | "after-fee" }) {
   return (
     <div className="flex items-baseline justify-between gap-6 py-2">
       <dt className={"text-base " + (strong ? "text-white" : "text-bone")}>{label}</dt>
-      <dd className={"text-end tabular-nums " + (strong ? "text-lg text-white" : "text-base text-bone")} data-quote-total={data === "total" ? "" : undefined}>
+      <dd className={"text-end tabular-nums " + (strong ? "text-lg text-white" : "text-base text-bone")} data-quote-total={data === "total" ? "" : undefined} data-quote-after-fee={data === "after-fee" ? "" : undefined}>
         <bdi>{value}</bdi>
       </dd>
     </div>

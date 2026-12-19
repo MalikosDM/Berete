@@ -24,6 +24,18 @@ async function shot(page: Page, name: string) {
 }
 
 /** The lightest ready model of the admin (a ring with two stones when there is one): the 3D tests stay quick. */
+/** page.goto, once more if the page before it was still writing its address (React Router marks its place in the history as the
+ * page starts; WebKit can then say « interrupted by another navigation » or « Frame load interrupted »). */
+async function go(page: Page, url: string) {
+  try {
+    await page.goto(url);
+  } catch (e) {
+    if (!/interrupted by another navigation|Frame load interrupted/.test(String(e))) throw e;
+    await page.waitForLoadState("load");
+    await page.goto(url);
+  }
+}
+
 async function lightModel(a: Admin): Promise<string> {
   const m = await call<{ items?: { id: string; name: string; status: string }[] } | { id: string; name: string; status: string }[]>(a, "GET", "/api/admin/models");
   const ready = (Array.isArray(m) ? m : (m.items ?? [])).filter((x) => x.status === "ready");
@@ -94,9 +106,9 @@ test("a commission on one page: its sentence, its steps, the three columns and t
     await expect(c.locator("[data-salon-welcome]")).toContainText("Camille");
     const card = c.locator("[data-salon-card='" + projectId + "']");
     await expect(card).toBeVisible();
-    await expect(card.locator("[data-salon-status]")).not.toBeEmpty();
+    await expect(card.locator(isPhone() ? "[data-salon-step]" : "[data-commission-status]")).not.toBeEmpty();
     await expect(card.locator("[data-salon-next='approve']")).toBeVisible();
-    await expect(card.locator("[data-gauge-step]")).toHaveCount(10);
+    await expect(card.locator("[data-commission-steps] [data-step]")).toHaveCount(10);
     await noOverflow(c, "salon");
     await shot(c, "01-salon");
 
@@ -118,13 +130,12 @@ test("a commission on one page: its sentence, its steps, the three columns and t
     await expect(c.locator("[data-commission-steps] [data-step]")).toHaveCount(10);
     // Nothing done yet: the design comes first.
     await expect(c.locator("[data-commission-steps] [data-state='done']")).toHaveCount(0);
-    await expect(c.locator("[data-commission-columns] [data-column]")).toHaveCount(3);
-    await expect(c.locator("[data-column='needed'] [data-needed-action='approve']")).toBeVisible();
+    await expect(c.locator("[data-commission-need][data-has='true'] [data-needed-action='approve']")).toBeVisible();
     await c.waitForTimeout(600);
     await inFirstScreen(c, "[data-commission-status]", "the sentence");
     await inFirstScreen(c, "[data-commission-steps]", "the ten steps");
     if (!isPhone()) {
-      for (const col of ["done", "next", "needed"]) await inFirstScreen(c, "[data-column='" + col + "']", "the column " + col);
+      await inFirstScreen(c, "[data-commission-need]", "what is expected of him");
       await inFirstScreen(c, "[data-needed-action]", "the action expected");
       await inFirstScreen(c, "[data-chat-dock] [data-composer-body]", "the field of the message");
       // WhatsApp in the head of the conversation; no floating bubble on this page.
@@ -174,8 +185,10 @@ test("a commission on one page: its sentence, its steps, the three columns and t
 
     // A draft kept when he leaves the page, then sent; the house reads it: « seen ».
     await c.locator("[data-composer-body]:visible").fill("A first idea for the bail.");
-    await c.goto("/vip");
-    await c.goto("/vip/project/" + projectId + "/messages");
+    await go(c, "/vip");
+    // The Salon drawn (its address written by the router) before going on: never two navigations at once.
+    await expect(c.locator("[data-salon-welcome]")).toBeVisible({ timeout: 20_000 });
+    await go(c, "/vip/project/" + projectId + "/messages");
     await expect(c.locator("[data-composer-body]:visible")).toHaveValue("A first idea for the bail.");
     await expect(c.locator("[data-draft-kept]:visible")).toBeVisible();
     await c.locator("[data-composer] [data-send]:visible").click();
@@ -222,6 +235,10 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     const c = await ctx.newPage();
     await c.goto("/vip/project/" + projectId + "/design?debug3d");
     const main = c.locator("[data-stage] [data-viewer]").first();
+    // Its choices behind « Customise » (direction B, 19/12/2026): closed at first, the jewel alone.
+    await expect(c.locator("[data-customise-open]")).toHaveAttribute("aria-expanded", "false", { timeout: 90_000 });
+    await expect(main.locator("[data-metal-layer]")).toHaveCount(0);
+    await c.locator("[data-customise-open]").click();
 
     // The metals Berete allows, nothing else (at the foot of the jewel since 16/12/2026); the stones in the colours allowed.
     const metals = main.locator("[data-metal-layer] [data-metal]");
@@ -284,7 +301,9 @@ test("the 3D: only the allowed metals and stones, a marker seen and answered by 
     await expect(c.locator("[data-request] [data-request-reply]")).toContainText("we thin it");
     await shot(c, "06-marqueur-repondu");
 
-    // Compare: the two turn together (the one touched leads), then one over the other with a slider.
+    // Compare (behind « Customise »): the two turn together (the one touched leads), then one over the other with a slider.
+    const custom = c.locator("[data-customise-open]");
+    if ((await custom.getAttribute("aria-expanded")) !== "true") await custom.click();
     await c.locator("[data-compare]").first().click();
     const panes = c.locator("[data-compare-pane]");
     await expect(panes).toHaveCount(2);
@@ -441,7 +460,7 @@ test("an older space moves into a commission once, and its old link leads to the
     await expect(card).toHaveAttribute("data-step", "7");
     await card.locator("[data-salon-open]").first().click();
     await expect(c.locator("[data-commission-steps] [data-step='7'][data-state='current']")).toBeAttached();
-    await expect(c.locator("[data-column='next'] [data-delivery]")).toBeVisible();
+    await expect(c.locator("[data-commission-where] [data-delivery]")).toBeVisible();
     await expect(c.locator("[data-journal-entry]")).toHaveCount(1);
     await expect(c.locator("[data-version-timeline] [data-version]")).toHaveCount(1);
     // Signed out, the old link again: the sign-in page with a line (he has his access now).

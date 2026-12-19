@@ -9,8 +9,8 @@
  * the markers stay on the jewel with the answer of the house. « APPROVE FINAL DESIGN » on the latest version only, after a
  * confirmation that names it, recorded with its date.
  */
-import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject, useSyncExternalStore } from "react";
-import { Check, Crosshair, Download, GitCompareArrows, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
+import { Check, Crosshair, Download, GitCompareArrows, SlidersHorizontal, X } from "lucide-react";
 import brand from "@/data/brand.generated.json" with { type: "json" };
 import { METALS, type MetalId, type PublicModel } from "@/data/models";
 import { useI18n } from "@/i18n";
@@ -39,32 +39,22 @@ export function versionOf(p: Project, chosen: string | null): Version | null {
 
 const versionWords = (w: { versionLabel: (n: number, date: string) => string }, intl: string) => (v: Pick<Version, "number" | "publishedAt">) => w.versionLabel(v.number, day(v.publishedAt, intl, "short"));
 
-/** A tablet or a computer (768 px and more): the choices of the 3D over the foot of its frame; a phone keeps them in a band under it. */
-function subscribeWide(cb: () => void) {
-  const m = window.matchMedia("(min-width: 768px)");
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-}
-function useWide(): boolean {
-  return useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 768px)").matches, () => true);
-}
-
 /**
- * The piece at the top of the commission (18/12/2026): the 3D of the version chosen, with no frame, the jewel floating in its
- * light; its metals and stones (those Berete allows) discreetly under it, never over it. « Compare two versions » only when there
- * are two or more; « Save this view ». The only 3D the page loads with it (the markers of the requests and the comparison come
- * when he asks for them).
+ * The piece at the top of the commission (19/12/2026, direction B): the 3D of the version chosen, large, alone in its light; its
+ * settings behind one button, « Customise », at the top of its zone: the views, the metals and the stones Berete allows (at the
+ * foot of the jewel), « View in your space » when the device can, « Compare two versions » (two versions or more) and « Save this
+ * view ». The only 3D the page loads with it (the markers of the requests and the comparison come when he asks for them).
  */
 export function Stage({ p, version }: { p: Project; version: Version | null }) {
   const { t, intl } = useI18n();
   const w = t.privateAtelier.design;
   const c = t.privateAtelier.commission;
   const [comparing, setComparing] = useState(false);
+  const [custom, setCustom] = useState(false);
   const main = useRef<ViewerHandle>(null);
   const model = version?.model ?? null;
   const shown = useMemo(() => (model ? limitModel(model, p.allowedMetals, p.allowedStones) : null), [model, p.allowedMetals, p.allowedStones]);
   const label = versionWords(w, intl);
-  const wide = useWide();
 
   if (!version) {
     return (
@@ -74,16 +64,16 @@ export function Stage({ p, version }: { p: Project; version: Version | null }) {
     );
   }
   return (
-    <div data-stage={version.number}>
+    <div className="relative" data-stage={version.number} data-customise={custom || comparing ? "open" : "closed"}>
       {comparing ? (
-        <div className="sp-card-lg sp-fade p-4 sm:p-6">
+        <div className="sp-fade px-4 pt-20 pb-4 sm:px-6">
           <Compare p={p} first={version} label={label} />
         </div>
       ) : (
         <div className="commission-stage" data-version-viewer={version.number}>
           {shown ? (
-            <div className="relative w-full" data-client-3d>
-              <Jewel3D key={version.id} ref={main} model={shown} words={t.viewer} bare client chipsOver={wide} recenter crossfade freeStones={false} eager className="h-full" />
+            <div className="relative" data-client-3d>
+              <Jewel3D key={version.id} ref={main} model={shown} words={t.viewer} bare client chipsOver choicesOpen={custom} fill={STAGE_SHARE} recenter crossfade freeStones={false} eager className="h-full" />
             </div>
           ) : (
             <div className="flex min-h-64 items-center justify-center px-6 py-16 text-center" data-client-3d-preparing>
@@ -92,27 +82,40 @@ export function Stage({ p, version }: { p: Project; version: Version | null }) {
           )}
         </div>
       )}
-      <div className="mt-2 flex items-center justify-between gap-x-4 gap-y-1 sm:flex-wrap" data-client-3d-foot>
-        <p className="min-w-0 text-sm text-mist">
-          {label(version)}
-          {version.approved ? (
-            <span className="ms-2 inline-flex items-center gap-1 text-bone">
-              <Check className="size-3.5" aria-hidden="true" /> {w.approvedTag}
-            </span>
-          ) : null}
-        </p>
-        <div className="flex shrink-0 items-center gap-1 sm:flex-wrap">
-          {p.versions.length > 1 ? (
-            <button type="button" onClick={() => setComparing((x) => !x)} aria-pressed={comparing} data-compare className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm text-bone transition-colors hover:bg-white/[0.05] hover:text-white">
+      {/* At the top of the zone: « Customise » (and, once open, the version shown, the comparison and the saved view). */}
+      <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4" data-stage-tools>
+        {custom || comparing ? (
+          <p className="sp-fade pointer-events-auto min-w-0 truncate rounded-full bg-[rgb(20_15_12/0.6)] px-4 py-2.5 text-base text-bone backdrop-blur-md max-lg:hidden" data-client-3d-foot>
+            {label(version)}
+            {version.approved ? (
+              <span className="ms-2 inline-flex items-center gap-1 text-white">
+                <Check className="size-4" aria-hidden="true" /> {w.approvedTag}
+              </span>
+            ) : null}
+          </p>
+        ) : (
+          <span />
+        )}
+        <div className="pointer-events-auto flex shrink-0 flex-wrap items-center justify-end gap-2">
+          {(custom || comparing) && p.versions.length > 1 ? (
+            <button type="button" onClick={() => setComparing((x) => !x)} aria-pressed={comparing} data-compare className="stage-pill sp-fade">
               {comparing ? <X className="size-4" aria-hidden="true" /> : <GitCompareArrows className="size-4" aria-hidden="true" />} <span className="max-sm:sr-only">{comparing ? c.closeCompare : c.compare}</span>
             </button>
           ) : null}
-          {!comparing && shown ? <SaveView viewer={main} name={p.title} version={version.number} /> : null}
+          {custom && !comparing && shown ? <SaveView viewer={main} name={p.title} version={version.number} /> : null}
+          {comparing ? null : (
+            <button type="button" onClick={() => setCustom((x) => !x)} aria-expanded={custom} className="stage-pill" data-customise-open>
+              {custom ? <X className="size-4" aria-hidden="true" /> : <SlidersHorizontal className="size-[1.125rem]" aria-hidden="true" />} {c.customise}
+            </button>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+/** The share of its zone the sphere round the jewel fills on the commission page: the piece large, never cut when it turns. */
+const STAGE_SHARE = 0.98;
 
 /** « Approve the final design »: the confirmation that names the version, then its approval (recorded with its date). */
 export function ApproveDialog({ p, onDone, onOut, onClose }: { p: Project; onDone: () => Promise<void>; onOut: () => void; onClose: () => void }) {
@@ -334,7 +337,7 @@ export function SaveView({ viewer, name, version }: { viewer: RefObject<ViewerHa
     }
   };
   return (
-    <button type="button" onClick={() => void save()} disabled={busy} aria-label={s.saveView} className="btn-quiet self-start disabled:opacity-60 max-sm:min-w-11 max-sm:justify-center" data-save-view>
+    <button type="button" onClick={() => void save()} disabled={busy} aria-label={s.saveView} className="stage-pill sp-fade disabled:opacity-60" data-save-view>
       {busy ? <Spinner /> : <Download className="size-4" aria-hidden="true" />} <span className="max-sm:sr-only">{busy ? s.saving : s.saveView}</span>
     </button>
   );

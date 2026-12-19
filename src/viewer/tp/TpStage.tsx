@@ -73,6 +73,8 @@ type Props = {
   distance?: [number, number] | null;
   /** What the page lays over the top and the foot of the frame (CSS px): the jewel is framed in the band between them. */
   insets?: { top: number; bottom: number };
+  /** Share of the frame the sphere round the jewel fills (FRAME_SHARE by default; the client's commission page asks for more). */
+  share?: number;
   zoom?: boolean;
   pan?: boolean;
   polarLimits?: [number, number] | null;
@@ -571,7 +573,8 @@ export default function TpStage(props: Props) {
     const bottom = Math.min(Math.max(0, ins.bottom), h * 0.3);
     const band = h - top - bottom;
     const tanV = Math.tan((CAMERA.fov * Math.PI) / 360);
-    const tan = Math.min((tanV * band) / h, (tanV * w) / h) * FRAME_SHARE;
+    const share = Math.min(1, Math.max(0.5, live.current.share ?? FRAME_SHARE));
+    const tan = Math.min((tanV * band) / h, (tanV * w) / h) * share;
     const distance = radius / Math.sin(Math.atan(tan));
     const c = eng.viewer.scene.mainCamera.controls as unknown as { maxDistance: number; minDistance: number } | undefined;
     if (c && c.maxDistance < distance * 1.05) c.maxDistance = distance * 1.05;
