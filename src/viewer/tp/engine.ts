@@ -72,7 +72,12 @@ export class BereteEngine {
     const viewer = new ThreeViewer({
       canvas: o.canvas,
       msaa: false,
-      rgbm: true,
+      // On a transparent canvas the images are kept in half floats, their alpha with them (19/12/2026): the images built one
+      // over the other then smooth the jewel's edge against the page too. In RGBM the alpha holds the colour's multiplier,
+      // so the edge was cut by the depth of the last image alone, all or nothing: steps on every outline, however fine the
+      // drawing. The highest light kept the same (16, that of RGBM): nothing else of the look changes.
+      rgbm: !o.transparent,
+      ...(o.transparent ? { maxHDRIntensity: 16 } : {}),
       renderScale: o.renderScale ?? (o.phone ? Math.min(2, window.devicePixelRatio) : "auto"),
       tonemap: true,
       backgroundColor: o.transparent ? null : "#ffffff",
