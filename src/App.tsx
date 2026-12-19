@@ -120,17 +120,20 @@ function PrivateApp() {
   const viewLink = <Suspense fallback={null}><ViewLink /></Suspense>;
   const sealed = <Suspense fallback={null}><SealedView /></Suspense>;
   const embed = <Suspense fallback={null}><Embed3D /></Suspense>;
-  // The client space alone (a client without the site under construction): the same thin line as inside the site, the mark and the
-  // name of the house, then the bell, the security of his access and signing out (data-space-actions), without the menu of the site.
+  // The client space alone (a client without the site under construction): the same thin line as inside the site, the monogram
+  // alone at the start at the size of the site's, the name of the house in the middle of the bar from a tablet (Yoni, 16/12/2026;
+  // the mock-up B of 19/12), then the bell, the security of his access and signing out (data-space-actions), no menu of the site.
   const space = (page: ReactNode) => (
     <div className="min-h-svh bg-ink" data-private-page>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink" data-site-header="space">
-        <div className="mx-auto flex h-14 max-w-frame items-center justify-between gap-2 px-4 sm:px-8 lg:px-12" data-space-header>
-          <span className="flex min-h-11 min-w-0 items-center gap-2.5">
-            <Logo variant="mark" className="h-7 w-9 shrink-0" />
-            <Logo variant="wordmark" className="aspect-[10.152] w-[min(9.5rem,calc(100vw-14rem))]" />
+        <div className="relative mx-auto flex h-14 max-w-frame items-center justify-between gap-2 px-4 sm:px-8 lg:px-12" data-space-header>
+          <span data-brand className="relative z-10 flex min-h-11 shrink-0 items-center">
+            <Logo variant="mark" className="h-[2.65rem] w-[3.6rem] shrink-0 desk:h-[3.1rem] desk:w-[4.2rem]" />
           </span>
-          <div className="flex shrink-0 items-center" data-space-actions />
+          <span data-wordmark aria-hidden="true" className="absolute top-1/2 left-1/2 hidden min-h-10 w-[9.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center md:flex desk:w-[12.5rem]">
+            <Logo variant="wordmark" position="center" className="aspect-[10.152] w-full" />
+          </span>
+          <div className="relative z-10 flex shrink-0 items-center" data-space-actions />
         </div>
       </header>
       <div className="pt-14">

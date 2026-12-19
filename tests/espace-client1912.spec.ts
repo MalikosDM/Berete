@@ -80,6 +80,22 @@ test("a commission: the piece large, « Customise », one amount that remains, H
     await expect(c.locator("[data-commission-status]")).toBeVisible({ timeout: 20_000 });
     await expect(c.locator("[data-stage] canvas[data-jewel-rect]")).toBeAttached({ timeout: 90_000 });
 
+    // The bar of the space as a client sees it (online, without the pass of the site: its own bar), as in the mock-up B: the
+    // monogram alone at the start, at the size of the site's; the name of the house in the middle of the bar from a tablet.
+    const mark = c.locator("header [data-brand] img");
+    await expect(mark, "the monogram alone").toHaveCount(1);
+    const mb = (await mark.boundingBox())!;
+    expect(mb.x, "the monogram at the left").toBeLessThan(isPhone() ? 40 : 80);
+    expect(mb.height, "the monogram at the size of the site's").toBeGreaterThanOrEqual(40);
+    if (!isPhone()) {
+      const name = c.locator("header [data-wordmark]");
+      await expect(name).toBeVisible();
+      const nb = (await name.boundingBox())!;
+      const vw = c.viewportSize()!.width;
+      expect(Math.abs(nb.x + nb.width / 2 - vw / 2), "the name of the house in the middle of the bar").toBeLessThanOrEqual(4);
+      expect(nb.x, "the name apart from the monogram").toBeGreaterThan(mb.x + mb.width + 40);
+    }
+
     // The settings behind « Customise »: closed, the jewel alone, large (at least 60 % of the width of its zone).
     const open = c.locator("[data-customise-open]");
     await expect(open).toHaveAttribute("aria-expanded", "false");

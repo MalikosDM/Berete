@@ -36,8 +36,14 @@ async function go(page: Page, url: string) {
 /** A click where a person's mouse lands: the middle of what is seen of the element (also inside the admin's scaled preview). */
 async function clickSeen(page: Page, target: import("@playwright/test").Locator) {
   await target.scrollIntoViewIfNeeded();
-  const b = await target.boundingBox();
+  let b = await target.boundingBox();
   expect(b, "seen").not.toBeNull();
+  // The bars of the admin stay at the top (on two lines in a narrow window): the target brought to the middle of the screen,
+  // never under them.
+  const vh = page.viewportSize()!.height;
+  await page.evaluate((dy) => window.scrollBy(0, dy), b!.y + b!.height / 2 - vh / 2);
+  await page.waitForTimeout(200);
+  b = await target.boundingBox();
   await page.mouse.click(b!.x + b!.width / 2, b!.y + b!.height / 2);
 }
 
