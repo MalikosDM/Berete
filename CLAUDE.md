@@ -186,6 +186,38 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « The Private Atelier : direction B » (choix de Malik parmi les 3 maquettes GetLayers du 19/12) — état au 19/12/2026
+- Maquettes : `~/Downloads/_maquettes-espace-client-1912/direction-B/` (1 commande ordinateur, 2 commande iPhone, 3 messagerie iPhone,
+      4 Salon ordinateur, 5 Salon iPhone). Registre : PAT-59 à PAT-64. Styles : `src/styles/space-1912.css` (verre « Altitude » de
+      GetLayers : `--b-glass`, panneau `.piece-panel`, segments `.seg`, capsule `.need-capsule`, `.where-line`, conversation
+      `.commission-chat-dock`, Salon `.salon-*`, History `.history-*`).
+- [x] **Commande** (`ClientProject.tsx`, `Where.tsx`, `Design.tsx`) : la pièce en grand (`fill`/`share` = `STAGE_SHARE`, mesurée 70 % de sa
+      zone), réglages derrière « Customise » (`data-customise-open`, `choicesOpen` de `JewelViewer`, `data-customise` sur la racine),
+      étapes, « 6 / 10 Step » (`data-step-count`), nom de l'étape (`data-step-name`), un seul montant restant (`data-remaining`,
+      `remaining` de `src/lib/commission.ts`), « We need from you » (`data-commission-need`, un bouton), liens (`data-commission-links`),
+      History (`History.tsx`, `data-history-event`) ; la carte du devis « Amount after the design fee » (`data-quote-after-fee`).
+      La note de l'étape suivante seulement quand Berete l'a écrite (`data-next-step`).
+- [x] **Conversation** (`Messages.tsx`) : plus aucune ligne d'événement (elles sont dans History) ; sur ordinateur, courte, posée en bas
+      (le panneau à sa hauteur, `max-height` à l'écran), longue, elle défile dedans ; iPhone : le champ de la page (`data-chat-inline-field`)
+      ouvre la messagerie plein écran, l'étape rappelée en haut (`data-chat-reminder`) ; envoi champagne sur iPhone et tablette, discret
+      sur ordinateur quand la page a déjà son bouton plein (`data-send`).
+- [x] **Salon** (`Salon.tsx`) : « Welcome back », le dernier message, ses réponses et son champ à côté de la carte de la commande.
+- [x] **En-tête d'un vrai client** (sans le pass du site : `PrivateApp` de `src/App.tsx`) : le monogramme seul à gauche, le nom au centre dès
+      768 px (il avait gardé l'ancien logo : les tests avec le pass ne le voyaient pas).
+- [x] **3D** : un cadre avec sa propre part (`share` de `TpStage.tsx`) laisse ses boutons du bas jusqu'à 55 % de sa hauteur (30 % sinon) :
+      sur iPhone, « Customise » ouvert, la bague reste au-dessus de ses choix ; « Drag to turn » ne compte plus dans le cadrage.
+- Tests : `tests/espace-client1912.spec.ts` (la pièce ≥ 60 %, Customise, un seul montant, History, aucun événement dans la conversation,
+      l'en-tête vu par le client ; conversation courte sans vide, longue qui défile, champ de l'iPhone ; Salon) ; `1812`, `1612`, `1512`,
+      `private-atelier` mis à jour. En ligne (commits 7ee28b50, 3a01b751, 69236252 ; session admin avec l'accord de Malik, supprimée après) :
+      tous réussis sur Chrome, Safari et iPhone ; démo recréée. Captures `~/Downloads/_verif-espace-client-1912/en-ligne/`
+      (`.local/scripts/shots-1912-espace.mjs`, sans `ACCESS_TEST_TOKEN` = l'écran d'un vrai client), planche
+      `planche-maquette-vs-site.jpg` (`.local/scripts/planche-1912-espace.py`).
+- **Pièges** : un client sans le pass voit l'en-tête de `PrivateApp`, pas celui de `Navbar.tsx` : un test qui veut l'écran du client
+      ouvre l'espace sans le pass (`clientContext`). Dans l'aperçu réduit de l'admin, Safari montre la photo de chargement de la 3D sur un
+      rectangle noir (le fondu ne passe pas dans le cadre réduit) ; un vrai client ne le voit pas (vérifié image par image en ligne).
+      Les barres de l'admin restent en haut, sur deux lignes dans Safari à 1 280 px : un test qui clique dans l'aperçu amène sa cible
+      au milieu de l'écran (`clickSeen`).
+
 ## Passe « The Private Atelier : refonte de l'expérience » (prompt de Malik du 18/12) et « logo et boutons » (Yoni, 16/12) — état au 18/12/2026
 - Registre : LOG-01, BTN-05, PAT-48 à PAT-58 (fin de `docs/demandes-yoni.md`). Captures `~/Downloads/_verif-espace-client-1812/`
       (`.local/scripts/shots-1812-espace.mjs`, local ou en ligne) et `~/Downloads/_verif-yoni-1612/{avant,apres}/`

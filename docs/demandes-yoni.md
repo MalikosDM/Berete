@@ -1754,3 +1754,29 @@ Vérifié en ligne (commits 0b8baaa8, ecc9494b, 2d2a5196, pass de test, démo re
 `espace-client1612`, `espace-client1512`, `espace-client1512-online`, `private-atelier-online` réussis sur Chrome, Safari et iPhone. Corrigé
 après les captures en ligne : la barre du bas de l'iPhone laissait lire la page au travers dans Safari (pleine maintenant) ; l'en-tête
 de l'espace gardait le petit monogramme avec le nom collé à côté (le monogramme seul, comme sur le site).
+
+### Espace client : la direction B choisie par Malik (19/12/2026)
+
+Source : maquettes `~/Downloads/_maquettes-espace-client-1912/direction-B/` (faites avec GetLayers : verre « Altitude », segments,
+capsule), choisies par Malik ; deux ajustements de sa part (conversation courte posée en bas ; un seul montant restant).
+
+- **PAT-59** — commande sur ordinateur : la pièce en grand dans un panneau de verre (au moins 60 % de la largeur de sa zone,
+  mesuré 70 %), ses réglages derrière un seul bouton « Customise » en haut à droite ; dessous les 10 étapes, « 6 / 10 Step », le
+  nom de l'étape en grand, sa phrase, et « €10,000.00 Remaining to pay » ; « We need from you » avec un seul bouton ; les liens
+  Design, Quotation & payment, The atelier journal, Documents, History — **FAIT** (19/12)
+- **PAT-60** — la conversation toujours en vue à droite, sans les lignes d'événements (elles vont dans History), réponses rapides et
+  champ ; courte, elle se pose en bas près du champ sans grand vide au-dessus (comme iMessage) ; longue, elle défile dans son
+  panneau — **FAIT** (19/12)
+- **PAT-61** — iPhone : la pièce, l'étape et le montant, puis l'action, puis le champ « Write to Berete… » sur la page ; barre
+  Piece / Progress / Messages / More ; la messagerie en plein écran avec l'étape rappelée en haut ; « Customise » ouvert, la bague
+  au-dessus de ses choix — **FAIT** (19/12)
+- **PAT-62** — un seul montant restant partout ; la carte du devis dit « Amount after the design fee » — **FAIT** (19/12)
+- **PAT-63** — Salon comme les maquettes (« Welcome back », le dernier message et son champ, la carte de la commande et son action),
+  ordinateur et iPhone — **FAIT** (19/12)
+- **PAT-64** — l'en-tête vu par un vrai client (sans le pass du site) : le monogramme seul à gauche, le nom au centre dès la
+  tablette (il gardait l'ancien logo) — **FAIT** (19/12)
+
+Vérifié en ligne (commits 7ee28b50, 3a01b751, 69236252, pass de test, session admin avec l'accord de Malik, démo recréée ensuite) :
+`espace-client1912` (nouveau), `espace-client1812`, `espace-client1612`, `logo1612`, `espace-client1512`, `espace-client1512-online`,
+`private-atelier-online` réussis sur Chrome, Safari et iPhone. Captures `~/Downloads/_verif-espace-client-1912/en-ligne/` (1440, 1024,
+iPhone, vues par un vrai client) et planche `planche-maquette-vs-site.jpg` (maquette B à côté du site, écran par écran).
