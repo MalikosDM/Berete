@@ -1798,3 +1798,18 @@ Source : prompt de Malik « Espace client direction B : dernières finitions » 
 Vérifié en ligne (commits 0ef2039d, 1c8a4570, pass de test) : sondes comme un vrai client (1440, 1280, 1024, iPhone) et
 `espace-client1512-online`, `logo1612` réussis sur Chrome, Safari et iPhone. Les autres tests de l'espace réussis en local ; leur passage
 en ligne demande une session admin (accord de Malik).
+
+### Espace client : deux directions sur deux liens publics (20/12/2026)
+
+Source : prompts de Malik « Espace client : on repart des VRAIES layers GetLayers » et « Espace client : publier les 2 directions sur
+2 liens publics » (Malik a refusé la direction B en ligne). Maquettes : `~/Downloads/_maquettes-espace-client-2012/`.
+
+- **PAT-69** — deux directions faites à partir des vraies layers GetLayers (Salon, commande, étapes ouvertes, messagerie ; ordinateur et
+  iPhone), preuve dans `getlayers-preuve.md` — **FAIT** (20/12)
+- **PAT-70** — deux liens à envoyer à Yoni, qui s'ouvrent sans le mot de passe du site, sur ordinateur et iPhone, chacun avec une
+  direction complète et vivante (la bague tourne, « 6 / 10 » ouvre les étapes, les bulles bougent ; rien n'est envoyé ni payé,
+  « Aperçu » à la place) ; le reste du site reste fermé ; jamais indexés — **FAIT** (20/12)
+- **PAT-71** — choisir la direction de l'espace client — **ATTEND YONI** (puis Malik)
+
+Vérifié en ligne (commit 47b4261c), sans aucun cookie : Chrome ordinateur, Safari ordinateur, Safari iPhone, aucune erreur ; premier
+écran en 2,2 à 3,0 s en 4G simulée ; l'accueil demande toujours le mot de passe. Captures `~/Downloads/_verif-apercu-espace-client-2012/`.

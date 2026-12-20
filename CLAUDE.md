@@ -186,6 +186,35 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
+## Passe « l'espace client : deux directions sur deux liens publics pour Yoni » (prompt de Malik du 20/12) — état au 20/12/2026
+- Malik a refusé la direction B en ligne ; deux nouvelles directions faites à partir des vraies layers GetLayers :
+      `~/Downloads/_maquettes-espace-client-2012/` (`direction-1/` « le musée » : Spectra Salon, Laocoön, Era Dial ;
+      `direction-2/` « l'horizon » : Mirror Hall Salon, Lumen ; `getlayers-preuve.md`, planches). Registre : PAT-69 à PAT-71.
+      **L'espace client en ligne (direction B) n'est pas touché tant que Malik n'a pas choisi.**
+- [x] **Deux aperçus**, un par direction, chacun sur une adresse secrète (jeton de 16 caractères tirés au hasard) qui passe la porte « Coming soon » :
+      les liens complets sont seulement dans `.local/apercu-espace-client.txt` (jamais dans Git : le dépôt est public). `server/apercu.ts`
+      (`previewOf` : l'adresse, sans « .. », et l'empreinte SHA-256 du jeton comparée en temps constant ; `apercu(dist)` sert la page et
+      ses fichiers, `noindex, nofollow`) ; dans `gate()` de `server/access.ts`, seulement GET / HEAD d'un lien valide. Le dossier
+      `/apercu-espace-client/` lui-même, un mauvais jeton, le jeton d'une direction sur l'autre, `…/index.html` : refusés. Rien au
+      plan du site. Changer un jeton = sa nouvelle empreinte dans `TOKENS`.
+- [x] **Contenu** (`public/apercu-espace-client/`, 12,7 Mo, refait par `~/Downloads/_maquettes-espace-client-2012/_travail/build_apercu.py`,
+      sources `_travail/apercu/` : `shell.html`, `apercu.js`, `ring.js`, `bundle.mjs`) : une page par direction qui enchaîne Salon,
+      commande, messagerie dans des cadres (`#salon`, `#commande`, `#messages`) ; en-tête sur ordinateur, barre du bas sur iPhone ;
+      la bague tourne sous le doigt (72 vues), « 6 / 10 » ouvre les dix étapes, les bulles bougent ; « Pay », « Account » et l'envoi
+      d'un message montrent « Aperçu » et n'envoient rien ; « Aperçu, direction N » en bas. Données de la démo seulement : aucun appel
+      à l'API, aucune adresse extérieure (three.js 0.143 et 0.184, lenis, polices : tout servi par le site ; le script refuse `file://`,
+      `/Users/`, `_travail`, `storage.getlayers.ai`, `unpkg`, Google Fonts). Aperçu WhatsApp : « Berete Jewellers · Private Atelier »
+      et une image 1200 × 630 de la commande de la direction.
+- Vérifié en ligne (commit 47b4261c), sans aucun cookie du site : les deux liens sur Chrome ordinateur, Safari ordinateur et iPhone
+      (`node .local/scripts/apercu-2012.mjs <lien> <dossier> <chrome|webkit> <ordinateur|iphone> [4g]`) : aucune erreur, aucun appel à
+      l'API, la bague tourne, les étapes s'ouvrent, les bulles bougent ; 4G simulée : premier écran en 2,2 à 3,0 s ; l'accueil, /fr,
+      /creations, un mauvais jeton montrent toujours « Coming soon » ; `espace-client1512-online` réussi (Chrome, Safari, iPhone).
+      Captures et planches `~/Downloads/_verif-apercu-espace-client-2012/` (`accueil-sans-pass-*` : la porte du site).
+- Échecs anciens, sans lien (déjà là avant, ils vérifient une mise en page d'avant) : `home` 79 (ordre des écrins), `home` 196 (axe),
+      `site` 32 (petit texte de l'accueil sur iPhone), `site` 143 et 355.
+- [ ] Malik / Yoni : choisir une direction (ou des morceaux de chacune) ; ensuite seulement, refaire l'espace client en ligne et retirer
+      les deux aperçus (`server/apercu.ts`, `public/apercu-espace-client/`).
+
 ## Passe « The Private Atelier : direction B, dernières finitions » (prompt de Malik du 19/12 au soir) — état au 19/12/2026
 - Registre : PAT-65 à PAT-68. Captures `~/Downloads/_verif-espace-client-1912b/en-ligne/` (vues par un vrai client), planche des bords
       `~/Downloads/_verif-espace-client-1912b/bords-bague-200.jpg` (200 %, au repos et 2 s après un geste, 1024 et iPhone, avant / après).
