@@ -1813,3 +1813,21 @@ Source : prompts de Malik « Espace client : on repart des VRAIES layers GetLaye
 
 Vérifié en ligne (commit 47b4261c), sans aucun cookie : Chrome ordinateur, Safari ordinateur, Safari iPhone, aucune erreur ; premier
 écran en 2,2 à 3,0 s en 4G simulée ; l'accueil demande toujours le mot de passe. Captures `~/Downloads/_verif-apercu-espace-client-2012/`.
+
+### Aperçus de l'espace client : la bague coupée (20/12/2026 au soir)
+
+Source : prompt de Malik « Aperçu direction 2 : la bague est coupée » (sa capture du 20/12 à 23 h 47 : la bague tournée de côté coupée
+net à droite, trop grande, sortie de l'anneau de lumière, bords en escalier).
+
+- **PAT-72** — la bague des deux aperçus entière à tous les angles (72 vues), nette sur ordinateur et iPhone, posée dans l'anneau de
+  lumière (direction 2) et dans le cadran (direction 1), entière dans les cartes du Salon, revenue de face quand on la lâche — **FAIT**
+  (21/12). Cause : la direction 2 découpait chaque vue dans le rectangle de la vue de face (une vue de côté, plus large, était coupée)
+  et les vues de 1 100 px étaient agrandies. Les 72 vues sont refaites par notre moteur 3D dans un même carré (la sphère qui entoure
+  la bague, 8 % de marge), en 2 000 et 1 600 px (AVIF) et 1 200 px (WebP) ; l'aperçu prend la taille qui donne au moins 2 pixels
+  d'image par point d'écran.
+
+Vérifié en ligne (commits ebd36694, dedd0ae3), sans aucun cookie : les 216 vues servies n'ont aucun pixel sur leur bord (marge 18 %) ;
+Chrome ordinateur, Safari ordinateur et Safari iPhone, les deux directions, de face, des deux côtés et pendant le geste : bague entière
+à l'écran, 2,1 à 4,1 pixels d'image par point, au plus à 0,83 du rayon de l'anneau (sa largeur 60 à 67 % de son diamètre), au plus à
+0,94 du rayon du cadran ; les parcours complets sans erreur ; à 400 Ko/s la bague est dessinée en 2 à 3 s. Captures et planche
+`~/Downloads/_verif-apercu-espace-client-2012b/planche-bague.jpg` (la capture de Malik à côté de la même vue en ligne).

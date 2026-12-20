@@ -186,10 +186,10 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       vidéos du produit fini des pièces qui n'en ont pas ; la vidéo de The Hand montre un personnage d'anime gravé sur
       l'écrin (droits, comme Dragon Ball).
 
-## Passe « l'espace client : deux directions sur deux liens publics pour Yoni » (prompt de Malik du 20/12) — état au 20/12/2026
+## Passe « l'espace client : deux directions sur deux liens publics pour Yoni » (prompt de Malik du 20/12) — état au 21/12/2026
 - Malik a refusé la direction B en ligne ; deux nouvelles directions faites à partir des vraies layers GetLayers :
       `~/Downloads/_maquettes-espace-client-2012/` (`direction-1/` « le musée » : Spectra Salon, Laocoön, Era Dial ;
-      `direction-2/` « l'horizon » : Mirror Hall Salon, Lumen ; `getlayers-preuve.md`, planches). Registre : PAT-69 à PAT-71.
+      `direction-2/` « l'horizon » : Mirror Hall Salon, Lumen ; `getlayers-preuve.md`, planches). Registre : PAT-69 à PAT-72.
       **L'espace client en ligne (direction B) n'est pas touché tant que Malik n'a pas choisi.**
 - [x] **Deux aperçus**, un par direction, chacun sur une adresse secrète (jeton de 16 caractères tirés au hasard) qui passe la porte « Coming soon » :
       les liens complets sont seulement dans `.local/apercu-espace-client.txt` (jamais dans Git : le dépôt est public). `server/apercu.ts`
@@ -197,7 +197,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       ses fichiers, `noindex, nofollow`) ; dans `gate()` de `server/access.ts`, seulement GET / HEAD d'un lien valide. Le dossier
       `/apercu-espace-client/` lui-même, un mauvais jeton, le jeton d'une direction sur l'autre, `…/index.html` : refusés. Rien au
       plan du site. Changer un jeton = sa nouvelle empreinte dans `TOKENS`.
-- [x] **Contenu** (`public/apercu-espace-client/`, 12,7 Mo, refait par `~/Downloads/_maquettes-espace-client-2012/_travail/build_apercu.py`,
+- [x] **Contenu** (`public/apercu-espace-client/`, 33 Mo, refait par `~/Downloads/_maquettes-espace-client-2012/_travail/build_apercu.py`,
       sources `_travail/apercu/` : `shell.html`, `apercu.js`, `ring.js`, `bundle.mjs`) : une page par direction qui enchaîne Salon,
       commande, messagerie dans des cadres (`#salon`, `#commande`, `#messages`) ; en-tête sur ordinateur, barre du bas sur iPhone ;
       la bague tourne sous le doigt (72 vues), « 6 / 10 » ouvre les dix étapes, les bulles bougent ; « Pay », « Account » et l'envoi
@@ -211,6 +211,23 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       l'API, la bague tourne, les étapes s'ouvrent, les bulles bougent ; 4G simulée : premier écran en 2,2 à 3,0 s ; l'accueil, /fr,
       /creations, un mauvais jeton montrent toujours « Coming soon » ; `espace-client1512-online` réussi (Chrome, Safari, iPhone).
       Captures et planches `~/Downloads/_verif-apercu-espace-client-2012/` (`accueil-sans-pass-*` : la porte du site).
+- [x] **La bague entière, nette, à sa place** (capture de Malik du 20/12 au soir : coupée de côté, trop grande, floue ; PAT-72) : 72 vues
+      refaites par notre moteur 3D (`node .local/scripts/ring-2012b.mjs <dossier> <taille> <élévation> "az;az;…"`, le laboratoire `/labtp`
+      lancé par `npx vite --port 5199`) dans un même carré : la sphère qui entoure la bague, au centre, 8 % de marge (vue de face, de
+      côté, jamais coupée). `_travail/vues.py` refuse une vue qui touche son bord et écrit trois séries (`_travail/media/vues/` : 2 000 et
+      1 600 px en AVIF, 1 200 px en WebP) et `vues.json` (le contour de toutes les vues, `wide` = la plus large). `apercu/ring.js` prend
+      la plus petite série qui donne au moins 2 pixels d'image par point d'écran (WebP si pas d'AVIF), plus aucun recadrage, fondu juste
+      entre deux vues, retour de face 1,6 s après qu'on la lâche ; les vues arrivent dans l'ordre (vue d'arrivée, face, petit tour,
+      voisines), trois à la fois. Placement (`placeRing()` de `build_apercu.py`) : direction 2, la vue la plus large à 70 % du diamètre
+      de l'anneau de Lumen, le contour de toutes les vues à 0,9 rayon au plus au-dessus de l'horizon, reflet sous la bague ; direction 1,
+      dans l'Era Dial (`BereteRing.fit`). Dossier des vues nommé par son empreinte (`vues-<empreinte>`, gardé un an par le navigateur).
+      Vérifié en ligne (commits ebd36694, dedd0ae3), sans cookie, Chrome et Safari ordinateur, Safari iPhone, de face, des deux côtés et
+      pendant le geste (`node .local/scripts/bague-2012b.mjs <lien> <dossier> <chrome|webkit> <ordinateur|iphone>`) : aucun pixel sur le
+      bord des 216 vues servies, bague entière à l'écran, 2,1 à 4,1 pixels par point, 0,83 du rayon de l'anneau et 0,94 du cadran au plus ;
+      400 Ko/s : bague dessinée en 2 à 3 s (`.local/scripts/premier-2012b.mjs <lien> <Ko/s>`). Captures et planche
+      `~/Downloads/_verif-apercu-espace-client-2012b/planche-bague.jpg`.
+- **Piège** : sur une connexion lente, 72 images demandées d'un coup partent ensemble et la première attend les autres (Chrome : 7 s,
+      la bague invisible) : une file de trois, la vue utile d'abord.
 - Échecs anciens, sans lien (déjà là avant, ils vérifient une mise en page d'avant) : `home` 79 (ordre des écrins), `home` 196 (axe),
       `site` 32 (petit texte de l'accueil sur iPhone), `site` 143 et 355.
 - [ ] Malik / Yoni : choisir une direction (ou des morceaux de chacune) ; ensuite seulement, refaire l'espace client en ligne et retirer
