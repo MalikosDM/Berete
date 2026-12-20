@@ -596,11 +596,40 @@ main{width:100%}
 
 
 <script type="module" src="commun/js/d2-commande-DUXNGZKI.js"></script>
+<script>window.BERETE_RING_VIEWS = {"dir":"commun/media/vues-880cc029/","avif":["1600","2000"],"webp":"1200","hull":[[0.1797,0.5022],[0.1817,0.4572],[0.1822,0.4532],[0.1842,0.4427],[0.1852,0.4387],[0.2107,0.3513],[0.2112,0.3498],[0.2122,0.3478],[0.2132,0.3463],[0.2278,0.3257],[0.2313,0.3222],[0.2487,0.3108],[0.2767,0.2928],[0.2903,0.2843],[0.2928,0.2828],[0.3242,0.2667],[0.3262,0.2657],[0.3287,0.2647],[0.3302,0.2642],[0.3327,0.2637],[0.4073,0.2497],[0.4108,0.2492],[0.4263,0.2477],[0.4898,0.2432],[0.4973,0.2432],[0.5343,0.2457],[0.6488,0.2597],[0.6518,0.2602],[0.7007,0.2762],[0.7053,0.2777],[0.7093,0.2797],[0.7133,0.2823],[0.7177,0.2853],[0.7688,0.3222],[0.7712,0.3242],[0.7728,0.3262],[0.7867,0.3483],[0.7877,0.3503],[0.7887,0.3533],[0.8157,0.4497],[0.8173,0.4557],[0.8177,0.4587],[0.8183,0.4642],[0.8187,0.4748],[0.8193,0.4898],[0.8193,0.5002],[0.8187,0.5052],[0.8183,0.5082],[0.8063,0.5613],[0.8053,0.5643],[0.7917,0.6032],[0.7732,0.6522],[0.7722,0.6542],[0.7668,0.6643],[0.7562,0.6833],[0.7552,0.6847],[0.7412,0.7047],[0.7398,0.7067],[0.7358,0.7107],[0.7173,0.7278],[0.7157,0.7288],[0.7127,0.7302],[0.6793,0.7458],[0.6767,0.7468],[0.6677,0.7502],[0.6338,0.7628],[0.6322,0.7632],[0.5867,0.7748],[0.5847,0.7752],[0.5232,0.7833],[0.5168,0.7833],[0.4843,0.7827],[0.4208,0.7772],[0.4133,0.7758],[0.3668,0.7642],[0.3638,0.7632],[0.3312,0.7512],[0.3262,0.7488],[0.2802,0.7218],[0.2787,0.7208],[0.2762,0.7188],[0.2542,0.7007],[0.2522,0.6987],[0.2512,0.6973],[0.2313,0.6603],[0.2303,0.6583],[0.2248,0.6452],[0.2238,0.6428],[0.2092,0.6022],[0.2082,0.5992],[0.1802,0.5088],[0.1797,0.5058]],"box":{"l":0.18,"t":0.2435,"r":0.819,"b":0.7835},"wide":0.605,"probe":"data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAIW1kYXQSAAoFGAA2BCAyDhgACiiihAAAsBLzqhdo"};</script>
 <script src="commun/ring.js"></script>
 <script>
 (() => {
   const CUR = 5, N = 10, $ = (q) => document.querySelector(q), NS = 'http://www.w3.org/2000/svg';
-  BereteRing([$('#piece'), $('#mirror')], { rest: 205, from: -50, crop: [156/1100, 228/1100, 919/1100, 954/1100], handle: $('.card-tilt') });
+  // La bague dans l'anneau de lumière : sa vue la plus large à 70 % de son diamètre, toutes ses vues réunies jamais sur l'arc,
+  // un peu au-dessus de l'horizon ; la ligne de l'eau (où elle se reflète) juste sous son point le plus bas, quel que soit l'angle.
+  const BOX = BereteRing.views.box, HULL = BereteRing.views.hull; let ringOn = false;
+  function placeRing() {
+    if (!window.__gate) return;
+    const G = __gate(), hero = $('.card-stage').getBoundingClientRect(), phone = innerWidth < 1024;
+    const top = Math.max($('.hdr').getBoundingClientRect().bottom, phone ? $('.hero-title').getBoundingClientRect().bottom : 0) + 10;
+    const low = phone ? $('.outro').getBoundingClientRect().top - 8 : innerHeight * 0.9;
+    const inside = (S, cx, cy) => HULL.every(([u, v]) => {
+      const x = cx + S * (u - 0.5), y = cy + S * (v - 0.5);
+      if (x < 8 || x > innerWidth - 8 || y < top || y > low) return false;
+      return y <= G.y ? Math.hypot(x - G.x, y - G.y) <= 0.9 * G.r : Math.abs(x - G.x) <= 0.9 * G.r;
+    });
+    let S = 0.70 * 2 * G.r / BereteRing.views.wide, cx = 0, cy = 0, ok = false;
+    for (let k = 0; k < 40 && !ok; k++) {
+      cx = G.x - S * ((BOX.l + BOX.r) / 2 - 0.5);
+      for (let h = 0.17; h >= -0.6 && !ok; h -= 0.01) { cy = G.y - h * G.r - S * ((BOX.t + BOX.b) / 2 - 0.5); ok = inside(S, cx, cy); }
+      if (!ok) S *= 0.97;
+    }
+    const L = cx - hero.left, T = cy - hero.top, yw = T + S * (BOX.b - 0.5) + 0.012 * S;
+    Object.assign($('.card-rise').style, { left: L + 'px', top: T + 'px', width: S + 'px', height: S + 'px', aspectRatio: 'auto' });
+    Object.assign($('.refl-rise').style, { left: L + 'px', top: -(T + S / 2 - yw) + 'px', width: S + 'px', height: S + 'px', aspectRatio: 'auto' });
+    $('.card-refl').style.top = yw + 'px';
+    const m = `linear-gradient(to bottom,#000 ${yw}px,transparent ${yw + 0.02 * innerHeight}px)`;
+    $('.card-stage').style.webkitMaskImage = m; $('.card-stage').style.maskImage = m;
+    $('#piece').dataset.place = [cx, cy, S, G.x, G.y, G.r].map(Math.round).join(',');
+    if (!ringOn) { ringOn = true; BereteRing([$('#piece'), $('#mirror')], { rest: 205, from: -50, handle: $('.card-tilt') }); }
+  }
+  addEventListener('gate', placeRing); addEventListener('resize', placeRing); if (document.fonts) document.fonts.ready.then(placeRing); placeRing();
   const g = $('.arc .dots'); for (let i = 0; i < N; i++) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 3); if (i < CUR) c.classList.add('on'); g.append(c); }
   let t = 0;
   const at = (k, G, d = 0) => { const a = Math.PI * (1 - (k + 0.5) / N); return [G.x + (G.r + d) * Math.cos(a), G.y - (G.r + d) * Math.sin(a)]; };

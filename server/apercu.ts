@@ -60,9 +60,11 @@ export function apercu(dist: string): RequestHandler {
     setHeaders: (res, file) => {
       const relative = path.relative(root, file).split(path.sep).join("/");
       // The code has its fingerprint in its name; the images and fonts keep theirs a week; the pages are checked again.
-      if (relative.startsWith("commun/js/")) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
-      else if (/\.(?:webp|jpg|svg|woff2)$/.test(relative)) res.setHeader("Cache-Control", "public, max-age=604800");
+      // The views of the ring sit in a folder named after their fingerprint (commun/media/vues-<empreinte>/): kept a year too.
+      if (relative.startsWith("commun/js/") || relative.startsWith("commun/media/vues-")) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      else if (/\.(?:webp|avif|jpg|svg|woff2)$/.test(relative)) res.setHeader("Cache-Control", "public, max-age=604800");
       else res.setHeader("Cache-Control", "no-cache");
+      if (relative.endsWith(".avif")) res.setHeader("Content-Type", "image/avif");
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
     },
   });

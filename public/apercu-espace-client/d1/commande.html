@@ -433,6 +433,7 @@ main{display:contents}
 
 <script type="module" src="commun/js/d1-commande-AKTO2H2H.js"></script>
 
+<script>window.BERETE_RING_VIEWS = {"dir":"commun/media/vues-880cc029/","avif":["1600","2000"],"webp":"1200","hull":[[0.1797,0.5022],[0.1817,0.4572],[0.1822,0.4532],[0.1842,0.4427],[0.1852,0.4387],[0.2107,0.3513],[0.2112,0.3498],[0.2122,0.3478],[0.2132,0.3463],[0.2278,0.3257],[0.2313,0.3222],[0.2487,0.3108],[0.2767,0.2928],[0.2903,0.2843],[0.2928,0.2828],[0.3242,0.2667],[0.3262,0.2657],[0.3287,0.2647],[0.3302,0.2642],[0.3327,0.2637],[0.4073,0.2497],[0.4108,0.2492],[0.4263,0.2477],[0.4898,0.2432],[0.4973,0.2432],[0.5343,0.2457],[0.6488,0.2597],[0.6518,0.2602],[0.7007,0.2762],[0.7053,0.2777],[0.7093,0.2797],[0.7133,0.2823],[0.7177,0.2853],[0.7688,0.3222],[0.7712,0.3242],[0.7728,0.3262],[0.7867,0.3483],[0.7877,0.3503],[0.7887,0.3533],[0.8157,0.4497],[0.8173,0.4557],[0.8177,0.4587],[0.8183,0.4642],[0.8187,0.4748],[0.8193,0.4898],[0.8193,0.5002],[0.8187,0.5052],[0.8183,0.5082],[0.8063,0.5613],[0.8053,0.5643],[0.7917,0.6032],[0.7732,0.6522],[0.7722,0.6542],[0.7668,0.6643],[0.7562,0.6833],[0.7552,0.6847],[0.7412,0.7047],[0.7398,0.7067],[0.7358,0.7107],[0.7173,0.7278],[0.7157,0.7288],[0.7127,0.7302],[0.6793,0.7458],[0.6767,0.7468],[0.6677,0.7502],[0.6338,0.7628],[0.6322,0.7632],[0.5867,0.7748],[0.5847,0.7752],[0.5232,0.7833],[0.5168,0.7833],[0.4843,0.7827],[0.4208,0.7772],[0.4133,0.7758],[0.3668,0.7642],[0.3638,0.7632],[0.3312,0.7512],[0.3262,0.7488],[0.2802,0.7218],[0.2787,0.7208],[0.2762,0.7188],[0.2542,0.7007],[0.2522,0.6987],[0.2512,0.6973],[0.2313,0.6603],[0.2303,0.6583],[0.2248,0.6452],[0.2238,0.6428],[0.2092,0.6022],[0.2082,0.5992],[0.1802,0.5088],[0.1797,0.5058]],"box":{"l":0.18,"t":0.2435,"r":0.819,"b":0.7835},"wide":0.605,"probe":"data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAIW1kYXQSAAoFGAA2BCAyDhgACiiihAAAsBLzqhdo"};</script>
 <script src="commun/ring.js"></script>
 <script>
 (() => {
@@ -478,7 +479,21 @@ main{display:contents}
   knob.addEventListener('pointerenter', () => ks.to(1.08, 'stiff')); knob.addEventListener('pointerleave', () => ks.to(1, 'stiff'));
   knob.addEventListener('click', () => document.documentElement.classList.toggle('steps'));
   if (/steps/.test(location.hash)) document.documentElement.classList.add('steps');
-  BereteRing(document.getElementById('piece'), { rest: innerWidth < 768 ? 195 : 205, from: -60 });
+  // La bague dans le disque du cadran : toutes ses vues réunies (n'importe quel angle) à la plus grande place possible,
+  // jamais sur les graduations, jamais sous l'en-tête ni hors de l'écran, centrée sur le repère ; au plus 1 000 px (l'image de 2 000 px : deux pixels par point).
+  const piece = document.getElementById('piece');
+  function placeRing() {
+    const phone = innerWidth < 768, c = document.querySelector('.circ.photo').getBoundingClientRect();
+    const hdr = document.querySelector('.hdr').getBoundingClientRect();
+    const low = phone ? Math.min(document.querySelector('.tabs').getBoundingClientRect().top, document.getElementById('slide-1').getBoundingClientRect().top) - 8 : innerHeight - 20;
+    const f = BereteRing.fit({ rect: [12, phone ? hdr.bottom + 8 : Math.max(124, hdr.bottom + 8), innerWidth - 12, low],
+      circle: { x: c.left + c.width / 2, y: c.top + c.height / 2, r: c.width / 2 * 0.96 }, maxS: 2000 / Math.max(2, devicePixelRatio),
+      prefer: { x: phone ? innerWidth / 2 : (Math.max(0, c.left) + innerWidth) / 2, y: phone ? (hdr.bottom + low) / 2 : c.top + c.height / 2 } });
+    Object.assign(piece.style, { left: f.x + 'px', top: f.y + 'px', width: f.s + 'px', height: f.s + 'px', maxWidth: 'none' });
+    piece.dataset.place = [f.x, f.y, f.s].map(Math.round).join(',');
+  }
+  placeRing(); addEventListener('resize', placeRing); if (document.fonts) document.fonts.ready.then(placeRing);
+  BereteRing(piece, { rest: innerWidth < 768 ? 195 : 205, from: -60 });
 })();
 </script>
 </body>
