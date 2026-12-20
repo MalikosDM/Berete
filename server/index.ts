@@ -7,6 +7,7 @@ import { collectionPath, subcategoryByOldSlug } from "../src/data/collections.js
 import { RENAMED_PIECES } from "../src/data/pieces.js";
 import { leftTheCircle, removedPieceTarget } from "../src/data/relations.js";
 import { access, accessAdmin, gate } from "./access.js";
+import { apercu } from "./apercu.js";
 import { accessState, loadAccess } from "./access-state.js";
 import { readCatalogue, syncCatalogue } from "./catalogue.js";
 import { imagine } from "./imagine.js";
@@ -38,6 +39,8 @@ const dist = path.resolve(process.env.STATIC_DIR ?? "dist");
 app.use(gate(dist));
 // Pages, code and API answers travel compressed (about 5 times lighter); photos and videos already are.
 app.use(compression());
+// The two previews of the client space for Yoni (20/12/2026): two secret links, demo data only (server/apercu.ts).
+app.use(apercu(dist));
 // The private correspondence of the contact page carries its photos (up to 6, made lighter in the browser): its own limit.
 // The notification of Stripe is read as it came (its signature covers its exact bytes): before any other reading.
 app.use("/api/stripe/webhook", express.raw({ type: () => true, limit: "1mb" }));

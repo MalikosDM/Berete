@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berete Jewellers · Private Atelier</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #08022e; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* UI PANEL — remove this block to drop the controls */
+  #ui-panel { position: fixed; top: 12px; right: 12px; background: rgba(10,10,12,.75); color: #fff;
+    font: 11px/1.4 -apple-system, system-ui, sans-serif; padding: 8px 10px; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    max-width: 240px; max-height: 80vh; overflow: auto; z-index: 1000; user-select: none; }
+  #ui-toggle { background: none; border: none; color: #fff; cursor: pointer; font-size: 14px; padding: 0; }
+  #ui-body { display: none; margin-top: 6px; }
+  #ui-panel.-open #ui-body { display: block; }
+  #ui-body label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0; }
+  #ui-body input[type=color] { width: 28px; height: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 3px; padding: 0; background: none; cursor: pointer; }
+  #ui-body input[type=range] { width: 110px; }
+  #ui-buttons { display: flex; gap: 6px; margin-top: 8px; }
+  #ui-buttons button { flex: 1; cursor: pointer; background: rgba(255,255,255,.08); color: #fff;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 5px 6px; font: 11px/1 sans-serif; }
+  #ui-buttons button:hover { background: rgba(255,255,255,.16); }
+  #ui-snapshot { margin: 8px 0 0; padding: 6px 8px; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 4px;
+    font: 10px/1.45 ui-monospace, 'SF Mono', Menlo, monospace;
+    white-space: pre-wrap; word-break: break-word; color: rgba(255,255,255,.88);
+    max-height: 240px; overflow: auto; user-select: text; cursor: text; }
+  /* END UI PANEL */
+</style>
+<style>
+  #ui-panel { display:none !important; } body { background:#070302; }
+  .bar { position:fixed; left:0; right:0; top:0; z-index:5; display:grid; grid-template-columns:48px 1fr 48px; align-items:center; padding:18px 18px 0; color:#f6efe7; }
+  .bar p { margin:0; text-align:center; font:500 28px/1 "Cormorant Garamond",serif; letter-spacing:.02em; } .bar i { position:absolute; translate:12px 12px; font:500 10px/1 "Manrope",sans-serif; letter-spacing:2px; color:rgba(246,239,231,.55); }
+  .ico { width:48px; height:48px; display:grid; place-items:center; color:inherit; } .ico svg { width:24px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .me { width:48px; height:48px; border-radius:50%; background:rgba(246,239,231,.10); display:grid; position:relative; overflow:hidden; } .me img { position:absolute; left:50%; top:50%; translate:-52% -48%; width:58px; max-width:none; }
+  .write { position:fixed; z-index:5; left:18px; right:18px; bottom:30px; display:flex; align-items:center; gap:8px; height:62px; padding:0 7px 0 24px; border-radius:99px; background:rgba(20,10,6,.62); box-shadow:inset 0 0 0 1px rgba(246,239,231,.20); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .write input { flex:1; min-width:0; background:none; border:0; outline:0; color:#f6efe7; font:500 17px/1 "Manrope",sans-serif; } .write input::placeholder { color:rgba(246,239,231,.72); }
+  .write button { width:48px; height:48px; border:0; border-radius:50%; background:linear-gradient(100deg,#e6cbb0,#d9b89c 55%,#c9a182); color:#1c110b; display:grid; place-items:center; } .write svg { width:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+  .bh { position:fixed; z-index:20; left:0; right:0; top:0; height:78px; padding:0 60px; display:flex; align-items:center; justify-content:space-between; color:#f4f2ef; font:600 11px/1 "Manrope",sans-serif; letter-spacing:2px; text-transform:uppercase; }
+  .bh .bl { display:flex; align-items:center; gap:18px; cursor:pointer; } .bh img { height:38px; display:block; } .bh i { font-style:normal; font-size:10px; color:rgba(244,242,239,.5); }
+  .bh p { position:absolute; left:50%; translate:-50% 0; margin:0; font:500 20px/1 "Cormorant Garamond",serif; letter-spacing:5px; }
+  .bh nav { display:flex; align-items:center; gap:34px; } .bh a { color:inherit; text-decoration:none; }
+  .bh .wr { display:inline-flex; gap:9px; align-items:center; border:1px solid rgba(244,242,239,.55); border-radius:20px; padding:12px 24px; letter-spacing:1px; } .bh .wr b { width:6px; height:6px; border-radius:9px; border:1px solid currentColor; }
+  .bh .wr.on { background:rgba(244,242,239,.12); }
+
+  .bh { top:4px; padding:0 46px; letter-spacing:0; text-transform:none; font-size:13px; } .bh p { text-transform:uppercase; } .bh nav { gap:26px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); border-radius:99px; padding:14px 26px; margin-left:auto; margin-right:12px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .bh nav a { opacity:.8; } .bh .wr { background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.4); border-radius:99px; padding:14px 24px; letter-spacing:0; }
+
+  @media (max-width:1023px) { .bh { display:none; } }
+  @media (min-width:1024px) {
+    .bar { display:none; }
+    .write { left:50%; right:auto; width:min(760px, calc(100% - 120px)); transform:translateX(-50%); bottom:44px; }
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="commun/icone.svg">
+<link rel="stylesheet" href="commun/polices.css">
+<script src="commun/apercu.js" defer></script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+
+
+<header class="bh"><span class="bl" data-go="salon"><img src="commun/media/mark.svg" alt="BRT"><i>DEMO</i></span><p>Berete Jewellers</p>
+  <nav><a href="#" data-go="salon">Salon</a><a href="#" data-go="commande">Atelier</a><a href="#" data-go="apercu">Account</a></nav><a class="wr" href="#" data-go="messages">Write to Berete <b></b></a></header>
+<header class="bar">
+  <a class="ico" href="#" aria-label="Back" data-go="back"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></a>
+  <p>Berete<i>DEMO</i></p>
+  <a class="me" href="#" data-go="commande" aria-label="DFB-Pokal 2025 Ring"><img src="commun/media/ring/r_195.webp" alt=""></a>
+</header>
+<form class="write" onsubmit="return false"><input aria-label="Write to Berete" placeholder="Write to Berete"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>
+<div id="ui-panel" hidden><button id="ui-toggle" type="button"></button><div id="ui-body"></div><pre id="ui-snapshot"></pre></div>
+
+<script type="module" src="commun/js/d2-messages-V53DRKCZ.js"></script>
+
+<style id="click-hint-css">
+  /* click hint (owner, task 24): a quiet pill that says the scene answers a click.
+     Never takes the pointer, never sits under the panel, leaves the page after the first click. */
+  #click-hint { position: fixed; left: 50%; bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+    z-index: 999; pointer-events: none; user-select: none; -webkit-user-select: none;
+    opacity: 0; transform: translate(-50%, 8px) scale(.985);
+    transition: opacity 1.4s cubic-bezier(.22,.61,.36,1), transform 1.4s cubic-bezier(.22,.61,.36,1); }
+  #click-hint[hidden] { display: none; }
+  #click-hint.-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  #click-hint.-off { opacity: 0; transform: translate(-50%, 4px) scale(.97);
+    transition-duration: .8s, .8s; transition-timing-function: cubic-bezier(.4,0,.2,1), cubic-bezier(.4,0,.2,1); }
+  #click-hint .ch-pill { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px;
+    border-radius: 999px; white-space: nowrap; max-width: calc(100vw - 32px); box-sizing: border-box;
+    background: rgba(14,16,20,.34); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 6px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    color: rgba(255,255,255,.90);
+    font: 400 12px/1 Inter, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
+    letter-spacing: .03em; text-shadow: 0 1px 2px rgba(0,0,0,.25);
+    animation: ch-breathe 5.2s ease-in-out infinite; }
+  #click-hint .ch-ico { width: 19px; height: 19px; flex: none; overflow: visible; }
+  #click-hint .ch-ring { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.1;
+    transform-box: fill-box; transform-origin: center; animation: ch-ripple 2.6s cubic-bezier(.2,.6,.3,1) infinite; }
+  #click-hint .ch-halo { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1; }
+  #click-hint .ch-dot { fill: rgba(255,255,255,.9); }
+  #click-hint .ch-arrow { fill: rgba(255,255,255,.94); stroke: rgba(10,12,16,.35); stroke-width: .6; stroke-linejoin: round;
+    transform-box: fill-box; transform-origin: 0 0; animation: ch-press 2.6s ease-in-out infinite; }
+  #click-hint.-touch .ch-arrow { display: none; }
+  #click-hint.-touch .ch-ico { width: 14px; height: 14px; }
+  /* data-tone="light": a frosted white pill with dark ink, for bright scenes */
+  #click-hint[data-tone=light] .ch-pill { background: rgba(255,255,255,.46); border-color: rgba(255,255,255,.62);
+    color: rgba(20,22,28,.86); text-shadow: none; box-shadow: 0 6px 24px rgba(40,40,60,.12), inset 0 1px 0 rgba(255,255,255,.5); }
+  #click-hint[data-tone=light] .ch-ring { stroke: rgba(20,22,28,.75); }
+  #click-hint[data-tone=light] .ch-halo { stroke: rgba(20,22,28,.22); }
+  #click-hint[data-tone=light] .ch-dot { fill: rgba(20,22,28,.85); }
+  #click-hint[data-tone=light] .ch-arrow { fill: rgba(20,22,28,.88); stroke: rgba(255,255,255,.6); }
+  @keyframes ch-breathe { 0%, 100% { opacity: .80 } 50% { opacity: 1 } }
+  @keyframes ch-ripple { 0% { transform: scale(.35); opacity: 0 } 10% { opacity: .95 } 70%, 100% { transform: scale(1.55); opacity: 0 } }
+  @keyframes ch-press { 0%, 100% { transform: translate(0, 0) scale(1) } 4% { transform: translate(.5px, .5px) scale(.9) } 14% { transform: translate(0, 0) scale(1) } }
+  @media (max-width: 480px) { #click-hint .ch-pill { font-size: 12px; padding: 7px 13px 7px 9px; } }
+  @media (prefers-reduced-motion: reduce) {
+    #click-hint, #click-hint.-off { transition-duration: .6s, 0s; transform: translate(-50%, 0); }
+    #click-hint .ch-pill, #click-hint .ch-ring, #click-hint .ch-arrow { animation: none; }
+    #click-hint .ch-ring { transform: scale(1); opacity: .55; }
+  }
+  @media print { #click-hint { display: none; } }
+</style>
+<div id="click-hint" data-label="Click to send" data-delay="auto" data-tone="dark" aria-hidden="true" hidden>
+  <div class="ch-pill">
+    <svg class="ch-ico" viewBox="0 0 18 18" aria-hidden="true">
+      <circle class="ch-halo" cx="6" cy="6" r="4.6"/>
+      <circle class="ch-ring" cx="6" cy="6" r="4.6"/>
+      <circle class="ch-dot" cx="6" cy="6" r="1.5"/>
+      <path class="ch-arrow" d="M7.2 7.2 L7.2 16 L9.4 13.9 L11 17.3 L12.6 16.6 L11.1 13.3 L14.2 13.1 Z"/>
+    </svg>
+    <span class="ch-label">Click to send</span>
+  </div>
+</div>
+<script id="click-hint-js">
+/* click hint — appears after data-delay seconds ("auto": the intro row of the panel + 0.8 s,
+   else 1.5 s), fades out on the first pointerdown on the scene (not the panel) and stays gone.
+   ?hint=0 removes it; automated browsers (navigator.webdriver: stills, screencasts) get none
+   unless ?hint=1. Touch devices read "Tap" for "Click" and lose the arrow. */
+(function () {
+  var el = document.getElementById('click-hint'); if (!el) return
+  var q = location.search
+  if (/[?&]hint=0(&|$)/.test(q) || (navigator.webdriver && !/[?&]hint=1(&|$)/.test(q))) { el.remove(); return }
+  var touch = false
+  try { touch = matchMedia('(hover: none) and (pointer: coarse)').matches } catch (e) {}
+  var label = el.getAttribute('data-label') || 'Click'
+  if (touch) { label = label.replace(/^Click\b/, 'Tap'); el.classList.add('-touch'); el.querySelector('.ch-ico').setAttribute('viewBox', '0 0 12 12') }
+  el.querySelector('.ch-label').textContent = label
+  var done = false, timer = 0
+  function row(k) {
+    var s = document.querySelectorAll('#ui-body label > span')
+    for (var i = 0; i < s.length; i++) if (s[i].textContent.trim() === k) {
+      var inp = s[i].parentNode.querySelector('input'); if (!inp) return null
+      return inp.type === 'checkbox' ? (inp.checked ? 1 : 0) : parseFloat(inp.value)
+    }
+    return null
+  }
+  function delay() {
+    var d = parseFloat(el.getAttribute('data-delay')); if (isFinite(d)) return Math.max(0, d)
+    var intro = row('intro'), t = row('introTime')
+    return intro && t > 0 ? t + 0.8 : 1.5
+  }
+  function show() {
+    if (done) return; el.hidden = false
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (!done) el.classList.add('-on') }) })
+  }
+  function hide(e) {
+    if (done || (e && e.target && e.target.closest && e.target.closest('#ui-panel'))) return
+    done = true; clearTimeout(timer)
+    for (var i = 0; i < EV.length; i++) window.removeEventListener(EV[i], hide, true)
+    el.classList.remove('-on'); el.classList.add('-off')
+    setTimeout(function () { el.hidden = true }, 900)
+  }
+  var EV = ['pointerdown', 'mousedown', 'touchstart']
+  for (var i = 0; i < EV.length; i++) window.addEventListener(EV[i], hide, { capture: true, passive: true })
+  function arm() { timer = setTimeout(show, delay() * 1000) }
+  if (document.readyState === 'complete') setTimeout(arm, 0); else window.addEventListener('load', function () { setTimeout(arm, 0) })
+})()
+</script>
+
+</body>
+</html>
+

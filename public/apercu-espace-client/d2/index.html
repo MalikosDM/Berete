@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="{{PATH}}/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Berete Jewellers · Private Atelier</title>
+<meta name="description" content="Aperçu, direction 2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Berete Jewellers">
+<meta property="og:title" content="Berete Jewellers · Private Atelier">
+<meta property="og:description" content="Aperçu, direction 2">
+<meta property="og:url" content="{{BASE}}">
+<meta property="og:image" content="{{BASE}}/partage-d34b58d3.jpg">
+<meta property="og:image:secure_url" content="{{BASE}}/partage-d34b58d3.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Berete Jewellers · Private Atelier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Berete Jewellers · Private Atelier">
+<meta name="twitter:image" content="{{BASE}}/partage-d34b58d3.jpg">
+<meta name="theme-color" content="#0f0704">
+<link rel="icon" type="image/svg+xml" href="commun/icone.svg">
+<link rel="stylesheet" href="commun/polices.css">
+<style>
+  html, body { margin:0; height:100%; background:#0f0704; overflow:hidden; overscroll-behavior:none; }
+  .screen { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; background:transparent; opacity:0; transition:opacity .5s ease; }
+  .screen.on { opacity:1; }
+  .mention { position:fixed; z-index:5; left:50%; bottom:calc(5px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); margin:0;
+    font:500 11px/1 "Manrope", system-ui, sans-serif; letter-spacing:.06em; color:rgba(246,239,231,.5); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<p class="mention" data-apercu-mention>Aperçu, direction 2</p>
+<script>
+(function () {
+  var SCREENS = { salon: ["salon.html", "Salon"], commande: ["commande.html", "DFB-Pokal 2025 Ring"], messages: ["messages.html", "Messages"] };
+  var mention = document.querySelector(".mention"), frame = null, cur = "", pushed = 0, reveal = null;
+  function fromHash() { var h = location.hash.slice(1); return SCREENS[h] ? h : "salon"; }
+  function show(name, push) {
+    if (!SCREENS[name]) name = "salon";
+    if (name === cur) return;
+    var f = document.createElement("iframe"), old = frame, done = false;
+    f.className = "screen"; f.title = SCREENS[name][1]; f.src = SCREENS[name][0]; f.setAttribute("data-screen", name);
+    document.body.insertBefore(f, mention);
+    frame = f; cur = name; document.documentElement.setAttribute("data-screen", name);
+    reveal = function () {
+      if (done) return; done = true; f.classList.add("on");
+      if (old) setTimeout(function () { old.remove(); }, 560);
+      try { f.contentWindow.focus(); } catch (e) {}
+    };
+    f.addEventListener("load", reveal);
+    if (push) { history.pushState({ s: name }, "", location.pathname + location.search + "#" + name); pushed++; }
+  }
+  addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || !frame) return;
+    if (e.data.apercuReady && e.source === frame.contentWindow && reveal) reveal();
+    var to = e.data.apercu;
+    if (!to) return;
+    if (to === "back") { if (pushed > 0) history.back(); else show("commande", true); return; }
+    show(to, true);
+  });
+  addEventListener("popstate", function () { pushed = Math.max(0, pushed - 1); show(fromHash(), false); });
+  show(fromHash(), false);
+})();
+</script>
+</body>
+</html>

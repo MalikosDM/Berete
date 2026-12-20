@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Berete Jewellers · Private Atelier</title>
+
+<style>
+/* ===================================================================
+   RESET (Tailwind v4 preflight subset)
+   =================================================================== */
+*,::before,::after{margin:0;padding:0;box-sizing:border-box;border:0 solid}
+ul{list-style:none}
+a{color:inherit;text-decoration:inherit}
+img,svg{display:block;vertical-align:middle}
+img{max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:transparent;cursor:pointer;border-radius:0}
+h1{font-size:inherit;font-weight:inherit}
+/* The project's base sans resolves to the system stack: next/font's Onest
+   variable is defined on <body>, so <html>'s var(--font-onest) never resolves.
+   That stack is what the running project renders (only the mobile menu shows it). */
+html{font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+
+/* ===================================================================
+   TOKENS
+   =================================================================== */
+:root{
+  --background:#ffffff; --foreground:#171717;
+  --gradient-brand:linear-gradient(100deg,#e6cbb0,#d9b89c 55%,#c9a182);
+  --hero-fg:#f6efe7;
+  --hero-dim:rgba(255,255,255,.5);
+  --hero-muted:rgba(255,255,255,.72);
+  --hero-line:rgba(255,255,255,.16);
+  --hero-surface:rgba(255,255,255,.08);
+  --hero-border:rgba(255,255,255,.18);
+  --hero-glass:rgba(255,255,255,.22);
+  --hero-glass-edge:rgba(255,255,255,.4);
+  --preloader-surface:#140a06; --preloader-ink:#f6efe7;
+  --font-hero:"Cormorant Garamond",serif;
+  /* fluid hero units — cqw of the hero container (design base 1440px) */
+  --text-display:4.1667cqw;  /* 60px */
+  --text-fluid:1.1111cqw;    /* 16px */
+  --edge:2.2222cqw;          /* 32px */
+  --md:1.1111cqw;            /* 16px */
+  --sm:0.5556cqw;            /* 8px  */
+  --pill-x:1.6667cqw;        /* 24px */
+  --pill-y:0.8333cqw;        /* 12px */
+  --btn-y:0.9722cqw;         /* 14px */
+  --dot:0.3472cqw;           /* 5px  */
+  --copy:25.21cqw;           /* 363px */
+  --head:44.79cqw;           /* 645px */
+}
+@media (prefers-color-scheme:dark){:root{--background:#0a0a0a;--foreground:#ededed}}
+
+/* adaptive grid — root font-size scales with the viewport (JS scales up >1920) */
+html{font-size:16px}
+@media (max-width:1920px){html{font-size:0.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}}
+
+body{background:var(--background);color:var(--foreground);min-height:100vh}
+main{width:100%}
+
+/* ===================================================================
+   HERO
+   =================================================================== */
+.hero{position:relative;display:flex;flex-direction:column;height:100lvh;width:100%;overflow:hidden;padding:5%;
+  font-family:var(--font-hero);font-size:1rem;line-height:1.5;font-weight:400;color:var(--hero-fg);container-type:inline-size}
+.hero a:focus-visible,.hero button:focus-visible,.lm-panel a:focus-visible{outline:2px solid var(--hero-fg);outline-offset:4px}
+.lm-panel .lm-plink:focus-visible{outline-offset:2px}
+
+.hero-canvas{position:fixed;inset:0;z-index:-10;display:block;width:100%;height:100%;pointer-events:none}
+
+.hero-divider{position:absolute;left:0;right:0;top:55.75%;height:1px;background:var(--hero-line);display:none}
+
+/* ---- tilt card + reflection ---- */
+.card-stage{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 83%);mask-image:linear-gradient(to bottom,#000 78%,transparent 83%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.card-rise{position:absolute;left:50%;top:50%;height:54lvh;aspect-ratio:900/1314;will-change:transform}
+.card-tilt{position:absolute;inset:0;will-change:transform}
+.card-img{position:absolute;inset:0;width:100%;height:100%}
+.card-chrome{position:absolute;inset:0;mix-blend-mode:hard-light;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.card-refl{position:absolute;left:0;right:0;bottom:0;top:79%;overflow:hidden;pointer-events:none}
+.refl-rise{position:absolute;left:50%;top:0;height:54lvh;aspect-ratio:900/1314;will-change:transform}
+.refl-img{position:absolute;inset:0;width:100%;height:100%;opacity:.2;filter:blur(3px);
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.5),transparent 50%);mask-image:linear-gradient(to top,rgba(0,0,0,.5),transparent 50%)}
+
+/* ---- header ---- */
+.hdr{position:relative;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--md)}
+.hdr-logo{grid-column-start:1;justify-self:start}
+.hdr-logo img{height:1.8em;width:auto}
+.hdr-nav{grid-column-start:2;display:none}
+.hdr-nav ul{display:flex;align-items:center;gap:var(--edge);border-radius:9999px;border:1px solid var(--hero-border);background:var(--hero-surface);
+  padding:var(--pill-y) var(--pill-x);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hdr-nav a:hover{color:var(--hero-fg)}
+.hdr-cta{grid-column-start:3;justify-self:end;display:none;align-items:center;gap:var(--sm);border-radius:9999px;border:1px solid var(--hero-glass-edge);
+  background:var(--hero-glass);padding:var(--pill-y) var(--pill-x);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hdr-cta:hover{background:var(--hero-glass-edge)}
+.dot{width:.375rem;height:.375rem;border-radius:9999px;border:1px solid var(--hero-fg)}
+
+/* ---- burger ---- */
+.hdr-burger-wrap{position:relative;grid-column-start:3;justify-self:end}
+.hdr-burger{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;
+  border:1px solid var(--hero-border);background:var(--hero-surface);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hdr-burger-box{position:relative;display:block;height:.875rem;width:1.25rem}
+.hdr-bar{position:absolute;left:0;right:0;height:.125rem;border-radius:9999px;background:var(--hero-fg);transform-origin:center}
+.hdr-bar.t{top:0}.hdr-bar.b{bottom:0}
+
+/* ---- mobile panel (appended to <body>, so it uses the body font) ---- */
+.lm-catcher{position:fixed;inset:0;z-index:40;cursor:default}
+.lm-panel{position:fixed;z-index:50;display:flex;flex-direction:column;gap:.25rem;width:14rem;transform-origin:top right;border-radius:1.5rem;
+  border:1px solid var(--hero-border);background:var(--hero-surface);padding:.75rem;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.lm-plink{border-radius:1rem;padding:.75rem 1rem;color:var(--hero-muted)}
+.lm-plink:hover{color:var(--hero-fg)}
+.lm-pcta{margin-top:.25rem;display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;border:1px solid var(--hero-glass-edge);
+  background:var(--hero-glass);padding:.75rem 1rem;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.lm-pcta:hover{background:var(--hero-glass-edge)}
+
+/* ---- headline ---- */
+.hero-title{position:relative;z-index:10;margin-top:6%;font-size:2.25rem;line-height:calc(2.5/2.25);font-weight:300;letter-spacing:-.025em}
+/* word engine line: a wrapping flex row, words 0.3em apart (engine default) */
+.te{position:relative;display:flex;flex-wrap:wrap;column-gap:.3em}
+.te-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;user-select:none}
+.te-split{display:contents}
+.te-lw,.te-w{display:inline-block}
+.dim{color:var(--hero-dim)}
+.te.end{justify-content:flex-end}
+
+/* ---- bottom cluster ---- */
+.cluster{display:flex;flex:1 1 0%;flex-direction:column;justify-content:flex-end;gap:1rem}
+.desc span{display:block}
+.feats{color:var(--hero-muted)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.cta-wrap{display:inline-flex}
+.cta{display:inline-flex;align-items:center;border-radius:9999px;padding:.75rem 1.25rem}
+.cta.primary{gap:.5rem;border:1px solid rgba(255,255,255,.4);background-image:var(--gradient-brand)}
+.cta.ghost{border:1px solid var(--hero-border)}
+.cta.ghost:hover{background:var(--hero-surface)}
+
+/* ---- outro ---- */
+.outro{position:absolute;bottom:4%;right:2.222%;display:none;width:var(--head);font-size:var(--text-display);line-height:1;font-weight:300;letter-spacing:-.025em}
+
+/* ---- breakpoints ---- */
+@media (min-width:640px){
+  .hero-title{font-size:3rem;line-height:1}
+}
+@media (min-width:1024px){
+  .hero{display:block;padding:0;font-size:var(--text-fluid);line-height:1.35}
+  .hero-divider{display:block}
+  .hdr{position:absolute;left:2.222%;right:2.222%;top:2%}
+  .hdr-nav{display:block}
+  .hdr-cta{display:inline-flex}
+  .hdr-burger-wrap,.lm-catcher,.lm-panel{display:none}
+  .dot{width:var(--dot);height:var(--dot)}
+  .hero-title{position:absolute;left:2.222%;top:11.25%;margin-top:0;width:var(--head);font-size:var(--text-display);line-height:1}
+  .cluster{display:contents}
+  .desc{position:absolute;left:2.222%;top:47.25%;width:var(--copy)}
+  .feats{position:absolute;right:2.222%;top:47.25%;text-align:right;color:var(--hero-fg)}
+  .ctas{position:absolute;bottom:4%;left:2.222%;gap:var(--md)}
+  .cta.primary{gap:var(--sm)}
+  .cta{padding:var(--btn-y) var(--edge)}
+  .outro{display:block}
+}
+
+/* ===================================================================
+   PRELOADER
+   =================================================================== */
+.pre{position:fixed;inset:0;z-index:100;background:var(--preloader-surface)}
+.pre-logo{position:absolute;left:2.222%;top:2%;height:1.75rem;width:auto;}
+.pre-inner{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
+.pre-box{position:relative;display:grid;place-items:center}
+.pre-ring{transform:rotate(-90deg)}
+.pre-count{position:absolute;font-family:var(--font-hero);font-size:4rem;line-height:1;color:var(--preloader-ink);font-variant-numeric:tabular-nums}
+
+/* ============================================================ BERETE */
+.hero { font-family:"Manrope",sans-serif; font-variant-numeric:lining-nums; }
+.hero-title,.outro { font-family:"Cormorant Garamond",serif; font-weight:500; letter-spacing:-.01em; }
+.hdr-logo { display:flex; align-items:center; gap:18px; } .hdr-logo img { height:38px; } .hdr-logo i { font:500 10px/1 "Manrope",sans-serif; letter-spacing:2px; color:rgba(246,239,231,.55); }
+.hdr-name { display:none; font:500 20px/1 "Cormorant Garamond",serif; letter-spacing:5px; text-transform:uppercase; white-space:nowrap; } .hdr-end { display:none; }
+.hdr-burger-wrap { display:none; } .hero-divider { opacity:.5 !important; }
+.card-rise,.refl-rise { aspect-ratio:763/726; } .card-img,.refl-img { position:absolute; inset:0; width:100%; height:100%; } .card-stage { z-index:3; } .card-tilt { pointer-events:auto; filter:drop-shadow(0 24px 34px rgba(0,0,0,.45)); } .card-refl { z-index:3; }
+.refl-img { opacity:.34; filter:blur(2.5px); }
+.arc { position:absolute; inset:0; width:100%; height:100%; z-index:2; overflow:visible; fill:none; pointer-events:none; }
+.arc .all { stroke:rgba(246,239,231,.16); stroke-width:1.5; } .arc .done { stroke:#fff3e6; stroke-width:4; stroke-linecap:round; filter:drop-shadow(0 0 10px rgba(255,214,180,.85)); }
+.arc .dots circle { fill:#8d6a56; } .arc .dots .on { fill:#fff3e6; } .arc .bead { fill:#fffaf4; filter:drop-shadow(0 0 12px #ffe2c8); } .arc .halo { fill:rgba(255,240,226,.20); }
+.names { position:absolute; inset:0; z-index:4; list-style:none; pointer-events:none; } .names li { position:absolute; white-space:nowrap; font:500 14px/1 "Manrope",sans-serif; color:rgba(246,239,231,.82); opacity:0; transition:opacity .5s; } .names li.here { color:#fff; font-weight:700; }
+.steps .names li { opacity:1; } .hero-title { transition:opacity .4s; } .steps .hero-title { opacity:0; } .outro { text-align:right; color:inherit; pointer-events:auto; z-index:5; }
+.cta.primary { color:#1c110b; font-weight:700; border:0; } .cta.primary .dot { border-color:#1c110b; } .tabs { display:none; }
+@media (min-width:1024px) {
+  .hdr { left:3.2%; right:3.2%; } .hdr-name { display:block; } .hdr-end { display:flex; justify-self:end; gap:12px; align-items:center; font-size:13px; font-weight:500; } .hdr-nav ul { gap:26px; padding:13px 26px; } .hdr-cta { padding:13px 24px; }
+  .hero-title { left:3.2%; top:14%; font-size:5.2cqw; line-height:.98; } .ctas { left:3.2%; bottom:6.5%; } .cta { font-size:17px; padding:20px 36px; } .dot { width:7px; height:7px; }
+  .outro { right:3.2%; bottom:5.4%; width:auto; font-size:8.4cqw; line-height:.86; } .outro .dim { font-size:.36em; line-height:1.2; color:rgba(246,239,231,.78); }
+  .card-rise,.refl-rise { height:49lvh; } .card-rise { top:51%; } .card-refl { top:75.3%; } .card-stage { -webkit-mask-image:linear-gradient(to bottom,#000 74%,rgba(0,0,0,0) 77%); mask-image:linear-gradient(to bottom,#000 74%,rgba(0,0,0,0) 77%); }
+}
+@media (max-width:1023px) {
+  html { font-size:clamp(12.4px,2svh,18px); } .hero { height:100svh; padding:20px 24px 96px; } .hdr-logo img { height:34px; }
+  .hero-title { margin-top:1.1rem; font-size:2.5rem; line-height:.98; text-align:left; }
+  .card-rise,.refl-rise { height:auto; width:68vw; } .card-rise { top:47.2%; } .card-refl { top:59.8%; } .card-stage { -webkit-mask-image:linear-gradient(to bottom,#000 58.6%,transparent 61%); mask-image:linear-gradient(to bottom,#000 58.6%,transparent 61%); }
+  .outro { display:flex; align-items:baseline; justify-content:space-between; flex-direction:row-reverse; position:absolute; left:24px; right:24px; width:auto; bottom:calc(96px + 5.4rem); font-size:4.5rem; line-height:1; } .outro .dim { font-size:1.6rem; color:rgba(246,239,231,.8); }
+  .cluster { display:block; position:absolute; left:24px; right:24px; bottom:96px; z-index:5; } .ctas,.cta-wrap { display:block; } .cta.primary { width:100%; justify-content:center; font-size:17px; padding:21px 0; display:flex; } .dot { width:7px; height:7px; }
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:20; display:grid; grid-template-columns:repeat(4,1fr); padding:10px 8px 22px; background:rgba(16,8,5,.96); border-top:1px solid rgba(246,239,231,.10); }
+  .tabs a { display:grid; justify-items:center; gap:5px; font:500 12px/1 "Manrope",sans-serif; color:rgba(244,242,239,.8); } .tabs svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linejoin:round; }
+  .names { inset:auto 0 86px 0; display:grid; justify-items:center; gap:.3rem; opacity:0; transition:opacity .4s; } .names li { position:static; transform:none !important; opacity:1; font:500 .95rem/1.15 "Manrope",sans-serif; } .names li.here { font:500 1.7rem/1.1 "Cormorant Garamond",serif; }
+  .steps .names { opacity:1; } .card-stage,.card-refl,.cluster,.outro { transition:opacity .4s; } .steps .card-refl,.steps .cluster,.steps .outro { opacity:0; }
+}
+</style>
+<style>@media (max-width:1023px) { .card-stage { transition:opacity .4s; } .steps .card-stage { opacity:.28; } }</style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="commun/icone.svg">
+<link rel="stylesheet" href="commun/polices.css">
+<script src="commun/apercu.js" defer></script>
+</head>
+<body>
+<main id="main">
+
+
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+
+  
+  <div class="hero-divider" aria-hidden="true" data-reveal="divider" data-delay="350"></div>
+
+  <svg class="arc" aria-hidden="true"><path class="all"/><path class="done"/><g class="dots"></g><circle class="halo" r="17"/><circle class="bead" r="7"/></svg><ol class="names"><li data-k="0">Design Approved</li><li data-k="1">Payment Confirmed</li><li data-k="2">Production Started</li><li data-k="3">Goldwork &amp; Construction</li><li data-k="4">Stone Setting</li><li data-k="5" class=here>Polishing &amp; Finishing</li><li data-k="6">Quality Control</li><li data-k="7">Photography Studio</li><li data-k="8">Ready for Delivery</li><li data-k="9">Delivered</li></ol>
+
+  
+  <div class="card-stage">
+    <div class="card-rise">
+      <div class="card-tilt">
+        <canvas class="card-img" id="piece" aria-label="DFB-Pokal 2025 Ring"></canvas><div class="card-chrome" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-refl">
+    <div class="refl-rise">
+      <canvas class="refl-img" id="mirror" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  
+  <header class="hdr" data-reveal="down" data-delay="100">
+    <span class="hdr-logo" data-go="salon" style="cursor:pointer"><img src="commun/media/mark.svg" alt="BRT"><i>DEMO</i></span>
+    <p class="hdr-name">Berete Jewellers</p>
+    <div class="hdr-end"><nav class="hdr-nav" aria-label="Primary"><ul><li><a href="#" data-go="salon">Salon</a></li><li><a href="#" data-go="commande">Atelier</a></li><li><a href="#" data-go="apercu">Account</a></li></ul></nav>
+    <a class="hdr-cta" href="#" data-go="messages">Write to Berete<span class="dot" aria-hidden="true"></span></a></div>
+    <div class="hdr-burger-wrap" hidden><button class="hdr-burger" type="button"><span class="hdr-burger-box"><span class="hdr-bar t"></span><span class="hdr-bar b"></span></span></button></div>
+  </header>
+
+  
+  <h1 class="hero-title" id="hero-title">
+    <span class="te" data-words="DFB-Pokal" data-delay="300"></span>
+    <span class="te" data-words="2025 Ring" data-delay="470"></span>
+  </h1>
+
+  
+  <div class="cluster"><div class="ctas"><span class="cta-wrap" data-reveal="up" data-delay="680"><a class="cta primary" href="#" data-go="apercu">Pay €10,000<span class="dot" aria-hidden="true"></span></a></span></div></div>
+
+  
+  <button class="outro" type="button" aria-label="Polishing, step 6 of 10">
+    <span class="te end dim" data-words="6/10" data-delay="520"></span>
+    <span class="te end" data-words="Polishing" data-delay="640"></span>
+  </button>
+</section>
+<nav class="tabs" aria-label="Menu">
+  <a href="#" data-go="salon"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10h-6v-6h-4v6z"/></svg>Salon</a>
+  <a href="#" data-go="commande" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3l8 6-8 12L4 9z"/><path d="M4 9h16M9 9l3 12 3-12"/></svg>Atelier</a>
+  <a href="#" data-go="messages"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Messages</a>
+  <a href="#" data-go="apercu"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Account</a>
+</nav>
+
+
+<div class="pre" role="progressbar" aria-label="Loading">
+  <img class="pre-logo lm-asset" crossorigin="anonymous" src="commun/media/mark.svg" alt="Lumen" width="84" height="29">
+  <div class="pre-inner">
+    <div class="pre-box">
+      <svg class="pre-ring" width="385" height="385" viewBox="0 0 385 385" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="5.58%" stop-color="#3a2116"/>
+            <stop offset="59.63%" stop-color="#d9b89c"/>
+            <stop offset="100%" stop-color="#f6efe7"/>
+          </linearGradient>
+        </defs>
+        <circle cx="192.5" cy="192.5" r="190" fill="none" stroke="url(#ring-grad)" stroke-width="5" stroke-linecap="round"></circle>
+      </svg>
+      <span class="pre-count">0</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+
+<script>
+(function () {
+  "use strict";
+  var ASSET_BASE = "commun/media";
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- visible asset-failure banner ---------- */
+  var bannerShown = false;
+  function assetFailed(url, msg) {
+    if (window.console) console.error("[lumen]", url, msg);
+    if (bannerShown) return; bannerShown = true;
+    var b = document.createElement("div");
+    b.setAttribute("role", "alert");
+    b.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:.75rem 1rem;" +
+      "font:500 13px/1.4 ui-monospace,monospace;background:#b3261e;color:#fff;text-align:center";
+    b.textContent = "Lumen assets failed to load — " + url + " (" + msg + "). " +
+      "If this template is not published yet: node tools/sync-r2.mjs assets assets/lumen-e5b871d450";
+    document.body.appendChild(b);
+  }
+  window.__lumenAssetFailed = assetFailed;
+  Array.prototype.forEach.call(document.querySelectorAll("img.lm-asset"), function (img) {
+    function fail() { assetFailed(img.currentSrc || img.src, "image did not load"); }
+    if (img.complete && img.naturalWidth === 0) fail();
+    else img.addEventListener("error", fail);
+  });
+
+  /* ---------- adaptive grid: scale the root font-size up above 1920px ---------- */
+  function adaptiveGrid() {
+    var size = 16 - (16 * (((1920 - window.innerWidth) / 1920) * 100 * 0.6666)) / 100;
+    if (size > 16) document.documentElement.style.fontSize = size + "px";
+    else document.documentElement.style.removeProperty("font-size");
+  }
+  adaptiveGrid();
+  window.addEventListener("resize", adaptiveGrid);
+
+  /* ---------- spring engine (react-spring integration: 1ms steps) ---------- */
+  // a = (-tension*1e-6*(x-to) - friction*1e-3*v)/mass per ms; rest when |v| and |to-x|
+  // fall under 0.001 of the travel (precision) / a tenth of it (rest velocity).
+  var SOFT = { mass: 1, tension: 42, friction: 24 };
+  var RISE = { mass: 1, tension: 45, friction: 22 };
+  var TILT = { mass: 1, tension: 120, friction: 18 };
+  var EXIT = { mass: 1, tension: 90, friction: 20 };
+  var MENU = { mass: 1, tension: 220, friction: 24 };
+
+  var active = [];
+  var rafId = 0, lastT = 0;
+  function Spring(value, config, onChange) {
+    this.x = value; this.v = 0; this.to = value; this.from = value;
+    this.c = config; this.onChange = onChange; this.startAt = 0; this.onRest = null; this.running = false;
+  }
+  Spring.prototype.set = function (value) {
+    this.x = this.to = this.from = value; this.v = 0; this.running = false;
+    var i = active.indexOf(this); if (i >= 0) active.splice(i, 1);
+    this.onChange(this.x);
+  };
+  Spring.prototype.start = function (to, delay, onRest) {
+    if (REDUCED) { this.set(to); if (onRest) onRest(); return; }
+    this.to = to; this.from = this.x; this.onRest = onRest || null;
+    this.startAt = performance.now() + (delay || 0);
+    this.running = true;
+    if (active.indexOf(this) < 0) active.push(this);
+    if (!rafId) { lastT = 0; rafId = requestAnimationFrame(tick); }
+  };
+  // Swap the goal mid-flight at time `at`, keeping position and velocity.
+  Spring.prototype.retargetAt = function (to, at) { this.pendingTo = to; this.pendingAt = at; };
+  Spring.prototype.step = function (now, dt) {
+    if (now < this.startAt) return true;
+    if (this.pendingAt && now >= this.pendingAt) { this.to = this.pendingTo; this.from = this.x; this.pendingAt = 0; }
+    var c = this.c, to = this.to;
+    var span = Math.abs(to - this.from);
+    var precision = span === 0 ? 0.005 : Math.min(1, span * 0.001);
+    var restV = precision / 10;
+    var n = Math.ceil(dt), x = this.x, v = this.v, moving = true;
+    for (var i = 0; i < n; i++) {
+      moving = Math.abs(v) > restV || Math.abs(to - x) > precision;
+      if (!moving) break;
+      var a = (-c.tension * 0.000001 * (x - to) - c.friction * 0.001 * v) / (c.mass || 1);
+      v += a; x += v;
+    }
+    this.x = x; this.v = v;
+    if (!moving) { this.x = to; this.v = 0; }
+    this.onChange(this.x);
+    if (!moving) { this.running = false; var cb = this.onRest; this.onRest = null; if (cb) cb(); return false; }
+    return true;
+  };
+  // Clocked like react-spring's rafz: performance.now() read inside the frame (NOT the rAF
+  // timestamp, which is the frame's start and so earlier than a pointermove handled in that
+  // frame — comparing it to startAt skipped the tilt spring on every frame the pointer moved,
+  // and the card only caught up once it stopped), 16.667ms on the first frame after idle,
+  // then min(64, elapsed).
+  function tick() {
+    var now = performance.now();
+    var dt = lastT ? Math.min(64, now - lastT) : 16.667; lastT = now;
+    for (var i = active.length - 1; i >= 0; i--) {
+      var s = active[i];
+      if (!s.running || !s.step(now, dt)) { var j = active.indexOf(s); if (j >= 0 && !s.running) active.splice(j, 1); }
+    }
+    rafId = active.length ? requestAnimationFrame(tick) : 0;
+  }
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  /* ---------- the `revealed` flag ---------- */
+  var revealed = false, onReveal = [];
+  function whenRevealed(fn) { if (revealed) fn(); else onReveal.push(fn); }
+  function reveal() { if (revealed) return; revealed = true; window.__lumenRevealed = true; onReveal.splice(0).forEach(function (f) { f(); }); }
+
+  /* ---------- whole-element entrances ---------- */
+  // UP: opacity 0, translateY(22px), blur(10px) -> settled. DOWN: -14px, blur(7px). DIVIDER: scaleX(.3).
+  function writeReveal(el, kind, t) {
+    if (kind === "divider") {
+      el.style.opacity = String(t);
+      el.style.transform = "scaleX(" + lerp(0.3, 1, t) + ")";
+      return;
+    }
+    var y = kind === "down" ? -14 : 22, b = kind === "down" ? 7 : 10;
+    el.style.opacity = String(t);
+    el.style.transform = "translateY(" + lerp(y, 0, t) + "px)";
+    el.style.filter = "blur(" + lerp(b, 0, t) + "px)";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function (el) {
+    var kind = el.getAttribute("data-reveal"), delay = +el.getAttribute("data-delay");
+    var s = new Spring(0, SOFT, function (t) { writeReveal(el, kind, t); });
+    writeReveal(el, kind, 0);
+    whenRevealed(function () { s.start(1, delay); });
+  });
+
+  /* ---------- word engine (spring-text-engine shape) ---------- */
+  // Hidden accessible copy + aria-hidden split at display:contents; each word is
+  // span.te-lw > span.te-w, rising from translate3d(0,26px,0)/opacity 0/blur(10px),
+  // staggered 90ms from the line's delay. Words sit 0.3em apart (no spaces).
+  Array.prototype.forEach.call(document.querySelectorAll(".te[data-words]"), function (line) {
+    var text = line.getAttribute("data-words"), delay = +line.getAttribute("data-delay");
+    var sr = document.createElement("span"); sr.className = "te-sr"; sr.textContent = text;
+    var split = document.createElement("span"); split.className = "te-split"; split.setAttribute("aria-hidden", "true");
+    line.appendChild(sr); line.appendChild(split);
+    text.split(" ").forEach(function (word, i) {
+      var lw = document.createElement("span"); lw.className = "te-lw";
+      var w = document.createElement("span"); w.className = "te-w"; w.textContent = word;
+      lw.appendChild(w); split.appendChild(lw);
+      var write = function (t) {
+        w.style.opacity = String(t);
+        w.style.filter = "blur(" + lerp(10, 0, t) + "px)";
+        w.style.transform = "translate3d(0px, " + lerp(26, 0, t) + "px, 0px)";
+      };
+      write(0);
+      var s = new Spring(0, SOFT, write);
+      whenRevealed(function () { s.start(1, delay + i * 90); });
+    });
+  });
+
+  /* ---------- tilt card ---------- */
+  var MAX_TILT = 5;
+  var WAKE = [[0.5, 0.23, 220], [0.4, 0.21, 320], [0.6, 0.21, 360], [0.34, 0.19, 470], [0.66, 0.19, 510], [0.5, 0.25, 650]];
+  var cardRise = document.querySelector(".card-rise"), reflRise = document.querySelector(".refl-rise");
+  var cardTilt = document.querySelector(".card-tilt"), reflImg = document.querySelector(".refl-img");
+  var chrome = document.querySelector(".card-chrome");
+  
+  var rx = 0, ry = 0;
+  function chromeGradient(x, y) {
+    var p = 50 - x * 4, a = 108 + y * 1.5;
+    return "linear-gradient(" + a + "deg," +
+      "rgba(0,0,0,0.20) 0%," +
+      "rgba(255,255,255,0.04) " + (p - 24) + "%," +
+      "rgba(0,0,0,0.16) " + (p - 13) + "%," +
+      "rgba(255,255,255,0.22) " + (p - 5) + "%," +
+      "rgba(255,255,255,0.34) " + p + "%," +
+      "rgba(255,255,255,0.2) " + (p + 5) + "%," +
+      "rgba(0,0,0,0.16) " + (p + 16) + "%," +
+      "rgba(255,255,255,0.08) " + (p + 32) + "%," +
+      "rgba(0,0,0,0.14) " + (p + 50) + "%," +
+      "rgba(255,255,255,0.03) 100%)";
+  }
+  function writeTilt() {
+    cardTilt.style.transform = "perspective(1100px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    reflImg.style.transform = "perspective(1100px) scaleY(-1) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    chrome.style.backgroundImage = chromeGradient(rx, ry);
+  }
+  var sRX = new Spring(0, TILT, function (v) { rx = v; writeTilt(); });
+  var sRY = new Spring(0, TILT, function (v) { ry = v; writeTilt(); });
+  writeTilt();
+  var sEY = new Spring(600, RISE, function (y) {
+    cardRise.style.transform = "translate(-50%, calc(-50% + " + y + "px))";
+    reflRise.style.transform = "translateX(-50%) translateY(" + y + "px)";
+  });
+  sEY.set(600);
+  if (!REDUCED) {
+    sEY.set(window.innerHeight * 0.62); // fully below the surface
+    window.addEventListener("pointermove", function (e) {
+      var nx = (e.clientX / window.innerWidth) * 2 - 1, ny = (e.clientY / window.innerHeight) * 2 - 1;
+      sRX.start(-ny * MAX_TILT); sRY.start(nx * MAX_TILT);
+    });
+  }
+  whenRevealed(function () {
+    if (REDUCED) { sEY.set(0); return; }
+    // The project's rise spring keeps its initial goal (600) after the mount-time
+    // set(innerHeight*0.62), and react-spring resumes that animation through the
+    // 120ms delay before the goal becomes 0. So the card first drifts toward 600
+    // (a ~7.6px dip at 900px tall, a lift on screens taller than 968px) and then
+    // surfaces carrying that velocity. Measured on the running project; kept.
+    if (Math.abs(sEY.x - 600) < 0.5) sEY.start(0, 120);
+    else { sEY.start(600); sEY.retargetAt(0, performance.now() + 120); }
+    WAKE.forEach(function (w) { setTimeout(function () { if (window.__lumenSpawnRipple) window.__lumenSpawnRipple(w[0], w[1]); }, w[2]); });
+  });
+
+  /* ---------- mobile nav: burger <-> X + frosted panel on <body> ---------- */
+  var burger = document.querySelector(".hdr-burger");
+  var barT = burger.querySelector(".hdr-bar.t"), barB = burger.querySelector(".hdr-bar.b");
+  var sBurger = new Spring(0, MENU, function (t) {
+    barT.style.transform = "translateY(" + lerp(0, 6, t) + "px) rotate(" + lerp(0, 45, t) + "deg)";
+    barB.style.transform = "translateY(" + lerp(0, -6, t) + "px) rotate(" + lerp(0, -45, t) + "deg)";
+  });
+  var open = false, panel = null, catcher = null, sPanel = null;
+  var LINKS = [["Services", "#services"], ["How it Works", "#how-it-works"], ["Results", "#results"], ["Contacts", "#contacts"]];
+  function place() {
+    if (!panel) return;
+    var r = burger.getBoundingClientRect();
+    panel.style.top = (r.bottom + 12) + "px";
+    panel.style.right = (window.innerWidth - r.right) + "px";
+  }
+  function buildPanel() {
+    catcher = document.createElement("button");
+    catcher.type = "button"; catcher.className = "lm-catcher"; catcher.tabIndex = -1; catcher.setAttribute("aria-hidden", "true");
+    catcher.addEventListener("click", function () { setOpen(false); });
+    panel = document.createElement("nav");
+    panel.id = "mobile-menu"; panel.className = "lm-panel"; panel.setAttribute("aria-label", "Primary");
+    LINKS.forEach(function (l) {
+      var a = document.createElement("a"); a.className = "lm-plink"; a.href = l[1]; a.textContent = l[0];
+      a.addEventListener("click", function () { setOpen(false); }); panel.appendChild(a);
+    });
+    var c = document.createElement("a"); c.className = "lm-pcta"; c.href = "#get-your-card"; c.textContent = "Get your card";
+    c.addEventListener("click", function () { setOpen(false); }); panel.appendChild(c);
+    document.body.appendChild(catcher); document.body.appendChild(panel);
+    var p = panel;
+    sPanel = new Spring(0, MENU, function (t) {
+      p.style.opacity = String(t);
+      p.style.transform = "translateY(" + lerp(-8, 0, t) + "px) scale(" + lerp(0.96, 1, t) + ")";
+    });
+    sPanel.set(0);
+    place();
+  }
+  function removePanel() {
+    if (catcher) catcher.remove(); if (panel) panel.remove();
+    catcher = panel = null; sPanel = null;
+  }
+  function setOpen(v) {
+    if (v === open) return; open = v;
+    burger.setAttribute("aria-label", v ? "Close menu" : "Open menu");
+    burger.setAttribute("aria-expanded", String(v));
+    sBurger.start(v ? 1 : 0);
+    if (v) {
+      if (!panel) buildPanel();
+      place();
+      sPanel.start(1);
+    } else if (sPanel) {
+      var s = sPanel;
+      s.start(0, 0, function () { if (!open && sPanel === s) removePanel(); });
+    }
+  }
+  burger.addEventListener("click", function () { setOpen(!open); });
+  window.addEventListener("resize", function () { if (open) place(); });
+  window.addEventListener("keydown", function (e) { if (open && e.key === "Escape") setOpen(false); });
+
+  /* ---------- preloader ---------- */
+  var pre = document.querySelector(".pre");
+  if (REDUCED) {
+    pre.remove();
+    reveal();
+  } else {
+    var R = 190, C = 2 * Math.PI * R;
+    var circle = pre.querySelector("circle"), count = pre.querySelector(".pre-count"), inner = pre.querySelector(".pre-inner");
+    circle.setAttribute("stroke-dasharray", String(C));
+    circle.setAttribute("stroke-dashoffset", String(C));
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var DURATION = 2600, t0 = null, last = null, elapsed = 0;
+    var writeCount = function (p) {
+      count.textContent = String(Math.round(p * 100));
+      circle.setAttribute("stroke-dashoffset", String(C * (1 - p)));
+    };
+    var sExit = new Spring(0, EXIT, function (e) {
+      var cut = (e * 116).toFixed(1);
+      var m = "linear-gradient(to bottom, transparent " + cut + "%, #000 " + cut + "%)";
+      pre.style.webkitMaskImage = m; pre.style.maskImage = m;
+      inner.style.transform = "translateY(" + (e * 46).toFixed(1) + "%) scale(" + (1 - e * 0.05) + ")";
+    });
+    var countFrame = function (now) {
+      if (last === null) last = now;
+      elapsed += now - last; last = now;
+      var t = Math.min(1, elapsed / DURATION);
+      writeCount(ease(t));
+      if (t < 1) { requestAnimationFrame(countFrame); return; }
+      reveal(); // hero entrances, card rise + wake, moon growth start as the loader leaves
+      sExit.start(1, 120, function () { pre.remove(); });
+    };
+    requestAnimationFrame(countFrame);
+  }
+  window.__lumenWhenRevealed = whenRevealed;
+  window.__lumenIsRevealed = function () { return revealed; };
+})();
+</script>
+
+
+<script type="module" src="commun/js/d2-commande-DUXNGZKI.js"></script>
+<script src="commun/ring.js"></script>
+<script>
+(() => {
+  const CUR = 5, N = 10, $ = (q) => document.querySelector(q), NS = 'http://www.w3.org/2000/svg';
+  BereteRing([$('#piece'), $('#mirror')], { rest: 205, from: -50, crop: [156/1100, 228/1100, 919/1100, 954/1100], handle: $('.card-tilt') });
+  const g = $('.arc .dots'); for (let i = 0; i < N; i++) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 3); if (i < CUR) c.classList.add('on'); g.append(c); }
+  let t = 0;
+  const at = (k, G, d = 0) => { const a = Math.PI * (1 - (k + 0.5) / N); return [G.x + (G.r + d) * Math.cos(a), G.y - (G.r + d) * Math.sin(a)]; };
+  function draw() {
+    if (!window.__gate) return; const G = __gate(), [x, y] = at(t, G), p = (n) => n.toFixed(1);
+    $('.arc .all').setAttribute('d', `M${p(G.x - G.r)} ${p(G.y)} A${p(G.r)} ${p(G.r)} 0 0 1 ${p(G.x + G.r)} ${p(G.y)}`);
+    $('.arc .done').setAttribute('d', `M${p(G.x - G.r)} ${p(G.y)} A${p(G.r)} ${p(G.r)} 0 0 1 ${p(x)} ${p(y)}`);
+    document.querySelectorAll('.arc .bead,.arc .halo').forEach(c => { c.setAttribute('cx', x); c.setAttribute('cy', y); });
+    [...g.children].forEach((c, i) => { const q = at(i, G); c.setAttribute('cx', q[0]); c.setAttribute('cy', q[1]); });
+    document.querySelectorAll('.names li').forEach((l, i) => { const q = at(i, G, 22), left = i < N / 2; l.style.left = q[0] + 'px'; l.style.top = q[1] + 'px'; l.style.transform = `translate(${left ? '-100%' : '0'},-50%)`; });
+  }
+  addEventListener('gate', draw); addEventListener('resize', draw); draw();
+  let s0 = 0; const run = (n) => { s0 = s0 || n; const u = Math.min(1, Math.max(0, (n - s0 - 900) / 1900)); t = CUR * (1 - Math.pow(1 - u, 4)); draw(); if (u < 1) requestAnimationFrame(run); };
+  const wait = setInterval(() => { if (window.__lumenRevealed && window.__gate) { clearInterval(wait); requestAnimationFrame(run); } }, 60);
+  $('.outro').addEventListener('click', () => document.documentElement.classList.toggle('steps')); if (/steps/.test(location.hash)) document.documentElement.classList.add('steps');
+})();
+</script>
+</body>
+</html>
+

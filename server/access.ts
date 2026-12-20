@@ -8,7 +8,8 @@
  * Always reachable, with their own protection: /admin and its API (the admin password; logging in also opens the site on
  * that device), the private links of the clients (/vip/<token>, /view/<token>, the sealed share links /s/<token>, the client
  * space once entered, the embed code of a 3D link /embed/<token>) and only the files these pages need (the code of the
- * pages, the brand), the checks of the server (/api/health). Nothing else.
+ * pages, the brand), the checks of the server (/api/health), the two previews of the client space for Yoni (20/12/2026,
+ * /apercu/espace-client-<1|2>-<token> and their files, server/apercu.ts). Nothing else.
  *
  * The embed code (27/11/2026) lives in a frame of another site, where a browser may refuse the cookies of this one: its
  * pass is set for that case (SameSite=None, Partitioned, on https), and its files are also given to a request whose
@@ -36,6 +37,7 @@ import { currentClient } from "./atelier/auth.js";
 import { keyOf } from "./atelier/crypto.js";
 import { serverSecret } from "./secret.js";
 import { EMBED_PAGE, limiter, LOCAL, visitor } from "./security.js";
+import { previewOf } from "./apercu.js";
 
 /** The pass of a private page (a client link, a 3D link): the code of the page and the brand, for a day. */
 const PASS = "bj_pass";
@@ -216,6 +218,8 @@ export function gate(dist: string): RequestHandler {
     if (TWISTED.test(p) && !hasAccess(req)) return sendDoor(req, res, "soon", 200, undefined, "/");
     // The files of the door itself (its fonts, monogram, preview image).
     if (DOOR_FILES.test(p)) return next();
+    // The two previews of the client space for Yoni (server/apercu.ts): a valid link and its files, nothing else.
+    if ((req.method === "GET" || req.method === "HEAD") && previewOf(p)) return next();
     if (p.startsWith("/api/")) {
       if (OPEN_API.test(p) || hasAccess(req)) return next();
       res.status(403).setHeader("Cache-Control", "no-store");
