@@ -203,7 +203,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       la bague tourne sous le doigt (72 vues), « 6 / 10 » ouvre les dix étapes, les bulles bougent ; « Pay », « Account » et l'envoi
       d'un message montrent « Aperçu » et n'envoient rien ; « Aperçu, direction N » en bas. Données de la démo seulement : aucun appel
       à l'API, aucune adresse extérieure (three.js 0.143 et 0.184, lenis, polices : tout servi par le site ; le script refuse `file://`,
-      `/Users/`, `_travail`, `storage.getlayers.ai`, `unpkg`, Google Fonts). Aperçu WhatsApp : « Berete Jewellers · Private Atelier »
+      `/Users/`, `_travail`, `storage.getlayers.ai`, `unpkg`, Google Fonts ; avant de le relancer, retélécharger three.js 0.143.0 et 0.184.0
+      par `npm pack` dans `three/v<version>/package` du dossier de travail que lit `apercu/bundle.mjs`). Aperçu WhatsApp : « Berete Jewellers · Private Atelier »
       et une image 1200 × 630 de la commande de la direction.
 - Vérifié en ligne (commit 47b4261c), sans aucun cookie du site : les deux liens sur Chrome ordinateur, Safari ordinateur et iPhone
       (`node .local/scripts/apercu-2012.mjs <lien> <dossier> <chrome|webkit> <ordinateur|iphone> [4g]`) : aucune erreur, aucun appel à
