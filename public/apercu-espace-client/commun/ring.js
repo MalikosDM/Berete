@@ -19,7 +19,16 @@
     var a = rest + (opt.from || 0), target = rest, drag = null, off = 0, raf = 0, ready = !opt.from, started = false;
     function wrap(i) { return ((i % N) + N) % N; }
     function src(i) { return base + "r_" + String(wrap(i) * STEP).padStart(3, "0") + ext; }
-    function img(i) { i = wrap(i); if (!imgs[i]) { imgs[i] = new Image(); imgs[i].decoding = "async"; imgs[i].onload = kick; imgs[i].src = src(i); } return imgs[i]; }
+    // une file : trois vues en route au plus, dans l'ordre voulu ; une vue que le geste demande passe devant
+    var queue = [], busy = 0;
+    function fetchNow(i) {
+      var m = imgs[i] = new Image(); m.decoding = "async"; busy++;
+      m.onload = m.onerror = function () { busy--; kick(); pump(); };
+      m.src = src(i); return m;
+    }
+    function pump() { while (busy < 3 && queue.length) { var i = queue.shift(); if (!imgs[i]) fetchNow(i); } }
+    function want(list) { list.forEach(function (i) { i = wrap(i); if (!imgs[i] && queue.indexOf(i) < 0) queue.push(i); }); pump(); }
+    function img(i) { i = wrap(i); return imgs[i] || fetchNow(i); }
     function loaded(i) { var m = imgs[wrap(i)]; return m && m.complete && m.naturalWidth > 0; }
     function draw() {
       var f = a / STEP, i = Math.floor(f + 1e-6), t = f - i; t = Math.min(1, Math.max(0, (t - 0.3) / 0.4)); var A = img(i), B = img(i + 1);
@@ -57,15 +66,16 @@
     function start() {
       if (started) return; started = true;
       var r0 = Math.round(rest / STEP), s0 = Math.round((rest + (opt.from || 0)) / STEP), path = [];
-      img(s0);
       for (var k = s0; k !== r0; k += s0 < r0 ? 1 : -1) path.push(k); path.push(r0);
-      path.forEach(img);
+      // la vue d'arrivée seule, puis la vue de face, puis le petit tour, ses voisines, et toutes les autres de la plus proche à la plus loin
+      img(s0);
+      var order = [r0].concat(path);
+      for (var j = 1; j <= N / 2; j++) order.push(r0 + j, r0 - j);
+      var first = setInterval(function () { if (loaded(s0)) { clearInterval(first); want(order); } }, 40);
+      setTimeout(function () { clearInterval(first); want(order); }, 1500);   // la vue d'arrivée tarde : les autres partent quand même
       function go() { if (ready) return; ready = true; kick(); }
       (function wait() { if (path.every(loaded)) go(); else if (!ready) setTimeout(wait, 60); })();
       setTimeout(go, 2500);
-      for (var j = -6; j <= 6; j++) img(r0 + j);
-      function rest_() { for (var q = 0; q < N; q++) img(q); }
-      if (document.readyState === "complete") setTimeout(rest_, 600); else addEventListener("load", function () { setTimeout(rest_, 600); });
       kick();
     }
     // la plus petite série qui donne au moins deux pixels d'image par point (trois sur iPhone) à la taille où la bague est montrée
