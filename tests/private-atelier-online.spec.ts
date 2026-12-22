@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { expect, test, type APIRequestContext } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 // The Private Atelier on the live site, without the keys of Stripe (27/11/2026): the door of the client space (the site under
 // construction) signs a client in with his e-mail, his password and his code; his project shows its design and its quotation;
@@ -82,7 +83,7 @@ test("a client signs in, sees his design and his quotation; no payment without t
     // No keys of Stripe online yet: the payment hidden, the way to Berete instead.
     await expect(page.locator("[data-pay-option]")).toHaveCount(0);
     await expect(page.locator("[data-payment-contact]")).toContainText(/Contact BERETE to confirm your commission/i);
-    await page.screenshot({ path: (process.env.HOME ?? "") + "/Downloads/_verif-private-atelier/en-ligne/projet-" + info.project.name + ".jpg", type: "jpeg", quality: 70 });
+    await page.screenshot({ path: capturesDir("Private Atelier en ligne", "projet-" + info.project.name + ".jpg"), type: "jpeg", quality: 70 });
     await ctx.close();
   } finally {
     await call("PUT", "/api/admin/atelier/settings", { terms: before.terms }).catch(() => undefined);

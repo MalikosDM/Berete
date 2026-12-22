@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { expect, test, type BrowserContext, type Page } from "./fixtures";
 import { admin, call, clientContext, type Admin } from "./support/atelier";
+import { capturesDir } from "./support/captures";
 
 // The client space of The Private Atelier, lighter (16/12/2026, after the captures of 15/12): read and handled at first sight.
 // On every screen of the client (the door, the Salon, each tab of a commission, The Art of Setting, From the Atelier, the
@@ -15,7 +16,7 @@ import { admin, call, clientContext, type Admin } from "./support/atelier";
 test.skip(!process.env.ATELIER_E2E, "needs the server (ATELIER_E2E=1)");
 // One after the other (--workers=1): each test makes the demo client of the admin and deletes it.
 
-const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-espace-client-1612/tests/";
+const SHOTS = capturesDir("espace client", "tests 1612") + "/";
 const isPhone = () => test.info().project.name.startsWith("iphone");
 const tag = () => test.info().project.name;
 

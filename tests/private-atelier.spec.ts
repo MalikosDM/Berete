@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { expect, test, type APIRequestContext, type Browser, type BrowserContext, type Page } from "./fixtures";
 import { silence } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 // The Private Atelier, end to end (Yoni, 27/11/2026, B12): Berete creates a client and his project and invites him; he
 // creates his access and signs in with his second factor; designs v1 then v2, a change asked, the two compared, v2 approved;
@@ -17,7 +18,7 @@ test.skip(!process.env.ATELIER_E2E, "needs the local server with the stand-in of
 test.describe.configure({ mode: "serial" });
 
 const FAKE = "http://localhost:12111";
-const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-private-atelier/parcours/";
+const SHOTS = capturesDir("Private Atelier", "parcours") + "/";
 const stamp = Date.now().toString(36);
 
 type Admin = { req: APIRequestContext; token: string };

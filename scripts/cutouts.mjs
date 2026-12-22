@@ -19,7 +19,8 @@
  *    files of a view redone are replaced; a piece no longer listed loses its folder. The views of the other
  *    pieces are left as they are (an old file without version is renamed with its version).
  * The HD photos are read from the external disk (BERETE_DISK, default "/Volumes/Disque externe"); BERETE_WA_DIR gives
- * another folder for the photos sent on WhatsApp (default: "Yoni envoie whatsapp" on the Desktop). Without the disk
+ * another folder for the photos sent on WhatsApp (default: ~/Site Yoni/02 Échanges avec Yoni/02 WhatsApp du 22-23 novembre
+ * (photos, captures, fichiers 3D Rhino), the names of its files unchanged). Without the disk
  * (28/11/2026) the script still runs: a view whose original cannot be read is made again from its working photo and mask
  * of .local/cutouts when they are there, else it keeps its files as they are (never removed); the views read from the
  * repository ("local:", the photos of the site) are made as usual.
@@ -38,7 +39,7 @@ const DISK = process.env.BERETE_DISK ?? "/Volumes/Disque externe";
 const HD_DIR = join(DISK, "Berete - Dossiers icloud");
 const YONI_DIR = join(HD_DIR, "00 Contexte Yoni");
 const STORIES_DIR = join(DISK, "Berete - Stories");
-const WA_DIR = process.env.BERETE_WA_DIR ?? join(homedir(), "Desktop", "Yoni envoie whatsapp");
+const WA_DIR = process.env.BERETE_WA_DIR ?? join(homedir(), "Site Yoni", "02 Échanges avec Yoni", "02 WhatsApp du 22-23 novembre (photos, captures, fichiers 3D Rhino)");
 // The working photos and masks (BERETE_CUTOUTS_WORK: another folder, a temporary one when the Mac is short of room).
 const WORK = process.env.BERETE_CUTOUTS_WORK ?? join(ROOT, ".local", "cutouts");
 const TOOL = join(ROOT, ".local", "bin", "cutout-mask");

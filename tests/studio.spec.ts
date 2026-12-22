@@ -9,17 +9,17 @@
  *   PORT=3013 OPENAI_API_KEY=sk-test-fake OPENAI_API_BASE=http://localhost:12112 npx tsx server/index.ts   (studio router mounted)
  *   API_PORT=3013 npx vite --port 5396 --strictPort
  *   BASE_URL=http://localhost:5396 npx playwright test tests/studio.spec.ts --workers=1 [STUDIO_SHOTS=1: captures in
- *   ~/Downloads/_verif-private-atelier/studio/]
+ *   ~/Site Yoni/05 Vérifications du site/Captures de Claude Code/<jour> - AI Studio/]
  * --workers=1: the switch of the studio is shared by the whole server (each project puts it back as it found it). Needs
  * ADMIN_PASSWORD (.env). Everything made here is deleted at the end (studios, client and project).
  */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { expect, test, type APIRequestContext, type Page } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 const FAKE = process.env.FAKE_OPENAI ?? "http://localhost:12112";
-const SHOTS = process.env.STUDIO_SHOTS ? path.join(os.homedir(), "Downloads", "_verif-private-atelier", "studio") : "";
+const SHOTS = process.env.STUDIO_SHOTS ? capturesDir("AI Studio") : "";
 const RUN = "run" + Date.now().toString(36);
 
 type Settings = { features: { aiStudio: boolean }; ai: { perVisitorDaily: number; dailyTotal: number } };

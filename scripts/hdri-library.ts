@@ -5,7 +5,7 @@
  *     new-style run-length scanlines (a lighting of the stones is almost all black: a few dozen kilobytes);
  *   - src/data/hdri.generated.json: { id: { v, bytes, bytes1k } }, v = 8 characters of the hash of both files, for the
  *     addresses /hdri/berete/<id>.hdr?v=… (src/viewer/hdri/index.ts);
- *   - ~/Downloads/_verif-3d/hdri-planche.png: the 20 lightings, tone-mapped, each with a chrome ball seen from the default
+ *   - ~/Site Yoni/05 Vérifications du site/Captures de Claude Code/<AAAA-MM-JJ> - éclairages 3D/hdri-planche.png: the 20 lightings, tone-mapped, each with a chrome ball seen from the default
  *     camera (its centre shows what is on the camera's side), to check their look.
  * Each file is read back with three's own HDRLoader and compared with the pixels it was made from.
  *
@@ -24,7 +24,8 @@ import { HDRI, hdriPixels } from "../src/viewer/hdri/library";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const OUT_DIR = join(ROOT, "public", "hdri", "berete");
 const OUT_JSON = join(ROOT, "src", "data", "hdri.generated.json");
-const VERIF_DIR = join(homedir(), "Downloads", "_verif-3d-v3");
+// The checks of the Mac: one folder per day and subject (BERETE_CAPTURES: another root), never in Git.
+const VERIF_DIR = join(process.env.BERETE_CAPTURES ?? join(homedir(), "Site Yoni", "05 Vérifications du site", "Captures de Claude Code"), `${new Date().toLocaleDateString("sv-SE")} - éclairages 3D`);
 
 /* ---------- Radiance RGBE ---------- */
 

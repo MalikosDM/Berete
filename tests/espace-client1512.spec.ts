@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { expect, test, type Page } from "./fixtures";
 import { admin, call, clientContext, lastMail, linkIn, signedClient, TINY_JPEG, type Admin } from "./support/atelier";
+import { capturesDir } from "./support/captures";
 
 // The client space of The Private Atelier (15/12/2026; since 18/12 a commission on one page: its sentence, its ten steps, three
 // columns and the conversation in one look, the older addresses of the tabs leading to their place), the bell, the 3D limited to the
@@ -13,7 +14,7 @@ import { admin, call, clientContext, lastMail, linkIn, signedClient, TINY_JPEG, 
 test.skip(!process.env.ATELIER_E2E, "needs the local server (ATELIER_E2E=1)");
 test.describe.configure({ mode: "serial" });
 
-const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-espace-client/tests/";
+const SHOTS = capturesDir("espace client", "tests 1512") + "/";
 const stamp = Date.now().toString(36);
 const PDF = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
 const isPhone = () => test.info().project.name.startsWith("iphone");

@@ -3,7 +3,7 @@
 Malik et Yoni trouvaient le site lent à parcourir, sur des connexions différentes. Mesures faites sur le vrai site
 (https://beretejewellers.com, derrière l'accès privé), depuis le Mac de Malik, avec un vrai navigateur (Chromium avec la
 carte graphique, et WebKit, le moteur de Safari), en fibre et en « 4G rapide » simulée (9 Mbit/s, +60 ms). Scripts :
-`.local/scripts/speed-curl.sh`, `speed-browser.mjs`, `speed-feel.mjs` ; chiffres bruts : `~/Downloads/_verif-28-11/vitesse/`.
+`.local/scripts/speed-curl.sh`, `speed-browser.mjs`, `speed-feel.mjs` ; chiffres bruts : `_verif-28-11/vitesse/` (effacées du Mac).
 
 ## Ce qui n'était PAS en cause
 

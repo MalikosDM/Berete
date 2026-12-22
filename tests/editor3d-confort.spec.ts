@@ -4,9 +4,9 @@
 // pièce » with the settings not saved yet. Every model changed is put back as it was, every preset and version made here is
 // deleted. Needs the server (models, admin): ADMIN_PASSWORD (typed in the Terminal, never written). Computer only.
 // Models: 0542 (opened) and ZN1059-BJ001(2) (a preset applied to it): the other checks use ZR0982 and the Rhino files.
-import os from "node:os";
 import path from "node:path";
 import { expect, test, type APIRequestContext, type Page } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 type Row = { id: string; name: string; status: string; pieceSlug: string | null; settings: Record<string, unknown> };
 type Version = { id: string; at: string; settings: Record<string, unknown> };
@@ -15,7 +15,7 @@ type Preset = { id: string; name: string; part: Record<string, unknown> };
 test.describe.configure({ mode: "serial" });
 test.skip(!process.env.ADMIN_PASSWORD, "ADMIN_PASSWORD (the password of the admin) is needed");
 
-const SHOTS = path.join(os.homedir(), "Downloads", "_verif-3d-v3");
+const SHOTS = capturesDir("éditeur 3D");
 /** A piece of the site the opened model is put on for a moment (« Voir sur la page de la pièce »), then taken off. */
 const PIECE = "kevin-schade-dragon-ball-pendant";
 

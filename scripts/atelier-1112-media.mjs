@@ -7,7 +7,8 @@
  *
  *   node scripts/atelier-1112-media.mjs
  *
- * The originals are only read: WhatsApp photos of Yoni on the Desktop of the Mac and on the external disk (BERETE_DISK).
+ * The originals are only read: WhatsApp photos of Yoni (~/Site Yoni/02 Échanges avec Yoni/02 WhatsApp du 22-23 novembre (photos,
+ * captures, fichiers 3D Rhino), BERETE_WA_DIR: another folder) and on the external disk (BERETE_DISK).
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -20,7 +21,7 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const OUT = join(ROOT, "public", "media", "atelier-1112", "boxes");
 const DATA = join(ROOT, "src", "data", "atelier-1112.generated.json");
 const DISK = process.env.BERETE_DISK ?? "/Volumes/Disque externe";
-const WA = join(homedir(), "Desktop", "Yoni envoie whatsapp");
+const WA = process.env.BERETE_WA_DIR ?? join(homedir(), "Site Yoni", "02 Échanges avec Yoni", "02 WhatsApp du 22-23 novembre (photos, captures, fichiers 3D Rhino)");
 const WA_DISK = join(DISK, "Berete - Dossiers icloud", "00 Contexte Yoni", "WhatsApp Yoni (depuis Telechargements)");
 const LONG = 1600;
 

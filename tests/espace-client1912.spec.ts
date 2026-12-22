@@ -2,11 +2,12 @@ import "dotenv/config";
 import { expect, test, type BrowserContext, type Page } from "./fixtures";
 import { admin, call, clientContext, type Admin } from "./support/atelier";
 import { en } from "../src/i18n/atelier/en";
+import { capturesDir } from "./support/captures";
 
 // The tests of this file share the demo client of the admin (each one makes it and deletes it): one after the other, never side by side.
 test.describe.configure({ mode: "default" });
 
-// The client space in direction B (19/12/2026, chosen by Malik from the mock-ups ~/Downloads/_maquettes-espace-client-1912/
+// The client space in direction B (19/12/2026, chosen by Malik from the mock-ups ~/Site Yoni/04 Maquettes et visuels/03 Espace client/2026-12-19 - 3 directions (A, B, C)/
 // direction-B/): on a commission the piece large in its panel (at least 60 % of the width of its zone), its settings behind one
 // button « Customise »; the step, its name, its sentence and what remains to pay on one line under it; « We need from you » with
 // one button; the ways to Design, Quotation & payment, the journal, Documents and History. One amount that remains, the same
@@ -18,7 +19,7 @@ test.describe.configure({ mode: "default" });
 //   ATELIER_E2E=1 BASE_URL=http://localhost:3002 npx playwright test tests/espace-client1912.spec.ts --workers=1
 test.skip(!process.env.ATELIER_E2E, "needs the server (ATELIER_E2E=1)");
 
-const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-espace-client-1912b/tests/";
+const SHOTS = capturesDir("espace client", "tests 1912") + "/";
 const isPhone = () => test.info().project.name.startsWith("iphone");
 const tag = () => test.info().project.name;
 

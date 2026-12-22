@@ -2,16 +2,16 @@
 // opening of every piece, the piece before and the piece after in the order of The Creations, looping; their names in the 6
 // languages (mirrored in Arabic); the arrow keys on a computer, a swipe on a phone; a client-side passage (no reload) with a
 // crossfade (View Transitions), instant with "reduce motion". Computer (Chromium 1440 × 900, and 1920 × 1080 for the
-// screenshots) and iPhone (WebKit 390). Screenshots: ~/Downloads/_verif-corrections-27-11/navigation/.
+// screenshots) and iPhone (WebKit 390). Screenshots: ~/Site Yoni/05 Vérifications du site/Captures de Claude Code/<jour> - navigation entre pièces/.
 //
 // The order is read on the page of The Creations itself (all of them), with the same live catalogue (/api/catalogue).
 import { mkdirSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { expect, test, type Page } from "./fixtures";
 import { skipIntro } from "./helpers";
+import { capturesDir } from "./support/captures";
 
-const SHOTS = join(homedir(), "Downloads/_verif-corrections-27-11/navigation");
+const SHOTS = capturesDir("navigation entre pièces");
 mkdirSync(SHOTS, { recursive: true });
 
 const BUTTERFLY = "skp-the-butterfly-effect";

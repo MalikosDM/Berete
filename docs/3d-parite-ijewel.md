@@ -1,7 +1,7 @@
 # Moteur 3D Berete et iJewel : toutes les options, une par une
 
 État au 16/12/2026 (options : 27/11/2026). Chaque option a un nom simple en français, son nom iJewel entre parenthèses, une
-phrase d'aide, son état et la capture qui le prouve (dossier `~/Downloads/_verif-3d-v3/` sur le Mac de Malik).
+phrase d'aide, son état et la capture qui le prouve (dossier `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - 3D, nouveau moteur/` sur le Mac de Malik).
 
 ## Le nouveau moteur (16/12/2026)
 
@@ -20,7 +20,7 @@ Depuis le 16/12/2026, le site dessine la 3D avec un nouveau moteur (`src/viewer/
   instanciées ; réfraction (Fresnel, Snell), rebonds avec réflexion totale, feu, absorption, gamma, renfort, facteurs de forme,
   éclairage orienté, éclairage fixe. Elle lit et écrit `WEBGI_materials_diamond` (export GLB, à côté de notre `BERETE_gem`).
 - **Mesuré** sur 6 pièces, 3 vues chacune, contre des images faites dans leur éditeur (planches
-  `~/Downloads/_verif-3d-ijewel/planche-*.jpg`, chiffres dans `mesures.txt`) : couleur du métal (écart ΔE 2000) 11,6 avant,
+  `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - 3D comme iJewel/planche-*.jpg`, chiffres dans `mesures.txt`) : couleur du métal (écart ΔE 2000) 11,6 avant,
   **2,6 après** (objectif 3 : tenu en moyenne, pas sur toutes les vues : octogone et OKA de trois-quarts 6,9 et 7,4) ;
   ressemblance des pierres (SSIM dans le bijou) 0,20 avant, **0,66 après** (objectif 0,9 : **pas atteint**).
 - **L'admin reste simple** : métal et pierres reconnus tout seuls ; le client choisit au plus le métal, la couleur des pierres

@@ -21,6 +21,14 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Les captures des tests et de l'audit (`verification/`) restent sur le Mac seulement : hors de Git depuis le 25/11/2026
   (les anciennes restent dans l'historique de Git). Le Mac et le disque externe sont presque pleins : supprimer les
   fichiers de travail après usage, et garder sur le disque seulement les planches utiles (`_verif/`).
+- **Depuis le 23/12/2026, tout le projet est rangé dans `~/Site Yoni/`** (plan : `00 - LISEZ-MOI (plan du dossier).md` ; où était
+  chaque fichier avant : `99 - Où étaient les fichiers avant.txt`). Le dépôt : `~/Site Yoni/01 Code du site/berete-jewellers-git`
+  (ouvrir Claude Code dans ce dossier). **Captures d'une vérification : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/AAAA-MM-JJ - sujet/`**
+  (jamais dans Téléchargements ; les tests : `capturesDir("sujet")` de `tests/support/captures.ts`, `BERETE_CAPTURES` pour un autre
+  dossier). Maquettes : `~/Site Yoni/04 Maquettes et visuels/03 Espace client/AAAA-MM-JJ - sujet/`. Prompts de Malik :
+  `~/Site Yoni/03 Prompts Claude Code/` (« AAAA-MM-JJ - sujet.md »). Les chemins ont des espaces et des accents : toujours entre
+  guillemets dans le shell, des arguments séparés pour les outils (`execFileSync`, `spawn`), jamais `URL.pathname` pour un fichier
+  (`fileURLToPath`).
 - Vérifications toujours **sans le son** (demande de Malik, 20/11) : les tests importent `test` de `tests/fixtures.ts`
   (iPhone/WebKit : volume réel des vidéos à 0) et Chromium tourne avec `--mute-audio`. Tout nouveau test ou script garde ça.
 - Vérifier en local : `SITE_URL=http://localhost:3001 npm run build`, `npm run build:server`, `npm start`, puis
@@ -68,6 +76,13 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   le mot de passe d'accès privé (voir « Passe site en construction »). Ne jamais l'ouvrir sans son accord.
 
 ## Où sont les fichiers (Mac de Malik)
+- Sur le Mac, `~/Site Yoni/` (rangé le 23/12/2026) : `01 Code du site` (le dépôt), `02 Échanges avec Yoni` (ses 34 textes, ses
+  WhatsApp, ses retours, appels, photos de référence), `03 Prompts Claude Code`, `04 Maquettes et visuels`, `05 Vérifications du site`,
+  `06 Devis et suivi`. Les photos WhatsApp de Yoni du 22-23/11 et ses 3 fichiers Rhino (lus par `scripts/cutouts.mjs`,
+  `scripts/extra-media.mjs`, `scripts/atelier-1112-media.mjs` : « wa:<fichier> ») : `~/Site Yoni/02 Échanges avec Yoni/02 WhatsApp
+  du 22-23 novembre (photos, captures, fichiers 3D Rhino)/`, noms des fichiers inchangés (`BERETE_WA_DIR` pour un autre dossier).
+  Une seule photo citée y manque, et manquait déjà avant le rangement : « WhatsApp Image 2026-11-23 at 09.43.30.jpeg » (le dessus de
+  la bague Inter en pendentif sur noir) ; sa version du site reste ; tant qu'elle manque, `extra-media` sans `--only` s'arrête sans rien changer.
 - **Depuis le 19/11/2026, tous les fichiers du projet sont sur le disque externe** `/Volumes/Disque externe/` (plus rien
   sur le Bureau) : `Berete - Dossiers icloud`, `Berete - Stories`, `Berete - Croquis`, `Berete - La Maison`,
   `Berete - 3D`, `Berete - Envoi ODORO`, `Berete - Boutique Bijoutier (export ODORO)`, `Berete - Telechargements`
@@ -188,7 +203,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 
 ## Passe « l'espace client : deux directions sur deux liens publics pour Yoni » (prompt de Malik du 20/12) — état au 21/12/2026
 - Malik a refusé la direction B en ligne ; deux nouvelles directions faites à partir des vraies layers GetLayers :
-      `~/Downloads/_maquettes-espace-client-2012/` (`direction-1/` « le musée » : Spectra Salon, Laocoön, Era Dial ;
+      `~/Site Yoni/04 Maquettes et visuels/03 Espace client/2026-12-20 - 2 directions GetLayers/` (`direction-1/` « le musée » : Spectra Salon, Laocoön, Era Dial ;
       `direction-2/` « l'horizon » : Mirror Hall Salon, Lumen ; `getlayers-preuve.md`, planches). Registre : PAT-69 à PAT-72.
       **L'espace client en ligne (direction B) n'est pas touché tant que Malik n'a pas choisi.**
 - [x] **Deux aperçus**, un par direction, chacun sur une adresse secrète (jeton de 16 caractères tirés au hasard) qui passe la porte « Coming soon » :
@@ -197,7 +212,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       ses fichiers, `noindex, nofollow`) ; dans `gate()` de `server/access.ts`, seulement GET / HEAD d'un lien valide. Le dossier
       `/apercu-espace-client/` lui-même, un mauvais jeton, le jeton d'une direction sur l'autre, `…/index.html` : refusés. Rien au
       plan du site. Changer un jeton = sa nouvelle empreinte dans `TOKENS`.
-- [x] **Contenu** (`public/apercu-espace-client/`, 33 Mo, refait par `~/Downloads/_maquettes-espace-client-2012/_travail/build_apercu.py`,
+- [x] **Contenu** (`public/apercu-espace-client/`, 33 Mo, refait par `~/Site Yoni/04 Maquettes et visuels/03 Espace client/2026-12-20 - 2 directions GetLayers/_travail/build_apercu.py`,
       sources `_travail/apercu/` : `shell.html`, `apercu.js`, `ring.js`, `bundle.mjs`) : une page par direction qui enchaîne Salon,
       commande, messagerie dans des cadres (`#salon`, `#commande`, `#messages`) ; en-tête sur ordinateur, barre du bas sur iPhone ;
       la bague tourne sous le doigt (72 vues), « 6 / 10 » ouvre les dix étapes, les bulles bougent ; « Pay », « Account » et l'envoi
@@ -210,7 +225,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       (`node .local/scripts/apercu-2012.mjs <lien> <dossier> <chrome|webkit> <ordinateur|iphone> [4g]`) : aucune erreur, aucun appel à
       l'API, la bague tourne, les étapes s'ouvrent, les bulles bougent ; 4G simulée : premier écran en 2,2 à 3,0 s ; l'accueil, /fr,
       /creations, un mauvais jeton montrent toujours « Coming soon » ; `espace-client1512-online` réussi (Chrome, Safari, iPhone).
-      Captures et planches `~/Downloads/_verif-apercu-espace-client-2012/` (`accueil-sans-pass-*` : la porte du site).
+      Captures et planches `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-20 - apercu espace client/` (`accueil-sans-pass-*` : la porte du site).
 - [x] **La bague entière, nette, à sa place** (capture de Malik du 20/12 au soir : coupée de côté, trop grande, floue ; PAT-72) : 72 vues
       refaites par notre moteur 3D (`node .local/scripts/ring-2012b.mjs <dossier> <taille> <élévation> "az;az;…"`, le laboratoire `/labtp`
       lancé par `npx vite --port 5199`) dans un même carré : la sphère qui entoure la bague, au centre, 8 % de marge (vue de face, de
@@ -225,7 +240,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       pendant le geste (`node .local/scripts/bague-2012b.mjs <lien> <dossier> <chrome|webkit> <ordinateur|iphone>`) : aucun pixel sur le
       bord des 216 vues servies, bague entière à l'écran, 2,1 à 4,1 pixels par point, 0,83 du rayon de l'anneau et 0,94 du cadran au plus ;
       400 Ko/s : bague dessinée en 2 à 3 s (`.local/scripts/premier-2012b.mjs <lien> <Ko/s>`). Captures et planche
-      `~/Downloads/_verif-apercu-espace-client-2012b/planche-bague.jpg`.
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-20 - apercu espace client (2)/planche-bague.jpg`.
 - **Piège** : sur une connexion lente, 72 images demandées d'un coup partent ensemble et la première attend les autres (Chrome : 7 s,
       la bague invisible) : une file de trois, la vue utile d'abord.
 - Échecs anciens, sans lien (déjà là avant, ils vérifient une mise en page d'avant) : `home` 79 (ordre des écrins), `home` 196 (axe),
@@ -234,8 +249,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       les deux aperçus (`server/apercu.ts`, `public/apercu-espace-client/`).
 
 ## Passe « The Private Atelier : direction B, dernières finitions » (prompt de Malik du 19/12 au soir) — état au 19/12/2026
-- Registre : PAT-65 à PAT-68. Captures `~/Downloads/_verif-espace-client-1912b/en-ligne/` (vues par un vrai client), planche des bords
-      `~/Downloads/_verif-espace-client-1912b/bords-bague-200.jpg` (200 %, au repos et 2 s après un geste, 1024 et iPhone, avant / après).
+- Registre : PAT-65 à PAT-68. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-19 - espace client (2)/en-ligne/` (vues par un vrai client), planche des bords
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-19 - espace client (2)/bords-bague-200.jpg` (200 %, au repos et 2 s après un geste, 1024 et iPhone, avant / après).
 - [x] **Bords de la bague** : deux causes. 1) Moins de pixels que l'écran au repos (1024 sans carte graphique 0,75 ; iPhone 1,5 pour 3) :
       `QualityGovernor` (`src/viewer/tp/quality.ts`) n'allège plus qu'en mouvement (`motion()`), au repos les pixels de l'écran
       (`restScale` de `TpStage.tsx` : jusqu'à 3 par point, 3,2 millions de pixels au plus) ; la toile dit `data-motion="moving|still"` ;
@@ -265,7 +280,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       à repasser en ligne avec l'accord de Malik (`bash .local/scripts/adminpass.sh 90`).
 
 ## Passe « The Private Atelier : direction B » (choix de Malik parmi les 3 maquettes GetLayers du 19/12) — état au 19/12/2026
-- Maquettes : `~/Downloads/_maquettes-espace-client-1912/direction-B/` (1 commande ordinateur, 2 commande iPhone, 3 messagerie iPhone,
+- Maquettes : `~/Site Yoni/04 Maquettes et visuels/03 Espace client/2026-12-19 - 3 directions (A, B, C)/direction-B/` (1 commande ordinateur, 2 commande iPhone, 3 messagerie iPhone,
       4 Salon ordinateur, 5 Salon iPhone). Registre : PAT-59 à PAT-64. Styles : `src/styles/space-1912.css` (verre « Altitude » de
       GetLayers : `--b-glass`, panneau `.piece-panel`, segments `.seg`, capsule `.need-capsule`, `.where-line`, conversation
       `.commission-chat-dock`, Salon `.salon-*`, History `.history-*`).
@@ -287,7 +302,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Tests : `tests/espace-client1912.spec.ts` (la pièce ≥ 60 %, Customise, un seul montant, History, aucun événement dans la conversation,
       l'en-tête vu par le client ; conversation courte sans vide, longue qui défile, champ de l'iPhone ; Salon) ; `1812`, `1612`, `1512`,
       `private-atelier` mis à jour. En ligne (commits 7ee28b50, 3a01b751, 69236252 ; session admin avec l'accord de Malik, supprimée après) :
-      tous réussis sur Chrome, Safari et iPhone ; démo recréée. Captures `~/Downloads/_verif-espace-client-1912/en-ligne/`
+      tous réussis sur Chrome, Safari et iPhone ; démo recréée. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-19 - espace client/en-ligne/`
       (`.local/scripts/shots-1912-espace.mjs`, sans `ACCESS_TEST_TOKEN` = l'écran d'un vrai client), planche
       `planche-maquette-vs-site.jpg` (`.local/scripts/planche-1912-espace.py`).
 - **Pièges** : un client sans le pass voit l'en-tête de `PrivateApp`, pas celui de `Navbar.tsx` : un test qui veut l'écran du client
@@ -297,8 +312,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       au milieu de l'écran (`clickSeen`).
 
 ## Passe « The Private Atelier : refonte de l'expérience » (prompt de Malik du 18/12) et « logo et boutons » (Yoni, 16/12) — état au 18/12/2026
-- Registre : LOG-01, BTN-05, PAT-48 à PAT-58 (fin de `docs/demandes-yoni.md`). Captures `~/Downloads/_verif-espace-client-1812/`
-      (`.local/scripts/shots-1812-espace.mjs`, local ou en ligne) et `~/Downloads/_verif-yoni-1612/{avant,apres}/`
+- Registre : LOG-01, BTN-05, PAT-48 à PAT-58 (fin de `docs/demandes-yoni.md`). Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-18 - espace client/`
+      (`.local/scripts/shots-1812-espace.mjs`, local ou en ligne) et `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-18 - retours Yoni 16-12/{avant,apres}/`
       (`.local/scripts/shots-1612-logo.mjs`).
 - [x] **Une commande = une page** (`src/pages/atelier/ClientProject.tsx`, `src/components/atelier/commission/Where.tsx`,
       `src/lib/commission.ts` : `stateOf`, `statusOf`, `columnsOf`, tout calculé depuis la commande ; `src/styles/space-1812.css`) : la 3D
@@ -324,8 +339,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       `private-atelier` mis à jour (une page au lieu des onglets). En local : tous réussis (Chrome, Safari, iPhone, iPhone Chrome). En
       ligne (commits 0b8baaa8, ecc9494b, 2d2a5196 ; pass de test, session admin de 90 min avec l'accord de Malik) : `espace-client1812`
       3 + 3 + 3, `logo1612` 2 + 2 + 2, `espace-client1612` 4 + 4 + 3, `espace-client1512` 7 + 7 + 7, `espace-client1512-online` et
-      `private-atelier-online` réussis (Chrome, Safari, iPhone) ; démo recréée ensuite. Captures `~/Downloads/_verif-espace-client-1812/en-ligne/`
-      et planche `planche-avant-apres.jpg` (`.local/scripts/planche-1812-espace.py`) ; logo `~/Downloads/_verif-yoni-1612/{avant,apres}/`
+      `private-atelier-online` réussis (Chrome, Safari, iPhone) ; démo recréée ensuite. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-18 - espace client/en-ligne/`
+      et planche `planche-avant-apres.jpg` (`.local/scripts/planche-1812-espace.py`) ; logo `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-18 - retours Yoni 16-12/{avant,apres}/`
       et sa planche. Échecs anciens, sans lien (déjà là avant) : `site` 143 (« Watch the making-of ») et 355 (frise de /process).
 - **Pièges** : en local, le serveur de test doit connaître sa propre adresse (`SITE_URL=http://localhost:3002`) et le faux Stripe la
       sienne (`SITE=http://localhost:3002`), sinon le retour de paiement et la confirmation partent vers le port 3001. `__berete3d`
@@ -349,7 +364,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       pierre (`mapSizeBySize` de `cube.ts`), une carte par calque pour les pierres enregistrées une par une ; plusieurs pierres soudées
       dans un maillage (VfB) : 1,55 fois plus de lumière (`BLOCK_GAIN`, `stonesIn`). Mémoire des cartes de la VfB 4,7 Go → 152 Mo.
       **Métal** : le sol hors de la taille de la scène (`keepGroundOutOfSize` de `engine.ts`).
-- Mesuré (nos éclairages, 6 pièces × 3 vues ; `.local/scripts/tp-measure.py`, planches `~/Downloads/_verif-3d-ijewel-1712/planche-*.jpg`
+- Mesuré (nos éclairages, 6 pièces × 3 vues ; `.local/scripts/tp-measure.py`, planches `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-17 - 3D comme iJewel, finitions/planche-*.jpg`
       par `.local/scripts/tp-sheets-1712.py`, `mesures.txt` avec la raison de chaque vue sous l'objectif) : SSIM 0,663 → 0,689 (vues à 0,8
       ou plus 4 → 6 sur 18 ; VfB 0,79 à 0,83) ; or rose ΔE < 3 sur 14 vues sur 15 (octogone de biais 10,7 → 0,3 ; reste l'OKA de biais
       8,8 : leurs creux noirs) ; or blanc 5 sur 6 (bracelet de biais 3,5).
@@ -382,7 +397,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Vitesse** : une pièce trop lente s'allège seule (`QualityGovernor` : 4 rebonds, puis moins de pixels ; `data-quality-step`
       sur la toile) ; le fichier du bijou part avec le code du moteur (`warmUp`, `warmUpCode` de `prefetch.ts`) et voyage compressé
       (`storage.compressed` de `server/models/storage.ts` : `<fichier>.glb.gz` fait à la première demande, `X-File-Size` pour le pourcentage).
-- Mesuré (planches `~/Downloads/_verif-3d-ijewel/planche-*.jpg`, `mesures.txt` ; `.local/scripts/tp-sheets-final.py`) : métal ΔE 2000
+- Mesuré (planches `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - 3D comme iJewel/planche-*.jpg`, `mesures.txt` ; `.local/scripts/tp-sheets-final.py`) : métal ΔE 2000
       11,6 → **2,6** ; pierres SSIM 0,20 → **0,66** (objectif 0,9 pas atteint). iPhone simulé en 4G (9 Mbit/s, 150 ms ;
       `THROTTLE=1 PHONE=1 node .local/scripts/tp-site.mjs <modèle>`) : 3,1 à 3,2 s pour 4 pièces, bracelet 4,2 s, bague VfB 4,7 s
       (fichiers téléphone 1,8 et 2,0 Mo compressés ; avant 5,3 s). Ordinateur : 60 images/s, bague VfB 2,5 → ~30 images/s.
@@ -394,7 +409,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       l'accord de Malik) : `moteur3d1612` 4 réussis, `client3d` 12, les 5 modèles en ligne sur Chrome, Safari, iPhone
       (`ADMIN_TOKEN=… ACCESS_TEST_TOKEN=… BASE=https://beretejewellers.com [ENGINE=webkit] [PHONE=1] node .local/scripts/tp-site.mjs <modèle>`),
       l'espace client de démonstration (`node .local/scripts/online-3d-1612.mjs`, se connecte avec ses identifiants du fichier, jamais
-      affichés). Captures `~/Downloads/_verif-3d-ijewel/en-ligne/`.
+      affichés). Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - 3D comme iJewel/en-ligne/`.
 - **Pièges** : three.js réécrit `data-engine` de sa toile (« three.js r177 ») : notre marque est `data-berete-engine`. Jamais moins de
       4 rebonds (2 ou 3 noircissent beaucoup de brillants). Le nouveau moteur a un angle de vue de 25° (l'ancien 30°) et met le bijou
       au rayon 2 : les distances de l'admin sont converties. Depuis le 16/12 les onglets de l'admin restent en haut : un test qui
@@ -414,7 +429,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       bas, une halte par demi-écran : aucun texte, bouton, champ, image ni 3D vu sous la bulle) ; projet `iphone-chrome` (iPhone dessiné
       par Chromium). En ligne (commit f593cb04) : `espace-client1612` 14 réussis (iPhone Safari 3, iPhone Chrome 3, Chrome 4, Safari 4),
       `espace-client1512` 21, `private-atelier-online` 4, `espace-client1512-online` 9 ; captures et planches
-      `~/Downloads/_verif-espace-client-1612b/` (`.local/scripts/shots-1612b-espace.mjs`, `.local/scripts/planche-1612b-espace.py`).
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - espace client (2)/` (`.local/scripts/shots-1612b-espace.mjs`, `.local/scripts/planche-1612b-espace.py`).
 - [x] **Porte** (`SpaceDoor` de `src/components/atelier/space/Shell.tsx`, porte du serveur `server/door.ts` en mode `vip`) : monogramme
       petit au-dessus du titre (`data-door-mark`, `.mono`), l'animation d'arrivée jamais sur /vip (`index.html`) ; SIGN IN or rose plein,
       grisé tant qu'un champ est vide (`data-empty`, `src/styles/space-1612.css`) ; « I have an access code » = petit lien
@@ -438,7 +453,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       premier tiers sur iPhone, ni fond ni lumière dans la 3D, aperçu en lecture seule), `espace-client1512` et `private-atelier`
       (24 réussis) ; en ligne (commits e3d27481 et d038e8ec, session admin de 90 min avec l'accord de Malik, supprimée après) :
       `espace-client1612` 11 réussis (Chrome 4, Safari 4, iPhone 3), `espace-client1512` 21 réussis (Chrome, Safari, iPhone, un
-      appareil à la fois), `private-atelier-online` 4, `espace-client1512-online` 9 ; démo recréée ensuite (`demo-create.mjs`). Captures et planches avant / après : `~/Downloads/_verif-espace-client-1612/{client,admin,planches,tests}/`
+      appareil à la fois), `private-atelier-online` 4, `espace-client1512-online` 9 ; démo recréée ensuite (`demo-create.mjs`). Captures et planches avant / après : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - espace client/{client,admin,planches,tests}/`
       (`.local/scripts/shots-1612-espace.mjs`, `.local/scripts/planche-1612-espace.py`).
 - **Pièges** : dans un cadre réduit par `transform: scale` (l'aperçu de l'admin), le clic de Playwright (`locator.click()`) tombe à côté :
       cliquer avec `page.mouse.click` au milieu de la boîte vue (`clickSeen` du test). Le contrôle « un seul bouton plein » compte toute la
@@ -468,7 +483,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       onglets, cloche, points, brouillon, 3D et matières, point sur la 3D vu par la maison, comparer, inspiration, migration, isolement d'un
       2e client, démo, e-mails) et `tests/private-atelier.spec.ts` (parcours complet avec paiement) ; en ligne (commit 27e0a385)
       `tests/espace-client1512-online.spec.ts` 9 réussis (porte des clients sur chaque adresse, rien à lire sans session, API fermée, section
-      du site). Captures et planches : `~/Downloads/_verif-espace-client/{client,admin,planches}/` (`.local/scripts/shots-1512-espace.mjs`,
+      du site). Captures et planches : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-15 - espace client/{client,admin,planches}/` (`.local/scripts/shots-1512-espace.mjs`,
       `.local/scripts/planche-1512-espace.py`).
 - **Vérifié en ligne avec un compte** (15/12, commits be361565 et suivant) : `espace-client1512` 21 réussis et `private-atelier-online`
       4 réussis (Chrome, Safari, iPhone). Le mot de passe admin en ligne n'est pas celui du `.env` du Mac : `bash .local/scripts/adminpass.sh 90`
@@ -502,7 +517,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       debout et couché : ancien décor en 404, étoiles dessinées à l'écran, bleu et or, bague à son point et à sa taille d'avant, la plus
       lumineuse, rien devant elle, l'ondulation discrète, rien avec « réduire les animations »), `soir1312`, `broken-media`
       (`ONLY_PAGES`). Mesures : bague 416 / 468 / 562 / 562 / 421 / 312 px (identiques à avant), luminance 0,25 (drapeau 0,03 à 0,13, reste
-      0,02 à 0,04), 2 à 5 étoiles à l'écran. Captures et planches `~/Downloads/_verif-1412-bosnie/{avant,apres,planches}/`
+      0,02 à 0,04), 2 à 5 étoiles à l'écran. Captures et planches `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-14 - bosnie/{avant,apres,planches}/`
       (`.local/scripts/shots-1412-bosnie.mjs`, `.local/scripts/planche-1412-bosnie.py` ; `rendu-yoni-et-site.jpg` : son rendu à côté du site).
 - Ancien test passé en `skip` : `yoni1412` 4 (Bosnie sans drapeau, remplacé par `bosnie1412`) ; `soir1312` attend de nouveau le drapeau.
 - **Pièges** : pour vérifier qu'aucun effet ne passe devant une pièce, ne pas cacher ni vider les toiles (Chromium redessine alors la pièce
@@ -522,7 +537,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       640 px ; 6 langues à 360 px sur 3 lignes.
 - Vérifié en ligne (commit 27d687e9, pass de test) : `tests/tel1412.spec.ts` (iPhone SE 375, iPhone 15 393, 15 Pro Max 430, Android 360 ;
       Chrome et Safari), `yoni1412` (22 réussis : Chrome, Safari, iPhone), `broken-media` (`ONLY_PAGES="/,/creations"`). Captures
-      `~/Downloads/_verif-1412-tel/{avant,apres,planches}/` (`.local/scripts/shots-1412-tel.mjs`, `.local/scripts/planche-1412-tel.py` ;
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-14 - tel/{avant,apres,planches}/` (`.local/scripts/shots-1412-tel.mjs`, `.local/scripts/planche-1412-tel.py` ;
       « avant » = les captures du passage précédent, iPhone 13).
 - **Pièges** : un flou en 8 bits (PIL) tronque les valeurs et laisse un trait au raccord : `scipy.ndimage.gaussian_filter` en nombres
       à virgule. Une constante donnée en part de l'image (écart sous la lampe…) doit être multipliée par `base / height` quand l'image est
@@ -559,7 +574,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Vérifié en ligne (commit a289c134, pass de test) : `tests/yoni1412.spec.ts` (Chrome, Safari, iPhone ; 1280 × 800, 1440, 1920, iPad debout et
       couché), anciens tests mis à jour (`musee1312` 2, `soir1312` 2 à 4, `yoni1012` 1 et 2, `yoni2211` tablette, `audit2411`), `broken-media`
       (`ONLY_PAGES`). Mesures : salle à l'écran 40,9 / 23,8 / 17,5 en 1280 (son fichier 40,6 / 23,5 / 17,2), à 1 près partout (iPad
-      debout 49,1 / 28,6 / 21,4 : le milieu plus clair de son 9:16) ; écart lampe / buste 4,5 à 9,7 % ; contraste du titre de The Safi Link 8,3. Captures `~/Downloads/_verif-1412/{avant,apres,planches}/` (`.local/scripts/shots-1412.mjs`,
+      debout 49,1 / 28,6 / 21,4 : le milieu plus clair de son 9:16) ; écart lampe / buste 4,5 à 9,7 % ; contraste du titre de The Safi Link 8,3. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-14 - vérification/{avant,apres,planches}/` (`.local/scripts/shots-1412.mjs`,
       `.local/scripts/planche-1412.py`, `.local/scripts/sizes-1412.mjs`, `.local/scripts/contrast-1412.mjs`).
 - Anciens tests passés en `skip` : `soir1312` 1 (remplacé par `yoni1412` 1).
 - **Pièges** : `node scripts/universe-media.mjs --meta` ignore `--only`, ne réécrit pas `stage` et change les régions d'autres univers :
@@ -593,7 +608,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       (`theme-move:1312soir:*`).
 - Vérifié en ligne (commit 1cd7ad7d, pass de test) : `tests/soir1312.spec.ts` (Chrome 4, Safari 4, iPhone 4 : couleur à l'écran = celle du
       fichier à 5 près et 41, 24, 18 à 6 près, bustes, buste coupé, pièces à leur point, effets), `broken-media` (`ONLY_PAGES=…` : seulement
-      ces pages) sur les 5 pages, anciens tests mis à jour. Captures `~/Downloads/_verif-1312-soir/{apres,planches}/`
+      ces pages) sur les 5 pages, anciens tests mis à jour. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-13 - soir/{apres,planches}/`
       (`.local/scripts/shots-1312-soir.mjs`, `.local/scripts/planche-1312-soir.py`).
 - Anciens tests passés en `skip` : `musee1312` 1 et 3, `yoni1112-videos` 1, `corrections2811` 2 (remplacés par `soir1312`).
 - Les effets marquent leur toile `data-running`, `data-paused` (hors de l'écran) et `data-resting` (en bas de page) pour les tests.
@@ -621,7 +636,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       `safe-link`.
 - [x] **Couleurs** : #B87E6D est sur le dégradé or rose du site (presque égal à son point aux deux cinquièmes) : rien changé.
 - Vérifié en ligne (commit 41cd4be5, pass de test) : `tests/musee1312.spec.ts` réussi (Chrome 3/3 : 1280 à 3840, iPad, Windows 1920 à 125 % ;
-      Safari 3/3 : 1280, 1440, 1512, 1728 ; iPhone 3/3). Captures `~/Downloads/_verif-1312-musee/{avant,apres,planches}/`
+      Safari 3/3 : 1280, 1440, 1512, 1728 ; iPhone 3/3). Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-13 - musee/{avant,apres,planches}/`
       (`.local/scripts/shots-1312-musee.mjs`, `.local/scripts/planche-1312-musee.py`), planches à côté des rendus de Yoni.
 - Anciens tests passés en `skip` (l'ancienne salle) : `appel2811` 1, `atelier0812` 1, `bustes0812`, `taille0812`, `accueil0912` 1 et décor,
       `yoni0212` 1 et 6, `yoni1112-videos` 6, `finitions1112` 1 ; `grands-ecrans0912`, `yoni1012`, `finitions1112` 2 mis à jour.
@@ -661,7 +676,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Vérifié en ligne (commits d0191732, 4429191b, pass de test) : `tests/yoni1112-videos.spec.ts` (Chrome 10 réussis, Safari et iPhone 17) ;
       `yoni1012`, `finitions1112` repassés (Chrome 15, Safari et iPhone 28). Le test 4 fait défiler l'accueil comme un visiteur (visite neuve,
       cache vide) et mesure que chaque décor est **dessiné** (caché, l'écran change : 14 à 52 % de sa section, 0 quand il est noir).
-      Captures `~/Downloads/_verif-1112-videos/{avant,apres,planches}/` (`.local/scripts/shots-1112-videos.mjs`,
+      Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-11 - videos/{avant,apres,planches}/` (`.local/scripts/shots-1112-videos.mjs`,
       `.local/scripts/planche-1112-videos.py`, `.local/scripts/home-worlds-probe.mjs`, `.local/scripts/film-edge-probe.mjs`).
 - Ancien test à mettre à jour : `taille0812` (« posé sur le socle à 1 px » : les bustes sont maintenant descendus). Le test 4 a échoué une
       fois juste après la mise à jour du serveur (encore occupé) : repasser après 5 min.
@@ -709,7 +724,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Vérifié en ligne (commits c8dd058b, f9ca5c99, 0dfaadfd, pass de test) : audit avant (Chrome et Safari, 1280, 1440, iPhone, 336 vues) :
       290 vues fautives (cartes 700, paires de boutons 416, boutons d'un type 116, bords 32 ; ni défilement de côté ni coupure) ; après :
       `alignment1212` 36 réussis (18 Chrome, 18 Safari), netteté de `grands-ecrans0912` réussie. Captures
-      `~/Downloads/_verif-1212-alignement/{avant,apres,planches}/` (16 vues : l'Atelier en Safari 1280 × 800, 1440 × 900, 1512 × 982,
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-12 - alignement/{avant,apres,planches}/` (16 vues : l'Atelier en Safari 1280 × 800, 1440 × 900, 1512 × 982,
       Chrome 1728, iPad, iPhone ; cartes ; sections ; planches `atelier-portes.jpg`, `cartes.jpg`, `sections.jpg`). Registre : ATE-28, ALI-01 à 05.
 - Anciens tests à mettre à jour (ils vérifient une mise en page d'avant le 10/12, échecs déjà là) : `grands-ecrans0912` « rooms » (l'Atelier
       est en portes) et « proportion » (largeur des mots de l'ouverture, agrandis le 11/12) ; `finitions0612` n° 3 (`[data-timeline] .wrap`).
@@ -742,7 +757,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       sa forme, titres alignés ; téléphone et iPad debout : une ligne qui glisse de côté. **Écrins** : « Open » et « Refermer » pleins.
 - Vérifié en ligne (pass de test) : `tests/finitions1112.spec.ts` et `tests/yoni1012.spec.ts` réussis sur ordinateur (1440, et 1280, 1512,
       1728, 1920, 2056, 2560, iPad 810 × 1080 et 1080 × 810 dans le test), Safari (WebKit 1280, 1512, 1728) et iPhone. Captures
-      `~/Downloads/_verif-1112-finitions/{avant,apres,planches,mesures}/` (`.local/scripts/shots-1112-finitions.mjs`,
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-11 - finitions/{avant,apres,planches,mesures}/` (`.local/scripts/shots-1112-finitions.mjs`,
       `.local/scripts/planche-1112-finitions.py`). Registre : ACC-33, ACC-34, GEN-29, GKD-22, VFB-07, JOU-03, TRK-08.
 - [ ] Malik / Yoni : dire si Tulips on Tour doit aussi avoir sa page d'univers sur l'accueil (passer `SHOW_TULIPS` à `true`, entre les deux
       bagues et Beyond the Creation ; l'alternance pleine / logo ne tiendrait plus à cet endroit).
@@ -778,7 +793,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       étapes ; les textes mot pour mot dans une FAQ dépliable (`data-journey-faq`) ; Begin plein. **Déposer un film** :
       `.local/journey-films/<en|fr|es|de|nl|ar>.mp4`, puis `npm run journey-film` (`src/data/journey-films.generated.json`).
 - Vérifié en ligne (pass de test) : `tests/yoni1012.spec.ts` réussi sur ordinateur (1440, et 1280, 1512, 1728, 2056, 1920, 2560 dans le
-      test), Safari (WebKit 1280, 1512, 1728) et iPhone. Captures `~/Downloads/_verif-1112-yoni/{avant,apres,planches}/` (18 pages, 8 tailles ;
+      test), Safari (WebKit 1280, 1512, 1728) et iPhone. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-11 - yoni/{avant,apres,planches}/` (18 pages, 8 tailles ;
       `.local/scripts/shots-1112-yoni.mjs`, `.local/scripts/planche-1112-yoni.py`). Registre : ACC-28 à 32, NAV-03, ATE-23 à 27, BTN-01 à 03,
       GEN-22 à 28, GKD-21, TUL-01, VFB-06, INT-17, SKP-06, KEI-08 à 10, TRK-05 à 07, JOU-01, JOU-02.
 - Anciens tests à mettre à jour (ils vérifient l'ancienne mise en page) : `accueil0912`, `taille0812`, `accueil2811`, `atelier0812`, ceux qui
@@ -799,7 +814,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       `docs/propositions-textes-yoni-1012.md`.
 - Vérifié en ligne (pass de test) : `tests/tirets1012.spec.ts` (sitemap + /vip, 630 pages, ordinateur et iPhone, la porte) : avant 11 576
       tirets, après 0 ; compte par page `docs/tirets-1012-compte.md` (`.local/scripts/compte-tirets-1012.py`). Captures
-      `~/Downloads/_verif-1012-textes/{avant,apres}/` (`.local/scripts/shots-1012-textes.mjs`). Registre : TXT-01 à TXT-04.
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-10 - textes/{avant,apres}/` (`.local/scripts/shots-1012-textes.mjs`). Registre : TXT-01 à TXT-04.
 - [ ] Yoni : choisir parmi les propositions pour ses phrases ; dire s'il veut garder « like a parcel you track » (The Bespoke Journey,
       retiré : absent de ses textes écrits).
 
@@ -824,7 +839,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       bustes éclairés, mots lisibles, décor aussi net que l'écran, ordre des sections, monogramme vu derrière les sections au logo et jamais
       derrière les pleines, bagues dans leur univers, textes et liens en anglais et en français, photos nettes), `grands-ecrans0912` (décors),
       images cassées de l'accueil et de /process. Décor chargé : Retina 1920 7 602 px (avant 3 200), 2560 5 000, iPhone 5 000 (avant 3 200) ;
-      salle en 1440 : A 21,3 → 15,9, B 16,2 → 14,4. Captures `~/Downloads/_verif-0912-accueil/{avant,apres,planches}/`
+      salle en 1440 : A 21,3 → 15,9, B 16,2 → 14,4. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-09 - accueil/{avant,apres,planches}/`
       (`.local/scripts/shots-0912-accueil.mjs`, `.local/scripts/planche-0912-accueil.py`). Registre : ACC-23 à ACC-27, GEN-21.
 - **Piège** : dans le test du monogramme, les photos d'une section pleine sont masquées (`mask`) : d'une visite à l'autre le téléphone
       peut prendre une autre taille de la même photo (quelques grains de différence, rien à voir avec le monogramme).
@@ -851,7 +866,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       à 3 840 et en 2 560 × 1 080 ; mêmes colonnes et proportions qu'en 1 440 (±8 %) en 2 560 et 3 840 ; rien plus large que l'écran ; grands
       décors seulement au-delà de 1 920 ; photos nettes en 3 840 et en 2 560 à 150 % ; **les 43 pièces dessinées dans leur ouverture en
       3 840** (image de l'écran comparée au fichier du bijou : 0,62 à 0,98, un bijou caché donne 0,12 à 0,20) ; iPhone inchangé (16 px, deux
-      colonnes, mêmes fichiers). `piece-scale` et `taille0812` repassés en ligne. Captures `~/Downloads/_verif-0912-grands-ecrans/{avant,apres}/`
+      colonnes, mêmes fichiers). `piece-scale` et `taille0812` repassés en ligne. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-09 - grands ecrans/{avant,apres}/`
       (accueil, Atelier, un chapitre, Créations, The House, The Bespoke Journey, 5 pièces ; 1440, 1920, 2560, 3840, iPhone ; haut, milieu,
       bas), planches `planches/<page>-<endroit>.jpg` (`.local/scripts/shots-0912-grands-ecrans.mjs`, `.local/scripts/planche-0912.py`).
       Registre : ECR-01 à ECR-04.
@@ -880,7 +895,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       lancer deux séries de tests avec navigateur en même temps (le Mac s'est rempli le 08/12).
 - Vérifié en ligne (commit e7f90027) : `tests/atelier0812.spec.ts` réussi (1280 à 2560, iPad, iPhone ; A et B) ; les anciens tests mis à
       jour pour les nouvelles adresses : 134 réussis (les 3 lents de l'iPhone repassés seuls ; la boucle Dragon Ball de `yoni2411`
-      arrive après le délai du test, vérifiée à part : elle se charge et tourne en 1 s). Captures `~/Downloads/_verif-0812-atelier/`
+      arrive après le délai du test, vérifiée à part : elle se charge et tourne en 1 s). Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-08 - atelier/`
       (`avant/`, `apres/`, `planches/`), `.local/scripts/shots-0812-atelier.mjs`. Registre : ACC-22, ATE-19 à ATE-22.
 
 ## Passe « des bustes plus petits, à la taille de leur socle » (demande de Malik, 08/12) — état au 08/12/2026
@@ -894,14 +909,14 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       rapport buste / socle 1,1 à 1,25, jamais plus de 1,3, The Safi Link au plus 10 % de plus, posé sur le socle à 1 px, les deux bustes
       d'une même profondeur égaux, fichiers assez grands), et `bustes0812`, le musée de `yoni0212` et `appel2811`. Mesuré sur les captures
       (largeur des socles lue dans l'image elle-même) : avant 1,43 à 1,79 (The Safi Link 2,17) ; après 1,10 à 1,25 (The Safi Link 1,26).
-      Captures `~/Downloads/_verif-0812-taille/{avant,apres}/`, planches `planches/{a,b}-{1440,2560,ipad,iphone}.jpg`
+      Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-08 - taille/{avant,apres}/`, planches `planches/{a,b}-{1440,2560,ipad,iphone}.jpg`
       (`.local/scripts/planche-taille-0812.py`). Registre : BUS-04.
 
 ## Passe « les bustes ne bougent plus avec la souris » (demande de Malik, 08/12) — état au 08/12/2026
 - [x] **Accueil** (`MuseumHero.tsx`, `.musee-world` / `.musee-bust` de `src/index.css`) : plus aucun effet de profondeur à la souris (les
       bustes glissaient sur leurs socles) ; la salle et les bustes sont immobiles, versions A et B, ordinateur, iPad, iPhone ; bulle,
       liens et deux touchers inchangés. Vérifié en ligne (commit 57c56d4) : `tests/bustes0812.spec.ts` (ordinateur 1440, 2560, iPad ;
-      iPhone) et le musée de `yoni0212`, `appel2811` ; captures et planches `~/Downloads/_verif-0812/` (`.local/scripts/planche-0812.py`).
+      iPhone) et le musée de `yoni0212`, `appel2811` ; captures et planches `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-08 - vérification/` (`.local/scripts/planche-0812.py`).
       Registre : BUS-03.
 
 ## Passe « ajout du 07/12 au soir » (maillot dans son stade, Eljero de face, The Safi Link en trois photos, images cassées) — état au 07/12/2026
@@ -925,7 +940,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       porté (hd p01) ; détail « THE SAFI LINK » du maillot et « 03 — The Interchangeable Connection » de sa page. Every Angle du maillot :
       p18 remplace p06.
 - Vérifié en ligne (commits e0efd24, 74bf3ee) : `soir0712` 12 réussis (ordinateur, iPhone), `piece-scale` (43 pièces, 1280 à 3840),
-      `broken-media`. Captures `~/Downloads/_verif-0712-soir/{avant,apres,planches}` (`.local/scripts/shots-0712-soir.mjs`,
+      `broken-media`. Captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-07 - soir/{avant,apres,planches}` (`.local/scripts/shots-0712-soir.mjs`,
       `.local/scripts/planche-0712-soir.py`). Registre : IMG-01, IMG-02, JER-09, JER-10, ELI-01, SAF-18, SAF-19 ; JER-06 et BUS-02 faits.
 - [ ] Yoni : un film de la fabrication du maillot ; le film du fermoir de The Safi Link (il passera en tête de la séquence).
 
@@ -956,7 +971,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       `audit2411`, `accueil2811` réussis (ordinateur, iPhone) ; mesures des 10 pièces dont la chaîne monte : le haut de la chaîne à 10 px sous
       le menu en 1440 et sur iPhone. Le film Dragon Ball (`yoni2311d`) ne démarre pas seul dans le navigateur de test iPhone (l'Inter non plus) :
       sans lien avec ce passage.
-- Registre : BUS-01, BUS-02, ATE-16 à 18, JER-08 en fin de `docs/demandes-yoni.md`. Captures : `~/Downloads/_verif-0712-accueil-atelier/`
+- Registre : BUS-01, BUS-02, ATE-16 à 18, JER-08 en fin de `docs/demandes-yoni.md`. Captures : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-07 - accueil atelier/`
       (`avant/`, `apres/`, `planches/` : accueil avant / après, Atelier avant / après, `chaines-1440.jpg`, `chaines-iphone.jpg` ;
       `.local/scripts/shots-accueil-atelier.mjs`, `shots-chaines.mjs`, `planche-accueil-atelier.py`).
 - [ ] Yoni : une vidéo du couvercle d'une bague qui se lève (Inter ou VfB).
@@ -974,11 +989,11 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       regardées en 1280, 1440, 1920, 2560, 3840, iPad 820 et iPhone 390. `cutouts2711` : le liseré des deux montres mesuré sur leur univers
       seulement (`DARK_ONLY` : le pixel de bord garde le noir d'origine, invisible sur les rouages et sous l'ombre douce, regardé à 4 fois).
 - Tests : `tests/montres0712.spec.ts` (ordinateur, iPhone ; 1280 à 3840 et iPad) ; `corrections0712`, `finitions0612`, `corrections2811`,
-      `yoni2311b`, `yoni2311d` mis à jour. Captures en ligne : `~/Downloads/_verif-0712-montres/` (`avant/`, `apres/`, `planches/` avec la
+      `yoni2311b`, `yoni2311d` mis à jour. Captures en ligne : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-07 - montres/` (`avant/`, `apres/`, `planches/` avec la
       photo réelle à côté de la nouvelle image ; `.local/scripts/shots-montres.mjs`, `.local/scripts/planche-montres.py`).
 - [ ] Yoni : une photo studio réelle de chaque montre seule (elle remplacera l'image IA : la mettre dans `cutouts.mjs` et `extra-media.mjs`).
 
-## Passe « corrections du 07/12 au matin » (audit de Malik : 16 pages × 8 tailles, `~/Downloads/_audit-0712/`) — état au 07/12/2026
+## Passe « corrections du 07/12 au matin » (audit de Malik : 16 pages × 8 tailles, `~/Site Yoni/05 Vérifications du site/Audits de Claude/2026-12-07 - audit/`) — état au 07/12/2026
 - [x] **FAM 1 en 2560 et 4K** : l'univers « fam-family » (`FamilyBond.tsx`, `family-bond.css`) dépassait la mémoire de la carte graphique (un
       SVG de 3416 px de côté dans un calque animé) et la pièce ne se dessinait plus : dessin resserré (cadres `LEGACY_VIEW` / `BOND_VIEW`), un
       seul plan pour le dessin et la brume. Les 43 pièces publiées contrôlées en 2560 et 3840 (`tests/corrections0712.spec.ts` : la pièce
@@ -991,14 +1006,14 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       **SKP** : « DISCOVER THE MAKING OF » sur sa page seulement (`discoverTheMakingOf`), p60 plus jamais deux fois (`WornWith avoid`).
       **The Art of Setting** : le sous-titre technique (`conventional`) sous le nom sur chaque carte. **Keita 05** : ceinture recadrée
       (`tribute`), une photo large garde ses proportions dans The Art of Detail (`wide` de `MagazineGallery.tsx`).
-- Vérifié en ligne (commit f422c09) : `corrections0712` (ordinateur, iPhone) ; captures `~/Downloads/_verif-0712/` (1440, 2560, iPhone, iPad,
+- Vérifié en ligne (commit f422c09) : `corrections0712` (ordinateur, iPhone) ; captures `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-07 - vérification/` (1440, 2560, iPhone, iPad,
       planches `planches/`, `.local/scripts/shots-0712.mjs`). Registre : COR-01 à COR-08 en fin de `docs/demandes-yoni.md`.
 - [ ] Yoni : une photo de « The Original T » ; une photo studio de chaque montre seule.
 
 ## Passe « tous les messages écrits de Yoni (34 documents) » — état au 07/12/2026
 - Sources : `.local/messages-yoni/` (`Y.rtf` à `Y copie 33.rtf`, réunis dans `TOUT-messages-yoni.txt`) et 5 points de Malik du 07/12.
       Registre : partie « Messages écrits de Yoni » en fin de `docs/demandes-yoni.md`. Captures en ligne :
-      `~/Downloads/_verif-messages-yoni/captures/` (`.local/scripts/shots-messages.mjs`, 1440, 2560, iPhone), planches par document.
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-07 - messages de Yoni/captures/` (`.local/scripts/shots-messages.mjs`, 1440, 2560, iPhone), planches par document.
 - [x] **The Art of Setting** (Y copie 31, `src/data/artOfSetting.ts`, `src/pages/ArtOfSetting.tsx`) : 12 techniques dans l'Atelier (vraie
       macro, nom officiel, sa phrase), une page chacune `/atelier/art-of-setting/<technique>` (au plan du site), « CREATIONS FEATURING THIS
       SETTING », « EXPLORE THE CREATION ». Les noms écrits dans Composition et The Art of Detail deviennent des liens (`SettingText.tsx`,
@@ -1041,7 +1056,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       une ligne, The Private Atelier sur deux colonnes ; textes inchangés.
 - Tests : `tests/finitions0612.spec.ts` (6 langues ; les deux montres ; la frise à 1024, 1280, 1440, 1920 ; iPhone) ; `maison`, `identity`,
       `yoni2311`, `yoni2311b`, `audit2411`, `corrections2811` mis à jour. Registre : les 3 points en fin de `docs/demandes-yoni.md`.
-      Captures en ligne : `~/Downloads/_verif-0612/`.
+      Captures en ligne : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-06 - vérification/`.
 - [ ] Yoni : une photo studio de chaque montre seule ; HOU-01 (sa bio raccourcie, ses photos par chapitre).
 
 ## Passe « retours de Yoni du 29/11 et brief « The Safe Link » (02/12) » — état au 02/12/2026
@@ -1083,8 +1098,8 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       `tests/films0212.spec.ts` : capture pleine page de chaque page de pièce, films bloqués, aucun cadre noir ; le départ VfB / Genki Dama.
 - Registre : 27 demandes ajoutées (ACC-16 à 21, ATE-12 à 14, GEN-20, SAF-01 à 17) : 206 demandes, 188 FAIT, 7 EN COURS, 11 ATTEND YONI
       (SAF-01 fait le 02/12 au soir ; VFB-05, GKD-08 refaits avec de nouvelles captures ; les points de Malik en fin de registre).
-      Captures en ligne : `~/Downloads/_verif-yoni-0212/en-ligne/` (`.local/scripts/shots-0212.mjs`), planches avec les mots de Yoni :
-      `~/Downloads/_verif-yoni-0212/planche-*.jpg` (`.local/scripts/planches-0212.py`). Tests : `tests/yoni0212.spec.ts` (et `appel2811`,
+      Captures en ligne : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-02 - retours Yoni 02-12/en-ligne/` (`.local/scripts/shots-0212.mjs`), planches avec les mots de Yoni :
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-02 - retours Yoni 02-12/planche-*.jpg` (`.local/scripts/planches-0212.py`). Tests : `tests/yoni0212.spec.ts` (et `appel2811`,
       `atelier` mis à jour). Une fiche modifiée dans l'admin garde ses anciens textes : `pieceDrift` / `followSite` (voir plus bas).
 - [ ] Yoni : version A ou B ; les pages de « The Flower Link » et « The Butterfly Link » ; la vidéo du fermoir
       amovible ; valider l'univers « safe-link » et relire les traductions.
@@ -1092,7 +1107,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 ## Passe « retours de Yoni à 100 % » (registre complet, écrins uniformes, détails) — état au 01/12/2026
 - [x] **Registre** `docs/demandes-yoni.md` : chaque demande de Yoni depuis le 23/11 (vocaux transcrits `.local/yoni-vocaux-videos-26-28-11.txt`,
       prompts, appels), avec ses mots, la page, l'état (FAIT / EN COURS / ATTEND YONI) et sa capture **en ligne** (1440 et iPhone,
-      `~/Downloads/_verif-yoni-100/captures/`, planches `planche-<page>.jpg`). Sources relevées : `.local/registre-sources.md` ; captures :
+      `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-01 - retours Yoni à 100%/captures/`, planches `planche-<page>.jpg`). Sources relevées : `.local/registre-sources.md` ; captures :
       `.local/scripts/yoni100-shots.mjs` ; registre et planches : `.local/scripts/build-registre.py`.
 - [x] **Écrins** : le Dragon Ball Trunk et The Hand Cube posés sur la mise en scène du Butterfly comme les autres (même socle, même spot,
       films compris ; `scripts/trunk-restage.py` / `.mjs`, à partir de leurs fichiers d'avant gardés dans `.local/trunks-prestaged/`).
@@ -1147,7 +1162,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Inter** : la photo de l'histoire entière dans ses proportions (recadrage `[0, 0.245, 1, 0.7]` de `scripts/yoni-2711-media.mjs`).
 - [x] `docs/demandes-yoni.md` : chaque demande vérifiée et cochée (OK, CORRIGÉ, ATTEND YONI).
 - Tests : `tests/appel2811.spec.ts` (musée aux 4 tailles + iPhone, bulles, liens ; Atelier ; 43 pièces entières à 1280, 1440, 1920 et
-      iPhone ; étapes ; photo Inter ; images d'attente de toutes les pages). Captures avant / après : `~/Downloads/_verif-appel-28-11/`
+      iPhone ; étapes ; photo Inter ; images d'attente de toutes les pages). Captures avant / après : `_verif-appel-28-11/` (effacées du Mac)
       (`{point}/{avant,apres,apres-en-ligne}/`, `planche-1440.jpg` ; `.local/scripts/shots-appel2811.mjs`).
 - Vérifié le 28/11 : en local, `appel2811` 12/12 (ordinateur, iPhone) et les anciens tests touchés mis à jour (l'ancienne photo d'ouverture,
       les chapitres en films, le lien « Watch the Making Of » retirés de leurs tests) : réussis ; en ligne (commit 2db4bac) : `appel2811`
@@ -1186,7 +1201,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Tests : `tests/accueil2811.spec.ts` (bords de l'ouverture : aucune marche > 4 entre deux lignes ou colonnes voisines, bords à ±3 de
       #0a0a0a ou continus, écrin à ±1 % de sa taille d'avant, image qui remplit la zone ; 1280, 1440, 1920, 2560 × 1440, 2560 × 1080,
       iPhone ; sections, phrases mot pour mot, doublons, The House, boucles). `npm run audit:coherence` accepte `ONLY=home`.
-      Captures avant / après : `~/Downloads/_verif-accueil-28-11/{avant,apres}/` (ouverture et page entière, 5 tailles + iPhone),
+      Captures avant / après : `_verif-accueil-28-11/{avant,apres}/` (effacées du Mac ; ouverture et page entière, 5 tailles + iPhone),
       vitesse `vitesse/{avant,apres}-{fibre,4g}.json` (`.local/scripts/speed-home.sh`, `home-shots.mjs`), planches
       `planche-ouverture.jpg`, `planche-page-1440x900.jpg`, `planche-page-iphone.jpg` (`.local/scripts/sheets-accueil.py`).
 - Vérifié le 28/11 : en local, `accueil2811` et les anciens tests de l'accueil 79 + 49 réussis (ordinateur, iPhone), audit de
@@ -1213,7 +1228,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Thorned T** : 4 vraies vues de plus tirées de ses stories (`thorned-t` de `scripts/yoni-2811-media.mjs`) ; plus aucune photo
       deux fois sur une page (test sur toutes les pages). **Chaînes** : aucune photo de chaîne entière ; le fermoir BRT est le premier
       gros plan de The Art of Detail (Baguette Cuban p10, White Iced p01). **Inter** : `photo-2-v2.jpeg` toujours absent.
-- Tests : `tests/corrections2811.spec.ts` (1440, 1920, iPhone). Captures : `~/Downloads/_verif-corrections-28-11/<point>/{avant,apres}/`.
+- Tests : `tests/corrections2811.spec.ts` (1440, 1920, iPhone). Captures : `_verif-corrections-28-11/<point>/{avant,apres}/` (effacées du Mac).
       Vérifié en ligne (commit af2bb435) : `corrections2811`, `retours2811` (ordinateur, iPhone), `perf` 7/7 ; l'image de départ des
       films est mesurée avec Chromium (WebKit dessine en noir un film lu en ligne dans un canvas) ; mot de passe réel remis.
 - [ ] Yoni : une photo des montres de Tajon et de Radja seules (sans poignet) ; les chaînes posées entières, fermoir visible ; Malik :
@@ -1246,7 +1261,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       maison (`data-title-dash`) ; composition cachée tant qu'elle n'a ni poids d'or ni carats (sauf composition de Yoni) ; « Your vision.
       Your universe. » : pièces liées (même joueur, club, famille, voisines), jamais la pièce de la page (`similarPieces`) ; Kenan : son
       selfie en petit. `tests/retours2811.spec.ts` (toutes les pages : bijou entier à 1440, 1920 et iPhone ; Every Angle ; films ;
-      textes mot pour mot…). Captures avant / après : `~/Downloads/_verif-28-11/<point>/{avant,apres}/` (planches `planche-1440.jpg`,
+      textes mot pour mot…). Captures avant / après : `_verif-28-11/<point>/{avant,apres}/` (effacées du Mac ; planches `planche-1440.jpg`,
       `planche-iphone.jpg` par point ; `.local/scripts/shots-2811.mjs`, `sheets-2811.py`).
 - Vérifié le 28/11 : en local, battue des pages touchées réussie (ordinateur, iPhone) ; en ligne (commit 2e1b2905) : `retours2811`,
       `retours2711b`, `home2711` (le rond de l'accueil), `contenus2711`, `corrections2711`, `film-frame`, `universes2711b` 100 réussis,
@@ -1304,7 +1319,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   design validé, devis accepté, paiement caché, section du site), `retours2711b`, `home2711` ; mot de passe réel remis à l'identique.
 - Tests : `.local/scripts/atelier-smoke.mjs` (43 contrôles par l'API), `tests/private-atelier.spec.ts` (parcours complet avec le faux
   Stripe, ordinateur et iPhone : réussi), `tests/private-atelier-online.spec.ts` (en ligne sans clés). Captures :
-  `~/Downloads/_verif-private-atelier/{client,admin,studio,parcours,en-ligne}/`.
+  `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-15 - Private Atelier/{client,admin,studio,parcours,en-ligne}/`.
 - [ ] **Malik** : créer le compte Stripe de la société de Yoni ; me donner les clés de TEST (pk_test, sk_test) pour un essai avec une
   vraie carte de test ; puis les vraies clés avec `npm run vps -- set STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET STRIPE_PUBLISHABLE_KEY` et
   déclarer le webhook ; régler la boîte e-mail (`set SMTP_USER SMTP_PASS ALERT_TO`) : sans elle les e-mails restent dans l'admin.
@@ -1336,7 +1351,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - Vérifié en ligne (commit 76a49bd3) : 52 tests réussis (ordinateur, iPhone). Une capture en navigateur de test sans carte graphique
   montre des carreaux sombres sur le ciel de l'AngeL à 1920 px (rendu logiciel du WebGL) : avec la carte graphique, le ciel est net.
 - Tests : `tests/retours2711b.spec.ts`, `tests/home2711.spec.ts` (rond), `tests/universes2711b.spec.ts`. Captures avant / après :
-  `~/Downloads/_verif-private-atelier/retours-a/{avant,apres}/` (accueil, Genki Dama, Inter, AngeL, AS, JL ; 1440, 1920, iPhone).
+  `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-15 - Private Atelier/retours-a/{avant,apres}/` (accueil, Genki Dama, Inter, AngeL, AS, JL ; 1440, 1920, iPhone).
 - [ ] Malik : `.local/yoni-2711/inter/photo-2-v2.jpeg` (la photo du joueur assis avec les trophées, version entière). Yoni : accord du
       photographe pour retirer le filigrane ; valider l'univers « The Signature » et les traductions des nouveaux textes.
 
@@ -1368,7 +1383,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       IA), 63 vues refaites, 29 ajoutées ; 38 pièces publiées sur 43 s'ouvrent sur un détourage (les 5 autres n'ont que des images IA ou
       portées : T à épines, TM, 3 montres). Non détourables sans inventer : bague NZ (gants), chevalière (main), JACK, JC, 999 (photos
       coupées). `tests/cutouts2711.spec.ts` + `tests/cutout-metrics.ts` (sur gris clair, gris moyen et l'univers : liseré sombre < 8 %
-      du bord, voile < 1,5 %, aucun fondu) ; planches `~/Downloads/_verif-corrections-27-11/detourages/`.
+      du bord, voile < 1,5 %, aucun fondu) ; planches `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-02 - corrections/detourages/`.
 - [x] **Écrins uniformes** : DFB-Pokal 2025 Display et World Cup Display (caméra à hauteur d'yeux, socle vu de face) posés sur la
       vraie mise en scène du Butterfly (`scripts/trunk-staging.py` appelé par `scripts/trunk-media.mjs`, `STAGED`, `staged` des données) :
       même socle, même lumière, au pixel près ; vitrine détourée net ; les films gardent leurs raccords. Dragon Ball et The Hand (caméra
@@ -1380,7 +1395,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   réussis (les anciens tests mis à jour pour les détourages coupés net, l'accueil iPhone, le T9), `audit:coherence` 0 problème
   (258 pages de pièces + écrins, 6 langues, 1440 et iPhone ; les cartes d'une chaîne coupée en haut admises) ; en ligne (commit
   3619d033) : corrections, contenus, navigation, écrins, univers, Atelier 137 réussis (ordinateur, iPhone), mot de passe réel remis à
-  l'identique. Captures : `~/Downloads/_verif-corrections-27-11/{avant,apres,detourages,ecrins,navigation}/`.
+  l'identique. Captures : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-02 - corrections/{avant,apres,detourages,ecrins,navigation}/`.
 - [ ] Yoni : photos studio de la bague NZ, de la chevalière et de JACK ; photos non coupées du JC et du 999 ; une photo HD du FAM ;
       les photos des étapes 1 à 4 du T ; l'original HD du film de Dubaï ; dire si les écrins Dragon Ball et The Hand doivent passer
       sur la même mise en scène.
@@ -1428,7 +1443,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   à jour : ordinateur et iPhone) ; `npm run audit:coherence` 258 pages de pièces × 1440 et iPhone + Atelier + écrins, 6 langues,
   0 problème ; `npm run i18n:check` complet. En ligne (commit 65344d51) : `contenus2711`, `universes2711`, `atelier2711`, `film-frame`
   (ordinateur, iPhone) 57 réussis, `home2711` 8 réussis (sans son test admin), mot de passe réel remis à l'identique. Captures avant /
-  après : `~/Downloads/_verif-contenus-27-11/{avant,apres}/` (accueil, Atelier, écrins, 8 pages ; 1440, 1920, iPhone ; haut et entière).
+  après : `_verif-contenus-27-11/{avant,apres}/` (effacées du Mac ; accueil, Atelier, écrins, 8 pages ; 1440, 1920, iPhone ; haut et entière).
 - [ ] **Malik** : copier les 4 fichiers de Dubaï (vidéo 00.30.56, photos 00.34.33, 00.34.33 (1), 00.49.17) dans
       `.local/yoni-2711/okafor-dubai/` (macOS bloque leur lecture depuis Téléchargements) puis `node scripts/yoni-2711-media.mjs
       --only=okafor-dubai` ; enregistrer depuis WhatsApp la photo de Yoni avec Thuram et Arnautović et la « photo 2 » (absentes des albums).
@@ -1497,7 +1512,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
   `editor3d-confort` ; local le 27/11 : site ciblé 205 réussis, 3D et admin 61 réussis, 0 échec ; en ligne le 27/11 : `editor3d`,
   `client3d`, `film-frame`, `retours2511`, `audit2411` (ordinateur, iPhone, Safari) 76 réussis, mot de passe réel remis à
   l'identique. Les 3 fichiers Rhino de Yoni ne sont que sur le Mac (pas dans l'admin en ligne).
-- Captures : `~/Downloads/_verif-3d-v3/` (planches avant/après, émeraude, vignettes, métaux, fichiers Rhino, essayage,
+- Captures : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - 3D, nouveau moteur/` (planches avant/après, émeraude, vignettes, métaux, fichiers Rhino, essayage,
   comparaisons photo/rendu, parité, parcours de Yoni). Photos de comparaison prises sur le site (disque externe non branché).
 - [ ] Yoni : un export iJewel d'une pièce (pour une vraie 3e colonne iJewel : aucune comparaison avec iJewel n'a été faite) ; le
       .3dm de la bague VfB (le STL soude les pierres : rouges et baguettes reconstituées en blanc) ; la boule du pendentif OKA est sur
@@ -1557,7 +1572,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       de passe facultatif, AES-256-GCM sur l'appareil, le mot de passe jamais envoyé (sans mot de passe, la clé reste dans `#k=`).
       Migration `20261126120000_sealed_shares`. Les éclairages (`/hdri`) passent maintenant aussi sur les pages privées (le métal
       était presque noir sur `/view/<token>`).
-- Captures et planches : `~/Downloads/_verif-3d/` (éditeur, éclairages, matières, socles, planche `diamants.jpg`, essayage,
+- Captures et planches : `_verif-3d/` (effacées du Mac ; éditeur, éclairages, matières, socles, planche `diamants.jpg`, essayage,
   export 4K et film, fichiers Rhino de Yoni). Tests : `tests/editor3d.spec.ts` (ADMIN_PASSWORD ; l'ordinateur et le téléphone
   changent chacun un modèle différent, remis à l'identique). Sans carte graphique (rendu logiciel : tests sans écran, certains
   ordinateurs de bureau), le visualiseur prend la version légère d'un téléphone (`lowEnd` de `Stage.tsx`). Batterie locale du
@@ -1596,7 +1611,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Pendentif L** : l'image IA retirée partout (photo studio, détourage, vignette, carte, Cercle) ; ouverture sur la vraie
       photo p10 (le L entier, l'illusion de relief), aux bords fondus dans le noir, une ombre douce derrière (`.opening-halo`) :
       détourée, elle perdait soit le L, soit les ombres de l'angelot. Les autres images IA encore en ligne (Thorned T, TM, FAM, les
-      3 montres) : liste et vraie photo la plus proche dans `~/Downloads/_verif-retours-25-11/photos-ia.md`, **à valider par Yoni**.
+      3 montres) : liste et vraie photo la plus proche dans `_verif-retours-25-11/photos-ia.md` (effacées du Mac), **à valider par Yoni**.
 - [x] **Univers Dragon Ball v2** (`genkidama` : canyon en feu, éclairs bleus, sphère en haut ; l'ancien gardé en `genkidama-v1`,
       choisissable dans l'admin) : la pièce (taille « large ») juste sous la sphère, le bas de la sphère calé sur le haut de la pièce
       à toutes les tailles (`below` du fond) ; énergie qui monte (genkidama), éclairs dans les nuages (régions `bolts`), braises des
@@ -1610,7 +1625,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
 - [x] **Univers calés sur la pièce** (`src/components/Universe.tsx`, `data-anchored`) : chaque fond a son point d'ancrage
       (`anchor` / `mobileAnchor` de `universes.generated.json`, `npm run universes -- --meta` les réécrit sans refaire d'image) ; l'image
       est placée pour que ce point soit sous le centre de la pièce, quelle que soit la fenêtre. Planche des 22 univers à 390, 430,
-      1280, 1440, 1920 et 2560 px : `~/Downloads/_verif-retours-25-11/univers/` (`.local/scripts/univers.ts`).
+      1280, 1440, 1920 et 2560 px : `_verif-retours-25-11/univers/` (effacées du Mac ; `.local/scripts/univers.ts`).
 - [x] **The Bespoke Journey** : « Follow your piece, live » / « Suivez votre pièce, en direct » (signature de la maison, encadré, entre
       les étapes 03 et 04) et « How is the price set? » / « Comment le prix est-il fixé ? » (budget du client, budget minimum, ce dont
       le prix dépend ; aucun chiffre), 6 langues.
@@ -1625,7 +1640,7 @@ Ce fichier garde tout le contexte du projet, pour Claude Code et pour Claude (ch
       (`mergeChosen`, `gallery-seed:<pièce>`). `tests/admin-sync.spec.ts` (ADMIN_PASSWORD) change chaque réglage, vérifie le site,
       remet l'état d'origine.
 - `tests/retours2511.spec.ts` (ordinateur, iPhone, Safari), captures `verification/retours2511/` ; avant / après :
-  `~/Downloads/_verif-retours-25-11/avant/` et `apres/`. Toute la batterie passe en local (759 tests) ; `npm run audit:coherence`
+  `_verif-retours-25-11/avant/` (effacées du Mac) et `apres/`. Toute la batterie passe en local (759 tests) ; `npm run audit:coherence`
   local : 522 pages × 1280, 1440, 1512 Retina, iPhone, **0 problème** (26/11). En ligne le 26/11 : `retours2511`, `whatsapp`,
   `admin-sync` (sur la vraie base, remise à l'identique), `audit2411` (ordinateur, iPhone, Safari). Tests en ligne derrière la porte :
   mot de passe de test, l'empreinte du vrai mot de passe mise de côté puis remise à l'identique (les appareils de Malik et Yoni

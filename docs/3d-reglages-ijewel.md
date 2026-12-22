@@ -77,7 +77,7 @@ l'admin d'abord (Face, Côté, Dessus et celles que Yoni enregistre).
 | Finitions | (poli) | satiné 0,3, brossé 0,22, martelé 0,12, vieilli 0,4 de rugosité |
 
 Mesuré sur leurs images (16/12) : écart de couleur du métal (ΔE 2000) **2,6 en moyenne** (avant : 11,6). Détail dans
-`~/Downloads/_verif-3d-ijewel/mesures.txt`.
+`~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-16 - 3D comme iJewel/mesures.txt`.
 
 ## Pierres (WEBGI_materials_diamond)
 
@@ -157,7 +157,7 @@ bloc entier, elles en renvoyaient moitié moins que les leurs (médiane 0,25 con
 l'écran se règlent sur la taille du bijou seul (octogone de biais : ΔE de l'or rose 10,7 → 0,3).
 
 **Mesures** (6 pièces × 3 vues, nos éclairages, contre leurs images ; `.local/scripts/tp-measure.py`, planches
-`~/Downloads/_verif-3d-ijewel-1712/planche-*.jpg`, chiffres et raisons vue par vue dans `mesures.txt`) : SSIM moyen 0,663 (16/12)
+`~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-17 - 3D comme iJewel, finitions/planche-*.jpg`, chiffres et raisons vue par vue dans `mesures.txt`) : SSIM moyen 0,663 (16/12)
 → 0,689 ; vues à 0,8 ou plus 4 → 6 sur 18 ; or rose ΔE moyen 2,6 → 1,5, sous 3 sur 14 vues sur 15 (toutes sauf l'OKA de biais, 8,8 : même teinte,
 leurs creux des plaques noirs, les nôtres gris) ; or blanc sous 3 sur 5 vues sur 6, sauf le bracelet de biais (3,5 : l'ombre entre les
 maillons plus claire chez nous). Essayés sans gain, gardés hors du site : éclairage des pierres recalé sur leurs niveaux,

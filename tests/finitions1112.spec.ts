@@ -27,7 +27,7 @@ const SAMPLE = [KEITA, DRAGON, TULIPS, VFB, INTER, SKP, JERSEY];
 const COMPUTERS: [number, number][] = [[1280, 800], [1440, 900], [1512, 982], [1728, 1117], [1920, 1080], [2056, 1290], [2560, 1440]];
 const MACBOOKS: [number, number][] = [[1280, 800], [1512, 982], [1728, 1117]];
 const IPADS: [number, number][] = [[810, 1080], [1080, 810]];
-/** The sizes of the words before (measured online on 11/12/2026, ~/Downloads/_verif-1112-finitions/mesures): buttons 43 px high. */
+/** The sizes of the words before (measured online on 11/12/2026, ~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-11 - finitions/mesures): buttons 43 px high. */
 const OLD_BUTTON = 43;
 
 /** The windows of a project: the iPhone as it is, Safari on the MacBooks, Chrome on every computer and the iPad. */

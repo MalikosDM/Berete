@@ -4,6 +4,7 @@ import { admin, call, clientContext, readyModel, signedClient, type Admin } from
 import { en } from "../src/i18n/atelier/en";
 import { columnsOf, statusOf, stateOf } from "../src/lib/commission";
 import type { Project } from "../src/lib/atelier";
+import { capturesDir } from "./support/captures";
 
 // The tests of this file share the demo client of the admin (each one makes it and deletes it): one after the other, never side by side.
 test.describe.configure({ mode: "default" });
@@ -19,7 +20,7 @@ test.describe.configure({ mode: "default" });
 //   ATELIER_E2E=1 BASE_URL=http://localhost:3002 npx playwright test tests/espace-client1812.spec.ts --workers=1
 test.skip(!process.env.ATELIER_E2E, "needs the server (ATELIER_E2E=1)");
 
-const SHOTS = (process.env.HOME ?? "") + "/Downloads/_verif-espace-client-1812/tests/";
+const SHOTS = capturesDir("espace client", "tests 1812") + "/";
 const isPhone = () => test.info().project.name.startsWith("iphone");
 const tag = () => test.info().project.name;
 const stamp = Date.now().toString(36);

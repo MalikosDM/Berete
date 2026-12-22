@@ -4,11 +4,11 @@
 // code (/embed/<token>) inside a frame of another page, without the menu, framable (and /view/<token> still not); the
 // « Intégrer » button of the admin. Needs the server (models, admin): ADMIN_PASSWORD. Uses the model ZN1059-BJ001(2)
 // (never the ones tests/editor3d.spec.ts changes); every setting changed is put back as it was. Pictures in
-// ~/Downloads/_verif-3d-v3/. Run it alone (--workers=1): the three devices change the same model.
+// ~/Site Yoni/05 Vérifications du site/Captures de Claude Code/<jour> - 3D du client/. Run it alone (--workers=1): the three devices change the same model.
 import { mkdirSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { expect, silence, test, type APIRequestContext, type Page } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 type Row = { id: string; name: string; status: string; pieceSlug: string | null; settings: Record<string, unknown>; layers: { name: string; guess: string }[]; links: { id: string; token: string }[] };
 
@@ -16,7 +16,7 @@ test.describe.configure({ mode: "serial" });
 // Online: ADMIN_TOKEN="$(cat .local/scripts/.adminpass)" (a short session minted on the server) instead of the password.
 test.skip(!process.env.ADMIN_PASSWORD && !process.env.ADMIN_TOKEN, "ADMIN_PASSWORD (the password of the admin) or ADMIN_TOKEN is needed");
 
-const OUT = path.join(os.homedir(), "Downloads", "_verif-3d-v3");
+const OUT = capturesDir("3D du client");
 mkdirSync(OUT, { recursive: true });
 /** The server itself (headers of its pages), when the pages come from the dev server. */
 const API = process.env.API_URL ?? "http://localhost:3001";

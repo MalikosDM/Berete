@@ -3,19 +3,19 @@
 // « Advanced »; the drawing gets lighter by itself when the images come too slowly (data-quality-step); ?moteur=ancien
 // shows the old engine; the admin's switch (3D → Moteur 3D) changes the engine of every viewer, and is put back.
 // Needs the admin: ADMIN_PASSWORD, or ADMIN_TOKEN (a short session minted on the server) online. Uses the model
-// ZN1059-BJ001(2), never changed. Pictures in ~/Downloads/_verif-3d-ijewel/site/.
+// ZN1059-BJ001(2), never changed. Pictures in ~/Site Yoni/05 Vérifications du site/Captures de Claude Code/<jour> - moteur 3D/.
 import { mkdirSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { expect, test, type APIRequestContext, type Page } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 type Row = { id: string; name: string; status: string; links: { id: string; token: string }[] };
 
 test.describe.configure({ mode: "serial" });
 test.skip(!process.env.ADMIN_PASSWORD && !process.env.ADMIN_TOKEN, "needs the admin password or a minted session");
 
-const OUT = path.join(os.homedir(), "Downloads", "_verif-3d-ijewel", "site");
+const OUT = capturesDir("moteur 3D");
 mkdirSync(OUT, { recursive: true });
 
 async function session(request: APIRequestContext): Promise<string> {

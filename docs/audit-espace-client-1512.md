@@ -94,5 +94,5 @@ les 10 étapes. Les noms officiels des sertissages ne sont jamais traduits. Nouv
 
 La liste complète (157 libellés, les six langues) est dans `src/i18n/atelier/<langue>.ts`, bloc `space`.
 
-Captures (client et admin, ordinateur 1440 et iPhone 390) et une planche par écran : `~/Downloads/_verif-espace-client/`
+Captures (client et admin, ordinateur 1440 et iPhone 390) et une planche par écran : `~/Site Yoni/05 Vérifications du site/Captures de Claude Code/2026-12-15 - espace client/`
 (`client/`, `admin/`, `planches/` ; `.local/scripts/shots-1512-espace.mjs`, `.local/scripts/planche-1512-espace.py`).

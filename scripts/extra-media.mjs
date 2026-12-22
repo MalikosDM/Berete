@@ -18,7 +18,8 @@
  * A photo on black of a whole jewel is framed on it (the black around it trimmed, an even margin kept, 4:5); a close-up
  * that fills its photo, a photo of a box, of a person or of a scene is kept whole (resized only: nothing cut away, never
  * an artwork of a piece or of a box).
- * Read on the external disk, in the WhatsApp folder of the Desktop and in .local/ ("local:<path>": a file kept in the repository,
+ * Read on the external disk, in the WhatsApp folder of Yoni (~/Site Yoni/02 Échanges avec Yoni/02 WhatsApp du 22-23 novembre
+ * (photos, captures, fichiers 3D Rhino), BERETE_WA_DIR: another one) and in .local/ ("local:<path>": a file kept in the repository,
  * never in Git) (never modified), written for the web with their
  * version in their name (no cache keeps an older one): public/media/extra/<key>/<name>.<v>.webp (1600 px on the long side)
  * and its copies .w160, .w640, .w1080 (src/lib/responsive.ts), listed in src/data/extra.generated.json. The originals never
@@ -43,7 +44,7 @@ import { MARGIN, SIZES, sizedPath } from "./media-sizes.mjs";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DISK = process.env.BERETE_DISK ?? "/Volumes/Disque externe";
 const YONI = join(DISK, "Berete - Dossiers icloud", "00 Contexte Yoni");
-const WA = process.env.BERETE_WA_DIR ?? join(homedir(), "Desktop", "Yoni envoie whatsapp");
+const WA = process.env.BERETE_WA_DIR ?? join(homedir(), "Site Yoni", "02 Échanges avec Yoni", "02 WhatsApp du 22-23 novembre (photos, captures, fichiers 3D Rhino)");
 const STORIES = join(DISK, "Berete - Stories");
 const ICLOUD = join(DISK, "Berete - Dossiers icloud");
 const OUT = join(ROOT, "public", "media", "extra");

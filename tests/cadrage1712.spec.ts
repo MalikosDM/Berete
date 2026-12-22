@@ -9,15 +9,15 @@
 // Needs the server and an admin session: ADMIN_PASSWORD locally, ADMIN_TOKEN online (a short session minted on the server).
 //   ADMIN_PASSWORD=… BASE_URL=http://localhost:5199 npx playwright test tests/cadrage1712.spec.ts --project=desktop --workers=1
 import { mkdirSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { PNG } from "pngjs";
 import { expect, test, type APIRequestContext, type Page } from "./fixtures";
+import { capturesDir } from "./support/captures";
 
 test.skip(!process.env.ADMIN_PASSWORD && !process.env.ADMIN_TOKEN, "ADMIN_PASSWORD (the password of the admin) or ADMIN_TOKEN is needed");
 test.describe.configure({ mode: "serial" });
 
-const OUT = path.join(os.homedir(), "Downloads", "_verif-3d-ijewel-1712", "tests");
+const OUT = capturesDir("cadrage 3D", "tests");
 mkdirSync(OUT, { recursive: true });
 const MODELS = ["0542", "ZR0982", "SCO110093", "SCO108301", "ZN1242", "zp1864"];
 /** Margin at least, as a part of the frame (10 % asked; the rectangle is the jewel's farthest points, the sphere's margin is larger). */
